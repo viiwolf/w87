@@ -193,7 +193,104 @@ final class CommandCenter {
 			'environment' => wp_get_environment_type(),
 			'base_url'    => Redirects::command_center_url(),
 		);
+		if ( Permissions::STUDIO === $view ) {
+			$data['dash'] = $this->dashboard( $user );
+			self::template( 'command-center-studio', $data );
+			return;
+		}
 		self::template( 'command-center', $data );
+	}
+
+	/**
+	 * WordPress's own Site Health score, worked out the way the Site Health
+	 * screen does it, from the result WordPress saved after its last check.
+	 *
+	 * @param array{good:int,recommended:int,critical:int}|null $result Saved result.
+	 * @return int|null Null when WordPress has not run the check yet.
+	 */
+	public static function health_score( $result ) {
+		if ( ! is_array( $result ) ) {
+			return null;
+		}
+		$total  = (int) $result['good'] + (int) $result['recommended'] + (int) $result['critical'] * 1.5;
+		$failed = (int) $result['recommended'] * 0.5 + (int) $result['critical'] * 1.5;
+		if ( $total <= 0 ) {
+			return null;
+		}
+		return max( 0, (int) ( 100 - ceil( $failed / $total * 100 ) ) );
+	}
+
+	/**
+	 * Everything the Studio dashboard shows. Counted from this site only.
+	 *
+	 * @param \WP_User $user User.
+	 * @return array<string,mixed>
+	 */
+	private function dashboard( $user ) {
+		$workspace = $this->plugin->workspace();
+		$stats     = $this->plugin->stats();
+		$updates   = $stats->updates();
+		$health    = $stats->site_health();
+		$label     = (string) $this->plugin->profile()->value( 'site.label', '' );
+		$products  = $this->plugin->products()->detect();
+		$first     = trim( (string) get_user_meta( $user->ID, 'first_name', true ) );
+
+		$plugin_updates = null === $updates['plugins'] ? null : (int) $updates['plugins'];
+		$all_updates    = null;
+		if ( null !== $updates['plugins'] || null !== $updates['themes'] || null !== $updates['core'] ) {
+			$all_updates = (int) $updates['plugins'] + (int) $updates['themes'] + (int) $updates['core'];
+		}
+
+		$medi = admin_url( 'admin.php?page=' . MediaGallery::SLUG );
+		$eco  = array(
+			array( 'box', __( 'Core', 'w87-core' ), __( 'Platform', 'w87-core' ), 'v' . W87_CORE_VERSION, 'good', admin_url( 'admin.php?page=' . SettingsPage::SLUG ) ),
+		);
+		foreach ( array(
+			'lumi'      => array( 'camera', __( 'Lumi', 'w87-core' ), __( 'Gallery & Lightbox', 'w87-core' ), $medi ),
+			'sona'      => array( 'wave', __( 'Sona', 'w87-core' ), __( 'Audio & Media', 'w87-core' ), admin_url( 'admin.php?page=' . MediaGallery::SONA_SLUG ) ),
+			'converter' => array( 'refresh', __( 'Convert', 'w87-core' ), __( 'WebP + More', 'w87-core' ), add_query_arg( 'tab', 'convert', $medi ) ),
+		) as $key => $def ) {
+			$product = isset( $products[ $key ] ) ? $products[ $key ] : array();
+			$status  = isset( $product['status'] ) ? (string) $product['status'] : '';
+			$version = isset( $product['version'] ) ? (string) $product['version'] : '';
+			if ( 'active' === $status && '' !== $version ) {
+				$badge = array( 'v' . $version, 'good' );
+			} elseif ( 'converter' === $key ) {
+				$badge = array( __( 'In Medi', 'w87-core' ), 'info' );
+			} else {
+				$badge = array( \W87\Core\Products::status_label( $status ), 'muted' );
+			}
+			$eco[] = array( $def[0], $def[1], $def[2], $badge[0], $badge[1], $def[3] );
+			if ( 'sona' === $key ) {
+				$eco[] = array( 'image', __( 'Medi', 'w87-core' ), __( 'Media Hub', 'w87-core' ), __( 'In Core', 'w87-core' ), 'info', add_query_arg( 'tab', 'library', $medi ) );
+			}
+		}
+		$planned = 0;
+		foreach ( $products as $product ) {
+			if ( isset( $product['status'] ) && 'planned' === $product['status'] ) {
+				++$planned;
+			}
+		}
+
+		return array(
+			'first_name'  => '' !== $first ? $first : (string) $user->display_name,
+			'site_name'   => '' !== $label ? $label : (string) get_bloginfo( 'name' ),
+			'summary'     => $workspace->summary(),
+			'board'       => $workspace->board(),
+			'plugin_upd'  => $plugin_updates,
+			'all_upd'     => $all_updates,
+			'health'      => self::health_score( $health ),
+			'health_raw'  => $health,
+			'eco'         => $eco,
+			'planned'     => $planned,
+			'hero'        => W87_CORE_URL . 'assets/img/command-center-hero.webp',
+			'medi'        => $medi,
+			'can_records' => current_user_can( 'manage_options' ),
+			'rest'        => array(
+				'url'   => esc_url_raw( rest_url( \W87\Core\Rest::NS . '/tasks/' ) ),
+				'nonce' => wp_create_nonce( 'wp_rest' ),
+			),
+		);
 	}
 
 	/**

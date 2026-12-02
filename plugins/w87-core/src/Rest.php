@@ -87,6 +87,24 @@ final class Rest {
 		}
 		register_rest_route(
 			self::NS,
+			'/tasks/(?P<id>\\d+)',
+			array(
+				'methods'             => \WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'task_status' ),
+				'permission_callback' => static function ( $request ) {
+					return current_user_can( Permissions::CAP_STUDIO ) && current_user_can( 'edit_post', (int) $request['id'] );
+				},
+				'args'                => array(
+					'status' => array(
+						'type'     => 'string',
+						'required' => true,
+						'enum'     => Workspace::TASK_STATUSES,
+					),
+				),
+			)
+		);
+		register_rest_route(
+			self::NS,
 			'/profile/restore',
 			array(
 				'methods'             => \WP_REST_Server::CREATABLE,
@@ -94,6 +112,20 @@ final class Rest {
 				'permission_callback' => array( __CLASS__, 'can_manage' ),
 			)
 		);
+	}
+
+	/**
+	 * Move a task to another Task Board column.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function task_status( $request ) {
+		$workspace = $this->plugin->workspace();
+		if ( ! $workspace->set_task_status( (int) $request['id'], (string) $request->get_param( 'status' ) ) ) {
+			return new \WP_Error( 'w87_task', __( 'That task could not be updated.', 'w87-core' ), array( 'status' => 400 ) );
+		}
+		return rest_ensure_response( $workspace->summary() );
 	}
 
 	/**

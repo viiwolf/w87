@@ -64,6 +64,16 @@ One token stylesheet (`w87-core-tokens`) serves every W87 screen. There are no p
 - [ ] **[Preview]** The Command Center fills the page with its own sidebar. There is no empty band on the left and no second header. (This was a bug in 0.4.0 and is fixed in 0.4.1.)
 - [ ] At phone width (390px) there is no sideways scrolling.
 
+## 5b. Studio dashboard (new in 0.10.0) [Off]
+
+- [ ] W87 Core > Command Center shows the mockup layout: sidebar, welcome header, wolf hero, five stat cards, five tiles, Project Overview, Quick Actions, Task Board, W87 Ecosystem.
+- [ ] Connected Sites, Active Projects and Open Tasks match Sites / Projects / Tasks lists (published and private only, drafts excluded).
+- [ ] Plugin Updates matches Dashboard > Updates; System Health matches Tools > Site Health (or reads "Not checked yet").
+- [ ] Ticking a task's box moves it to Done and the counts update; ticking a Done task moves it back to To Do.
+- [ ] "Add Task" under a column opens a new task with that column preselected (sites where Core provides the records).
+- [ ] Site Profile appearance Light, Dark and Auto all render; phone width stacks without sideways scrolling.
+- [ ] Client preview still shows the Client layout.
+
 ## 6. Admin shell switches and isolation
 - [ ] **[Off]** After the upgrade, wp-admin looks exactly as before.
 - [ ] **[Off]** Opening any admin page with `?w87cc=preview` changes nothing, and no preview cookie is stored.

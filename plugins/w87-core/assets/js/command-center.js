@@ -50,3 +50,47 @@
 		}
 	} );
 }() );
+
+/**
+ * Task Board: the checkbox on a card moves the task to Done (or back to
+ * To Do) through the W87 Core REST API, then reloads so every count on the
+ * page stays in step. Without JavaScript the card title still opens the task.
+ */
+( function () {
+	'use strict';
+
+	var root = document.querySelector( '.w87-cc[data-w87-rest]' );
+	if ( ! root || ! window.fetch ) {
+		return;
+	}
+	var base = root.getAttribute( 'data-w87-rest' );
+	var nonce = root.getAttribute( 'data-w87-nonce' );
+
+	root.addEventListener( 'click', function ( event ) {
+		var button = event.target.closest( 'button.w87-cc-check' );
+		if ( ! button ) {
+			return;
+		}
+		var card = button.closest( '[data-task]' );
+		if ( ! card || card.classList.contains( 'is-busy' ) ) {
+			return;
+		}
+		card.classList.add( 'is-busy' );
+		window.fetch( base + encodeURIComponent( card.getAttribute( 'data-task' ) ), {
+			method: 'POST',
+			credentials: 'same-origin',
+			headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': nonce },
+			body: JSON.stringify( { status: button.getAttribute( 'data-next' ) } )
+		} )
+			.then( function ( response ) {
+				if ( ! response.ok ) {
+					throw new Error( 'update failed' );
+				}
+				window.location.reload();
+			} )
+			.catch( function () {
+				card.classList.remove( 'is-busy' );
+				button.setAttribute( 'aria-invalid', 'true' );
+			} );
+	} );
+}() );

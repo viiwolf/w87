@@ -90,6 +90,7 @@ final class Plugin {
 		$this->services['medi_folders'] = new Medi\Folders();
 		$this->services['medi_library'] = new Medi\Library();
 		$this->services['medi_rest']    = new Medi\Rest( $this->services['medi_folders'], $this->services['medi_library'] );
+		$this->services['workspace']    = new Workspace();
 
 		$this->settings()->hooks();
 		$this->permissions()->hooks();
@@ -100,6 +101,7 @@ final class Plugin {
 		$this->services['jobs']->hooks();
 		$this->services['medi_folders']->hooks();
 		$this->services['medi_rest']->hooks();
+		$this->services['workspace']->hooks();
 		add_action( 'init', array( $this, 'boot_integrations' ), 5 );
 
 		Shell::load();
@@ -152,6 +154,15 @@ final class Plugin {
 	 */
 	public function products() {
 		return $this->services['products'];
+	}
+
+	/**
+	 * Studio workspace: sites, projects and tasks.
+	 *
+	 * @return Workspace
+	 */
+	public function workspace() {
+		return $this->services['workspace'];
 	}
 
 	/**

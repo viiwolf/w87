@@ -2,6 +2,24 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.10.0
+
+The Command Center's Studio view rebuilt to Vincent's Command Center mockup (2 Dec 2026). Every number is counted from the site itself; trend arrows from the mockup are left out because there is no history to compare against yet. The Client view is unchanged.
+
+### Added
+- **Studio dashboard:** sidebar (Dashboard, Sites, Projects, Tasks, Media Library, Clients, Site Health, W87 Tools, Settings, version card with health state), welcome header with search, client preview, updates bell and account, a hero with Vincent's neon wolf skyline art (unaltered), five stat cards (Connected Sites, Active Projects, Open Tasks, Plugin Updates, System Health), five workspace tiles, Project Overview donut, Quick Actions, a four-column Task Board and the W87 Ecosystem strip. Light, Dark and Auto follow Site Profile.
+- **Sites, projects and tasks (`Workspace`):** reads the existing `ws_site`, `ws_project` and `ws_task` records with their field names unchanged (one data model with wolf1987.com). Where no other plugin registers these types, Core registers them (administrators only, not public) with a Details box for status, progress, site, project, assignee and due date. Drafts are not counted.
+- **Task Board checkbox:** marks a task Done, or moves it back to To Do, through `POST /wp-json/w87/v1/tasks/{id}` (needs Studio access and permission to edit that task).
+- **System Health** uses WordPress's own Site Health result and the same scoring as the Site Health screen; it shows "Not checked yet" until WordPress has run the check.
+- Icons: globe, tasks, puzzle, pulse, bell, headset, refresh, wrench, box, kanban, arrow, folder-plus, calendar, image, zap, upload, monitor.
+
+### Changed
+- Modules, diagnostics and activity from earlier versions sit in a folded section under the ecosystem strip.
+- The Command Center no longer inherits the admin shell's 26 px left padding.
+
+### Fixed
+- `UI::icon()` ignores letter case, so the WordPress icon shows again (coding standards had rewritten its name).
+
 ## 0.9.1
 
 ### Added
