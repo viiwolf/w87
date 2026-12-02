@@ -41,6 +41,7 @@ final class Installer {
 		if ( false === get_option( Settings::OPTION, false ) ) {
 			add_option( Settings::OPTION, Settings::defaults(), '', true );
 		}
+		Migrations::run();
 		update_option( self::VERSION_OPTION, W87_CORE_VERSION, true );
 	}
 }

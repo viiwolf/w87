@@ -1,5 +1,10 @@
 # W87 repository changelog
 
+## Core 0.3.0, shared services (2 Dec 2026)
+
+- W87 Core 0.3.0: site profile with export, import preview and undo; integrations registry; design tokens; background jobs; migrations; official product names. See plugins/w87-core/CHANGELOG.md.
+- Other plugins unchanged.
+
 ## Milestone 1, foundation (2 Dec 2026)
 
 - Added W87 Sona (Experimental) 0.1.0 from Vincent's zip. Its bundled converter is identical to the standalone 1.5.1. Built zip is identical to the supplied one.

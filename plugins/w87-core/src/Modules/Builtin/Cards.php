@@ -191,6 +191,45 @@ final class Cards {
 	}
 
 	/**
+	 * Integrations and background jobs.
+	 *
+	 * @param Context $context Context.
+	 * @return void
+	 */
+	public function integrations( Context $context ) {
+		unset( $context );
+		$enabled = $this->plugin->profile()->value( 'integrations', array() );
+		$rows    = $this->plugin->integrations()->report( is_array( $enabled ) ? $enabled : array() );
+		echo '<ul class="w87-list w87-list--integrations">';
+		foreach ( $rows as $row ) {
+			if ( ! $row['enabled'] ) {
+				$chip = UI::chip( __( 'Switched off', 'w87-core' ), 'muted' );
+			} elseif ( $row['available'] ) {
+				$chip = UI::chip( __( 'Detected', 'w87-core' ), 'good' === $row['state'] ? 'good' : 'warn' );
+			} else {
+				$chip = UI::chip( __( 'Not found', 'w87-core' ), 'muted' );
+			}
+			echo '<li class="w87-list__row">';
+			echo '<span class="w87-list__main"><strong>' . esc_html( $row['label'] ) . '</strong><small>' . esc_html( $row['message'] ) . '</small></span>';
+			if ( '' !== $row['version'] ) {
+				echo '<span class="w87-list__meta">' . esc_html( 'v' . $row['version'] ) . '</span>';
+			}
+			echo $chip; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- UI::chip escapes.
+			echo '</li>';
+		}
+		echo '</ul>';
+		$jobs = $this->plugin->jobs()->summary();
+		echo '<p class="w87-note">' . esc_html(
+			sprintf(
+				/* translators: 1: queued jobs, 2: failed jobs */
+				__( 'Background jobs: %1$d waiting, %2$d failed.', 'w87-core' ),
+				(int) $jobs['queued'] + (int) $jobs['running'],
+				(int) $jobs['failed']
+			)
+		) . '</p>';
+	}
+
+	/**
 	 * Updates and Site Health from WordPress's own checks.
 	 *
 	 * @param Context $context Context.

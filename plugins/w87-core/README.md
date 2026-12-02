@@ -1,4 +1,4 @@
-# W87 Core 0.2.0
+# W87 Core 0.3.0
 
 The Wolf 1987 Command Center for WordPress. Theme-independent.
 
@@ -32,6 +32,37 @@ Add a header to the main plugin file or the theme's `style.css`:
 W87 Product: lumi
 ```
 
+### Read the site profile
+
+```php
+$profile = w87_core()->profile();
+$on      = $profile->value( 'modules.lumi', false );
+$navy    = w87_core()->tokens()->tokens()['colors']['navy'];
+```
+
+### Add an integration
+
+```php
+add_action( 'w87_core_register_integrations', function ( $registry ) {
+	$registry->register( new My_Booking_Adapter() ); // implements \W87\Core\Integrations\Adapter
+} );
+```
+
+`boot()` runs on `init` only when `is_available()` is true and the profile has not switched the id off.
+
+### Queue background work
+
+```php
+add_filter( 'w87_core_job_handlers', function ( $handlers ) {
+	$handlers['lumi-convert'] = function ( array $args ) {
+		// Return true when done, false on failure, or new $args to continue later.
+		return true;
+	};
+	return $handlers;
+} );
+w87_core()->jobs()->enqueue( 'lumi-convert', array( 'attachment' => 123 ) );
+```
+
 ### Hooks
 
 | Hook | Type | Purpose |
@@ -42,6 +73,10 @@ W87 Product: lumi
 | `w87_core_client_capability` | filter | Capability for Client (default `edit_posts`) |
 | `w87_core_products` | filter | Product definitions |
 | `w87_core_support_url` | filter | Support card link |
+| `w87_core_register_integrations` | action | Register integration adapters |
+| `w87_core_tokens` | filter | Design tokens (colors, font) |
+| `w87_core_job_handlers` | filter | Background job handlers |
+| `w87_core_profile_saved` | action | Profile was saved |
 
 ### Capabilities
 

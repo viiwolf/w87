@@ -4,11 +4,11 @@ Tags: admin, dashboard, command center
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.2.0
+Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-The Wolf 1987 Command Center for WordPress: Studio and Client workspaces, a module registry and W87 product detection.
+The Wolf 1987 Command Center and the shared services W87 products build on.
 
 == Description ==
 
@@ -16,18 +16,20 @@ W87 Core adds the W87 Command Center to WordPress. It works with any theme and n
 
 * Studio view for administrators, Client view for content editors.
 * Real WordPress figures only. Nothing is invented or estimated.
-* Detects W87 products (Lumi, Sona, Theme, Visual Builder) without needing them.
+* Detects W87 products (Lumi, Sona, Tema, Viza, Medi, Noto, Forj) without needing them.
+* One site profile with export, import preview and undo.
+* Integrations, design tokens and background jobs for W87 products.
 * Optional Dashboard and login redirects, off until you turn them on.
 * Native WordPress is always one click away.
 
 == Installation ==
 
-1. Plugins > Add New > Upload Plugin, choose `w87-core-0.2.0.zip`, Install Now.
-2. If 0.1.0 is installed, choose "Replace current with uploaded". WordPress keeps a temporary copy of the old version during the replace.
+1. Plugins > Add New > Upload Plugin, choose `w87-core-0.3.0.zip`, Install Now.
+2. If an older version is installed, choose "Replace current with uploaded". WordPress keeps a temporary copy of the old version during the replace.
 3. Activate. Open W87 Core > Command Center.
 4. Optional: W87 Core > Settings to turn on the Dashboard and login redirects.
 
-Rollback: upload the 0.1.0 zip the same way. 0.1.0 ignores the options 0.2.0 adds.
+Rollback: upload the 0.2.0 zip the same way and choose "Replace current with uploaded". 0.2.0 ignores the options 0.3.0 adds (w87_profile, w87_profile_checkpoint, w87_core_jobs, w87_core_migrations).
 
 == Frequently Asked Questions ==
 
@@ -40,6 +42,9 @@ Open `/wp-admin/index.php?w87_native=1`, tick "Use the classic WordPress Dashboa
 Users with `manage_options`. Users with `edit_posts` see the Client view. Others keep native WordPress.
 
 == Changelog ==
+
+= 0.3.0 =
+Site profile, integrations, design tokens, background jobs, migrations, official product names. See CHANGELOG.md.
 
 = 0.2.0 =
 See CHANGELOG.md.

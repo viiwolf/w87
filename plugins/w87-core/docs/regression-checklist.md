@@ -1,17 +1,31 @@
-# W87 Core 0.2.0 manual regression checklist
+# W87 Core 0.3.0 manual regression checklist
 
 Run on core.wolf1987.com after installing. Tick each line.
 
 ## Install and rollback
-- [ ] Upload the zip over 0.1.0 with "Replace current with uploaded". No errors.
-- [ ] Plugins screen shows W87 Core 0.2.0, active, with an "Open Command Center" link.
-- [ ] W87 Core > Settings shows both redirects off.
-- [ ] Rollback: upload 0.1.0 the same way; the old screen loads; upload 0.2.0 again.
+- [ ] Upload the zip over 0.2.0 with "Replace current with uploaded". No errors.
+- [ ] Plugins screen shows W87 Core 0.3.0, active, with an "Open Command Center" link.
+- [ ] W87 Core > Settings shows both redirects off (unchanged from before the upgrade).
+- [ ] Rollback: upload 0.2.0 the same way; the Command Center loads; upload 0.3.0 again.
+
+## Site profile (new in 0.3.0)
+- [ ] W87 Core > Site Profile loads and lists the current profile.
+- [ ] Download profile saves a JSON file with "format": "w87-profile" and "schema": 1.
+- [ ] Change one value in the file (for example modules.lumi to true), choose it, Check file: the change list shows only that line. Nothing is saved yet.
+- [ ] Cancel: notice says nothing changed; the profile is unchanged.
+- [ ] Check again and Import: success notice; the profile shows the new value; "Undo the last import" appears.
+- [ ] Restore previous profile: the old value is back and the undo section is gone.
+- [ ] Paste invalid JSON: a plain error, no change. A file with "schema": 2 is refused.
+- [ ] Signed in as an Editor, W87 Core > Site Profile is not in the menu and the URL is refused.
+
+## Integrations and jobs (new in 0.3.0)
+- [ ] Studio Command Center shows the Integrations card; Avada and WooCommerce match what is installed.
+- [ ] The card says "Background jobs: 0 waiting, 0 failed."
+- [ ] Studio view: W87 Modules lists Lumi, Sona, WebP&M Converter, Tema, Viza, Medi, Noto, Forj with the right states.
 
 ## Command Center (redirects off)
 - [ ] Studio view loads as admin, no PHP notices in the debug log.
 - [ ] Numbers match Pages, Posts, Media, Users and Comments screens.
-- [ ] W87 Modules lists Core active, Lumi and Sona as installed or not, Theme and Visual Builder planned.
 - [ ] Site Performance says "Not connected yet". No invented figures anywhere.
 - [ ] System Diagnostics shows Environment: Development.
 - [ ] Client preview shows the Client layout and the preview notice.

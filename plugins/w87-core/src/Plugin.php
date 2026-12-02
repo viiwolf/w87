@@ -38,6 +38,13 @@ final class Plugin {
 	private $registry = null;
 
 	/**
+	 * Integration registry, built on first use.
+	 *
+	 * @var Integrations\Registry|null
+	 */
+	private $integrations = null;
+
+	/**
 	 * Instance.
 	 *
 	 * @return Plugin
@@ -70,29 +77,37 @@ final class Plugin {
 	private function start() {
 		Installer::maybe_upgrade();
 
-		$this->services['settings']    = new Settings();
-		$this->services['permissions'] = new Permissions();
-		$this->services['products']    = new Products();
-		$this->services['stats']       = new Stats();
-		$this->services['system_info'] = new SystemInfo();
-		$this->services['redirects']   = new Redirects( $this->settings(), $this->permissions() );
-		$this->services['rest']        = new Rest( $this );
+		$this->services['settings']     = new Settings();
+		$this->services['permissions']  = new Permissions();
+		$this->services['products']     = new Products();
+		$this->services['stats']        = new Stats();
+		$this->services['system_info']  = new SystemInfo();
+		$this->services['redirects']    = new Redirects( $this->settings(), $this->permissions() );
+		$this->services['rest']         = new Rest( $this );
+		$this->services['profile_data'] = new Profile\Profile();
+		$this->services['tokens']       = new Tokens( $this->profile() );
+		$this->services['jobs']         = new Jobs();
 
 		$this->settings()->hooks();
 		$this->permissions()->hooks();
 		$this->products()->hooks();
 		$this->services['redirects']->hooks();
 		$this->services['rest']->hooks();
+		$this->services['tokens']->hooks();
+		$this->services['jobs']->hooks();
+		add_action( 'init', array( $this, 'boot_integrations' ), 5 );
 
 		if ( is_admin() ) {
 			$this->services['assets']         = new Assets();
 			$this->services['command_center'] = new Admin\CommandCenter( $this );
 			$this->services['settings_page']  = new Admin\SettingsPage( $this );
 			$this->services['profile']        = new Admin\Profile( $this );
+			$this->services['profile_tools']  = new Admin\ProfileTools( $this );
 			$this->services['assets']->hooks();
 			$this->services['command_center']->hooks();
 			$this->services['settings_page']->hooks();
 			$this->services['profile']->hooks();
+			$this->services['profile_tools']->hooks();
 		}
 
 		/**
@@ -146,6 +161,65 @@ final class Plugin {
 	 */
 	public function system_info() {
 		return $this->services['system_info'];
+	}
+
+	/**
+	 * Site profile service.
+	 *
+	 * @return Profile\Profile
+	 */
+	public function profile() {
+		return $this->services['profile_data'];
+	}
+
+	/**
+	 * Design tokens service.
+	 *
+	 * @return Tokens
+	 */
+	public function tokens() {
+		return $this->services['tokens'];
+	}
+
+	/**
+	 * Background jobs service.
+	 *
+	 * @return Jobs
+	 */
+	public function jobs() {
+		return $this->services['jobs'];
+	}
+
+	/**
+	 * Integration registry. Built-in detection adapters are added first, then
+	 * other plugins register theirs on the w87_core_register_integrations action.
+	 *
+	 * @return Integrations\Registry
+	 */
+	public function integrations() {
+		if ( null === $this->integrations ) {
+			$this->integrations = new Integrations\Registry();
+			foreach ( Integrations\Registry::builtins() as $adapter ) {
+				$this->integrations->register( $adapter );
+			}
+			/**
+			 * Register integration adapters.
+			 *
+			 * @param Integrations\Registry $registry The registry.
+			 */
+			do_action( 'w87_core_register_integrations', $this->integrations );
+		}
+		return $this->integrations;
+	}
+
+	/**
+	 * Boot enabled integrations on init, after themes and plugins have loaded.
+	 *
+	 * @return void
+	 */
+	public function boot_integrations() {
+		$enabled = $this->profile()->value( 'integrations', array() );
+		$this->integrations()->boot( is_array( $enabled ) ? $enabled : array() );
 	}
 
 	/**

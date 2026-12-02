@@ -44,4 +44,21 @@ class ProductsTest extends W87_Core_TestCase {
 		$out    = Products::match( $this->defs(), array(), $themes );
 		$this->assertSame( Products::INACTIVE, $out['theme']['status'] );
 	}
+
+	public function test_retired_header_names_still_match() {
+		$themes = array( 'my-kit' => array( 'version' => '0.1.0', 'product' => 'theme', 'active' => true ) );
+		$out    = Products::match( array( 'tema' => array( 'name' => 'W87 Tema', 'type' => 'theme', 'files' => array() ) ), array(), $themes );
+		$this->assertSame( Products::ACTIVE, $out['tema']['status'] );
+	}
+
+	public function test_modules_are_planned_not_missing() {
+		$out = Products::match( array( 'medi' => array( 'name' => 'W87 Medi', 'type' => 'module', 'files' => array(), 'planned' => true ) ), array( 'x/x.php' => array( 'version' => '1', 'product' => 'medi', 'active' => true ) ), array() );
+		$this->assertSame( Products::PLANNED, $out['medi']['status'] );
+	}
+
+	public function test_official_names() {
+		\Brain\Monkey\Filters\expectApplied( 'w87_core_products' )->andReturnFirstArg();
+		$keys = array_keys( Products::definitions() );
+		$this->assertSame( array( 'lumi', 'sona', 'converter', 'tema', 'viza', 'medi', 'noto', 'forj' ), $keys );
+	}
 }

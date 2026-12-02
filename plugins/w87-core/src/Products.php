@@ -55,44 +55,64 @@ final class Products {
 	}
 
 	/**
+	 * Old product keys that a "W87 Product" header may still use.
+	 */
+	const ALIASES = array(
+		'theme'          => 'tema',
+		'visual-builder' => 'viza',
+		'builder'        => 'viza',
+		'media'          => 'medi',
+		'branding'       => 'noto',
+		'forge'          => 'forj',
+	);
+
+	/**
+	 * Build one definition.
+	 *
+	 * @param string   $name        Name.
+	 * @param string   $description Description.
+	 * @param string   $type        plugin, theme or module.
+	 * @param string[] $files       Known plugin files or theme folders.
+	 * @param bool     $planned     Not released yet.
+	 * @return array<string,mixed>
+	 */
+	private static function def( $name, $description, $type, array $files, $planned = false ) {
+		return array(
+			'name'        => $name,
+			'description' => $description,
+			'type'        => $type,
+			'files'       => $files,
+			'min_version' => '',
+			'planned'     => $planned,
+		);
+	}
+
+	/**
+	 * Current key for a header value, mapping retired names.
+	 *
+	 * @param string $key Key.
+	 * @return string
+	 */
+	public static function canonical( $key ) {
+		$key = (string) $key;
+		return isset( self::ALIASES[ $key ] ) ? self::ALIASES[ $key ] : $key;
+	}
+
+	/**
 	 * Known products. Filterable so later products can add themselves.
 	 *
 	 * @return array<string,array<string,mixed>>
 	 */
 	public static function definitions() {
 		$defs = array(
-			'lumi'           => array(
-				'name'        => 'W87 Lumi',
-				'description' => __( 'Image and video lightbox', 'w87-core' ),
-				'type'        => 'plugin',
-				'files'       => array( 'w87-lumi/w87-lumi.php' ),
-				'min_version' => '',
-				'planned'     => false,
-			),
-			'sona'           => array(
-				'name'        => 'W87 Sona',
-				'description' => __( 'Audio toolkit', 'w87-core' ),
-				'type'        => 'plugin',
-				'files'       => array( 'w87-sona/w87-sona.php' ),
-				'min_version' => '',
-				'planned'     => false,
-			),
-			'theme'          => array(
-				'name'        => 'W87 Theme',
-				'description' => __( 'Optional companion theme', 'w87-core' ),
-				'type'        => 'theme',
-				'files'       => array( 'w87-theme', 'w87' ),
-				'min_version' => '',
-				'planned'     => true,
-			),
-			'visual-builder' => array(
-				'name'        => 'W87 Visual Builder',
-				'description' => __( 'Future editing environment', 'w87-core' ),
-				'type'        => 'plugin',
-				'files'       => array( 'w87-visual-builder/w87-visual-builder.php' ),
-				'min_version' => '',
-				'planned'     => true,
-			),
+			'lumi'      => self::def( 'W87 Lumi', __( 'Photo and video galleries, lightbox', 'w87-core' ), 'plugin', array( 'w87-lumi/w87-lumi.php' ) ),
+			'sona'      => self::def( 'W87 Sona', __( 'Audio player, playlists and podcasts', 'w87-core' ), 'plugin', array( 'w87-sona/w87-sona.php' ) ),
+			'converter' => self::def( 'W87 WebP&M Converter', __( 'Image conversion, moving into Medi', 'w87-core' ), 'plugin', array( 'wolfshark-webp/wolfshark-webp.php', 'w87-webp-converter/w87-webp-converter.php' ) ),
+			'tema'      => self::def( 'W87 Tema', __( 'Block theme and kits', 'w87-core' ), 'theme', array( 'w87-tema', 'w87-theme', 'w87' ), true ),
+			'viza'      => self::def( 'W87 Viza', __( 'Visual builder on the block editor', 'w87-core' ), 'plugin', array( 'w87-viza/w87-viza.php', 'w87-visual-builder/w87-visual-builder.php' ), true ),
+			'medi'      => self::def( 'W87 Medi', __( 'Media library, folders and usage', 'w87-core' ), 'module', array(), true ),
+			'noto'      => self::def( 'W87 Noto', __( 'Logos, favicon and brand settings', 'w87-core' ), 'module', array(), true ),
+			'forj'      => self::def( 'W87 Forj', __( 'Site packages and deployment', 'w87-core' ), 'module', array(), true ),
 		);
 		$defs = apply_filters( 'w87_core_products', $defs );
 		return is_array( $defs ) ? $defs : array();
@@ -144,12 +164,12 @@ final class Products {
 		$out = array();
 		foreach ( $defs as $key => $def ) {
 			$def   = (array) $def;
-			$type  = isset( $def['type'] ) && 'theme' === $def['type'] ? 'theme' : 'plugin';
-			$items = 'theme' === $type ? $themes : $plugins;
+			$type  = isset( $def['type'] ) && in_array( $def['type'], array( 'theme', 'module' ), true ) ? $def['type'] : 'plugin';
+			$items = 'theme' === $type ? $themes : ( 'module' === $type ? array() : $plugins );
 			$found = null;
 			$where = '';
 			foreach ( $items as $id => $item ) {
-				if ( isset( $item['product'] ) && (string) $key === $item['product'] ) {
+				if ( isset( $item['product'] ) && self::canonical( $item['product'] ) === (string) $key ) {
 					$found = $item;
 					$where = (string) $id;
 					break;

@@ -2,6 +2,24 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.3.0 (2026-12-02)
+
+Shared services from the W87 1.0 architecture report. Nothing on the front end changes, and redirects stay off.
+
+### Added
+- **Site profile** (`W87\Core\Profile`): one versioned settings document (`w87_profile`, schema 1) for modules, client view, brand colors and font, integrations and kit. Unknown keys are dropped with a warning. Holds no secrets and never includes the redirect settings.
+- **W87 Core > Site Profile** screen: download the profile as JSON, import a file or pasted JSON with a full list of changes before anything is saved, and undo the last import (checkpoint in `w87_profile_checkpoint`). Files from a newer schema are refused.
+- **Integrations** (`W87\Core\Integrations`): `Adapter` contract (same shape as Lumi 1.0.1's adapters), a registry that refuses duplicate ids, boots only available and enabled adapters on `init`, and skips an adapter that throws. Detection adapters for WooCommerce, Avada, Amelia and The Events Calendar. New Studio card "Integrations" and the `w87_core_register_integrations` action.
+- **Design tokens** (`W87\Core\Tokens`): the official palette (#09132F, #C90078, #008FE0, #F84DB3) and Jost in one place. Profile overrides are added to the `w87-core-tokens` style only when they differ. Filter `w87_core_tokens`.
+- **Background jobs** (`W87\Core\Jobs`): a queue on one WP-Cron event with a 20 second budget, a lock, three attempts and pruning of old finished jobs. Handlers register on `w87_core_job_handlers`. The option is not autoloaded.
+- **Migrations** (`W87\Core\Migrations`): named steps that run once, in order, from the upgrade routine. First step creates the profile with defaults.
+- REST: `GET w87/v1/integrations`, `/jobs`, `/profile` (Studio); `POST /profile/preview`, `/profile/import`, `/profile/restore` (`manage_options`).
+- Unit tests for every new service, plus template and boot smoke tests (49 tests).
+
+### Changed
+- Product detection uses the official names: Lumi, Sona, WebP&M Converter, Tema, Viza, Medi, Noto, Forj. Medi, Noto and Forj are listed as planned Core modules. Retired header values (`theme`, `visual-builder`, `forge` and others) still match.
+- `uninstall.php` also removes the profile, checkpoint, jobs and migration records and the scheduled job event.
+
 ## 0.2.0 (2026-11-30)
 
 ### Added

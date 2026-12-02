@@ -38,6 +38,7 @@ final class Catalog {
 			array( 'my-drafts', __( 'Your drafts', 'w87-core' ), 'edit_posts', $client, 'main', 20, 'my_drafts' ),
 			array( 'performance', __( 'Site Performance', 'w87-core' ), $sees, $studio, 'main', 30, 'performance' ),
 			array( 'system', __( 'System Diagnostics', 'w87-core' ), $sees, $studio, 'main', 40, 'system' ),
+			array( 'integrations', __( 'Integrations', 'w87-core' ), $sees, $studio, 'main', 45, 'integrations' ),
 			array( 'updates', __( 'Updates and Site Health', 'w87-core' ), $sees, $studio, 'main', 50, 'updates' ),
 			array( 'quick-actions', __( 'Quick Actions', 'w87-core' ), $access, $both, 'side', 10, 'quick_actions' ),
 			array( 'recent-activity', __( 'Recent Activity', 'w87-core' ), 'edit_posts', $both, 'side', 20, 'recent_activity' ),

@@ -56,7 +56,7 @@ final class Rest {
 				'permission_callback' => array( __CLASS__, 'can_access' ),
 			)
 		);
-		foreach ( array( 'modules', 'products', 'system' ) as $route ) {
+		foreach ( array( 'modules', 'products', 'system', 'integrations', 'jobs', 'profile' ) as $route ) {
 			register_rest_route(
 				self::NS,
 				'/' . $route,
@@ -67,6 +67,106 @@ final class Rest {
 				)
 			);
 		}
+		$args = array(
+			'profile' => array(
+				'type'     => 'string',
+				'required' => true,
+			),
+		);
+		foreach ( array( 'preview', 'import' ) as $action ) {
+			register_rest_route(
+				self::NS,
+				'/profile/' . $action,
+				array(
+					'methods'             => \WP_REST_Server::CREATABLE,
+					'callback'            => array( $this, 'profile_' . $action ),
+					'permission_callback' => array( __CLASS__, 'can_manage' ),
+					'args'                => $args,
+				)
+			);
+		}
+		register_rest_route(
+			self::NS,
+			'/profile/restore',
+			array(
+				'methods'             => \WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'profile_restore' ),
+				'permission_callback' => array( __CLASS__, 'can_manage' ),
+			)
+		);
+	}
+
+	/**
+	 * Site administrators only, for changes.
+	 *
+	 * @return bool
+	 */
+	public static function can_manage() {
+		return current_user_can( 'manage_options' );
+	}
+
+	/**
+	 * Integration health.
+	 *
+	 * @return \WP_REST_Response
+	 */
+	public function integrations() {
+		$enabled = $this->plugin->profile()->value( 'integrations', array() );
+		return rest_ensure_response( $this->plugin->integrations()->report( is_array( $enabled ) ? $enabled : array() ) );
+	}
+
+	/**
+	 * Job counts. Job arguments are not returned.
+	 *
+	 * @return \WP_REST_Response
+	 */
+	public function jobs() {
+		return rest_ensure_response( $this->plugin->jobs()->summary() );
+	}
+
+	/**
+	 * The profile in its export format.
+	 *
+	 * @return \WP_REST_Response
+	 */
+	public function profile() {
+		return rest_ensure_response( $this->plugin->profile()->export() );
+	}
+
+	/**
+	 * Preview an import without saving.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return \WP_REST_Response
+	 */
+	public function profile_preview( $request ) {
+		return rest_ensure_response( $this->plugin->profile()->preview( (string) $request->get_param( 'profile' ) ) );
+	}
+
+	/**
+	 * Import a profile. The previous profile is kept as a checkpoint.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function profile_import( $request ) {
+		$result = $this->plugin->profile()->import( (string) $request->get_param( 'profile' ) );
+		if ( ! $result['ok'] ) {
+			return new \WP_Error( 'w87_profile_invalid', $result['error'], array( 'status' => 400 ) );
+		}
+		return rest_ensure_response( $result );
+	}
+
+	/**
+	 * Restore the checkpoint taken before the last import.
+	 *
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function profile_restore() {
+		if ( ! $this->plugin->profile()->restore() ) {
+			return new \WP_Error( 'w87_profile_no_checkpoint', __( 'There is no earlier profile to restore.', 'w87-core' ), array( 'status' => 404 ) );
+		}
+		return rest_ensure_response( array( 'restored' => true ) );
 	}
 
 	/**
