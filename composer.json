@@ -11,12 +11,15 @@
     "dealerdirect/phpcodesniffer-composer-installer": "^1.0"
   },
   "config": {
-    "allow-plugins": { "dealerdirect/phpcodesniffer-composer-installer": true }
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    }
   },
   "scripts": {
     "lint": "tools/lint.sh",
-    "test": "phpunit -c plugins/w87-core/phpunit.xml.dist",
+    "test": "W87_CORE_VENDOR=vendor phpunit -c plugins/w87-core/phpunit.xml.dist",
     "cs": "phpcs --standard=plugins/w87-core/phpcs.xml.dist plugins/w87-core",
-    "build": "tools/build.sh"
+    "build": "tools/build.sh",
+    "compat": "phpcs --standard=PHPCompatibilityWP --runtime-set testVersion 7.4- --extensions=php plugins"
   }
 }

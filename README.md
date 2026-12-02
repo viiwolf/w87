@@ -18,7 +18,7 @@ The converter keeps its folder name `wolfshark-webp` so an installed copy update
 ## Commands
 
 ```
-composer install     # test tools
+composer install     # test tools (as root: COMPOSER_ALLOW_SUPERUSER=1)
 composer lint        # PHP syntax, all plugins
 composer cs          # WordPress coding standards, W87 Core
 composer test        # unit tests, W87 Core
