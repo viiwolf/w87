@@ -87,6 +87,9 @@ final class Plugin {
 		$this->services['profile_data'] = new Profile\Profile();
 		$this->services['tokens']       = new Tokens( $this->profile() );
 		$this->services['jobs']         = new Jobs();
+		$this->services['medi_folders'] = new Medi\Folders();
+		$this->services['medi_library'] = new Medi\Library();
+		$this->services['medi_rest']    = new Medi\Rest( $this->services['medi_folders'], $this->services['medi_library'] );
 
 		$this->settings()->hooks();
 		$this->permissions()->hooks();
@@ -95,6 +98,8 @@ final class Plugin {
 		$this->services['rest']->hooks();
 		$this->services['tokens']->hooks();
 		$this->services['jobs']->hooks();
+		$this->services['medi_folders']->hooks();
+		$this->services['medi_rest']->hooks();
 		add_action( 'init', array( $this, 'boot_integrations' ), 5 );
 
 		Shell::load();
@@ -105,11 +110,13 @@ final class Plugin {
 			$this->services['settings_page']  = new Admin\SettingsPage( $this );
 			$this->services['profile']        = new Admin\Profile( $this );
 			$this->services['profile_tools']  = new Admin\ProfileTools( $this );
+			$this->services['media_gallery']  = new Admin\MediaGallery( $this );
 			$this->services['assets']->hooks();
 			$this->services['command_center']->hooks();
 			$this->services['settings_page']->hooks();
 			$this->services['profile']->hooks();
 			$this->services['profile_tools']->hooks();
+			$this->services['media_gallery']->hooks();
 		}
 
 		/**

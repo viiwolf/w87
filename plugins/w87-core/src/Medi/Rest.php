@@ -1,0 +1,262 @@
+<?php
+/**
+ * W87 Medi REST routes under w87/v1/medi.
+ *
+ * @package W87Core
+ */
+
+namespace W87\Core\Medi;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Folder and media routes. Every route needs upload_files; edits also check the
+ * user's right to edit each file. Uploads and deletions use WordPress's own
+ * /wp/v2/media routes.
+ */
+final class Rest {
+
+	const NS = 'w87/v1';
+
+	/**
+	 * Folders.
+	 *
+	 * @var Folders
+	 */
+	private $folders;
+
+	/**
+	 * Library.
+	 *
+	 * @var Library
+	 */
+	private $library;
+
+	/**
+	 * Constructor.
+	 *
+	 * @param Folders $folders Folders.
+	 * @param Library $library Library.
+	 */
+	public function __construct( Folders $folders, Library $library ) {
+		$this->folders = $folders;
+		$this->library = $library;
+	}
+
+	/**
+	 * Register hooks.
+	 *
+	 * @return void
+	 */
+	public function hooks() {
+		add_action( 'rest_api_init', array( $this, 'routes' ) );
+	}
+
+	/**
+	 * Can the user work with media?
+	 *
+	 * @return bool
+	 */
+	public static function can() {
+		return current_user_can( 'upload_files' );
+	}
+
+	/**
+	 * Register routes.
+	 *
+	 * @return void
+	 */
+	public function routes() {
+		$base = array( 'permission_callback' => array( __CLASS__, 'can' ) );
+		register_rest_route(
+			self::NS,
+			'/medi/folders',
+			array(
+				$base + array(
+					'methods'  => \WP_REST_Server::READABLE,
+					'callback' => array( $this, 'folders' ),
+				),
+				$base + array(
+					'methods'  => \WP_REST_Server::CREATABLE,
+					'callback' => array( $this, 'create_folder' ),
+				),
+			)
+		);
+		register_rest_route(
+			self::NS,
+			'/medi/folders/(?P<id>\d+)',
+			array(
+				$base + array(
+					'methods'  => \WP_REST_Server::CREATABLE,
+					'callback' => array( $this, 'update_folder' ),
+				),
+				$base + array(
+					'methods'  => \WP_REST_Server::DELETABLE,
+					'callback' => array( $this, 'delete_folder' ),
+				),
+			)
+		);
+		register_rest_route(
+			self::NS,
+			'/medi/media',
+			$base + array(
+				'methods'  => \WP_REST_Server::READABLE,
+				'callback' => array( $this, 'media' ),
+			)
+		);
+		register_rest_route(
+			self::NS,
+			'/medi/media/assign',
+			$base + array(
+				'methods'  => \WP_REST_Server::CREATABLE,
+				'callback' => array( $this, 'assign' ),
+			)
+		);
+		register_rest_route(
+			self::NS,
+			'/medi/media/(?P<id>\d+)',
+			$base + array(
+				'methods'  => \WP_REST_Server::CREATABLE,
+				'callback' => array( $this, 'save' ),
+			)
+		);
+		register_rest_route(
+			self::NS,
+			'/medi/media/(?P<id>\d+)/usage',
+			$base + array(
+				'methods'  => \WP_REST_Server::READABLE,
+				'callback' => array( $this, 'usage' ),
+			)
+		);
+	}
+
+	/**
+	 * Folder tree with counts.
+	 *
+	 * @return \WP_REST_Response
+	 */
+	public function folders() {
+		$all   = wp_count_attachments();
+		$total = 0;
+		$skip  = array( 'trash' );
+		foreach ( (array) $all as $mime => $count ) {
+			if ( ! in_array( $mime, $skip, true ) ) {
+				$total += (int) $count;
+			}
+		}
+		$unfiled = new \WP_Query(
+			Library::query_args( Library::args( array( 'folder' => Library::UNFILED ) ) ) + array(
+				'fields'         => 'ids',
+				'posts_per_page' => 1,
+			)
+		);
+		return rest_ensure_response(
+			array(
+				'tree'    => Folders::tree( $this->folders->all() ),
+				'total'   => $total,
+				'unfiled' => (int) $unfiled->found_posts,
+			)
+		);
+	}
+
+	/**
+	 * Create a folder.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function create_folder( $request ) {
+		$id = $this->folders->create( (string) $request->get_param( 'name' ), (int) $request->get_param( 'parent' ) );
+		return is_wp_error( $id ) ? $id : rest_ensure_response( array( 'id' => $id ) );
+	}
+
+	/**
+	 * Rename or move a folder.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function update_folder( $request ) {
+		$name   = $request->has_param( 'name' ) ? (string) $request->get_param( 'name' ) : null;
+		$parent = $request->has_param( 'parent' ) ? (int) $request->get_param( 'parent' ) : null;
+		$result = $this->folders->update( (int) $request['id'], $name, $parent );
+		return is_wp_error( $result ) ? $result : rest_ensure_response( array( 'ok' => true ) );
+	}
+
+	/**
+	 * Delete a folder (files stay).
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function delete_folder( $request ) {
+		$result = $this->folders->delete( (int) $request['id'] );
+		return is_wp_error( $result ) ? $result : rest_ensure_response( array( 'ok' => true ) );
+	}
+
+	/**
+	 * A page of media.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return \WP_REST_Response
+	 */
+	public function media( $request ) {
+		return rest_ensure_response( $this->library->page( $request->get_params() ) );
+	}
+
+	/**
+	 * Move files into a folder. Only files the user may edit are changed.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function assign( $request ) {
+		$folder = (int) $request->get_param( 'folder' );
+		if ( $folder > 0 && ! term_exists( $folder, Folders::TAXONOMY ) ) {
+			return new \WP_Error( 'w87_medi_missing', __( 'That folder no longer exists.', 'w87-core' ), array( 'status' => 404 ) );
+		}
+		$ids = array();
+		foreach ( (array) $request->get_param( 'ids' ) as $id ) {
+			$id = (int) $id;
+			if ( $id > 0 && 'attachment' === get_post_type( $id ) && current_user_can( 'edit_post', $id ) ) {
+				$ids[] = $id;
+			}
+		}
+		return rest_ensure_response( array( 'moved' => $this->folders->assign( array_slice( array_unique( $ids ), 0, 500 ), $folder ) ) );
+	}
+
+	/**
+	 * Save title, alt text, caption and description.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function save( $request ) {
+		$id = (int) $request['id'];
+		if ( 'attachment' !== get_post_type( $id ) || ! current_user_can( 'edit_post', $id ) ) {
+			return new \WP_Error( 'w87_medi_forbidden', __( 'You cannot edit this file.', 'w87-core' ), array( 'status' => 403 ) );
+		}
+		$fields = array();
+		foreach ( array( 'title', 'alt', 'caption', 'description' ) as $key ) {
+			if ( $request->has_param( $key ) ) {
+				$fields[ $key ] = (string) $request->get_param( $key );
+			}
+		}
+		$result = $this->library->save( $id, $fields );
+		return is_wp_error( $result ) ? $result : rest_ensure_response( $this->library->item( get_post( $id ) ) );
+	}
+
+	/**
+	 * Where a file is used.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function usage( $request ) {
+		$id = (int) $request['id'];
+		if ( 'attachment' !== get_post_type( $id ) || ! current_user_can( 'read_post', $id ) ) {
+			return new \WP_Error( 'w87_medi_forbidden', __( 'You cannot view this file.', 'w87-core' ), array( 'status' => 403 ) );
+		}
+		return rest_ensure_response( array( 'usage' => $this->library->usage( $id ) ) );
+	}
+}

@@ -2,6 +2,25 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.6.0
+
+The first W87 Medi release: the Lumi media gallery, built from the mockup. The shell and the redirects are still off by default.
+
+### Added
+- **Media Gallery** (W87 Core > Media Gallery) with Gallery, Videos, Convert (WebP+M), Favicon and Settings tabs.
+- **Virtual folders.** Folders are labels on your media (a private attachment taxonomy). Creating, renaming, nesting, moving or deleting a folder never moves a file or changes a URL. Counts include subfolders, and "Not in a folder" shows unfiled media.
+- Grid and list views, search, sort, 24/48/96 per page, select all, bulk move, drag files onto a folder, and permanent delete behind a confirmation.
+- Upload Media puts new files straight into the open folder.
+- **Details panel** with Details (title, alt text, caption, description), **SEO** (descriptive file name, alt text present and meaningful, under 500 KB, no wider than 2560 px, WebP/AVIF/SVG) and **Usage** (featured images and post content, including block editor and Avada image markers).
+- REST routes under `w87/v1/medi`, all requiring `upload_files` and checking `edit_post` per file.
+- Styles use only the shared Light/Dark tokens.
+
+### Fixed
+- The Comments entry in the shell toolbar menu read "00 Comments in moderation". It now uses WordPress's own sentence.
+
+### Not yet
+- Replace file, the converter as a built-in pipeline, and favicon generation (with W87 Noto) come in later Medi releases.
+
 ## 0.5.1
 
 ### Fixed

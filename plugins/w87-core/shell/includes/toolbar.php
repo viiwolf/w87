@@ -50,7 +50,13 @@ function w87cc_toolbar_items( $nodes ) {
 	$top_parents = array( '', 'root-default', 'top-secondary' );
 	$skip        = w87cc_toolbar_skip();
 	$label       = static function ( $node ) {
-		$text = isset( $node['title'] ) ? wp_strip_all_tags( (string) $node['title'] ) : '';
+		$html = isset( $node['title'] ) ? (string) $node['title'] : '';
+		// Counters such as Comments print a visible number plus a screen-reader
+		// sentence; the sentence alone reads right ("0 Comments in moderation").
+		if ( preg_match( '/<span[^>]*class="[^"]*screen-reader-text[^"]*"[^>]*>(.*?)<\/span>/s', $html, $m ) && '' !== trim( wp_strip_all_tags( $m[1] ) ) ) {
+			$html = $m[1];
+		}
+		$text = wp_strip_all_tags( $html );
 		return trim( preg_replace( '/\s+/', ' ', $text ) );
 	};
 

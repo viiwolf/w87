@@ -156,7 +156,7 @@ class ShellTest extends W87_Core_TestCase {
 		);
 		$items = w87cc_toolbar_items( $nodes );
 		$this->assertSame( array( 'comments', 'new-content', 'novamira' ), array_column( $items, 'id' ) );
-		$this->assertSame( '0 0 Comments in moderation', $items[0]['label'] );
+		$this->assertSame( '0 Comments in moderation', $items[0]['label'] );
 		$this->assertSame( array( 'Post', 'Page' ), array_column( $items[1]['children'], 'label' ) );
 		$this->assertSame( 'Novamira ON', $items[2]['label'] );
 		$this->assertSame( '', $items[2]['href'] );

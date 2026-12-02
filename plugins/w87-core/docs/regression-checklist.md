@@ -1,4 +1,4 @@
-# W87 Core 0.5.0 manual regression checklist
+# W87 Core 0.6.0 manual regression checklist
 
 Run on core.wolf1987.com (development) after installing. Tick each line.
 
@@ -87,6 +87,22 @@ One token stylesheet (`w87-core-tokens`) serves every W87 screen. There are no p
 - [ ] Dismissing a notice inside the panel removes it and updates the count.
 - [ ] Untick "Notices" in Admin Shell settings: notices stay on the page and the bell links straight to Updates.
 - [ ] Only one header menu (account, toolbar, bell) is open at a time. Esc and a click elsewhere close it.
+
+## 6c. Lumi media gallery (new in 0.6.0) [Any]
+Automated: `MediTest` covers the folder tree, query cleaning, SEO checks and usage matching.
+- [ ] W87 Core > Media Gallery opens for an Administrator and an Editor; an Author sees only their own uploads' edit buttons; a Subscriber cannot open it.
+- [ ] Tabs: Gallery, Videos, Convert (WebP+M), Favicon, Settings. Videos lists only videos. Convert links to the converter when Sona or the converter is active, and says so when it is not.
+- [ ] Create a folder, a subfolder, rename one, delete one. Then open Media > Library: every file is still there, and the file URL of a file that was in the deleted folder is unchanged.
+- [ ] Moving files between folders (bulk "Move to folder" and drag onto a folder) never changes a file's URL. Check one URL before and after.
+- [ ] Folder counts include subfolders. "Not in a folder" counts files with no folder.
+- [ ] Upload two files while a folder is open: they land in that folder and in Media > Library.
+- [ ] Grid and List views, sort, per page and search all work, and the view and per page are remembered after a reload.
+- [ ] Details: editing Title, Alt Text, Caption and Description saves and shows in Media > Library.
+- [ ] SEO tab: a file named IMG_1234.jpg with no alt text fails the name and alt checks; a WebP under 500 KB with real alt text passes them all.
+- [ ] Usage tab lists a page that shows the image (block editor and Avada) and the post that uses it as a featured image.
+- [ ] "Delete permanently" asks first and says it cannot be undone.
+- [ ] Light and Dark appearance (W87 Core profile) both read clearly. No other page changes look.
+- [ ] Keyboard: Tab reaches folders, tabs, view buttons, search, each file and the details form, with visible focus.
 
 ## 7. Screens where the shell steps aside [Preview]
 Automated: `ShellTest::test_step_aside_rules` covers each rule below.
