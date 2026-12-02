@@ -21,7 +21,7 @@ final class Schema {
 
 	const VERSION = 1;
 
-	const MODULES = array( 'lumi', 'sona', 'tema', 'viza', 'medi', 'noto', 'forj' );
+	const MODULES = array( 'lumi', 'sona', 'tema', 'viza', 'medi', 'noto', 'forj', 'taso' );
 
 	const COLORS = array( 'navy', 'magenta', 'cyan', 'pink' );
 

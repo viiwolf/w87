@@ -64,6 +64,7 @@ final class Products {
 		'media'          => 'medi',
 		'branding'       => 'noto',
 		'forge'          => 'forj',
+		'booking'        => 'taso',
 	);
 
 	/**
@@ -112,6 +113,7 @@ final class Products {
 			'viza'      => self::def( 'W87 Viza', __( 'Visual builder on the block editor', 'w87-core' ), 'plugin', array( 'w87-viza/w87-viza.php', 'w87-visual-builder/w87-visual-builder.php' ), true ),
 			'medi'      => self::def( 'W87 Medi', __( 'Media library, folders and usage', 'w87-core' ), 'module', array(), true ),
 			'noto'      => self::def( 'W87 Noto', __( 'Logos, favicon and brand settings', 'w87-core' ), 'module', array(), true ),
+			'taso'      => self::def( 'W87 Taso', __( 'Booking, scheduling and reservations', 'w87-core' ), 'plugin', array( 'w87-taso/w87-taso.php' ), true ),
 			'forj'      => self::def( 'W87 Forj', __( 'Site packages and deployment', 'w87-core' ), 'module', array(), true ),
 		);
 		$defs = apply_filters( 'w87_core_products', $defs );

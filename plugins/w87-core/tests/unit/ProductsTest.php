@@ -59,6 +59,6 @@ class ProductsTest extends W87_Core_TestCase {
 	public function test_official_names() {
 		\Brain\Monkey\Filters\expectApplied( 'w87_core_products' )->andReturnFirstArg();
 		$keys = array_keys( Products::definitions() );
-		$this->assertSame( array( 'lumi', 'sona', 'converter', 'tema', 'viza', 'medi', 'noto', 'forj' ), $keys );
+		$this->assertSame( array( 'lumi', 'sona', 'converter', 'tema', 'viza', 'medi', 'noto', 'taso', 'forj' ), $keys );
 	}
 }

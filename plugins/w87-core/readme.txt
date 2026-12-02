@@ -16,7 +16,7 @@ W87 Core adds the W87 Command Center to WordPress. It works with any theme and n
 
 * Studio view for administrators, Client view for content editors.
 * Real WordPress figures only. Nothing is invented or estimated.
-* Detects W87 products (Lumi, Sona, Tema, Viza, Medi, Noto, Forj) without needing them.
+* Detects W87 products (Lumi, Sona, Tema, Viza, Medi, Noto, Forj, Taso) without needing them.
 * One site profile with export, import preview and undo.
 * Integrations, design tokens and background jobs for W87 products.
 * Optional Dashboard and login redirects, off until you turn them on.

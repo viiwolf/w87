@@ -17,7 +17,7 @@ Shared services from the W87 1.0 architecture report. Nothing on the front end c
 - Unit tests for every new service, plus template and boot smoke tests (49 tests).
 
 ### Changed
-- Product detection uses the official names: Lumi, Sona, WebP&M Converter, Tema, Viza, Medi, Noto, Forj. Medi, Noto and Forj are listed as planned Core modules. Retired header values (`theme`, `visual-builder`, `forge` and others) still match.
+- Product detection uses the official names: Lumi, Sona, WebP&M Converter, Tema, Viza, Medi, Noto, Forj, Taso. Medi, Noto and Forj are listed as planned Core modules; W87 Taso (booking) as a planned plugin. Retired header values (`theme`, `visual-builder`, `forge` and others) still match.
 - `uninstall.php` also removes the profile, checkpoint, jobs and migration records and the scheduled job event.
 
 ## 0.2.0 (2026-11-30)

@@ -21,7 +21,7 @@ Run on core.wolf1987.com after installing. Tick each line.
 ## Integrations and jobs (new in 0.3.0)
 - [ ] Studio Command Center shows the Integrations card; Avada and WooCommerce match what is installed.
 - [ ] The card says "Background jobs: 0 waiting, 0 failed."
-- [ ] Studio view: W87 Modules lists Lumi, Sona, WebP&M Converter, Tema, Viza, Medi, Noto, Forj with the right states.
+- [ ] Studio view: W87 Modules lists Lumi, Sona, WebP&M Converter, Tema, Viza, Medi, Noto, Taso, Forj with the right states.
 
 ## Command Center (redirects off)
 - [ ] Studio view loads as admin, no PHP notices in the debug log.
