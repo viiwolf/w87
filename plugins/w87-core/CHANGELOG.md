@@ -2,6 +2,24 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.9.0
+
+W87 Medi built to Vincent's approved Media Library mockup. The sidebar is unchanged. Shared tokens and components only; the shell and the redirects are still off by default.
+
+### Added
+- **Medi section strip on every Medi screen:** Lumi (Photos & Video), Sona (Audio & Podcasts), Library (All Media), Convert (WebP + More) and Settings (Medi Options), each with icon, label and caption. The active section is a gradient pill with a soft neon glow. The strip also sits above the converter page.
+- **Medi Library:** every file in one browser (images, video, audio and documents), at `admin.php?page=w87-core-library`. It has no sidebar entry of its own; it is reached from the strip.
+- **Header search with ⌘K / Ctrl+K**, searching the current screen as you type.
+- **Tiles like the mockup:** type badge (PNG, JPG, MP4, MP3…) and duration on the image, play marker on video, a play button on audio, a neon waveform for audio without a poster, and an early video frame when a video has no poster.
+- **Toolbar:** select all, Sort, View (Small, Medium, Large), item count, and Tiles, List, Tiles with names and Focus (hides both side panels) buttons. Items per page moved next to the pager.
+- **Folder panel:** All Media and Not in a folder on top, a collapsible My Folders tree, count pills, a collapse button in the panel head, and a New Folder button.
+- **Details inspector:** large preview, file facts, Details / SEO / Usage tabs, label-and-field rows, a full-width Save Changes button and a ⋯ menu (Edit in WordPress, Open file, Copy URL).
+- Icons: camera, wave, search, expand, collapse, dots, cards, file.
+
+### Changed
+- Lumi's own tabs are Gallery, Videos and Favicon; Convert and Settings live in the strip. Old `&tab=convert` and `&tab=settings` addresses on the Lumi and Sona pages redirect to their new homes.
+- The inspector preview uses the large image size.
+
 ## 0.8.0
 
 Visual refinement pass against the approved Lumi and Sona mockups. Everything goes through the shared tokens and components; no design plugins and no override layers. The shell and the redirects are still off by default.

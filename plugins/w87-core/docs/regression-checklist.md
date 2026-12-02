@@ -198,3 +198,15 @@ Record the result for each product with versions, date and screenshots in `w87-p
 ## 14. Front end [Any]
 - [ ] The public site looks unchanged in every shell mode.
 - [ ] No W87 admin CSS or JS loads on the front end. Check the page source for `w87cc` and `w87-core`.
+
+## 15. W87 Medi 0.9.0 (approved Media Library mockup) [Core]
+- [ ] The sidebar is unchanged: W87 Medi > W87 Lumi, W87 Sona, Media Library, Convert (WebP+M), plus Lumi Settings and Sona Settings when those plugins are active.
+- [ ] The section strip (Lumi, Sona, Library, Convert, Settings) shows on Lumi, Sona, the Medi Library, Settings and above the converter, with the current section lit.
+- [ ] Library shows images, video, audio and documents together; folder counts match.
+- [ ] Tiles show the type badge; video and audio show durations; audio play works; a video without a poster shows a frame.
+- [ ] View: Small, Medium, Large; Tiles, List, Tiles with names; Focus hides and restores both panels; choices persist after reload.
+- [ ] Folders panel collapses from its « button and reopens from the toolbar folder button. My Folders collapses.
+- [ ] Inspector: Details, SEO, Usage; Save Changes saves title, alt, caption, description (and artist, album, genre on audio); ⋯ menu opens Edit, Open file, Copy URL.
+- [ ] Header search filters as you type; ⌘K or Ctrl+K focuses it.
+- [ ] Old links `page=w87-core-medi&tab=convert` and `&tab=settings`, and Sona `&tab=settings`, land on the converter and Medi Settings.
+- [ ] Light, Dark and Auto all read well (Site Profile appearance).

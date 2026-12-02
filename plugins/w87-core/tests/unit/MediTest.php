@@ -203,19 +203,27 @@ class MediTest extends W87_Core_TestCase {
 		$this->assertSame( 'gallery', MediaGallery::tab( '' ) );
 		$this->assertSame( 'gallery', MediaGallery::tab( 'evil' ) );
 		$this->assertSame( 'gallery', MediaGallery::tab( array( 'videos' ) ) );
-		$this->assertSame( 'convert', MediaGallery::tab( 'convert' ) );
+		$this->assertSame( 'gallery', MediaGallery::tab( 'convert' ), 'Convert lives in the Medi sections now.' );
+		$this->assertSame( 'favicon', MediaGallery::tab( 'favicon' ) );
 		$this->assertSame( 'library', MediaGallery::tab( '', 'sona' ) );
-		$this->assertSame( 'library', MediaGallery::tab( 'convert', 'sona' ) );
+		$this->assertSame( 'library', MediaGallery::tab( 'settings', 'sona' ) );
 		$this->assertSame( 'metadata', MediaGallery::tab( 'metadata', 'sona' ) );
+		$this->assertSame( 'library', MediaGallery::tab( '', 'medi' ) );
+		$this->assertSame( 'settings', MediaGallery::tab( 'settings', 'medi' ) );
+		$this->assertSame( 'gallery', MediaGallery::tab( '', 'bogus' ) );
 	}
 
 	public function test_products_share_one_browser() {
 		$this->assertSame( 'sona', MediaGallery::product( MediaGallery::SONA_SLUG ) );
+		$this->assertSame( 'medi', MediaGallery::product( MediaGallery::LIB_SLUG ) );
 		$this->assertSame( 'lumi', MediaGallery::product( MediaGallery::SLUG ) );
 		$this->assertSame( 'lumi', MediaGallery::product( 'anything' ) );
 		$products = MediaGallery::products();
+		$this->assertSame( array( 'medi', 'lumi', 'sona' ), array_keys( $products ) );
+		$this->assertSame( MediaGallery::HUB_TABS, array_keys( $products['medi']['tabs'] ) );
 		$this->assertSame( MediaGallery::TABS, array_keys( $products['lumi']['tabs'] ) );
 		$this->assertSame( MediaGallery::SONA_TABS, array_keys( $products['sona']['tabs'] ) );
+		$this->assertSame( 'all', $products['medi']['tabs']['library'][2] );
 		$this->assertSame( 'audio', $products['sona']['tabs']['library'][2] );
 		$this->assertSame( 'visual', $products['lumi']['tabs']['gallery'][2] );
 		foreach ( $products as $def ) {
@@ -224,6 +232,27 @@ class MediTest extends W87_Core_TestCase {
 				$this->assertNotSame( '', \W87\Core\UI::icon( $tab[1] ), 'Every tab icon exists: ' . $tab[1] );
 			}
 		}
+	}
+
+	public function test_section_strip() {
+		$this->assertSame( 'lumi', MediaGallery::section( 'lumi', 'videos' ) );
+		$this->assertSame( 'sona', MediaGallery::section( 'sona', 'library' ) );
+		$this->assertSame( 'library', MediaGallery::section( 'medi', 'library' ) );
+		$this->assertSame( 'settings', MediaGallery::section( 'medi', 'settings' ) );
+		foreach ( array( 'camera', 'wave', 'folder', 'convert', 'settings', 'search', 'expand', 'collapse', 'cards' ) as $icon ) {
+			$this->assertNotSame( '', \W87\Core\UI::icon( $icon ), 'Icon exists: ' . $icon );
+		}
+	}
+
+	public function test_legacy_addresses() {
+		$this->assertSame( array( 'converter', '' ), MediaGallery::legacy_target( MediaGallery::SLUG, 'convert', true ) );
+		$this->assertSame( array( 'medi', 'convert' ), MediaGallery::legacy_target( MediaGallery::SLUG, 'convert', false ) );
+		$this->assertSame( array( 'medi', 'settings' ), MediaGallery::legacy_target( MediaGallery::SLUG, 'settings', true ) );
+		$this->assertSame( array( 'medi', 'settings' ), MediaGallery::legacy_target( MediaGallery::SONA_SLUG, 'settings', false ) );
+		$this->assertNull( MediaGallery::legacy_target( MediaGallery::SLUG, 'videos', true ) );
+		$this->assertNull( MediaGallery::legacy_target( MediaGallery::LIB_SLUG, 'settings', true ), 'No redirect loop on the Library.' );
+		$this->assertNull( MediaGallery::legacy_target( MediaGallery::LIB_SLUG, 'convert', false ) );
+		$this->assertNull( MediaGallery::legacy_target( 'w87-lumi', 'settings', true ), 'Plugin settings pages are left alone.' );
 	}
 
 	public function test_mime_prefixes() {

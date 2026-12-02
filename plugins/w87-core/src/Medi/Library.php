@@ -299,6 +299,10 @@ final class Library {
 			'can_delete'  => current_user_can( 'delete_post', $id ),
 		);
 		$item['fit'] = self::fit( $mime, $file && file_exists( $file ) ? (string) file_get_contents( $file, false, null, 0, 32 ) : '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- 32 header bytes of a local upload.
+		if ( 'image' === $item['kind'] ) {
+			$large         = wp_get_attachment_image_src( $id, 'large' );
+			$item['large'] = $large ? (string) $large[0] : $item['url'];
+		}
 		if ( 'audio' === $item['kind'] || 'video' === $item['kind'] ) {
 			$poster        = (int) get_post_thumbnail_id( $id );
 			$src           = $poster ? wp_get_attachment_image_src( $poster, 'medium' ) : false;
