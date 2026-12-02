@@ -95,11 +95,25 @@ final class Rest {
 					return current_user_can( Permissions::CAP_STUDIO ) && current_user_can( 'edit_post', (int) $request['id'] );
 				},
 				'args'                => array(
-					'status' => array(
-						'type'     => 'string',
-						'required' => true,
-						'enum'     => Workspace::TASK_STATUSES,
+					'status'   => array(
+						'type' => 'string',
+						'enum' => Workspace::TASK_STATUSES,
 					),
+					'title'    => array( 'type' => 'string' ),
+					'site'     => array(
+						'type'    => 'integer',
+						'minimum' => 0,
+					),
+					'project'  => array(
+						'type'    => 'integer',
+						'minimum' => 0,
+					),
+					'assignee' => array( 'type' => 'string' ),
+					'due'      => array(
+						'type'    => 'string',
+						'pattern' => '^(\\d{4}-\\d{2}-\\d{2})?$',
+					),
+					'notes'    => array( 'type' => 'string' ),
 				),
 			)
 		);
@@ -115,15 +129,26 @@ final class Rest {
 	}
 
 	/**
-	 * Move a task to another Task Board column.
+	 * Update a task: its column from the board, or any field from the Tasks
+	 * screen's details panel.
 	 *
 	 * @param \WP_REST_Request $request Request.
 	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public function task_status( $request ) {
 		$workspace = $this->plugin->workspace();
-		if ( ! $workspace->set_task_status( (int) $request['id'], (string) $request->get_param( 'status' ) ) ) {
-			return new \WP_Error( 'w87_task', __( 'That task could not be updated.', 'w87-core' ), array( 'status' => 400 ) );
+		$fields    = array();
+		foreach ( array( 'status', 'title', 'site', 'project', 'assignee', 'due', 'notes' ) as $key ) {
+			if ( null !== $request->get_param( $key ) ) {
+				$fields[ $key ] = $request->get_param( $key );
+			}
+		}
+		if ( ! $fields ) {
+			return new \WP_Error( 'w87_task', __( 'Nothing to change.', 'w87-core' ), array( 'status' => 400 ) );
+		}
+		$result = $workspace->update_task( (int) $request['id'], $fields );
+		if ( is_wp_error( $result ) ) {
+			return new \WP_Error( 'w87_task', $result->get_error_message(), array( 'status' => 400 ) );
 		}
 		return rest_ensure_response( $workspace->summary() );
 	}

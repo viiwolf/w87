@@ -76,6 +76,10 @@ final class CommandCenter {
 		if ( $screen && false !== strpos( (string) $screen->id, 'w87-core' ) ) {
 			$classes .= ' w87-core-screen';
 		}
+		// Screens drawn in the Command Center frame, with its own sidebar.
+		if ( $screen && ( 'toplevel_page_' . Redirects::PAGE_SLUG === $screen->id || WorkspaceScreens::is_screen( $screen->id ) ) ) {
+			$classes .= ' w87-cc-frame';
+		}
 		return $classes;
 	}
 
@@ -194,7 +198,8 @@ final class CommandCenter {
 			'base_url'    => Redirects::command_center_url(),
 		);
 		if ( Permissions::STUDIO === $view ) {
-			$data['dash'] = $this->dashboard( $user );
+			$data['dash']  = $this->dashboard( $user );
+			$data['frame'] = $data['dash'];
 			self::template( 'command-center-studio', $data );
 			return;
 		}
@@ -230,18 +235,12 @@ final class CommandCenter {
 		$workspace = $this->plugin->workspace();
 		$stats     = $this->plugin->stats();
 		$updates   = $stats->updates();
-		$health    = $stats->site_health();
-		$label     = (string) $this->plugin->profile()->value( 'site.label', '' );
 		$products  = $this->plugin->products()->detect();
-		$first     = trim( (string) get_user_meta( $user->ID, 'first_name', true ) );
+		$frame     = self::frame( $this->plugin, $user );
 
 		$plugin_updates = null === $updates['plugins'] ? null : (int) $updates['plugins'];
-		$all_updates    = null;
-		if ( null !== $updates['plugins'] || null !== $updates['themes'] || null !== $updates['core'] ) {
-			$all_updates = (int) $updates['plugins'] + (int) $updates['themes'] + (int) $updates['core'];
-		}
 
-		$medi = admin_url( 'admin.php?page=' . MediaGallery::SLUG );
+		$medi = $frame['medi'];
 		$eco  = array(
 			array( 'box', __( 'Core', 'w87-core' ), __( 'Platform', 'w87-core' ), 'v' . W87_CORE_VERSION, 'good', admin_url( 'admin.php?page=' . SettingsPage::SLUG ) ),
 		);
@@ -272,19 +271,42 @@ final class CommandCenter {
 			}
 		}
 
+		return array_merge(
+			$frame,
+			array(
+				'summary'    => $workspace->summary(),
+				'board'      => $workspace->board(),
+				'plugin_upd' => $plugin_updates,
+				'eco'        => $eco,
+				'planned'    => $planned,
+				'hero'       => W87_CORE_URL . 'assets/img/command-center-hero.webp',
+			)
+		);
+	}
+
+	/**
+	 * What the shared Studio sidebar and header need, on every Studio screen.
+	 *
+	 * @param Plugin   $plugin Plugin.
+	 * @param \WP_User $user   User.
+	 * @return array<string,mixed>
+	 */
+	public static function frame( Plugin $plugin, $user ) {
+		$stats   = $plugin->stats();
+		$updates = $stats->updates();
+		$label   = (string) $plugin->profile()->value( 'site.label', '' );
+		$first   = trim( (string) get_user_meta( $user->ID, 'first_name', true ) );
+		$all     = null;
+		if ( null !== $updates['plugins'] || null !== $updates['themes'] || null !== $updates['core'] ) {
+			$all = (int) $updates['plugins'] + (int) $updates['themes'] + (int) $updates['core'];
+		}
 		return array(
 			'first_name'  => '' !== $first ? $first : (string) $user->display_name,
 			'site_name'   => '' !== $label ? $label : (string) get_bloginfo( 'name' ),
-			'summary'     => $workspace->summary(),
-			'board'       => $workspace->board(),
-			'plugin_upd'  => $plugin_updates,
-			'all_upd'     => $all_updates,
-			'health'      => self::health_score( $health ),
-			'health_raw'  => $health,
-			'eco'         => $eco,
-			'planned'     => $planned,
-			'hero'        => W87_CORE_URL . 'assets/img/command-center-hero.webp',
-			'medi'        => $medi,
+			'all_upd'     => $all,
+			'health'      => self::health_score( $stats->site_health() ),
+			'medi'        => admin_url( 'admin.php?page=' . MediaGallery::SLUG ),
+			'available'   => $plugin->workspace()->available(),
 			'can_records' => current_user_can( 'manage_options' ),
 			'rest'        => array(
 				'url'   => esc_url_raw( rest_url( \W87\Core\Rest::NS . '/tasks/' ) ),

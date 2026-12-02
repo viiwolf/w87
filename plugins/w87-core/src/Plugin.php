@@ -109,12 +109,14 @@ final class Plugin {
 		if ( is_admin() ) {
 			$this->services['assets']         = new Assets();
 			$this->services['command_center'] = new Admin\CommandCenter( $this );
+			$this->services['workspace_ui']   = new Admin\WorkspaceScreens( $this );
 			$this->services['settings_page']  = new Admin\SettingsPage( $this );
 			$this->services['profile']        = new Admin\Profile( $this );
 			$this->services['profile_tools']  = new Admin\ProfileTools( $this );
 			$this->services['media_gallery']  = new Admin\MediaGallery( $this );
 			$this->services['assets']->hooks();
 			$this->services['command_center']->hooks();
+			$this->services['workspace_ui']->hooks();
 			$this->services['settings_page']->hooks();
 			$this->services['profile']->hooks();
 			$this->services['profile_tools']->hooks();

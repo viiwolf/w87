@@ -41,6 +41,15 @@ final class Workspace {
 	const SITE_STATUSES = array( 'live', 'staging', 'development', 'offline' );
 
 	/**
+	 * Command Center screen slugs per type.
+	 */
+	const SCREENS = array(
+		self::SITE    => 'w87-core-sites',
+		self::PROJECT => 'w87-core-projects',
+		self::TASK    => 'w87-core-tasks',
+	);
+
+	/**
 	 * Nonce action for the editor box.
 	 */
 	const NONCE = 'w87_core_workspace_details';
@@ -169,6 +178,19 @@ final class Workspace {
 	 * @return string
 	 */
 	public static function list_url( $type ) {
+		if ( isset( self::SCREENS[ $type ] ) ) {
+			return admin_url( 'admin.php?page=' . self::SCREENS[ $type ] );
+		}
+		return self::editor_url( $type );
+	}
+
+	/**
+	 * The plain WordPress list of a type, for bulk edits.
+	 *
+	 * @param string $type Post type.
+	 * @return string
+	 */
+	public static function editor_url( $type ) {
 		return admin_url( 'edit.php?post_type=' . $type );
 	}
 
@@ -226,6 +248,7 @@ final class Workspace {
 				'title'    => get_the_title( $post ),
 				'modified' => (string) $post->post_modified_gmt,
 				'edit'     => current_user_can( 'edit_post', $post->ID ) ? (string) get_edit_post_link( $post->ID, 'raw' ) : '',
+				'content'  => (string) $post->post_content,
 				'meta'     => $meta,
 			);
 		}
@@ -265,6 +288,8 @@ final class Workspace {
 				}
 			}
 			$task['tag']                           = $tag;
+			$task['site']                          = isset( $task['meta']['ws_task_site'] ) ? (int) $task['meta']['ws_task_site'] : 0;
+			$task['project']                       = isset( $task['meta']['ws_task_project'] ) ? (int) $task['meta']['ws_task_project'] : 0;
 			$task['assignee']                      = isset( $task['meta']['ws_assignee'] ) ? trim( $task['meta']['ws_assignee'] ) : '';
 			$task['due']                           = isset( $task['meta']['ws_task_due'] ) ? $task['meta']['ws_task_due'] : '';
 			$task['checks']                        = array(
@@ -327,6 +352,305 @@ final class Workspace {
 			return null;
 		}
 		return (int) round( ( isset( $columns['done'] ) ? $columns['done'] : 0 ) * 100 / $total );
+	}
+
+	/**
+	 * Today's date on the site's clock, as Y-m-d.
+	 *
+	 * @return string
+	 */
+	public static function today() {
+		return current_time( 'Y-m-d' );
+	}
+
+	/**
+	 * Days a date is past today: positive when late, 0 or less otherwise,
+	 * null for an empty or malformed date.
+	 *
+	 * @param string $due   Date as Y-m-d.
+	 * @param string $today Today as Y-m-d.
+	 * @return int|null
+	 */
+	public static function days_late( $due, $today ) {
+		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $due ) || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $today ) ) {
+			return null;
+		}
+		return (int) round( ( strtotime( $today . ' 00:00:00 UTC' ) - strtotime( $due . ' 00:00:00 UTC' ) ) / 86400 );
+	}
+
+	/**
+	 * Whether a task string names this user (login, display name or first name).
+	 *
+	 * @param string   $assignee Stored assignee text.
+	 * @param \WP_User $user     User.
+	 * @return bool
+	 */
+	public static function is_mine( $assignee, $user ) {
+		$assignee = strtolower( trim( (string) $assignee ) );
+		if ( '' === $assignee || ! $user || ! $user->exists() ) {
+			return false;
+		}
+		$names = array( $user->user_login, $user->display_name, get_user_meta( $user->ID, 'first_name', true ) );
+		foreach ( $names as $name ) {
+			if ( '' !== trim( (string) $name ) && strtolower( trim( (string) $name ) ) === $assignee ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * The site a task belongs to: its own Site field, else its project's site.
+	 *
+	 * @param array          $task          Task record.
+	 * @param array<int,int> $project_sites Project ID => site ID.
+	 * @return int
+	 */
+	private static function task_site( array $task, array $project_sites ) {
+		$site = isset( $task['meta']['ws_task_site'] ) ? (int) $task['meta']['ws_task_site'] : 0;
+		if ( ! $site ) {
+			$project = isset( $task['meta']['ws_task_project'] ) ? (int) $task['meta']['ws_task_project'] : 0;
+			$site    = isset( $project_sites[ $project ] ) ? $project_sites[ $project ] : 0;
+		}
+		return $site;
+	}
+
+	/**
+	 * ID => title for a type, for filters and pickers.
+	 *
+	 * @param string $type Post type.
+	 * @return array<int,string>
+	 */
+	public function titles( $type ) {
+		$out = array();
+		foreach ( $this->records( $type ) as $record ) {
+			$out[ $record['id'] ] = $record['title'];
+		}
+		asort( $out, SORT_NATURAL | SORT_FLAG_CASE );
+		return $out;
+	}
+
+	/**
+	 * Sites with their counts, for the Sites screen. Updates and health come
+	 * only from the site record's own fields; nothing is guessed.
+	 *
+	 * @return array<int,array<string,mixed>>
+	 */
+	public function sites_view() {
+		$project_sites = array();
+		$projects      = array();
+		foreach ( $this->records( self::PROJECT ) as $project ) {
+			$site = isset( $project['meta']['ws_project_site'] ) ? (int) $project['meta']['ws_project_site'] : 0;
+
+			$project_sites[ $project['id'] ] = $site;
+			if ( $site ) {
+				$projects[ $site ] = isset( $projects[ $site ] ) ? $projects[ $site ] + 1 : 1;
+			}
+		}
+		$open = array();
+		foreach ( $this->records( self::TASK, 500 ) as $task ) {
+			if ( 'done' === self::task_status( $task ) ) {
+				continue;
+			}
+			$site = self::task_site( $task, $project_sites );
+			if ( $site ) {
+				$open[ $site ] = isset( $open[ $site ] ) ? $open[ $site ] + 1 : 1;
+			}
+		}
+		$out = array();
+		foreach ( $this->records( self::SITE ) as $site ) {
+			$url    = isset( $site['meta']['ws_url'] ) ? trim( $site['meta']['ws_url'] ) : '';
+			$status = isset( $site['meta']['ws_status'] ) ? $site['meta']['ws_status'] : '';
+			$host   = '' !== $url ? (string) wp_parse_url( $url, PHP_URL_HOST ) : '';
+			$out[]  = array(
+				'id'       => $site['id'],
+				'title'    => $site['title'],
+				'url'      => $url,
+				'host'     => '' !== $host ? preg_replace( '/^www\./', '', $host ) : '',
+				'status'   => in_array( $status, self::SITE_STATUSES, true ) ? $status : '',
+				'updates'  => isset( $site['meta']['ws_updates'] ) && '' !== $site['meta']['ws_updates'] ? (int) $site['meta']['ws_updates'] : null,
+				'health'   => isset( $site['meta']['ws_health'] ) && '' !== $site['meta']['ws_health'] ? (int) $site['meta']['ws_health'] : null,
+				'open'     => isset( $open[ $site['id'] ] ) ? $open[ $site['id'] ] : 0,
+				'projects' => isset( $projects[ $site['id'] ] ) ? $projects[ $site['id'] ] : 0,
+				'edit'     => $site['edit'],
+			);
+		}
+		usort(
+			$out,
+			static function ( $a, $b ) {
+				return strnatcasecmp( $a['title'], $b['title'] );
+			}
+		);
+		return $out;
+	}
+
+	/**
+	 * Projects with progress, lateness and linked task counts.
+	 *
+	 * @param string $today Today as Y-m-d.
+	 * @return array<int,array<string,mixed>>
+	 */
+	public function projects_view( $today ) {
+		$sites   = $this->titles( self::SITE );
+		$columns = array();
+		foreach ( $this->records( self::TASK, 500 ) as $task ) {
+			$project = isset( $task['meta']['ws_task_project'] ) ? (int) $task['meta']['ws_task_project'] : 0;
+			if ( ! $project ) {
+				continue;
+			}
+			if ( ! isset( $columns[ $project ] ) ) {
+				$columns[ $project ] = array_fill_keys( self::TASK_STATUSES, 0 );
+			}
+			++$columns[ $project ][ self::task_status( $task ) ];
+		}
+		$out = array();
+		foreach ( $this->records( self::PROJECT ) as $project ) {
+			$status = isset( $project['meta']['ws_project_status'] ) ? $project['meta']['ws_project_status'] : '';
+			$status = in_array( $status, self::PROJECT_STATUSES, true ) ? $status : 'planning';
+			$due    = isset( $project['meta']['ws_due'] ) ? $project['meta']['ws_due'] : '';
+			$late   = 'completed' === $status ? null : self::days_late( $due, $today );
+			$site   = isset( $project['meta']['ws_project_site'] ) ? (int) $project['meta']['ws_project_site'] : 0;
+			$out[]  = array(
+				'id'       => $project['id'],
+				'title'    => $project['title'],
+				'status'   => $status,
+				'progress' => isset( $project['meta']['ws_progress'] ) && '' !== $project['meta']['ws_progress'] ? max( 0, min( 100, (int) $project['meta']['ws_progress'] ) ) : null,
+				'due'      => self::days_late( $due, $today ) === null ? '' : $due,
+				'late'     => null !== $late && $late > 0 ? $late : 0,
+				'site'     => isset( $sites[ $site ] ) ? $sites[ $site ] : '',
+				'columns'  => isset( $columns[ $project['id'] ] ) ? $columns[ $project['id'] ] : array_fill_keys( self::TASK_STATUSES, 0 ),
+				'edit'     => $project['edit'],
+			);
+		}
+		return $out;
+	}
+
+	/**
+	 * Upcoming and late due dates: open projects and unfinished tasks.
+	 *
+	 * @param string $today Today as Y-m-d.
+	 * @param int    $limit Most items.
+	 * @return array<int,array<string,mixed>>
+	 */
+	public function deadlines( $today, $limit = 8 ) {
+		$out = array();
+		foreach ( $this->projects_view( $today ) as $project ) {
+			if ( 'completed' !== $project['status'] && '' !== $project['due'] ) {
+				$out[] = array(
+					'kind'  => 'project',
+					'title' => $project['title'],
+					'due'   => $project['due'],
+					'late'  => $project['late'] > 0,
+					'where' => '',
+					'url'   => $project['edit'],
+				);
+			}
+		}
+		foreach ( $this->board() as $status => $tasks ) {
+			if ( 'done' === $status ) {
+				continue;
+			}
+			foreach ( $tasks as $task ) {
+				$late = self::days_late( $task['due'], $today );
+				if ( null === $late ) {
+					continue;
+				}
+				$out[] = array(
+					'kind'  => 'task',
+					'title' => $task['title'],
+					'due'   => $task['due'],
+					'late'  => $late > 0,
+					'where' => $task['tag'],
+					'url'   => add_query_arg( 'task', $task['id'], self::list_url( self::TASK ) ),
+				);
+			}
+		}
+		usort(
+			$out,
+			static function ( $a, $b ) {
+				return strcmp( $a['due'], $b['due'] );
+			}
+		);
+		return array_slice( $out, 0, (int) $limit );
+	}
+
+	/**
+	 * Update a task from the Tasks screen's details panel. Only the given
+	 * fields change. Site and project must be records of the right type.
+	 *
+	 * @param int                 $id     Task ID.
+	 * @param array<string,mixed> $fields title, status, site, project, assignee, due, notes.
+	 * @return true|\WP_Error
+	 */
+	public function update_task( $id, array $fields ) {
+		$post = get_post( (int) $id );
+		if ( ! $post || self::TASK !== $post->post_type ) {
+			return new \WP_Error( 'w87_task', __( 'That task could not be found.', 'w87-core' ) );
+		}
+		$meta = array();
+		if ( isset( $fields['status'] ) ) {
+			if ( ! in_array( $fields['status'], self::TASK_STATUSES, true ) ) {
+				return new \WP_Error( 'w87_task', __( 'Pick a column for the task.', 'w87-core' ) );
+			}
+			$meta['ws_task_status'] = $fields['status'];
+		}
+		foreach ( array(
+			'site'    => array( 'ws_task_site', self::SITE ),
+			'project' => array( 'ws_task_project', self::PROJECT ),
+		) as $key => $def ) {
+			if ( ! isset( $fields[ $key ] ) ) {
+				continue;
+			}
+			$ref = (int) $fields[ $key ];
+			if ( $ref && self::get_type( $ref ) !== $def[1] ) {
+				return new \WP_Error( 'w87_task', __( 'That site or project could not be found.', 'w87-core' ) );
+			}
+			$meta[ $def[0] ] = $ref ? (string) $ref : '';
+		}
+		if ( isset( $fields['assignee'] ) ) {
+			$meta['ws_assignee'] = sanitize_text_field( (string) $fields['assignee'] );
+		}
+		if ( isset( $fields['due'] ) ) {
+			$due = (string) $fields['due'];
+			if ( '' !== $due && null === self::days_late( $due, $due ) ) {
+				return new \WP_Error( 'w87_task', __( 'Use a date like 2026-12-31.', 'w87-core' ) );
+			}
+			$meta['ws_task_due'] = $due;
+		}
+		$postarr = array();
+		if ( isset( $fields['title'] ) ) {
+			$title = sanitize_text_field( (string) $fields['title'] );
+			if ( '' === $title ) {
+				return new \WP_Error( 'w87_task', __( 'A task needs a title.', 'w87-core' ) );
+			}
+			$postarr['post_title'] = $title;
+		}
+		if ( isset( $fields['notes'] ) ) {
+			$postarr['post_content'] = wp_kses_post( (string) $fields['notes'] );
+		}
+		if ( $postarr ) {
+			$postarr['ID'] = $post->ID;
+			$result        = wp_update_post( wp_slash( $postarr ), true );
+			if ( is_wp_error( $result ) ) {
+				return $result;
+			}
+		}
+		foreach ( $meta as $key => $value ) {
+			update_post_meta( $post->ID, $key, $value );
+		}
+		$this->cache = array();
+		return true;
+	}
+
+	/**
+	 * Post type of an ID, or an empty string.
+	 *
+	 * @param int $id Post ID.
+	 * @return string
+	 */
+	private static function get_type( $id ) {
+		$type = get_post_type( (int) $id );
+		return $type ? (string) $type : '';
 	}
 
 	/**

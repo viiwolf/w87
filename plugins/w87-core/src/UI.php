@@ -79,6 +79,9 @@ final class UI {
 			'upload'      => '<path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.6 1.5A3.8 3.8 0 0 1 17.5 18"/><path d="M12 12v8"/><path d="m8.5 15 3.5-3.5 3.5 3.5"/>',
 			'monitor'     => '<rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/>',
 			'check'       => '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+			'pen'         => '<path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/>',
+			'x'           => '<path d="M6 6l12 12M18 6 6 18"/>',
+			'warn'        => '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/>',
 		);
 	}
 

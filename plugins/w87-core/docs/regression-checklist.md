@@ -74,6 +74,16 @@ One token stylesheet (`w87-core-tokens`) serves every W87 screen. There are no p
 - [ ] Site Profile appearance Light, Dark and Auto all render; phone width stacks without sideways scrolling.
 - [ ] Client preview still shows the Client layout.
 
+## 5c. Sites, Projects and Tasks (new in 0.11.0) [Off]
+
+- [ ] W87 Core > Sites, Projects and Tasks open inside the Command Center frame; the WordPress menu is hidden on wide screens and the current item is highlighted.
+- [ ] Sites: counts match the records; status chips filter; search narrows the cards; Visit and WP Admin open the site in a new tab; Edit opens the record.
+- [ ] Projects: overdue pill and Deadlines match the due dates; Open board shows only that project's tasks.
+- [ ] Tasks: Mine matches your login, display name or first name; Overdue skips Done; Site and Project filters apply on change.
+- [ ] Tasks: clicking a card fills Task details; Save changes keeps the task selected after reload; a bad date shows a message; the checkbox still moves a task to Done.
+- [ ] List view shows the same tasks as the board.
+- [ ] Light, Dark and Auto; 1280 to 1500 px laptop widths keep the header on one line.
+
 ## 6. Admin shell switches and isolation
 - [ ] **[Off]** After the upgrade, wp-admin looks exactly as before.
 - [ ] **[Off]** Opening any admin page with `?w87cc=preview` changes nothing, and no preview cookie is stored.

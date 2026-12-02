@@ -22,7 +22,6 @@ $w87_core_sum     = $w87_core_d['summary'];
 $w87_core_user    = $w87_core['user'];
 $w87_core_ws      = $w87_core_sum['available'];
 $w87_core_records = $w87_core_d['can_records'] && $w87_core_ws;
-$w87_core_logo    = function_exists( 'w87cc_logo' ) ? w87cc_logo() : array( 'url' => UI::badge_url() );
 $w87_core_labels  = Workspace::task_labels();
 $w87_core_cols    = $w87_core_sum['columns'];
 $w87_core_icon    = static function ( $name ) {
@@ -33,30 +32,6 @@ $w87_core_num     = static function ( $value ) {
 };
 $w87_core_health  = $w87_core_d['health'];
 $w87_core_good    = null !== $w87_core_health && $w87_core_health >= 80;
-$w87_core_role    = '';
-if ( ! empty( $w87_core_user->roles ) ) {
-	$w87_core_roles = wp_roles()->role_names;
-	$w87_core_first = reset( $w87_core_user->roles );
-	$w87_core_role  = isset( $w87_core_roles[ $w87_core_first ] ) ? translate_user_role( $w87_core_roles[ $w87_core_first ] ) : '';
-}
-
-// Sidebar: the mockup's order. Items whose screen this user cannot open are left out.
-$w87_core_nav   = array(
-	array( 'home', __( 'Dashboard', 'w87-core' ), $w87_core['base_url'], true, true ),
-	array( 'globe', __( 'Sites', 'w87-core' ), Workspace::list_url( Workspace::SITE ), $w87_core_records, false ),
-	array( 'layers', __( 'Projects', 'w87-core' ), Workspace::list_url( Workspace::PROJECT ), $w87_core_records, false ),
-	array( 'tasks', __( 'Tasks', 'w87-core' ), Workspace::list_url( Workspace::TASK ), $w87_core_records, false ),
-	array( 'image', __( 'Media Library', 'w87-core' ), add_query_arg( 'tab', 'library', $w87_core_d['medi'] ), current_user_can( 'upload_files' ), false ),
-	array( 'users', __( 'Clients', 'w87-core' ), admin_url( 'users.php' ), current_user_can( 'list_users' ), false ),
-	array( 'pulse', __( 'Site Health', 'w87-core' ), admin_url( 'site-health.php' ), current_user_can( 'view_site_health_checks' ), false ),
-);
-$w87_core_tools = array(
-	array( 'camera', __( 'Lumi', 'w87-core' ), __( 'Gallery & Lightbox', 'w87-core' ), $w87_core_d['medi'], current_user_can( 'upload_files' ) ),
-	array( 'wave', __( 'Sona', 'w87-core' ), __( 'Audio & Media', 'w87-core' ), admin_url( 'admin.php?page=' . MediaGallery::SONA_SLUG ), current_user_can( 'upload_files' ) ),
-	array( 'image', __( 'Medi', 'w87-core' ), __( 'Media Hub', 'w87-core' ), add_query_arg( 'tab', 'library', $w87_core_d['medi'] ), current_user_can( 'upload_files' ) ),
-	array( 'refresh', __( 'Convert', 'w87-core' ), __( 'WebP + More', 'w87-core' ), add_query_arg( 'tab', 'convert', $w87_core_d['medi'] ), current_user_can( 'upload_files' ) ),
-	array( 'wrench', __( 'Tools', 'w87-core' ), __( 'Utilities', 'w87-core' ), admin_url( 'tools.php' ), current_user_can( 'manage_options' ) ),
-);
 
 // Stat cards.
 $w87_core_stats     = array(
@@ -115,118 +90,10 @@ $w87_core_initials = static function ( $name ) {
 ?>
 <div class="w87-core-app w87-cc" data-w87-core="<?php echo esc_attr( W87_CORE_VERSION ); ?>" data-w87-view="studio" data-w87-rest="<?php echo esc_attr( $w87_core_d['rest']['url'] ); ?>" data-w87-nonce="<?php echo esc_attr( $w87_core_d['rest']['nonce'] ); ?>">
 	<div class="w87-cc-shell">
-		<aside class="w87-cc-side" aria-label="<?php esc_attr_e( 'W87 navigation', 'w87-core' ); ?>">
-			<a class="w87-cc-brand" href="<?php echo esc_url( $w87_core['base_url'] ); ?>">
-				<img src="<?php echo esc_url( $w87_core_logo['url'] ); ?>" alt="<?php echo esc_attr( $w87_core_d['site_name'] ); ?>">
-				<span><?php esc_html_e( 'Command Center', 'w87-core' ); ?></span>
-			</a>
-
-			<nav class="w87-cc-nav">
-				<?php foreach ( $w87_core_nav as $w87_core_item ) : ?>
-					<?php
-					if ( ! $w87_core_item[3] ) {
-						continue;
-					}
-					?>
-					<a class="w87-cc-nav__item<?php echo $w87_core_item[4] ? ' is-current' : ''; ?>" href="<?php echo esc_url( $w87_core_item[2] ); ?>"<?php echo $w87_core_item[4] ? ' aria-current="page"' : ''; ?>>
-						<?php echo $w87_core_icon( $w87_core_item[0] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?>
-						<span><?php echo esc_html( $w87_core_item[1] ); ?></span>
-						<?php if ( $w87_core_item[4] ) : ?>
-							<?php echo $w87_core_icon( 'chevron' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?>
-						<?php endif; ?>
-					</a>
-				<?php endforeach; ?>
-			</nav>
-
-			<div class="w87-cc-nav__label"><?php esc_html_e( 'W87 Tools', 'w87-core' ); ?></div>
-			<nav class="w87-cc-nav w87-cc-nav--tools">
-				<?php foreach ( $w87_core_tools as $w87_core_item ) : ?>
-					<?php
-					if ( ! $w87_core_item[4] ) {
-						continue;
-					}
-					?>
-					<a class="w87-cc-nav__item" href="<?php echo esc_url( $w87_core_item[3] ); ?>">
-						<?php echo $w87_core_icon( $w87_core_item[0] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?>
-						<span><?php echo esc_html( $w87_core_item[1] ); ?></span>
-						<small><?php echo esc_html( $w87_core_item[2] ); ?></small>
-					</a>
-				<?php endforeach; ?>
-			</nav>
-
-			<nav class="w87-cc-nav w87-cc-nav--end">
-				<?php if ( current_user_can( 'manage_options' ) ) : ?>
-					<a class="w87-cc-nav__item" href="<?php echo esc_url( admin_url( 'admin.php?page=' . SettingsPage::SLUG ) ); ?>"><?php echo $w87_core_icon( 'settings' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><span><?php esc_html_e( 'Settings', 'w87-core' ); ?></span></a>
-				<?php endif; ?>
-				<a class="w87-cc-nav__item" href="<?php echo esc_url( Redirects::native_dashboard_url() ); ?>"><?php echo $w87_core_icon( 'WordPress' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><span><?php esc_html_e( 'WordPress', 'w87-core' ); ?></span></a>
-			</nav>
-
-			<div class="w87-cc-side__foot">
-				<div class="w87-cc-version">
-					<strong>
-						<?php
-						/* translators: %s: plugin version. */
-						echo esc_html( sprintf( __( 'W87 Core v%s', 'w87-core' ), W87_CORE_VERSION ) );
-						?>
-					</strong>
-					<span class="<?php echo $w87_core_good ? 'is-good' : 'is-muted'; ?>">
-						<?php echo $w87_core_icon( $w87_core_good ? 'check' : 'pulse' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?>
-						<?php
-						if ( null === $w87_core_health ) {
-							esc_html_e( 'Health not checked yet', 'w87-core' );
-						} elseif ( $w87_core_good ) {
-							esc_html_e( 'System Healthy', 'w87-core' );
-						} else {
-							esc_html_e( 'Health needs a look', 'w87-core' );
-						}
-						?>
-					</span>
-				</div>
-			</div>
-		</aside>
+		<?php require __DIR__ . '/parts/studio-sidebar.php'; ?>
 
 		<main class="w87-cc-main">
-			<header class="w87-cc-top">
-				<div class="w87-cc-top__title">
-					<h1>
-						<?php
-						/* translators: %s: user's first name. */
-						echo esc_html( sprintf( __( 'Welcome back, %s', 'w87-core' ), $w87_core_d['first_name'] ) );
-						?>
-						<span aria-hidden="true">👋</span>
-					</h1>
-					<p>
-						<?php
-						/* translators: %s: site name. */
-						echo esc_html( sprintf( __( 'Your %s Command Center: Build · Manage · Create · Deliver', 'w87-core' ), $w87_core_d['site_name'] ) );
-						?>
-					</p>
-				</div>
-				<div class="w87-cc-top__tools">
-					<form class="w87-cc-search" role="search" method="get" action="<?php echo esc_url( admin_url( 'edit.php' ) ); ?>">
-						<input type="hidden" name="post_type" value="page">
-						<?php echo $w87_core_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?>
-						<label class="screen-reader-text" for="w87-cc-q"><?php esc_html_e( 'Search pages', 'w87-core' ); ?></label>
-						<input id="w87-cc-q" type="search" name="s" placeholder="<?php esc_attr_e( 'Search pages…', 'w87-core' ); ?>" autocomplete="off">
-						<kbd>⌘K</kbd>
-					</form>
-					<a class="w87-cc-pill" href="<?php echo esc_url( add_query_arg( 'w87_view', 'client', $w87_core['base_url'] ) ); ?>" title="<?php esc_attr_e( 'See the Command Center the way a client sees it', 'w87-core' ); ?>"><?php echo $w87_core_icon( 'users' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><?php esc_html_e( 'Client preview', 'w87-core' ); ?></a>
-					<?php if ( current_user_can( 'update_plugins' ) || current_user_can( 'update_core' ) ) : ?>
-						<a class="w87-cc-iconbtn" href="<?php echo esc_url( admin_url( 'update-core.php' ) ); ?>" title="<?php echo esc_attr( $w87_core_d['all_upd'] ? sprintf( /* translators: %d: updates. */ _n( '%d update available', '%d updates available', (int) $w87_core_d['all_upd'], 'w87-core' ), (int) $w87_core_d['all_upd'] ) : __( 'Everything is up to date', 'w87-core' ) ); ?>">
-							<?php echo $w87_core_icon( 'bell' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?>
-							<?php if ( $w87_core_d['all_upd'] ) : ?>
-								<span class="w87-cc-iconbtn__count"><?php echo esc_html( number_format_i18n( (int) $w87_core_d['all_upd'] ) ); ?></span>
-							<?php endif; ?>
-							<span class="screen-reader-text"><?php esc_html_e( 'Updates', 'w87-core' ); ?></span>
-						</a>
-					<?php endif; ?>
-					<a class="w87-cc-user" href="<?php echo esc_url( get_edit_profile_url( $w87_core_user->ID ) ); ?>">
-						<span class="w87-cc-user__avatar"><img src="<?php echo esc_url( UI::badge_url() ); ?>" alt=""></span>
-						<span class="w87-cc-user__txt"><strong><?php echo esc_html( $w87_core_user->display_name ); ?></strong><small><?php echo esc_html( $w87_core_role ); ?></small></span>
-						<?php echo $w87_core_icon( 'chevron' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?>
-					</a>
-				</div>
-			</header>
+			<?php require __DIR__ . '/parts/studio-top.php'; ?>
 
 			<section class="w87-cc-hero" style="--w87-hero: url('<?php echo esc_url( $w87_core_d['hero'] ); ?>');" aria-labelledby="w87-cc-hero-title">
 				<div class="w87-cc-hero__text">
@@ -348,7 +215,7 @@ $w87_core_initials = static function ( $name ) {
 						<?php if ( $w87_core_records ) : ?>
 							<nav class="w87-cc-seg" aria-label="<?php esc_attr_e( 'Task views', 'w87-core' ); ?>">
 								<span class="is-active" aria-current="page"><?php echo $w87_core_icon( 'grid' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><?php esc_html_e( 'Board', 'w87-core' ); ?></span>
-								<a href="<?php echo esc_url( Workspace::list_url( Workspace::TASK ) ); ?>"><?php echo $w87_core_icon( 'list' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><?php esc_html_e( 'List', 'w87-core' ); ?></a>
+								<a href="<?php echo esc_url( add_query_arg( 'view', 'list', Workspace::list_url( Workspace::TASK ) ) ); ?>"><?php echo $w87_core_icon( 'list' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><?php esc_html_e( 'List', 'w87-core' ); ?></a>
 							</nav>
 							<a class="w87-cc-btn" href="<?php echo esc_url( Workspace::new_url( Workspace::TASK ) ); ?>"><?php echo $w87_core_icon( 'plus' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><?php esc_html_e( 'Add Task', 'w87-core' ); ?></a>
 						<?php endif; ?>
@@ -403,7 +270,7 @@ $w87_core_initials = static function ( $name ) {
 									<?php endif; ?>
 									<?php if ( $w87_core_records ) : ?>
 										<?php if ( 'done' === $w87_core_status ) : ?>
-											<a class="w87-cc-col__add" href="<?php echo esc_url( Workspace::list_url( Workspace::TASK ) ); ?>"><?php esc_html_e( 'View Completed', 'w87-core' ); ?><?php echo $w87_core_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?></a>
+											<a class="w87-cc-col__add" href="<?php echo esc_url( add_query_arg( 'view', 'list', Workspace::list_url( Workspace::TASK ) ) ); ?>"><?php esc_html_e( 'View Completed', 'w87-core' ); ?><?php echo $w87_core_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?></a>
 										<?php else : ?>
 											<a class="w87-cc-col__add" href="<?php echo esc_url( Workspace::new_url( Workspace::TASK, $w87_core_status ) ); ?>"><?php echo $w87_core_icon( 'plus' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><?php esc_html_e( 'Add Task', 'w87-core' ); ?></a>
 										<?php endif; ?>

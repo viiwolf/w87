@@ -2,6 +2,22 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.11.0
+
+Sites, Projects and Tasks screens, built to the mockups Vincent approved on 2 Dec 2026. They sit inside the Command Center frame (same sidebar and header) and read and write the same `ws_site`, `ws_project` and `ws_task` records, so there is still one data model.
+
+### Added
+- **Sites** (W87 Core > Sites): summary cards, status filter chips, search, and a card per site with its address, status, open tasks, linked projects, Visit, WP Admin and Edit. Updates and health show only when the site record holds them; otherwise "—" with a note.
+- **Projects:** summary cards (active, on track, overdue, completed), status chips, search, project cards with status, days overdue, site, progress bar, due date, linked task counts per column, Open board and Edit, plus a Deadlines panel of open projects and unfinished tasks with due dates.
+- **Tasks:** All / Mine / Overdue chips, Site and Project filters, Board and List views, search, due date and checklist on cards, and a Task details panel that edits title, column, due date, site, project, assignee and notes in place. Filters work without JavaScript.
+- `POST /wp-json/w87/v1/tasks/{id}` now also accepts `title`, `site`, `project`, `assignee`, `due` and `notes`; site and project must be records of the right type.
+- Icons: pen, x, warn.
+
+### Changed
+- Sidebar links, stat cards and tiles for Sites, Projects and Tasks open the new screens. Each screen links to the plain WordPress list for bulk edits.
+- The shared sidebar and header are template parts, used by the dashboard and the new screens.
+- Screens in the Command Center frame get the `w87-cc-frame` body class.
+
 ## 0.10.1
 
 ### Fixed
