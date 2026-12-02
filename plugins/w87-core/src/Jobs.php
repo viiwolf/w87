@@ -1,6 +1,6 @@
 <?php
 /**
- * Background jobs on WP-Cron.
+ * Background jobs on Action Scheduler when available, otherwise WP-Cron.
  *
  * @package W87Core
  */
@@ -23,6 +23,7 @@ final class Jobs {
 	const OPTION   = 'w87_core_jobs';
 	const HOOK     = 'w87_core_run_jobs';
 	const LOCK     = 'w87_core_jobs_lock';
+	const GROUP    = 'w87-core';
 	const BUDGET   = 20;
 	const MAX_TRY  = 3;
 	const MAX_KEEP = 50;
@@ -106,9 +107,25 @@ final class Jobs {
 	 * @return void
 	 */
 	public function schedule() {
+		// Action Scheduler (shipped with WooCommerce) logs and retries runs, so use it when present.
+		if ( function_exists( 'as_schedule_single_action' ) && function_exists( 'as_has_scheduled_action' ) ) {
+			if ( ! as_has_scheduled_action( self::HOOK, array(), self::GROUP ) ) {
+				as_schedule_single_action( time() + 5, self::HOOK, array(), self::GROUP );
+			}
+			return;
+		}
 		if ( ! wp_next_scheduled( self::HOOK ) ) {
 			wp_schedule_single_event( time() + 5, self::HOOK );
 		}
+	}
+
+	/**
+	 * Which runner this site uses.
+	 *
+	 * @return string action-scheduler or wp-cron
+	 */
+	public static function runner() {
+		return function_exists( 'as_schedule_single_action' ) ? 'action-scheduler' : 'wp-cron';
 	}
 
 	/**
@@ -263,6 +280,7 @@ final class Jobs {
 			}
 		}
 		$out['next_run'] = (int) wp_next_scheduled( self::HOOK );
+		$out['runner']   = self::runner();
 		return $out;
 	}
 

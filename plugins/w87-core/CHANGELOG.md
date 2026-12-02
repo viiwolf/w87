@@ -2,6 +2,22 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.4.0 (in development)
+
+The W87 admin shell joins Core. Nothing changes on a site until someone turns the shell on.
+
+### Added
+- **Admin shell** (W87 Core > Admin Shell), ported from the Wolf1987 Command Center 1.0.1 plugin: grouped sidebar with line icons, header with search (Cmd/Ctrl + K), update bell and account menu, stat cards from real site data, richer Pages, Posts and Plugins lists, and the transparent six-point SEO check. Page builders, the block editor, the Customizer and W87 Core's own screens keep their own canvas.
+- **Off by default.** Modes: off, preview (visit any admin page with `?w87cc=preview`) or on. Ways back: `?w87cc=off` for one browser, the Mode setting, `define( 'W87CC_DISABLE', true );` in wp-config.php, or deactivating Core.
+- Settings stay in the `w87cc_settings` option, so a site that ran the standalone Command Center keeps its brand strings and switches. While the standalone plugin is active, the built-in shell stays off and says so on W87 Core screens.
+- The welcome line uses the site profile: `site.label` for everyone, `client.welcome` for Client users when set. Profile color overrides reach the shell too.
+- Background jobs use Action Scheduler when it is present (it ships with WooCommerce), otherwise WP-Cron. `w87/v1/jobs` reports which one.
+
+### Changed from the standalone Command Center
+- Its separate dashboard, the "Command Center" menu entry and the after-login redirect are gone: W87 Core's Command Center and its redirect settings (still off by default) replace them.
+- Connected Sites, Projects, Tasks, Clients, Reports and Portfolio Analytics shortcuts, and every link to the older "Universal" plugin, are removed.
+- No Google Fonts request: Jost ships with Core. The sidebar uses the round W87 badge, unaltered, until transparent logos arrive.
+
 ## 0.3.0 (2026-12-02)
 
 Shared services from the W87 1.0 architecture report. Nothing on the front end changes, and redirects stay off.

@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	define( 'ABSPATH', __DIR__ . '/' );
 }
 if ( ! defined( 'W87_CORE_VERSION' ) ) {
-	define( 'W87_CORE_VERSION', '0.3.0' );
+	define( 'W87_CORE_VERSION', '0.4.0' );
 	define( 'W87_CORE_DIR', dirname( __DIR__ ) . '/' );
 	define( 'W87_CORE_FILE', dirname( __DIR__ ) . '/w87-core.php' );
 	define( 'W87_CORE_URL', 'https://example.test/wp-content/plugins/w87-core/' );

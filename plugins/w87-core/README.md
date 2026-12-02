@@ -1,4 +1,4 @@
-# W87 Core 0.3.0
+# W87 Core 0.4.0
 
 The Wolf 1987 Command Center for WordPress. Theme-independent.
 

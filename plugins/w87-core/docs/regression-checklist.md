@@ -1,4 +1,4 @@
-# W87 Core 0.3.0 manual regression checklist
+# W87 Core 0.4.0 manual regression checklist
 
 Run on core.wolf1987.com after installing. Tick each line.
 
@@ -56,3 +56,15 @@ Run on core.wolf1987.com after installing. Tick each line.
 - [ ] Profile option "Use the classic WordPress Dashboard" keeps native for that user.
 - [ ] `define( 'W87_CORE_DISABLE_REDIRECTS', true );` in wp-config switches all redirects off.
 - [ ] Turn redirects off again when done (default state).
+
+## Admin shell (new in 0.4.0)
+- [ ] After the upgrade, wp-admin looks exactly as before (shell off).
+- [ ] W87 Core > Admin Shell loads; Mode shows Off.
+- [ ] Visit any admin page with ?w87cc=preview while Mode is Preview: the shell appears for this browser only; ?w87cc=off turns it off again.
+- [ ] Mode On: grouped sidebar (Command, Manage, WordPress, Configure), W87 badge, header with search, bell and account menu on Posts, Pages, Media, Users, Plugins.
+- [ ] Pages and Posts lists show thumbnails, status pills, modified dates and the SEO check; Plugins shows icons and auto-update switches.
+- [ ] W87 Core's Command Center, Settings and Site Profile keep their own header (no second header on top).
+- [ ] Block editor, Site Editor and Customizer are unaffected.
+- [ ] No request to fonts.googleapis.com in the browser's network tab.
+- [ ] Phone width (390px): sidebar and header usable, no sideways scrolling.
+- [ ] define( 'W87CC_DISABLE', true ); in wp-config.php turns the shell off even with Mode On.

@@ -128,7 +128,8 @@ final class Tokens {
 	 * @return void
 	 */
 	public function inline() {
-		$css = self::css( $this->tokens() );
+		// The admin shell reads the same custom properties on body.w87cc.
+		$css = self::css( $this->tokens(), '.w87-core-app,body.w87cc' );
 		if ( '' !== $css && wp_style_is( 'w87-core-tokens', 'registered' ) ) {
 			wp_add_inline_style( 'w87-core-tokens', $css );
 		}

@@ -97,6 +97,8 @@ final class Plugin {
 		$this->services['jobs']->hooks();
 		add_action( 'init', array( $this, 'boot_integrations' ), 5 );
 
+		Shell::load();
+
 		if ( is_admin() ) {
 			$this->services['assets']         = new Assets();
 			$this->services['command_center'] = new Admin\CommandCenter( $this );

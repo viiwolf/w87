@@ -18,7 +18,7 @@
 	</rule>
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
-			<property name="prefixes" type="array"><element value="w87_core"/><element value="W87_CORE"/><element value="W87\Core"/></property>
+			<property name="prefixes" type="array"><element value="w87_core"/><element value="W87_CORE"/><element value="W87\Core"/><element value="w87cc"/><element value="W87CC"/></property>
 		</properties>
 	</rule>
 </ruleset>

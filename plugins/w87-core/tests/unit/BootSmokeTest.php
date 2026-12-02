@@ -26,7 +26,7 @@ class BootSmokeTest extends W87_Core_TestCase {
 		);
 		Plugin::boot();
 		$plugin = Plugin::instance();
-		$this->assertSame( '0.3.0', $store['w87_core_version'] );
+		$this->assertSame( W87_CORE_VERSION, $store['w87_core_version'] );
 		$this->assertSame( '0.2.0', $store['w87_core_previous_version'] );
 		$this->assertArrayHasKey( '0.3.0-profile', $store['w87_core_migrations'] );
 		$this->assertSame( 1, $store['w87_profile']['schema'] );
