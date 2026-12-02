@@ -55,4 +55,84 @@ class ShellTest extends W87_Core_TestCase {
 		$groups = w87cc_menu_groups();
 		$this->assertSame( array( 'w87-core', '~^w87-' ), $groups['command']['items'] );
 	}
+
+	public function test_site_mode_matrix() {
+		$none = array();
+		$this->assertFalse( w87cc_decide( 'off', '', $none, 'tok' ) );
+		$this->assertFalse( w87cc_decide( 'off', 'preview', $none, 'tok' ), 'A browser cannot opt in while the site is Off.' );
+		$this->assertFalse( w87cc_decide( 'off', 'on', $none, 'tok' ) );
+		$this->assertFalse( w87cc_decide( 'preview', '', $none, 'tok' ), 'Preview is invisible to browsers that did not opt in.' );
+		$this->assertTrue( w87cc_decide( 'preview', 'preview', $none, 'tok' ) );
+		$this->assertTrue( w87cc_decide( 'on', '', $none, 'tok' ) );
+		$this->assertFalse( w87cc_decide( 'bogus', '', $none, 'tok' ), 'Unknown modes fail closed.' );
+	}
+
+	public function test_preview_cookie_belongs_to_one_user() {
+		$cookie = array( 'w87cc_preview' => 'tok-alice' );
+		$this->assertTrue( w87cc_decide( 'preview', '', $cookie, 'tok-alice' ) );
+		$this->assertFalse( w87cc_decide( 'preview', '', $cookie, 'tok-bob' ), 'Another account on the same browser does not inherit a preview.' );
+		$this->assertFalse( w87cc_decide( 'preview', '', $cookie, '' ), 'Signed-out requests never match.' );
+		$this->assertFalse( w87cc_decide( 'preview', '', array( 'w87cc_preview' => '1' ), 'tok-alice' ), 'Old 0.4.0 cookies are ignored.' );
+		$this->assertTrue( w87cc_decide( 'on', '', $cookie, 'tok-bob' ), 'Preview cookies do not matter when the site is On.' );
+	}
+
+	public function test_preview_token_is_per_user() {
+		Functions\when( 'wp_hash' )->alias(
+			static function ( $data ) {
+				return hash( 'sha256', 'salt|' . $data );
+			}
+		);
+		$this->assertSame( w87cc_preview_token( 1 ), w87cc_preview_token( 1 ) );
+		$this->assertNotSame( w87cc_preview_token( 1 ), w87cc_preview_token( 2 ) );
+		$this->assertSame( 16, strlen( w87cc_preview_token( 1 ) ) );
+	}
+
+	public function test_recovery_switches_win() {
+		$preview = array( 'w87cc_preview' => 'tok' );
+		$this->assertFalse( w87cc_decide( 'on', '', $preview, 'tok', true ), 'W87CC_DISABLE beats everything.' );
+		$this->assertFalse( w87cc_decide( 'on', 'off', $preview, 'tok' ), '?w87cc=off turns it off for this browser.' );
+		$this->assertFalse( w87cc_decide( 'on', '', array( 'w87cc_off' => '1' ), 'tok' ), 'The off cookie keeps it off.' );
+		$this->assertTrue( w87cc_decide( 'on', 'on', array( 'w87cc_off' => '1' ), 'tok' ), '?w87cc=on undoes the off cookie.' );
+	}
+
+	public function test_shell_and_redirect_recovery_are_independent() {
+		$shell     = file_get_contents( W87CC_PATH . 'includes/settings.php' ) . file_get_contents( W87CC_PATH . 'includes/shell.php' );
+		$redirects = file_get_contents( dirname( W87CC_PATH ) . '/src/Redirects.php' );
+		$this->assertStringNotContainsString( 'W87_CORE_DISABLE_REDIRECTS', $shell );
+		$this->assertStringNotContainsString( 'Redirects', $shell );
+		$this->assertStringNotContainsString( 'w87cc', $redirects );
+		$this->assertStringNotContainsString( 'W87CC', $redirects );
+	}
+
+	/**
+	 * @dataProvider step_aside_cases
+	 */
+	public function test_step_aside_rules( $haystack, $page, $is_block, $hero, $skin ) {
+		$this->assertSame(
+			array(
+				'hero' => $hero,
+				'skin' => $skin,
+			),
+			w87cc_decide_support( $haystack, $page, $is_block )
+		);
+	}
+
+	public function step_aside_cases() {
+		return array(
+			'posts list'        => array( 'edit-post ', '', false, true, true ),
+			'plugins'           => array( 'plugins ', '', false, true, true ),
+			'block editor'      => array( 'post ', '', true, false, false ),
+			'avada options'     => array( 'toplevel_page_avada avada', 'avada', false, true, false ),
+			'fusion live'       => array( 'fusion-builder-live ', '', false, false, false ),
+			'site editor'       => array( 'site-editor ', '', false, false, false ),
+			'customizer'        => array( 'customize ', '', false, false, false ),
+			'elementor'         => array( 'toplevel_page_elementor elementor', 'elementor', false, true, false ),
+			'novamira'          => array( 'toplevel_page_novamira novamira', 'novamira', false, true, false ),
+			'wp toolkit'        => array( 'toplevel_page_wp-toolkit wp-toolkit', 'wp-toolkit', false, true, false ),
+			'wpvibe'            => array( 'toplevel_page_wpvibe wpvibe', 'wpvibe', false, true, false ),
+			'core command'      => array( 'toplevel_page_w87-core w87-core', 'w87-core', false, false, false ),
+			'core site profile' => array( 'w87-core_page_w87-core-profile w87-core-profile', 'w87-core-profile', false, false, false ),
+			'shell settings'    => array( 'w87-core_page_w87cc-settings w87cc-settings', 'w87cc-settings', false, true, true ),
+		);
+	}
 }

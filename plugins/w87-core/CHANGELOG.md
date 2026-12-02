@@ -2,7 +2,27 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
-## 0.4.0 (in development)
+## 0.4.1
+
+Fixes found while checking 0.4.0 on core.wolf1987.com in Preview mode, and the groundwork for a shared light and dark look. The shell and the redirects are still off by default.
+
+### Fixed
+- With the shell on, the Command Center was pushed right by the shell's sidebar space, leaving an empty band on the left. It now fills the page again.
+- The Dashboard's "Welcome to WordPress!" heading was dark text on a dark panel under the shell. It is light again.
+- A preview could carry over. Opening `?w87cc=preview` while Mode was Off stored a cookie, and that cookie switched the shell on as soon as Mode became Preview. Now nothing is stored unless Mode is Preview.
+
+### Changed
+- Preview cookies belong to one account. The cookie holds a per-user token, so someone else signing in on the same browser does not inherit a preview. Cookies from 0.4.0 are ignored.
+- The on/off decision (`w87cc_decide`) and the step-aside rules (`w87cc_decide_support`) are now pure functions, covered by unit tests: the mode matrix, preview isolation, recovery switches, every step-aside screen, and the shell and redirect recovery paths kept independent.
+- The admin shell reads brand colours, neutrals and the font from Core's `w87-core-tokens` instead of keeping its own copy. Shell-only values (neon cyan, menu width, sidebar gradient) stay in the shell stylesheet.
+- Keyboard: Esc closes the account menu (focus returns to it) and leaves the header search.
+
+### Added
+- **Shared appearance.** A new profile field `branding.appearance` takes `auto`, `light` (the default) or `dark`. It is additive, so the schema stays at 1. Core adds one body class (`w87-appearance-*`), and `tokens.css` holds the dark neutrals and status colours, so no product needs its own light or dark stylesheet. Dark applies to W87 Core screens in this release; the admin shell follows once its remaining fixed colours are on tokens.
+- Profile upgrade and rollback test: it runs the real 0.3.0 schema code against 0.4.1 profiles, in both directions.
+- The regression checklist has been rewritten. Each check is tagged Off, Preview or On, and it adds install and rollback for 0.3.0 and 0.4.0, preview isolation, keyboard, admin performance, independent recovery, and a compatibility plan for Avada, WooCommerce and Amelia.
+
+## 0.4.0
 
 The W87 admin shell joins Core. Nothing changes on a site until someone turns the shell on.
 

@@ -97,6 +97,23 @@
 			}
 		}
 
+		// Esc closes the account menu (focus returns to its button) and leaves the search.
+		document.addEventListener( 'keydown', function ( e ) {
+			if ( e.key !== 'Escape' ) {
+				return;
+			}
+			var open = document.querySelector( 'details.w87cc-user[open]' );
+			if ( open ) {
+				open.removeAttribute( 'open' );
+				var summary = open.querySelector( 'summary' );
+				if ( summary ) {
+					summary.focus();
+				}
+			} else if ( q && document.activeElement === q ) {
+				q.blur();
+			}
+		} );
+
 		// Close the account menu when clicking elsewhere.
 		var user = document.querySelector( '.w87cc-user' );
 		if ( user ) {

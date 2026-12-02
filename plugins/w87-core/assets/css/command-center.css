@@ -8,8 +8,9 @@
 		display: none;
 	}
 
-	body.w87-core-screen.toplevel_page_w87-core #wpcontent,
-	body.w87-core-screen.toplevel_page_w87-core #wpfooter {
+	/* "html" outranks the admin shell's sidebar offset, which loads later. */
+	html body.w87-core-screen.toplevel_page_w87-core #wpcontent,
+	html body.w87-core-screen.toplevel_page_w87-core #wpfooter {
 		margin-left: 0;
 	}
 }
@@ -18,8 +19,9 @@ body.toplevel_page_w87-core #wpcontent {
 	padding-left: 0;
 }
 
-body.toplevel_page_w87-core #wpbody-content {
+html body.toplevel_page_w87-core #wpbody-content {
 	padding-bottom: 0;
+	padding-right: 0;
 }
 
 body.toplevel_page_w87-core #wpfooter {
@@ -28,7 +30,7 @@ body.toplevel_page_w87-core #wpfooter {
 
 body.toplevel_page_w87-core,
 body.toplevel_page_w87-core #wpwrap {
-	background: #f3f0fa;
+	background: var(--w87-page);
 }
 
 .w87-shell {
@@ -132,7 +134,7 @@ body.toplevel_page_w87-core #wpwrap {
 	position: relative;
 	padding: 26px clamp(16px, 2.4vw, 34px) 20px;
 	min-width: 0;
-	background: linear-gradient(180deg, #f7ecf6 0, #f3f0fa 220px);
+	background: linear-gradient(180deg, var(--w87-page-glow) 0, var(--w87-page) 220px);
 }
 
 .w87-topbar {
@@ -171,9 +173,9 @@ body.toplevel_page_w87-core #wpwrap {
 	padding: 12px 16px;
 	margin-bottom: 18px;
 	border-radius: 12px;
-	background: #eaf5fd;
-	border: 1px solid #b9def5;
-	color: #0b4f7a;
+	background: var(--w87-info-bg);
+	border: 1px solid var(--w87-info-line);
+	color: var(--w87-info);
 }
 
 .w87-layout {

@@ -23,6 +23,13 @@ final class Schema {
 
 	const MODULES = array( 'lumi', 'sona', 'tema', 'viza', 'medi', 'noto', 'forj', 'taso' );
 
+	const APPEARANCES = array( 'auto', 'light', 'dark' );
+
+	/**
+	 * Brand colour names.
+	 *
+	 * @var string[]
+	 */
 	const COLORS = array( 'navy', 'magenta', 'cyan', 'pink' );
 
 	/**
@@ -43,8 +50,9 @@ final class Schema {
 				'welcome'    => '',
 			),
 			'branding'     => array(
-				'colors' => array_fill_keys( self::COLORS, '' ),
-				'font'   => '',
+				'colors'     => array_fill_keys( self::COLORS, '' ),
+				'font'       => '',
+				'appearance' => '',
 			),
 			'integrations' => array(),
 			'kit'          => '',
@@ -118,6 +126,13 @@ final class Schema {
 			}
 			if ( isset( $branding['font'] ) ) {
 				$out['branding']['font'] = self::font( $branding['font'] );
+			}
+			if ( isset( $branding['appearance'] ) && '' !== $branding['appearance'] ) {
+				$appearance = self::appearance( $branding['appearance'] );
+				if ( '' === $appearance ) {
+					$warnings[] = 'Appearance must be auto, light or dark and was ignored.';
+				}
+				$out['branding']['appearance'] = $appearance;
 			}
 		}
 
@@ -216,6 +231,17 @@ final class Schema {
 			$value = '#' . $m[1][0] . $m[1][0] . $m[1][1] . $m[1][1] . $m[1][2] . $m[1][2];
 		}
 		return preg_match( '/^#[0-9a-f]{6}$/', $value ) ? $value : '';
+	}
+
+	/**
+	 * Shared appearance: auto (follow the system), light or dark. '' when invalid.
+	 *
+	 * @param mixed $value Raw value.
+	 * @return string
+	 */
+	public static function appearance( $value ) {
+		$value = is_string( $value ) ? strtolower( trim( $value ) ) : '';
+		return in_array( $value, self::APPEARANCES, true ) ? $value : '';
 	}
 
 	/**

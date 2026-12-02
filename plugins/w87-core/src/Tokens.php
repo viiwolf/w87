@@ -21,17 +21,18 @@ final class Tokens {
 	/**
 	 * Official W87 defaults.
 	 *
-	 * @return array{colors:array<string,string>,font:string}
+	 * @return array{colors:array<string,string>,font:string,appearance:string}
 	 */
 	public static function defaults() {
 		return array(
-			'colors' => array(
+			'colors'     => array(
 				'navy'    => '#09132f',
 				'magenta' => '#c90078',
 				'cyan'    => '#008fe0',
 				'pink'    => '#f84db3',
 			),
-			'font'   => 'Jost',
+			'font'       => 'Jost',
+			'appearance' => 'light',
 		);
 	}
 
@@ -39,7 +40,7 @@ final class Tokens {
 	 * Merge profile branding over the defaults. Pure.
 	 *
 	 * @param array $branding Profile "branding" section.
-	 * @return array{colors:array<string,string>,font:string}
+	 * @return array{colors:array<string,string>,font:string,appearance:string}
 	 */
 	public static function resolve( array $branding ) {
 		$out = self::defaults();
@@ -57,6 +58,12 @@ final class Tokens {
 				$out['font'] = $font;
 			}
 		}
+		if ( ! empty( $branding['appearance'] ) ) {
+			$appearance = Schema::appearance( $branding['appearance'] );
+			if ( '' !== $appearance ) {
+				$out['appearance'] = $appearance;
+			}
+		}
 		return $out;
 	}
 
@@ -69,7 +76,8 @@ final class Tokens {
 	 * @return string
 	 */
 	public static function css( array $tokens, $selector = '.w87-core-app' ) {
-		if ( self::defaults() === $tokens ) {
+		$defaults = self::defaults();
+		if ( $defaults['colors'] === $tokens['colors'] && $defaults['font'] === $tokens['font'] ) {
 			return '';
 		}
 		$lines = array();
@@ -103,12 +111,36 @@ final class Tokens {
 	 */
 	public function hooks() {
 		add_action( 'admin_enqueue_scripts', array( $this, 'inline' ), 6 );
+		add_filter( 'admin_body_class', array( $this, 'body_class' ) );
+	}
+
+	/**
+	 * Body class for the shared appearance. One class drives every W87 screen,
+	 * so no product needs its own light or dark stylesheet. Pure.
+	 *
+	 * @param string $appearance auto, light or dark.
+	 * @return string
+	 */
+	public static function appearance_class( $appearance ) {
+		$appearance = Schema::appearance( $appearance );
+		return 'w87-appearance-' . ( '' === $appearance ? 'light' : $appearance );
+	}
+
+	/**
+	 * Add the appearance class to wp-admin.
+	 *
+	 * @param string $classes Classes.
+	 * @return string
+	 */
+	public function body_class( $classes ) {
+		$tokens = $this->tokens();
+		return $classes . ' ' . self::appearance_class( $tokens['appearance'] ) . ' ';
 	}
 
 	/**
 	 * Tokens for this site, after the w87_core_tokens filter.
 	 *
-	 * @return array{colors:array<string,string>,font:string}
+	 * @return array{colors:array<string,string>,font:string,appearance:string}
 	 */
 	public function tokens() {
 		$branding = $this->profile->value( 'branding', array() );

@@ -11,6 +11,28 @@ if ( ! defined( 'W87CC_VERSION' ) ) {
 }
 
 /**
+ * Where the shell steps aside. Pure, so the rules can be tested.
+ *
+ * - Page builders and app-like screens (Avada, Fusion, site editor, Customizer,
+ *   Elementor, Novamira, WP Toolkit, WPVibe) keep their own look: no skin.
+ * - The block editor gets neither header nor skin.
+ * - W87 Core's own screens draw their own header: no hero, no skin.
+ *
+ * @param string $haystack Screen id and page slug.
+ * @param string $page     Page slug.
+ * @param bool   $is_block Block editor screen.
+ * @return array{hero:bool,skin:bool}
+ */
+function w87cc_decide_support( $haystack, $page, $is_block ) {
+	$app  = (bool) preg_match( '/(avada|fusion|site-editor|customize|elementor|novamira|wp-toolkit|wpvibe)/i', $haystack );
+	$core = (bool) preg_match( '/^w87-core/', $page );
+	return array(
+		'hero' => ! $is_block && ! $core && ! preg_match( '/(fusion-builder-live|site-editor|customize)/i', $haystack ),
+		'skin' => ! $is_block && ! $app && ! $core,
+	);
+}
+
+/**
  * Screens whose inner canvas belongs to another app (page builders, the block
  * editor, theme options panels). They keep the sidebar but skip the header and
  * the content skin.
@@ -29,16 +51,8 @@ function w87cc_screen_support() {
 	$haystack = $screen_id . ' ' . $page;
 
 	$is_block = $screen && method_exists( $screen, 'is_block_editor' ) && $screen->is_block_editor();
-	$app      = (bool) preg_match( '/(avada|fusion|site-editor|customize|elementor|novamira|wp-toolkit|wpvibe)/i', $haystack );
-
-	// W87 Core's own screens (Command Center, settings, site profile) draw their own header.
-	$core = (bool) preg_match( '/^w87-core/', $page );
-
-	$support = array(
-		'hero' => ! $is_block && ! $core && ! preg_match( '/(fusion-builder-live|site-editor|customize)/i', $haystack ),
-		'skin' => ! $is_block && ! $app && ! $core,
-	);
-	$support = apply_filters( 'w87cc_screen_support', $support, $screen, $page );
+	$support  = w87cc_decide_support( $haystack, $page, $is_block );
+	$support  = apply_filters( 'w87cc_screen_support', $support, $screen, $page );
 	return $support;
 }
 

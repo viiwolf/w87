@@ -4,7 +4,7 @@ Tags: admin, dashboard, command center
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.0
+Stable tag: 0.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,9 @@ Open `/wp-admin/index.php?w87_native=1`, tick "Use the classic WordPress Dashboa
 Users with `manage_options`. Users with `edit_posts` see the Client view. Others keep native WordPress.
 
 == Changelog ==
+
+= 0.4.1 =
+Fixes from the 0.4.0 check (Command Center layout under the shell, welcome panel contrast, preview cookie carry-over), per-user preview cookies, shared light/dark appearance tokens. See CHANGELOG.md.
 
 = 0.4.0 =
 W87 admin shell built in (off by default); background jobs on Action Scheduler when available. See CHANGELOG.md.

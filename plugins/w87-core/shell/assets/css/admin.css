@@ -5,28 +5,12 @@
  */
 
 :root {
-	--w87-navy: #09132F;
-	--w87-night: #070D22;
-	--w87-ink: #0E1540;
-	--w87-text: #2B2E55;
-	--w87-muted: #6A6D8E;
-	--w87-magenta: #C90078;
-	--w87-pink: #FF4FB8;
-	--w87-purple: #7751AA;
+	/* Brand colours, neutrals and the font come from W87 Core (tokens.css, body.w87cc).
+	 * Only values the shell adds live here. */
 	--w87-violet: #9B5CF6;
-	--w87-blue: #008FE0;
-	--w87-cyan: #2EE6F0;
-	--w87-lavender: #E9E5F5;
-	--w87-ivory: #F9F8FC;
-	--w87-page: #F1EEF9;
-	--w87-line: #ECE6F8;
-	--w87-line-2: #DCD4EE;
-	--w87-card: #FFFFFF;
-	--w87-radius: 16px;
+	--w87-neon: #2EE6F0;
 	--w87-menu-w: 232px;
-	--w87-shadow: 0 12px 32px rgba(31, 20, 77, .07);
-	--w87-grad: linear-gradient(135deg, #D1158A 0%, #8E2DA8 100%);
-	--w87-font: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	--w87cc-grad: linear-gradient(135deg, #D1158A 0%, #8E2DA8 100%);
 	--w87-num: "Jost", sans-serif;
 }
 
@@ -802,7 +786,7 @@ body.w87cc .w87cc-trend {
 }
 
 body.w87cc .w87cc-trend.is-up {
-	color: var(--w87-cyan);
+	color: var(--w87-neon);
 }
 
 body.w87cc .w87cc-trend.is-down {
@@ -892,7 +876,7 @@ body.w87cc .w87cc-tagline::after {
 	width: 38px;
 	height: 2px;
 	border-radius: 2px;
-	background: var(--w87-grad);
+	background: var(--w87cc-grad);
 }
 
 /* ------------------------------------------------------------- content skin */
@@ -952,7 +936,7 @@ body.w87cc-skin .wrap .page-title-action,
 body.w87cc-skin .wrap .add-new-h2 {
 	border: 0;
 	border-radius: 10px;
-	background: var(--w87-grad);
+	background: var(--w87cc-grad);
 	color: #fff;
 	font-weight: 600;
 	min-height: 34px;
@@ -1767,7 +1751,7 @@ body.w87cc-skin #wpbody div.error {
 }
 
 body.w87cc-skin #wpbody .notice-info {
-	border-left-color: var(--w87-blue);
+	border-left-color: var(--w87-cyan);
 }
 
 body.w87cc-skin #wpbody .notice.inline {
@@ -2747,7 +2731,7 @@ body.w87cc-skin .w87cc-listbar .fusion-split-page-title-action {
 	padding: 0;
 	border: 0;
 	border-radius: 12px;
-	background: var(--w87-grad);
+	background: var(--w87cc-grad);
 	box-shadow: 0 8px 18px rgba(201, 0, 120, .26);
 	width: auto !important;
 	height: auto !important;
@@ -3000,4 +2984,11 @@ body.w87cc-skin .plugins .w87cc-ver small {
 	body.w87cc .wp-list-table :is(.column-tags, .column-menu_order) {
 		display: none;
 	}
+}
+
+/* WordPress's welcome panel sits on a dark background: keep its text light. */
+body.w87cc-skin .wrap .welcome-panel-header h2,
+body.w87cc-skin .wrap .welcome-panel-header p,
+body.w87cc-skin .wrap .welcome-panel-header a {
+	color: #fff;
 }

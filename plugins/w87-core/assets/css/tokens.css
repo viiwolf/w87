@@ -22,7 +22,12 @@
 	unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-.w87-core-app {
+/*
+ * Brand and semantic tokens, shared by Core screens and the admin shell.
+ * Products depend on the w87-core-tokens handle; none ships its own palette.
+ */
+.w87-core-app,
+body.w87cc {
 	--w87-navy: #09132f;
 	--w87-magenta: #c90078;
 	--w87-cyan: #008fe0;
@@ -39,6 +44,14 @@
 	--w87-line: #ece6f8;
 	--w87-line-2: #dcd4ee;
 	--w87-card: #fff;
+	--w87-soft: #f1f1f6;
+	--w87-glass: rgba(255, 255, 255, 0.85);
+	--w87-page-glow: #f7ecf6;
+	--w87-info: #0b4f7a;
+	--w87-info-bg: #eaf5fd;
+	--w87-info-line: #b9def5;
+	--w87-bad-line: #f3b4c2;
+	--w87-pink-line: #f4c2e0;
 
 	--w87-good: #128a5f;
 	--w87-good-bg: #e3f7ee;
@@ -56,4 +69,73 @@
 	--w87-grad: linear-gradient(135deg, #c90078 0%, #f84db3 100%);
 	--w87-font: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 	--w87-focus: 0 0 0 3px rgba(0, 143, 224, 0.55);
+}
+
+/*
+ * Dark appearance: only neutrals and status colours change; brand colours stay.
+ * The body class comes from the profile setting branding.appearance
+ * (light by default, dark, or auto to follow the operating system).
+ * Applied to Core screens now; the admin shell follows once its remaining
+ * fixed colours are converted to these tokens.
+ */
+.w87-appearance-dark .w87-core-app {
+	color-scheme: dark;
+	--w87-text: #d9ddf0;
+	--w87-ink: #f2f3fb;
+	--w87-muted: #9aa3c7;
+	--w87-lavender: #1e2750;
+	--w87-ivory: #172042;
+	--w87-page: #0b1024;
+	--w87-line: #26305a;
+	--w87-line-2: #323d6b;
+	--w87-card: #121a38;
+	--w87-soft: #1a2246;
+	--w87-glass: rgba(18, 26, 56, 0.85);
+	--w87-page-glow: #1a1438;
+	--w87-info: #9fd3f7;
+	--w87-info-bg: #0d2a44;
+	--w87-info-line: #1d4f7a;
+	--w87-bad-line: #6b2a3a;
+	--w87-pink-line: #6b2a55;
+	--w87-good: #4fd6a0;
+	--w87-good-bg: #0f3328;
+	--w87-warn: #ffb54d;
+	--w87-warn-bg: #3a2a10;
+	--w87-bad: #ff7a93;
+	--w87-bad-bg: #3d1420;
+	--w87-planned: #c3a6f0;
+	--w87-planned-bg: #2a2050;
+	--w87-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+	.w87-appearance-auto .w87-core-app {
+		color-scheme: dark;
+		--w87-text: #d9ddf0;
+		--w87-ink: #f2f3fb;
+		--w87-muted: #9aa3c7;
+		--w87-lavender: #1e2750;
+		--w87-ivory: #172042;
+		--w87-page: #0b1024;
+		--w87-line: #26305a;
+		--w87-line-2: #323d6b;
+		--w87-card: #121a38;
+		--w87-soft: #1a2246;
+		--w87-glass: rgba(18, 26, 56, 0.85);
+		--w87-page-glow: #1a1438;
+		--w87-info: #9fd3f7;
+		--w87-info-bg: #0d2a44;
+		--w87-info-line: #1d4f7a;
+		--w87-bad-line: #6b2a3a;
+		--w87-pink-line: #6b2a55;
+		--w87-good: #4fd6a0;
+		--w87-good-bg: #0f3328;
+		--w87-warn: #ffb54d;
+		--w87-warn-bg: #3a2a10;
+		--w87-bad: #ff7a93;
+		--w87-bad-bg: #3d1420;
+		--w87-planned: #c3a6f0;
+		--w87-planned-bg: #2a2050;
+		--w87-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+	}
 }

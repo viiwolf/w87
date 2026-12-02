@@ -1,70 +1,152 @@
-# W87 Core 0.4.0 manual regression checklist
+# W87 Core 0.4.1 manual regression checklist
 
-Run on core.wolf1987.com after installing. Tick each line.
+Run on core.wolf1987.com (development) after installing. Tick each line.
 
-## Install and rollback
-- [ ] Upload the zip over 0.2.0 with "Replace current with uploaded". No errors.
-- [ ] Plugins screen shows W87 Core 0.3.0, active, with an "Open Command Center" link.
-- [ ] W87 Core > Settings shows both redirects off (unchanged from before the upgrade).
-- [ ] Rollback: upload 0.2.0 the same way; the Command Center loads; upload 0.3.0 again.
+Every admin-shell check says which **shell mode** it needs:
 
-## Site profile (new in 0.3.0)
+| Tag | Admin Shell mode | Who sees the shell |
+| --- | --- | --- |
+| **[Off]** | Off (default) | Nobody. wp-admin is native WordPress. |
+| **[Preview]** | Preview | Only a signed-in user who opened an admin page with `?w87cc=preview`, in that browser, until the browser closes. |
+| **[On]** | On | Everyone who uses wp-admin. |
+| **[Any]** | Any mode | Check in all three. |
+
+Start every run in **Off** and finish in **Off**. Dashboard and login redirects stay **off** the whole time unless a section says otherwise, and go back off afterwards.
+
+## 1. Install, upgrade and rollback
+
+Keep the previous zips at hand: `w87-platform/core-0.4.0/w87-core-0.4.0.zip`, `core-0.3.0/w87-core-0.3.0.zip` and `milestone-1/w87-core-0.2.0.zip`.
+
+Before upgrading: W87 Core > Site Profile > **Download profile** and keep the file. It is the reference for the checks below.
+
+- [ ] **Upgrade 0.4.0 → 0.4.1.** Plugins > Add New Plugin > Upload Plugin, choose `w87-core-0.4.1.zip`, **Replace current with uploaded**. No errors; the plugin stays active.
+- [ ] **Upgrade 0.3.0 → 0.4.1** (on a site still on 0.3.0): same steps. The Migrations record keeps `0.3.0-profile` and nothing reruns.
+- [ ] The Plugins screen shows W87 Core 0.4.1, active.
+- [ ] W87 Core > Settings: both redirects are still off.
+- [ ] W87 Core > Admin Shell: Mode is still what it was before the upgrade (Off on a fresh upgrade).
+- [ ] **Profile survives the upgrade.** Download the profile again. Every value matches the file from before, and the only new line is `branding.appearance: ""`.
+- [ ] **Rollback to 0.4.0 or 0.3.0.** Upload the older zip the same way. Site Profile lists the same values. 0.3.0 does not know `branding.appearance` and ignores it.
+- [ ] **Re-upgrade to 0.4.1.** The profile is unchanged. If appearance had been set, it falls back to light, and everything else is kept.
+- [ ] **Rollback to 0.2.0.** The Command Center loads. 0.2.0 ignores `w87_profile`, `w87_profile_checkpoint`, `w87_core_jobs`, `w87_core_migrations` and `w87cc_settings`, and the shell is gone with it. Upload 0.4.1 again and the profile and shell settings are as they were.
+- [ ] Automated proof of the profile round trip: the `ProfileUpgradeTest` unit test runs the real 0.3.0 schema code against 0.4.1 profiles.
+
+## 2. Site profile [Any]
 - [ ] W87 Core > Site Profile loads and lists the current profile.
-- [ ] Download profile saves a JSON file with "format": "w87-profile" and "schema": 1.
-- [ ] Change one value in the file (for example modules.lumi to true), choose it, Check file: the change list shows only that line. Nothing is saved yet.
-- [ ] Cancel: notice says nothing changed; the profile is unchanged.
-- [ ] Check again and Import: success notice; the profile shows the new value; "Undo the last import" appears.
-- [ ] Restore previous profile: the old value is back and the undo section is gone.
-- [ ] Paste invalid JSON: a plain error, no change. A file with "schema": 2 is refused.
-- [ ] Signed in as an Editor, W87 Core > Site Profile is not in the menu and the URL is refused.
+- [ ] **Download profile** saves JSON with `"format": "w87-profile"` and `"schema": 1`.
+- [ ] Change one value in the file, choose it, then **Check file**. Only that line is listed and nothing is saved yet.
+- [ ] **Cancel**: the notice says nothing changed.
+- [ ] Check again, then **Import**. A success notice appears, the new value shows, and "Undo the last import" appears.
+- [ ] **Restore previous profile**: the old value is back.
+- [ ] Invalid JSON gives a plain error and changes nothing. A file with `"schema": 2` is refused.
+- [ ] Import `"branding": {"appearance": "neon"}`: a warning appears and appearance is ignored.
+- [ ] As an Editor, Site Profile is not in the menu and its URL is refused.
 
-## Integrations and jobs (new in 0.3.0)
-- [ ] Studio Command Center shows the Integrations card; Avada and WooCommerce match what is installed.
-- [ ] The card says "Background jobs: 0 waiting, 0 failed."
-- [ ] Studio view: W87 Modules lists Lumi, Sona, WebP&M Converter, Tema, Viza, Medi, Noto, Taso, Forj with the right states.
+## 3. Shared appearance (Light and Dark) [Off]
+One token stylesheet (`w87-core-tokens`) serves every W87 screen. There are no per-product light or dark files.
+- [ ] Default: `<body>` has `w87-appearance-light` and the Command Center looks as before.
+- [ ] Import a profile with `branding.appearance: "dark"`. The Command Center, Site Profile and other W87 Core screens switch to dark neutrals. Brand magenta, cyan, pink and navy are unchanged, and text stays readable (cards, notices, status pills, Integrations card).
+- [ ] `"auto"` follows the operating system's light or dark setting. Switch the OS setting and reload.
+- [ ] Set it back to `""` (light) afterwards.
+- [ ] Known limit: the admin shell keeps its light look in 0.4.1. Its remaining fixed colours move onto the tokens in a later release.
 
-## Command Center (redirects off)
-- [ ] Studio view loads as admin, no PHP notices in the debug log.
-- [ ] Numbers match Pages, Posts, Media, Users and Comments screens.
-- [ ] Site Performance says "Not connected yet". No invented figures anywhere.
+## 4. Integrations and jobs [Off]
+- [ ] The Studio Command Center shows the Integrations card, and Avada and WooCommerce match what is installed.
+- [ ] The card shows the job runner (Action Scheduler or WP-Cron) and counts of 0 waiting and 0 failed.
+- [ ] W87 Modules lists Lumi, Sona, WebP&M Converter, Tema, Viza, Medi, Noto, Taso and Forj, each with the right state.
+
+## 5. Command Center [Off] then [Preview]
+- [ ] The Studio view loads as admin with no PHP notices in the debug log.
+- [ ] The numbers match the Pages, Posts, Media, Users and Comments screens. No invented figures anywhere.
 - [ ] System Diagnostics shows Environment: Development.
-- [ ] Client preview shows the Client layout and the preview notice.
-- [ ] Every sidebar and quick action link opens the right native screen.
-- [ ] Phone width (390px): no sideways scrolling, all links reachable.
-- [ ] Other admin screens (Posts, Plugins, Novamira, Vibe AI) look unchanged.
-- [ ] The front end of the site looks unchanged.
+- [ ] Client preview shows the Client layout.
+- [ ] Every sidebar link and quick action opens the right native screen.
+- [ ] **[Preview]** The Command Center fills the page with its own sidebar. There is no empty band on the left and no second header. (This was a bug in 0.4.0 and is fixed in 0.4.1.)
+- [ ] At phone width (390px) there is no sideways scrolling.
 
-## Permissions (test Editor account)
-- [ ] Editor sees the Client view only; `&w87_view=studio` does not show Studio.
-- [ ] Editor sees no Modules, System, Updates cards and no Plugins, Users, Appearance or Settings links.
-- [ ] Editor gets 403 from `/wp-json/w87/v1/modules`, `/products`, `/system`.
-- [ ] Editor cannot open W87 Core > Settings.
+## 6. Admin shell switches and isolation
+- [ ] **[Off]** After the upgrade, wp-admin looks exactly as before.
+- [ ] **[Off]** Opening any admin page with `?w87cc=preview` changes nothing, and no preview cookie is stored.
+- [ ] **[Preview]** An admin page without the switch looks native.
+- [ ] **[Preview]** With `?w87cc=preview` the shell appears, and it stays on while you browse in that browser.
+- [ ] **[Preview] Other users are unaffected.** In a second browser (or a private window) signed in as another user, wp-admin is native.
+- [ ] **[Preview] Same browser, different user.** Sign out, then sign in as another user in the same browser: wp-admin is native, because the preview cookie belongs to the first account.
+- [ ] **[Preview]** Closing the browser ends the preview (session cookie).
+- [ ] **[Preview]** `?w87cc=off` turns the shell off for that browser, and `?w87cc=on` clears the switch.
+- [ ] **[On]** Everyone sees the grouped sidebar (Command, Manage, WordPress, Configure), the W87 badge, and the header with search, bell and account menu.
+- [ ] **[On]** `?w87cc=off` still gives one browser the native admin.
+- [ ] Finish: set Mode back to **Off**.
+
+## 7. Screens where the shell steps aside [Preview]
+Automated: `ShellTest::test_step_aside_rules` covers each rule below.
+- [ ] W87 Core's Command Center and Site Profile keep their own header and styling. The shell adds no header or skin.
+- [ ] Avada / Fusion screens: no content skin.
+- [ ] Fusion Builder Live, Site Editor and Customizer: no header and no skin.
+- [ ] Block editor: no header and no skin.
+- [ ] Novamira, WP Toolkit, WPVibe and Elementor: no content skin.
+- [ ] The Dashboard welcome panel heading is readable. (This was dark-on-dark in 0.4.0 and is fixed in 0.4.1.)
+- [ ] Posts, Pages, Media, Users and Plugins get the full skin, with stat cards from real data.
+
+## 8. Recovery: two independent paths
+The shell and the redirects have separate switches. Neither one reads the other (enforced by `ShellTest::test_shell_and_redirect_recovery_are_independent`).
+
+Shell:
+- [ ] `?w87cc=off` turns it off for one browser.
+- [ ] Setting Mode to Off turns it off for everyone.
+- [ ] `define( 'W87CC_DISABLE', true );` in wp-config.php turns it off even when Mode is On.
+- [ ] Deactivating W87 Core turns it off.
+
+Redirects:
+- [ ] `/wp-admin/index.php?w87_native=1` opens the native Dashboard.
+- [ ] `define( 'W87_CORE_DISABLE_REDIRECTS', true );` turns off all redirects. It leaves the shell's mode alone.
+- [ ] `W87CC_DISABLE` leaves the redirect settings alone.
+
+## 9. Keyboard and accessibility [Preview]
+- [ ] Tab moves through the sidebar, header search, bell, account menu and page content in a sensible order. Every focused item shows a visible focus ring.
+- [ ] Cmd+K or Ctrl+K moves focus to the header search. Esc leaves it.
+- [ ] The account menu opens with Enter or Space and closes with Esc, and its links can be reached with Tab.
+- [ ] Sidebar submenus can be reached and used without a mouse.
+- [ ] In the Command Center **[Off]**, the Studio / Client preview toggle and every quick action work from the keyboard.
+- [ ] Group headings in the sidebar (Command, Manage...) are not announced as links.
+- [ ] Text contrast is readable on the hero, the stat cards and the pills.
+
+## 10. Admin performance [Off] vs [Preview]
+Measure the same screen in both modes, in the same browser, signed in as admin.
+- [ ] Posts list, Pages list and Plugins: page load time (DevTools > Network > the document's "Waiting for server response") is within about 150 ms of the Off figure.
+- [ ] Query count (Query Monitor on the dev site only, removed afterwards; or `SAVEQUERIES` in a dev wp-config) rises by no more than about 10 queries per screen. The stat cards use counts, not full post loads.
+- [ ] No new requests to outside hosts (fonts, CDNs, analytics) in the Network tab.
+- [ ] The Command Center **[Off]** loads with no console errors.
+- [ ] Reference (2 Dec 2026, Off, Posts list with 1 post): the document responds in about 0.6 s.
+
+## 11. Permissions (Editor test account)
+- [ ] An Editor sees only the Client view, and `&w87_view=studio` does not change that.
+- [ ] An Editor gets 403 from `/wp-json/w87/v1/modules`, `/products`, `/system`, `/profile`.
+- [ ] An Editor cannot open W87 Core > Settings, Site Profile or Admin Shell.
 - [ ] A subscriber cannot open the Command Center.
 
-## Recovery path (check before turning redirects on)
-- [ ] `/wp-admin/index.php?w87_native=1` opens the native Dashboard.
-- [ ] Novamira or the Plugins screen can deactivate W87 Core.
+## 12. Redirects on (only after section 8 passes)
+- [ ] An admin login with no destination opens the Command Center, and `/wp-admin/` does too.
+- [ ] `?w87_native=1` still opens the native Dashboard.
+- [ ] A login with `redirect_to` set (admin or front end) lands on that page.
+- [ ] Lost-password links, reset links, the session-expired popup and WP Toolkit "Log in" work as normal.
+- [ ] The profile option "Use the classic WordPress Dashboard" keeps native for that user.
+- [ ] **Turn redirects off again** (default).
 
-## Redirects on
-- [ ] Admin login with no destination opens the Command Center.
-- [ ] `/wp-admin/` opens the Command Center; `?w87_native=1` still opens native.
-- [ ] Login from a link to another admin page (redirect_to) lands on that page.
-- [ ] Login with a front-end redirect_to lands on that page.
-- [ ] Lost password and reset links work as normal.
-- [ ] Session-expired re-login popup closes as normal.
-- [ ] cPanel WP Toolkit "Log in" opens wp-admin as normal.
-- [ ] Profile option "Use the classic WordPress Dashboard" keeps native for that user.
-- [ ] `define( 'W87_CORE_DISABLE_REDIRECTS', true );` in wp-config switches all redirects off.
-- [ ] Turn redirects off again when done (default state).
+## 13. Compatibility plan: Avada, WooCommerce and Amelia
+Never test on a live client site. Use one of these controlled environments:
+1. core.wolf1987.com (development), with the plugin installed and removed again afterwards.
+2. A staging copy made with WP Toolkit's Clone on the same cPanel account, with search engines blocked.
+3. A local site (for example LocalWP) for anything that needs sample orders or bookings.
 
-## Admin shell (new in 0.4.0)
-- [ ] After the upgrade, wp-admin looks exactly as before (shell off).
-- [ ] W87 Core > Admin Shell loads; Mode shows Off.
-- [ ] Visit any admin page with ?w87cc=preview while Mode is Preview: the shell appears for this browser only; ?w87cc=off turns it off again.
-- [ ] Mode On: grouped sidebar (Command, Manage, WordPress, Configure), W87 badge, header with search, bell and account menu on Posts, Pages, Media, Users, Plugins.
-- [ ] Pages and Posts lists show thumbnails, status pills, modified dates and the SEO check; Plugins shows icons and auto-update switches.
-- [ ] W87 Core's Command Center, Settings and Site Profile keep their own header (no second header on top).
-- [ ] Block editor, Site Editor and Customizer are unaffected.
-- [ ] No request to fonts.googleapis.com in the browser's network tab.
-- [ ] Phone width (390px): sidebar and header usable, no sideways scrolling.
-- [ ] define( 'W87CC_DISABLE', true ); in wp-config.php turns the shell off even with Mode On.
+Only use sample data. No production databases, customer records or keys.
+
+| Product | Install | What to check | Shell modes |
+| --- | --- | --- | --- |
+| **Avada** (theme + Fusion Core + Fusion Builder, licensed copy) | Staging clone of wolf1987.com, or core with Avada activated | Avada dashboard, Options, Layouts and Fusion Builder Live open and save. No content skin on Avada screens and no header in Live. Page edits save. The front end is unchanged. The Integrations card shows Avada with its version. | Off, Preview |
+| **WooCommerce** (current) | core or staging | Orders, Products and Settings list screens are usable with the skin, and bulk actions work. A sample order (Cash on delivery) goes through checkout. The background job runner switches to Action Scheduler. Tools > Scheduled Actions has no failed `w87-core` jobs. The Integrations card shows WooCommerce. | Off, Preview, On |
+| **Amelia** (Lite on core; licensed tier only on staging) | core or staging, sample services only | Amelia's own app screens load with no broken layout (add Amelia to the step-aside list if the skin interferes). Booking a sample appointment from the front end works. The Integrations card shows Amelia. No Amelia data enters the profile export. | Off, Preview |
+
+Record the result for each product with versions, date and screenshots in `w87-platform/compat/`. Anything that fails becomes a step-aside rule or a fix before Mode On is offered to anyone.
+
+## 14. Front end [Any]
+- [ ] The public site looks unchanged in every shell mode.
+- [ ] No W87 admin CSS or JS loads on the front end. Check the page source for `w87cc` and `w87-core`.
