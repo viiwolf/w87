@@ -2,6 +2,20 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.13.0
+
+Lumi galleries from Medi folders, built to the Galleries mockup Vincent approved on 2 Dec 2026. A gallery is a Medi folder: its photos and videos, with a small settings record saved on the folder. No second gallery store.
+
+### Added
+- **W87 Medi > Lumi > Galleries** (new Lumi tab): every folder that holds photos or videos, the open gallery as tiles (number, type, duration on videos), and Gallery settings: layout (Grid or Masonry), columns (2 to 6), order (manual, newest, oldest, by title), viewer (site default, Studio, Minimal), show captions, include subfolders, the block and shortcode, Save changes and Open in Library.
+- Manual order by drag and drop, by Alt + arrow keys on a focused tile, or from each tile's ⋯ menu. The menu also opens the file in the Library and removes it from the gallery (the file stays in the Media Library).
+- Preview in Lumi: opens the gallery in the W87 Lumi viewer, in the chosen mode (needs W87 Lumi 1.1).
+- REST: `GET /wp-json/w87/v1/medi/galleries`, `GET` and `POST /wp-json/w87/v1/medi/galleries/{id}` (upload_files).
+- Filter for W87 Lumi 1.1: `w87_medi_gallery` (a gallery by folder ID or slug). Action `w87_lumi_admin_viewer` on the Galleries screen.
+
+### Notes
+- Settings are stored as term meta `w87_gallery` on the folder. Galleries hold up to 300 items.
+
 ## 0.12.0
 
 Sona playlists from Medi folders, built to the Playlists mockup Vincent approved on 2 Dec 2026. A playlist is a Medi folder, so there is no second playlist store: tracks, titles and artwork come from the Media Library, and the only extra data is a small settings record saved on the folder.

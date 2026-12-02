@@ -40,16 +40,25 @@ final class Rest {
 	private $playlists;
 
 	/**
+	 * Galleries.
+	 *
+	 * @var Galleries
+	 */
+	private $galleries;
+
+	/**
 	 * Constructor.
 	 *
 	 * @param Folders        $folders   Folders.
 	 * @param Library        $library   Library.
 	 * @param Playlists|null $playlists Playlists.
+	 * @param Galleries|null $galleries Galleries.
 	 */
-	public function __construct( Folders $folders, Library $library, $playlists = null ) {
+	public function __construct( Folders $folders, Library $library, $playlists = null, $galleries = null ) {
 		$this->folders   = $folders;
 		$this->library   = $library;
 		$this->playlists = $playlists instanceof Playlists ? $playlists : new Playlists( $folders );
+		$this->galleries = $galleries instanceof Galleries ? $galleries : new Galleries( $folders );
 	}
 
 	/**
@@ -148,6 +157,28 @@ final class Rest {
 				$base + array(
 					'methods'  => \WP_REST_Server::CREATABLE,
 					'callback' => array( $this, 'save_playlist' ),
+				),
+			)
+		);
+		register_rest_route(
+			self::NS,
+			'/medi/galleries',
+			$base + array(
+				'methods'  => \WP_REST_Server::READABLE,
+				'callback' => array( $this, 'galleries' ),
+			)
+		);
+		register_rest_route(
+			self::NS,
+			'/medi/galleries/(?P<id>\d+)',
+			array(
+				$base + array(
+					'methods'  => \WP_REST_Server::READABLE,
+					'callback' => array( $this, 'gallery' ),
+				),
+				$base + array(
+					'methods'  => \WP_REST_Server::CREATABLE,
+					'callback' => array( $this, 'save_gallery' ),
 				),
 			)
 		);
@@ -353,5 +384,47 @@ final class Rest {
 		}
 		$result = $this->playlists->save( (int) $request['id'], $data );
 		return is_wp_error( $result ) ? $result : $this->playlist( $request );
+	}
+
+	/**
+	 * Every folder that holds photos or videos, as galleries.
+	 *
+	 * @return \WP_REST_Response
+	 */
+	public function galleries() {
+		return rest_ensure_response( array( 'galleries' => $this->galleries->all() ) );
+	}
+
+	/**
+	 * One gallery with its items.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function gallery( $request ) {
+		$result = $this->galleries->one( (int) $request['id'], $this->library );
+		return is_wp_error( $result ) ? $result : rest_ensure_response( $result );
+	}
+
+	/**
+	 * Save a gallery's order and settings.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function save_gallery( $request ) {
+		$data = array();
+		foreach ( array( 'order', 'sort', 'layout', 'columns', 'mode', 'captions', 'subfolders', 'remove' ) as $key ) {
+			if ( $request->has_param( $key ) ) {
+				$data[ $key ] = $request->get_param( $key );
+			}
+		}
+		foreach ( array( 'captions', 'subfolders' ) as $key ) {
+			if ( isset( $data[ $key ] ) ) {
+				$data[ $key ] = rest_sanitize_boolean( $data[ $key ] );
+			}
+		}
+		$result = $this->galleries->save( (int) $request['id'], $data );
+		return is_wp_error( $result ) ? $result : $this->gallery( $request );
 	}
 }

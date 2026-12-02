@@ -15,6 +15,10 @@
  * followed by "| Title" and "| poster attachment ID".
  * Attribute shortcuts: ids="1,2,3" videos="URL|Title, URL".
  *
+ * A W87 Medi gallery (needs W87 Core 0.13 or later): [w87_lumi folder="slug"].
+ * Its order, layout, columns, viewer mode and captions come from the gallery's
+ * settings in W87 Medi > Lumi > Galleries; attributes given here win.
+ *
  * @package W87_Lumi
  */
 
@@ -70,11 +74,16 @@ final class W87_Lumi_Shortcode {
 	}
 
 	public static function render( $atts, $content = '' ) {
-		$atts = shortcode_atts(
+		$given   = is_array( $atts ) ? $atts : array();
+		$folder  = isset( $given['folder'] ) ? trim( (string) $given['folder'] ) : '';
+		$gallery = '' !== $folder ? self::gallery( $folder ) : null;
+		$atts    = shortcode_atts(
 			array(
 				'ids'      => '',
 				'videos'   => '',
+				'folder'   => '',
 				'columns'  => 3,
+				'layout'   => 'grid',
 				'size'     => 'medium_large',
 				'mode'     => '',
 				'captions' => 'yes',
@@ -83,6 +92,19 @@ final class W87_Lumi_Shortcode {
 			$atts,
 			'w87_lumi'
 		);
+		if ( $gallery ) {
+			foreach ( array( 'columns', 'layout', 'mode' ) as $key ) {
+				if ( ! isset( $given[ $key ] ) && isset( $gallery[ $key ] ) ) {
+					$atts[ $key ] = $gallery[ $key ];
+				}
+			}
+			if ( ! isset( $given['captions'] ) && isset( $gallery['captions'] ) ) {
+				$atts['captions'] = $gallery['captions'] ? 'yes' : 'no';
+			}
+			$atts['ids'] = implode( ',', array_map( 'absint', (array) $gallery['ids'] ) );
+		} elseif ( '' !== $folder ) {
+			return current_user_can( 'edit_posts' ) ? '<p class="lumi-grid-empty">' . esc_html__( 'W87 Lumi: this gallery folder was not found, or W87 Core is not active.', 'w87-lumi' ) . '</p>' : '';
+		}
 
 		$lines = array();
 		foreach ( array_filter( array_map( 'trim', explode( ',', (string) $atts['ids'] ) ) ) as $id ) {
@@ -116,7 +138,7 @@ final class W87_Lumi_Shortcode {
 		$gallery = 'lumi-sc-' . get_the_ID() . '-' . self::$count;
 		$cols    = max( 1, min( 6, (int) $atts['columns'] ) );
 		$mode    = in_array( $atts['mode'], array( 'studio', 'minimal' ), true ) ? $atts['mode'] : '';
-		$classes = 'lumi-grid lumi-cols-' . $cols . ( $atts['class'] ? ' ' . implode( ' ', array_map( 'sanitize_html_class', explode( ' ', $atts['class'] ) ) ) : '' );
+		$classes = 'lumi-grid lumi-cols-' . $cols . ( 'masonry' === $atts['layout'] ? ' lumi-masonry' : '' ) . ( $atts['class'] ? ' ' . implode( ' ', array_map( 'sanitize_html_class', explode( ' ', $atts['class'] ) ) ) : '' );
 
 		$html = '<div class="' . esc_attr( $classes ) . '" data-lumi-gallery="' . esc_attr( $gallery ) . '"' . ( $mode ? ' data-lumi-mode="' . esc_attr( $mode ) . '"' : '' ) . '>';
 		foreach ( $items as $it ) {
@@ -143,6 +165,19 @@ final class W87_Lumi_Shortcode {
 		}
 		$html .= '</div>';
 		return $html;
+	}
+
+	/**
+	 * A W87 Medi gallery by folder ID or slug, from W87 Core. Null when the
+	 * folder does not exist or W87 Core is not active.
+	 *
+	 * @param string $folder Folder ID or slug.
+	 * @return array|null
+	 */
+	public static function gallery( $folder ) {
+		$folder  = ctype_digit( (string) $folder ) ? absint( $folder ) : sanitize_title( (string) $folder );
+		$gallery = apply_filters( 'w87_medi_gallery', null, $folder );
+		return is_array( $gallery ) && isset( $gallery['ids'] ) ? $gallery : null;
 	}
 
 	private static function item_from_line( $line, $size ) {

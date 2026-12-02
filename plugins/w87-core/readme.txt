@@ -4,7 +4,7 @@ Tags: admin, dashboard, command center
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.12.0
+Stable tag: 0.13.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,9 @@ Open `/wp-admin/index.php?w87_native=1`, tick "Use the classic WordPress Dashboa
 Users with `manage_options`. Users with `edit_posts` see the Client view. Others keep native WordPress.
 
 == Changelog ==
+
+= 0.13.0 =
+* Lumi Galleries: a gallery is a Medi folder. Order by dragging, choose Grid or Masonry, columns, viewer and captions, preview in Lumi, and place it with the W87 Lumi Gallery block or [w87_lumi folder="..."] (W87 Lumi 1.1).
 
 = 0.12.0 =
 * Sona Playlists: a playlist is a Medi folder. Order tracks by dragging, choose the site player playlist, autoplay and subfolders, and place a playlist with the W87 Sona Playlist block or [w87_sona folder="..."] (W87 Sona 0.2).

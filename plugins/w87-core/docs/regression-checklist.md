@@ -249,3 +249,16 @@ Record the result for each product with versions, date and screenshots in `w87-p
 - [ ] Sona 0.2 without W87 Core: the player, default playlist and shortcodes work as before and the block is not offered.
 - [ ] Light, Dark and Auto read well; the screen fits laptop widths (1280 to 1500 px).
 
+## 17. Lumi Galleries 0.13.0 [Core + Lumi 1.1]
+- [ ] W87 Medi > Lumi shows a Galleries tab; it lists every folder with photos or videos, with counts; empty folders do not show.
+- [ ] Opening a gallery shows its tiles with number, type badge and video duration.
+- [ ] Manual order: drag a tile, or focus it and press Alt + arrow keys; the ⋯ menu moves first, earlier, later, last. Save changes keeps the order after reload.
+- [ ] A file added to the folder later appears at the end of a manual gallery.
+- [ ] Grid and Masonry, and 2 to 6 columns, change the tiles at once and on the page after saving.
+- [ ] Preview in Lumi opens the viewer at the first item; clicking a tile opens at that item; the chosen viewer mode is used.
+- [ ] Remove from gallery takes the file out of the folder only.
+- [ ] Block "W87 Lumi Gallery": pick a folder; the page shows the gallery with its saved layout, columns, order, captions and viewer mode.
+- [ ] `[w87_lumi folder="slug"]` works; attributes such as `columns="2"` or `layout="masonry"` override the saved settings.
+- [ ] Lumi 1.1 without W87 Core: existing [w87_lumi] galleries and the viewer work as before and the block is not offered.
+- [ ] Light, Dark and Auto read well; the screen fits laptop widths.
+

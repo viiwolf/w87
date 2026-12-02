@@ -90,7 +90,8 @@ final class Plugin {
 		$this->services['medi_folders'] = new Medi\Folders();
 		$this->services['medi_library'] = new Medi\Library();
 		$this->services['medi_lists']   = new Medi\Playlists( $this->services['medi_folders'] );
-		$this->services['medi_rest']    = new Medi\Rest( $this->services['medi_folders'], $this->services['medi_library'], $this->services['medi_lists'] );
+		$this->services['medi_gals']    = new Medi\Galleries( $this->services['medi_folders'] );
+		$this->services['medi_rest']    = new Medi\Rest( $this->services['medi_folders'], $this->services['medi_library'], $this->services['medi_lists'], $this->services['medi_gals'] );
 		$this->services['workspace']    = new Workspace();
 
 		$this->settings()->hooks();
@@ -102,6 +103,7 @@ final class Plugin {
 		$this->services['jobs']->hooks();
 		$this->services['medi_folders']->hooks();
 		$this->services['medi_lists']->hooks();
+		$this->services['medi_gals']->hooks();
 		$this->services['medi_rest']->hooks();
 		$this->services['workspace']->hooks();
 		add_action( 'init', array( $this, 'boot_integrations' ), 5 );

@@ -2288,3 +2288,173 @@
 		gap: 8px;
 	}
 }
+
+/* --------------------------------------------------------------------
+ * Lumi Galleries. A gallery is a Medi folder; shares the Playlists frame.
+ * ------------------------------------------------------------------ */
+.w87-gl__hero {
+	align-items: flex-start;
+}
+.w87-gl__grid {
+	display: grid;
+	grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+	gap: 12px;
+	margin: 6px 0 0;
+	padding: 0;
+	list-style: none;
+}
+.w87-gl__grid.is-masonry {
+	display: block;
+	column-count: var(--cols, 4);
+	column-gap: 12px;
+}
+.w87-gl__tile {
+	position: relative;
+	margin: 0;
+	overflow: hidden;
+	border-radius: 14px;
+	background: linear-gradient(160deg, #c90078, #2a145e 60%, #09132f);
+	aspect-ratio: 4 / 3;
+}
+.w87-gl__grid.is-masonry .w87-gl__tile {
+	margin: 0 0 12px;
+	break-inside: avoid;
+	aspect-ratio: var(--r, 1.3333);
+}
+.w87-gl__grid.is-manual .w87-gl__tile {
+	cursor: grab;
+}
+.w87-gl__tile.is-drag {
+	opacity: 0.5;
+}
+.w87-gl__tile:focus-visible {
+	outline: 2px solid var(--w87-focus);
+	outline-offset: 2px;
+}
+.w87-gl__tile:first-child {
+	box-shadow: 0 0 0 2px var(--w87-pink), 0 0 22px rgba(248, 77, 179, 0.3);
+}
+.w87-gl__open {
+	display: block;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: zoom-in;
+}
+.w87-gl__open img,
+.w87-gl__open video {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	pointer-events: none;
+}
+.w87-gl__ph {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+.w87-gl__no,
+.w87-gl__bd {
+	position: absolute;
+	padding: 3px 7px;
+	border-radius: 8px;
+	background: rgba(9, 19, 47, 0.75);
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	pointer-events: none;
+}
+.w87-gl__no {
+	top: 8px;
+	left: 8px;
+	min-width: 10px;
+	border-radius: 11px;
+	text-align: center;
+}
+.w87-gl__bd {
+	bottom: 8px;
+	left: 8px;
+}
+.w87-gl__du {
+	position: absolute;
+	right: 8px;
+	bottom: 8px;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 500;
+	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+	pointer-events: none;
+}
+.w87-gl__grip {
+	position: absolute;
+	top: 6px;
+	right: 36px;
+	display: flex;
+	color: #fff;
+	opacity: 0.85;
+	pointer-events: none;
+}
+.w87-gl__pv {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: rgba(9, 19, 47, 0.6);
+	color: #fff;
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+}
+.w87-gl__mo {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+}
+.w87-gl__mo .w87-pl__mob {
+	background: rgba(9, 19, 47, 0.55);
+	color: #fff;
+	opacity: 1;
+}
+.w87-gl__col {
+	flex-direction: column;
+	align-items: stretch;
+}
+.w87-gl__segs {
+	display: flex;
+	gap: 6px;
+}
+.w87-gl__seg {
+	flex: 1;
+	padding: 7px 0;
+	border: 1px solid var(--w87-line);
+	border-radius: 10px;
+	background: transparent;
+	color: var(--w87-text);
+	font: inherit;
+	font-size: 13px;
+	cursor: pointer;
+}
+.w87-gl__seg.is-on {
+	border-color: transparent;
+	background: var(--w87-grad);
+	color: #fff;
+}
+.w87-gl__seg:focus-visible {
+	outline: 2px solid var(--w87-focus);
+	outline-offset: 1px;
+}
+@media (max-width: 782px) {
+	.w87-gl__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.w87-gl__grid.is-masonry {
+		column-count: 2;
+	}
+}
