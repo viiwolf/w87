@@ -1,0 +1,22 @@
+{
+  "name": "wolf1987/w87",
+  "description": "W87 platform source: W87 Core, W87 Lumi, W87 WebP&M Converter.",
+  "license": "GPL-2.0-or-later",
+  "type": "project",
+  "require-dev": {
+    "phpunit/phpunit": "^9.6",
+    "brain/monkey": "^2.6",
+    "wp-coding-standards/wpcs": "^3.1",
+    "phpcompatibility/phpcompatibility-wp": "^2.1",
+    "dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+  },
+  "config": {
+    "allow-plugins": { "dealerdirect/phpcodesniffer-composer-installer": true }
+  },
+  "scripts": {
+    "lint": "tools/lint.sh",
+    "test": "phpunit -c plugins/w87-core/phpunit.xml.dist",
+    "cs": "phpcs --standard=plugins/w87-core/phpcs.xml.dist plugins/w87-core",
+    "build": "tools/build.sh"
+  }
+}

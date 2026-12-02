@@ -1,0 +1,36 @@
+# Changelog
+
+## 1.0.1 — 2026-11-26
+
+### Changed
+- Thumbnail strip is centred under the media when it fits; it still scrolls from the first item when it doesn't.
+- Browser tab title shows the open settings tab (was always "General").
+
+### Verified
+- Safari on iPhone and macOS (reported by the site owner on wakunah.com).
+
+## 1.0.0 — 2026-11-26
+
+First release of W87 Lumi, the successor to Wolf Shark Lightbox.
+
+### Added
+- One viewer for images, self-hosted video (MP4/WebM/OGG/MOV), YouTube (privacy-enhanced) and Vimeo (do-not-track), including mixed galleries.
+- **Studio Mode:** W87-branded header, zoom in/out, fullscreen, slideshow with progress bar, caption with accent bar, `01 / 05` counter, scrollable thumbnail strip with video play badges, MP4 durations and page dots.
+- **Minimal Mode:** close, arrows, caption and counter over the media; no branding or thumbnails; native video controls kept clear.
+- Mode precedence: gallery override → page rule → phone & tablet rule → global default.
+- Page rules with a searchable, keyboard-accessible page picker for each mode (persisted page IDs; a page can only be in one list).
+- Themes: Signature (magenta-to-cyan), Dark, Light; accent colour, backdrop opacity, blur, corner radius, optional branding, per-control switches.
+- `[w87_lumi]` shortcode for ordered mixed galleries (attachment IDs and video URLs).
+- `data-lumi-*` attributes, custom include/exclude selectors, JavaScript API (`W87Lumi.open/next/prev/close/isOpen/mode`) and `lumi:open/change/close` events.
+- Adapters: Avada (opt-in replacement of iLightBox, deep linking off) and WooCommerce (opt-in replacement of PhotoSwipe, slider and zoom kept, zoom overlay clicks handled).
+- Admin: W87 Lumi menu with General, Display Modes, Page Rules, Integrations and Advanced tabs, official W87 logo, live preview, per-tab reset.
+- Migration from Wolf Shark Lightbox: settings import, old plugin paused while Lumi is active, nonce-protected one-click deactivate notice, legacy `wsl` attributes still honoured.
+- Accessibility: modal dialog semantics, focus trap and restore, live announcements, keyboard controls, reduced-motion and forced-colours support.
+- Video lifecycle: playback stops and the player is removed on close and on slide change.
+
+### Tested (local WordPress 6.8, Twenty Twenty-Five, Chrome desktop and phone emulation)
+- 55 automated checks: admin (16), desktop viewer (25), mobile and device rule (11), WooCommerce 9.9.5 adapter off and on (3).
+- Activation, deactivation, reactivation, uninstall and fresh-install defaults; migration from Wolf Shark Lightbox 1.0.1.
+
+### Not yet tested
+- Safari (macOS / iOS) and Firefox. Avada versions other than 7.16.

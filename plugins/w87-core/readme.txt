@@ -1,0 +1,48 @@
+=== W87 Core ===
+Contributors: wolf1987
+Tags: admin, dashboard, command center
+Requires at least: 6.5
+Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 0.2.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+The Wolf 1987 Command Center for WordPress: Studio and Client workspaces, a module registry and W87 product detection.
+
+== Description ==
+
+W87 Core adds the W87 Command Center to WordPress. It works with any theme and never changes the front end.
+
+* Studio view for administrators, Client view for content editors.
+* Real WordPress figures only. Nothing is invented or estimated.
+* Detects W87 products (Lumi, Sona, Theme, Visual Builder) without needing them.
+* Optional Dashboard and login redirects, off until you turn them on.
+* Native WordPress is always one click away.
+
+== Installation ==
+
+1. Plugins > Add New > Upload Plugin, choose `w87-core-0.2.0.zip`, Install Now.
+2. If 0.1.0 is installed, choose "Replace current with uploaded". WordPress keeps a temporary copy of the old version during the replace.
+3. Activate. Open W87 Core > Command Center.
+4. Optional: W87 Core > Settings to turn on the Dashboard and login redirects.
+
+Rollback: upload the 0.1.0 zip the same way. 0.1.0 ignores the options 0.2.0 adds.
+
+== Frequently Asked Questions ==
+
+= How do I get the normal Dashboard back? =
+
+Open `/wp-admin/index.php?w87_native=1`, tick "Use the classic WordPress Dashboard" on your profile, switch the redirects off in settings, or add `define( 'W87_CORE_DISABLE_REDIRECTS', true );` to wp-config.php.
+
+= Who sees the Studio view? =
+
+Users with `manage_options`. Users with `edit_posts` see the Client view. Others keep native WordPress.
+
+== Changelog ==
+
+= 0.2.0 =
+See CHANGELOG.md.
+
+= 0.1.0 =
+First development foundation.

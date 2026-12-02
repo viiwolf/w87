@@ -1,0 +1,59 @@
+/*
+ * W87 Admin Design System: tokens.
+ * Brand colours from the W87 Core handoff; neutrals from the Wolf 1987 admin design.
+ * Jost is bundled locally (SIL Open Font Licence, see ../fonts/OFL.txt).
+ */
+
+@font-face {
+	font-family: "Jost";
+	font-style: normal;
+	font-weight: 300 900;
+	font-display: swap;
+	src: url("../fonts/jost-latin-wght-normal.woff2") format("woff2-variations"), url("../fonts/jost-latin-wght-normal.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: "Jost";
+	font-style: normal;
+	font-weight: 300 900;
+	font-display: swap;
+	src: url("../fonts/jost-latin-ext-wght-normal.woff2") format("woff2-variations"), url("../fonts/jost-latin-ext-wght-normal.woff2") format("woff2");
+	unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+.w87-core-app {
+	--w87-navy: #09132f;
+	--w87-magenta: #c90078;
+	--w87-cyan: #008fe0;
+	--w87-pink: #f84db3;
+
+	--w87-night: #070d22;
+	--w87-ink: #0e1540;
+	--w87-text: #2b2e55;
+	--w87-muted: #6a6d8e;
+	--w87-purple: #7751aa;
+	--w87-lavender: #e9e5f5;
+	--w87-ivory: #f9f8fc;
+	--w87-page: #f3f0fa;
+	--w87-line: #ece6f8;
+	--w87-line-2: #dcd4ee;
+	--w87-card: #fff;
+
+	--w87-good: #128a5f;
+	--w87-good-bg: #e3f7ee;
+	--w87-warn: #a35a00;
+	--w87-warn-bg: #fff2df;
+	--w87-bad: #c0193a;
+	--w87-bad-bg: #fde6ea;
+	--w87-planned: #6b4a9b;
+	--w87-planned-bg: #f0eafa;
+
+	--w87-radius: 16px;
+	--w87-radius-sm: 10px;
+	--w87-shadow: 0 12px 32px rgba(31, 20, 77, 0.07);
+	--w87-glow: 0 0 0 1px rgba(248, 77, 179, 0.45), 0 0 18px rgba(248, 77, 179, 0.35);
+	--w87-grad: linear-gradient(135deg, #c90078 0%, #f84db3 100%);
+	--w87-font: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	--w87-focus: 0 0 0 3px rgba(0, 143, 224, 0.55);
+}

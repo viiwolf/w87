@@ -1,0 +1,39 @@
+=== W87 Lumi ===
+Contributors: wolf1987
+Tags: lightbox, gallery, video, avada, woocommerce
+Requires at least: 5.8
+Tested up to: 6.8
+Requires PHP: 7.4
+Stable tag: 1.0.1
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Visual media engine for WordPress: one viewer for images, video and mixed galleries, with Studio and Minimal modes and page rules.
+
+== Description ==
+
+W87 Lumi opens images, self-hosted video, YouTube and Vimeo in one fast, accessible viewer.
+
+* Studio Mode: branded header, zoom, fullscreen, slideshow, captions, counter and a thumbnail strip with video badges.
+* Minimal Mode: distraction-free; close, arrows, caption and counter only.
+* Page rules: choose Studio or Minimal per page, with an optional Minimal-on-phones rule.
+* Optional Avada and WooCommerce adapters; works on any theme without them.
+* [w87_lumi] shortcode for mixed galleries, data-lumi attributes, a JavaScript API.
+* No jQuery or libraries.
+
+Full documentation: README.md and docs/SETTINGS.md inside the plugin folder.
+
+== Installation ==
+
+1. Upload the zip under Plugins > Add New > Upload Plugin and activate.
+2. Open W87 Lumi in the admin menu.
+3. On Avada sites, enable Integrations > Avada > Replace the Avada lightbox.
+
+== Changelog ==
+
+= 1.0.1 =
+* Thumbnail strip is centred when it doesn't need to scroll.
+* Browser tab title shows the open settings tab.
+
+= 1.0.0 =
+* First release; replaces Wolf Shark Lightbox (settings imported automatically).

@@ -1,0 +1,418 @@
+/*
+ * W87 Command Center layout. Loaded only on W87 Core screens.
+ */
+
+/* Use the Command Center's own sidebar instead of the WordPress menu on wide screens. */
+@media screen and (min-width: 783px) {
+	body.w87-core-screen.toplevel_page_w87-core #adminmenumain {
+		display: none;
+	}
+
+	body.w87-core-screen.toplevel_page_w87-core #wpcontent,
+	body.w87-core-screen.toplevel_page_w87-core #wpfooter {
+		margin-left: 0;
+	}
+}
+
+body.toplevel_page_w87-core #wpcontent {
+	padding-left: 0;
+}
+
+body.toplevel_page_w87-core #wpbody-content {
+	padding-bottom: 0;
+}
+
+body.toplevel_page_w87-core #wpfooter {
+	display: none;
+}
+
+body.toplevel_page_w87-core,
+body.toplevel_page_w87-core #wpwrap {
+	background: #f3f0fa;
+}
+
+.w87-shell {
+	display: grid;
+	grid-template-columns: 240px minmax(0, 1fr);
+	min-height: calc(100vh - 32px);
+}
+
+/* Sidebar */
+.w87-sidebar {
+	background: linear-gradient(180deg, #0d1640 0%, #09132f 45%, #070d22 100%);
+	color: #d6dcf0;
+	padding: 26px 16px 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.w87-core-app .w87-brand {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 4px;
+	padding: 0 6px 22px;
+	color: #fff;
+}
+
+.w87-brand__badge {
+	width: 96px;
+	height: 96px;
+	margin-bottom: 8px;
+}
+
+.w87-brand__name {
+	font-size: 20px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
+.w87-brand__sub {
+	font-size: 10px;
+	letter-spacing: 0.28em;
+	text-transform: uppercase;
+	color: #b9c3e0;
+}
+
+.w87-nav-group {
+	padding-top: 12px;
+}
+
+.w87-nav-label {
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.24em;
+	text-transform: uppercase;
+	color: #8592bb;
+	padding: 6px 12px 8px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+	margin-bottom: 6px;
+}
+
+.w87-core-app .w87-nav-item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 42px;
+	padding: 9px 12px;
+	border-radius: 10px;
+	color: #d6dcf0;
+	font-weight: 500;
+	font-size: 15px;
+	border: 1px solid transparent;
+}
+
+.w87-core-app .w87-nav-item:hover {
+	background: rgba(255, 255, 255, 0.06);
+	color: #fff;
+}
+
+.w87-core-app .w87-nav-item.is-current {
+	color: #fff;
+	background: rgba(201, 0, 120, 0.18);
+	border-color: var(--w87-pink);
+	box-shadow: var(--w87-glow);
+}
+
+.w87-sidebar__foot {
+	margin-top: auto;
+	padding: 18px 12px 0;
+	font-size: 12px;
+	color: #9aa6cc;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+/* Main */
+.w87-main {
+	position: relative;
+	padding: 26px clamp(16px, 2.4vw, 34px) 20px;
+	min-width: 0;
+	background: linear-gradient(180deg, #f7ecf6 0, #f3f0fa 220px);
+}
+
+.w87-topbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+	flex-wrap: wrap;
+	margin-bottom: 22px;
+}
+
+.w87-topbar h1 {
+	font-size: clamp(24px, 2.4vw, 30px) !important;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+}
+
+.w87-topbar p {
+	margin: 4px 0 0;
+	color: var(--w87-muted);
+	font-size: 14px;
+}
+
+.w87-topbar__tools {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.w87-preview-note {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	padding: 12px 16px;
+	margin-bottom: 18px;
+	border-radius: 12px;
+	background: #eaf5fd;
+	border: 1px solid #b9def5;
+	color: #0b4f7a;
+}
+
+.w87-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 340px;
+	gap: 20px;
+	align-items: start;
+}
+
+.w87-layout__main,
+.w87-layout__side {
+	display: grid;
+	gap: 20px;
+	min-width: 0;
+}
+
+/* Hero */
+.w87-hero {
+	position: relative;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	min-height: 260px;
+	padding: 34px clamp(22px, 3vw, 40px);
+	border-radius: 18px;
+	color: #fff;
+	background: radial-gradient(circle at 80% 30%, #4b2a8a 0, #23175a 38%, #0b1233 78%);
+	box-shadow: 0 18px 40px rgba(20, 12, 60, 0.25);
+}
+
+.w87-hero::before {
+	content: "";
+	position: absolute;
+	inset: auto 0 0 auto;
+	width: 70%;
+	height: 75%;
+	background: url("../img/skyline-night.svg") right bottom / cover no-repeat;
+	opacity: 0.55;
+	pointer-events: none;
+	-webkit-mask-image: linear-gradient(to right, transparent 0, #000 45%);
+	mask-image: linear-gradient(to right, transparent 0, #000 45%);
+}
+
+.w87-hero__text {
+	position: relative;
+	max-width: 560px;
+}
+
+.w87-hero__kicker {
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.w87-core-app .w87-hero h2 {
+	color: #fff;
+	font-size: clamp(26px, 3vw, 38px);
+	line-height: 1.12;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	margin: 10px 0 12px;
+}
+
+.w87-hero p {
+	color: #dcdff2;
+	font-size: 15px;
+	margin: 0 0 20px;
+}
+
+.w87-hero__actions {
+	display: flex;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.w87-hero__badge {
+	position: relative;
+	width: clamp(140px, 16vw, 200px);
+	height: auto;
+	flex: none;
+	filter: drop-shadow(0 0 28px rgba(248, 77, 179, 0.45));
+}
+
+/* Module grid */
+.w87-grid {
+	display: grid;
+	align-items: start;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+}
+
+.w87-card--overview .w87-stat-grid {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Support */
+.w87-card--support {
+	background: radial-gradient(circle at 85% 20%, #4b2a8a 0, #1c1450 50%, #0b1233 100%);
+	border: 0;
+	color: #dcdff2;
+}
+
+.w87-core-app .w87-card--support .w87-card__title {
+	color: #fff;
+}
+
+.w87-support {
+	display: grid;
+	gap: 12px;
+	justify-items: start;
+}
+
+.w87-support p {
+	margin: 0;
+}
+
+.w87-support__badge {
+	width: 64px;
+	height: 64px;
+}
+
+.w87-footer {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+	margin-top: 26px;
+	padding-top: 16px;
+	border-top: 1px solid var(--w87-line-2);
+	color: var(--w87-muted);
+	font-size: 12px;
+}
+
+/* Responsive */
+@media (max-width: 1280px) {
+	.w87-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.w87-layout__side {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 960px) {
+	.w87-shell {
+		grid-template-columns: 200px minmax(0, 1fr);
+	}
+
+	.w87-grid,
+	.w87-layout__side {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.w87-hero__badge {
+		display: none;
+	}
+}
+
+@media (max-width: 782px) {
+	.w87-shell {
+		display: block;
+		min-height: 0;
+	}
+
+	.w87-sidebar {
+		padding: 16px;
+	}
+
+	.w87-core-app .w87-brand {
+		flex-direction: row;
+		gap: 10px;
+		padding-bottom: 6px;
+	}
+
+	.w87-brand__badge {
+		width: 44px;
+		height: 44px;
+		margin: 0;
+	}
+
+	.w87-brand__sub {
+		display: none;
+	}
+
+	.w87-nav-group {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px;
+		padding-top: 6px;
+	}
+
+	.w87-nav-label {
+		width: 100%;
+		margin: 0;
+	}
+
+	.w87-core-app .w87-nav-item {
+		font-size: 13px;
+		min-height: 44px;
+		padding: 8px 10px;
+	}
+
+	.w87-sidebar__foot {
+		display: none;
+	}
+
+	.w87-main {
+		padding: 18px 16px;
+	}
+
+	.w87-hero {
+		min-height: 0;
+		padding: 24px 20px;
+	}
+}
+
+@media (max-width: 520px) {
+	.w87-stat-grid,
+	.w87-card--overview .w87-stat-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.w87-topbar__tools,
+	.w87-switch {
+		width: 100%;
+	}
+
+	.w87-switch a {
+		flex: 1;
+		text-align: center;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.w87-core-app * {
+		transition: none !important;
+	}
+}

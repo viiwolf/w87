@@ -1,0 +1,114 @@
+<?php
+/**
+ * Small, escaped UI helpers shared by templates and modules.
+ *
+ * @package W87Core
+ */
+
+namespace W87\Core;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Icons, chips, status dots and empty states.
+ */
+final class UI {
+
+	/**
+	 * Icon paths on a 24px grid. Shapes follow the Lucide icon set (ISC licence).
+	 *
+	 * @return array<string,string>
+	 */
+	private static function paths() {
+		return array(
+			'page'      => '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/>',
+			'post'      => '<path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/><path d="m14.5 5.5 3 3"/>',
+			'media'     => '<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/>',
+			'users'     => '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18.5 14.2a6.5 6.5 0 0 1 3 5.8"/>',
+			'user'      => '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+			'comment'   => '<path d="M20 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/>',
+			'plus'      => '<path d="M12 5v14M5 12h14"/>',
+			'plugin'    => '<path d="M9 2v5"/><path d="M15 2v5"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/>',
+			'health'    => '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+			'wordpress' => '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',
+			'home'      => '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',
+			'external'  => '<path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+			'chevron'   => '<path d="m6 9 6 6 6-6"/>',
+			'chart'     => '<path d="M4 20v-5"/><path d="M9.3 20V10"/><path d="M14.6 20v-7"/><path d="M20 20V5"/>',
+			'clock'     => '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',
+			'settings'  => '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+			'grid'      => '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+			'brush'     => '<path d="m14.6 4.4 5 5L11 18l-5-5z"/><path d="M6 13c-2 0-3 1.5-3 3.5 0 1.3-.6 2.2-1.5 2.8C3 21 5 21.5 6.5 21.5 9 21.5 11 19.5 11 18"/><path d="m17 2 5 5"/>',
+			'shield'    => '<path d="M12 3 4.5 6v6c0 4.5 3.2 8 7.5 9 4.3-1 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/>',
+			'help'      => '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17h.01"/>',
+			'code'      => '<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
+			'layers'    => '<path d="M12 3 2.5 8 12 13l9.5-5z"/><path d="m2.5 12.5 9.5 5 9.5-5"/><path d="m2.5 16.5 9.5 5 9.5-5"/>',
+			'info'      => '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4.5"/><path d="M12 8h.01"/>',
+			'check'     => '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+		);
+	}
+
+	/**
+	 * Inline SVG icon. Unknown names return an empty string.
+	 *
+	 * @param string $name Icon name.
+	 * @return string Safe SVG markup.
+	 */
+	public static function icon( $name ) {
+		$paths = self::paths();
+		if ( ! isset( $paths[ $name ] ) ) {
+			return '';
+		}
+		return '<svg class="w87-i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $paths[ $name ] . '</svg>';
+	}
+
+	/**
+	 * Status chip.
+	 *
+	 * @param string $label Text.
+	 * @param string $tone  good, warn, bad, planned or muted.
+	 * @return string
+	 */
+	public static function chip( $label, $tone = 'muted' ) {
+		$tone = in_array( $tone, array( 'good', 'warn', 'bad', 'planned', 'muted' ), true ) ? $tone : 'muted';
+		return '<span class="w87-chip w87-chip--' . esc_attr( $tone ) . '">' . esc_html( $label ) . '</span>';
+	}
+
+	/**
+	 * Status dot with a text alternative.
+	 *
+	 * @param string $state good, warn, bad or info.
+	 * @return string
+	 */
+	public static function state_dot( $state ) {
+		$labels = array(
+			'good' => __( 'OK', 'w87-core' ),
+			'warn' => __( 'Needs attention', 'w87-core' ),
+			'bad'  => __( 'Problem', 'w87-core' ),
+			'info' => __( 'Information', 'w87-core' ),
+		);
+		$state  = isset( $labels[ $state ] ) ? $state : 'info';
+		return '<span class="w87-dot w87-dot--' . esc_attr( $state ) . '"><span class="screen-reader-text">' . esc_html( $labels[ $state ] ) . '</span></span>';
+	}
+
+	/**
+	 * Print an empty state.
+	 *
+	 * @param string $title Title.
+	 * @param string $text  Explanation.
+	 * @param string $icon  Icon name.
+	 * @return void
+	 */
+	public static function empty_state( $title, $text, $icon = 'info' ) {
+		echo '<div class="w87-empty">' . self::icon( $icon ) . '<strong>' . esc_html( $title ) . '</strong><span>' . esc_html( $text ) . '</span></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icon is fixed SVG; text escaped.
+	}
+
+	/**
+	 * URL of the official round W87 badge (used unaltered).
+	 *
+	 * @return string
+	 */
+	public static function badge_url() {
+		return W87_CORE_URL . 'assets/img/w87-badge.png';
+	}
+}
