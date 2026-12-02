@@ -1,4 +1,4 @@
-# W87 Core 0.7.0 manual regression checklist
+# W87 Core 0.7.1 manual regression checklist
 
 Run on core.wolf1987.com (development) after installing. Tick each line.
 
@@ -107,6 +107,7 @@ Automated: `MediTest` covers the folder tree, query cleaning, SEO checks and usa
 ## 6d. Sona Audio Library (new in 0.7.0) [Any]
 Automated: `MediTest` covers the product tabs, audio checks, type filters and transparent-image detection.
 - [ ] The W87 Medi menu lists W87 Lumi, W87 Sona, Media Library and, when the converter is active, Convert (WebP+M). W87 Core no longer lists Media Gallery.
+- [ ] With Lumi 1.0.3 and Sona 0.1.2 active, W87 Medi also lists Lumi Settings and Sona Settings, and there is no separate W87 Lumi or W87 Sona top-level menu. Their pages open at the same URLs as before and save as before. Deactivate W87 Core: both plugins get their own top-level menus back.
 - [ ] Sona shows only audio. Lumi's Gallery shows only photos and video. Folder counts match on each screen.
 - [ ] Upload Audio adds the file to the open folder. The file picker offers audio files.
 - [ ] Play starts a track, a second Play stops the first, and Pause stops it.

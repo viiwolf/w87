@@ -2,6 +2,12 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.7.1
+
+### Changed
+- W87 Medi now holds the Lumi and Sona plugins' settings too (Lumi 1.0.3 and Sona 0.1.2 move their menus under W87 Medi when Core is active), so the sidebar lists each product once.
+- Lumi's and Sona's Settings tabs link to the plugin settings when the plugin is active, and Sona's Player tab links to today's player settings.
+
 ## 0.7.0
 
 W87 Sona's Audio Library, built on the same Medi browser as Lumi, and both screens brought up to the Medi branding requirements. The shell and the redirects are still off by default.

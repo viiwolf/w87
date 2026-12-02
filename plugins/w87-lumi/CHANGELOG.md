@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3 — 2026-12-02
+
+### Changed
+- With W87 Core 0.7 or later active, the settings screen sits under W87 Medi > Lumi Settings instead of its own top-level menu, so the sidebar shows Lumi once. Same page and URL (`admin.php?page=w87-lumi`), same settings. Without Core the plugin keeps its own menu. Filter `w87_lumi_in_medi` to opt out.
+
 ## 1.0.2 — 2026-12-02
 
 ### Changed

@@ -4,7 +4,7 @@ Tags: audio player, music, persistent player, seamless playback, playlist
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,6 +24,9 @@ Proof of concept by Wolf 1987. Not a commercial release.
 See README.md for architecture decisions, limitations and deviations from the mockups.
 
 == Changelog ==
+
+= 0.1.2 =
+* With W87 Core 0.7 or later active, Sona's settings move under W87 Medi > Sona Settings instead of a second top-level menu (same page and URL). Without Core nothing changes. Filter `w87_sona_in_medi` to opt out.
 
 = 0.1.1 =
 * Bundled converter updated to W87 WebP&M Converter 2.0.0 (W87 names; data saved by 1.x is carried over automatically).

@@ -381,6 +381,24 @@ final class MediaGallery {
 	}
 
 	/**
+	 * Link to the Lumi or Sona plugin's own settings, when that plugin is active.
+	 *
+	 * @param string      $product lumi or sona.
+	 * @param string|null $label   Button text.
+	 * @return string
+	 */
+	private static function plugin_settings_link( $product, $label = null ) {
+		$active = 'sona' === $product ? defined( 'W87_SONA_VERSION' ) : defined( 'W87_LUMI_VERSION' );
+		if ( ! $active ) {
+			return '';
+		}
+		if ( null === $label ) {
+			$label = 'sona' === $product ? __( 'Sona Settings', 'w87-core' ) : __( 'Lumi Settings', 'w87-core' );
+		}
+		return '<a class="w87-btn w87-btn--ghost" href="' . esc_url( admin_url( 'admin.php?page=' . ( 'sona' === $product ? 'w87-sona' : 'w87-lumi' ) ) ) . '">' . esc_html( $label ) . '</a>';
+	}
+
+	/**
 	 * Tabs that do not browse files: honest pointers to what works today and
 	 * what is coming.
 	 *
@@ -425,7 +443,9 @@ final class MediaGallery {
 			echo '<li>' . esc_html__( 'Grid or list, and items per page, are remembered in this browser.', 'w87-core' ) . '</li>';
 			echo '</ul>';
 			if ( current_user_can( 'manage_options' ) ) {
-				echo '<p><a class="w87-btn w87-btn--ghost" href="' . esc_url( admin_url( 'options-media.php' ) ) . '">' . esc_html__( 'WordPress media settings (image sizes, upload folders)', 'w87-core' ) . '</a></p>';
+				echo '<p class="w87-medi__dbtns">';
+				echo self::plugin_settings_link( $product ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside.
+				echo '<a class="w87-btn w87-btn--ghost" href="' . esc_url( admin_url( 'options-media.php' ) ) . '">' . esc_html__( 'WordPress media settings (image sizes, upload folders)', 'w87-core' ) . '</a></p>';
 			}
 		} else {
 			$coming = array(
@@ -437,7 +457,11 @@ final class MediaGallery {
 			$c      = isset( $coming[ $tab ] ) ? $coming[ $tab ] : array( '', '' );
 			echo '<h2 class="w87-card__title">' . esc_html( $c[0] ) . ' ' . UI::chip( __( 'Coming in a later release', 'w87-core' ), 'planned' ) . '</h2>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped chip.
 			echo '<p>' . esc_html( $c[1] ) . '</p>';
-			echo '<p><a class="w87-btn w87-btn--ghost" href="' . esc_url( self::url( '', $product ) ) . '">' . esc_html__( 'Back to the Library', 'w87-core' ) . '</a></p>';
+			echo '<p class="w87-medi__dbtns">';
+			if ( 'player' === $tab && current_user_can( 'manage_options' ) ) {
+				echo self::plugin_settings_link( 'sona', __( 'Today\'s player settings (W87 Sona plugin)', 'w87-core' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside.
+			}
+			echo '<a class="w87-btn w87-btn--ghost" href="' . esc_url( self::url( '', $product ) ) . '">' . esc_html__( 'Back to the Library', 'w87-core' ) . '</a></p>';
 		}
 		echo '</section>';
 	}

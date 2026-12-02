@@ -14,7 +14,7 @@ final class W87_Sona_Admin {
 	const CAP  = 'manage_options';
 
 	public static function init() {
-		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
+		add_action( 'admin_menu', array( __CLASS__, 'menu' ), 12 );
 		add_action( 'admin_init', array( __CLASS__, 'register' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_action( 'wp_ajax_w87_sona_pages', array( __CLASS__, 'ajax_pages' ) );
@@ -59,7 +59,20 @@ final class W87_Sona_Admin {
 		);
 	}
 
+	/**
+	 * When W87 Core 0.7+ is active its W87 Medi menu holds Lumi and Sona, so
+	 * this plugin's settings sit there instead of in a second top-level menu.
+	 * Without Core the plugin keeps its own menu. Filter to opt out.
+	 */
+	public static function in_medi() {
+		return class_exists( 'W87\\Core\\Admin\\MediaGallery' ) && (bool) apply_filters( 'w87_sona_in_medi', true );
+	}
+
 	public static function menu() {
+		if ( self::in_medi() ) {
+			add_submenu_page( 'w87-core-medi', __( 'W87 Sona Settings', 'w87-sona' ), __( 'Sona Settings', 'w87-sona' ), self::CAP, self::SLUG, array( __CLASS__, 'render' ) );
+			return;
+		}
 		$icon = 'data:image/svg+xml;base64,' . base64_encode( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="#a7aaad" d="M2 9h1.6v2H2zm3-3h1.6v8H5zm3-3h1.6v14H8zm3 4h1.6v6H11zm3-2h1.6v10H14zm3 4h1.6v2H17z"/></svg>' ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
 
 		add_menu_page( __( 'W87 Sona', 'w87-sona' ), __( 'W87 Sona', 'w87-sona' ), self::CAP, self::SLUG, array( __CLASS__, 'render' ), $icon, 82 );

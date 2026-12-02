@@ -20,7 +20,7 @@ final class W87_Lumi_Admin {
 
 	public static function init( W87_Lumi $plugin ) {
 		self::$plugin = $plugin;
-		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
+		add_action( 'admin_menu', array( __CLASS__, 'menu' ), 12 );
 		add_action( 'admin_init', array( __CLASS__, 'register' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_action( 'wp_ajax_w87_lumi_pages', array( __CLASS__, 'ajax_pages' ) );
@@ -48,7 +48,20 @@ final class W87_Lumi_Admin {
 		);
 	}
 
+	/**
+	 * When W87 Core 0.7+ is active its W87 Medi menu holds Lumi and Sona, so
+	 * this plugin's settings sit there instead of in a second top-level menu.
+	 * Without Core the plugin keeps its own menu. Filter to opt out.
+	 */
+	public static function in_medi() {
+		return class_exists( 'W87\\Core\\Admin\\MediaGallery' ) && (bool) apply_filters( 'w87_lumi_in_medi', true );
+	}
+
 	public static function menu() {
+		if ( self::in_medi() ) {
+			self::$hook = add_submenu_page( 'w87-core-medi', __( 'W87 Lumi Settings', 'w87-lumi' ), __( 'Lumi Settings', 'w87-lumi' ), self::CAP, self::SLUG, array( __CLASS__, 'render' ) );
+			return;
+		}
 		$icon = 'data:image/svg+xml;base64,' . base64_encode( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="#a7aaad" d="M3 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v8h12V6H4zm4 1.5 5 2.5-5 2.5v-5z"/></svg>' ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
 
 		self::$hook = add_menu_page(
@@ -76,9 +89,9 @@ final class W87_Lumi_Admin {
 	 * Highlight the right submenu item for ?tab=.
 	 */
 	public static function submenu_file( $submenu_file, $parent_file ) {
-		if ( self::SLUG === $parent_file && isset( $_GET['page'] ) && self::SLUG === $_GET['page'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( ( self::SLUG === $parent_file || 'w87-core-medi' === $parent_file ) && isset( $_GET['page'] ) && self::SLUG === $_GET['page'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$tab = self::current_tab();
-			return 'general' === $tab ? self::SLUG : self::SLUG . '&tab=' . $tab;
+			return ( 'general' === $tab || self::in_medi() ) ? self::SLUG : self::SLUG . '&tab=' . $tab;
 		}
 		return $submenu_file;
 	}
