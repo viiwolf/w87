@@ -132,6 +132,10 @@ class ShellTest extends W87_Core_TestCase {
 			'wpvibe'            => array( 'toplevel_page_wpvibe wpvibe', 'wpvibe', false, true, false ),
 			'core command'      => array( 'toplevel_page_w87-core w87-core', 'w87-core', false, false, false ),
 			'core site profile' => array( 'w87-core_page_w87-core-profile w87-core-profile', 'w87-core-profile', false, false, false ),
+			'medi sona'         => array( 'w87-medi_page_w87-core-sona w87-core-sona', 'w87-core-sona', false, false, false ),
+			'sona plugin'       => array( 'w87-medi_page_w87-sona w87-sona', 'w87-sona', false, false, false ),
+			'lumi plugin'       => array( 'w87-medi_page_w87-lumi w87-lumi', 'w87-lumi', false, false, false ),
+			'converter'         => array( 'media_page_w87-converter w87-converter', 'w87-converter', false, false, false ),
 			'shell settings'    => array( 'w87-core_page_w87cc-settings w87cc-settings', 'w87cc-settings', false, true, true ),
 		);
 	}

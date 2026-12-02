@@ -279,7 +279,7 @@ body.w87cc.folded #adminmenu li.w87cc-heading .separator {
 
 /* Brand block. */
 body.w87cc #adminmenu li.w87cc-brand {
-	padding: 22px 14px 8px;
+	padding: 14px 14px 6px;
 	text-align: center;
 }
 
@@ -294,14 +294,14 @@ body.w87cc #adminmenu li.w87cc-brand a {
 
 body.w87cc #adminmenu li.w87cc-brand img {
 	display: block;
-	width: 112px;
+	width: 68px;
 	height: auto;
 	margin: 0 auto 6px;
 	filter: drop-shadow(0 0 18px rgba(201, 0, 120, .35));
 }
 
 body.w87cc #adminmenu li.w87cc-brand.has-custom-logo img {
-	width: 172px;
+	width: 104px;
 	margin-bottom: 0;
 }
 

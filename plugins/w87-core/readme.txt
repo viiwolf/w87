@@ -4,7 +4,7 @@ Tags: admin, dashboard, command center
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.7.1
+Stable tag: 0.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,9 @@ Open `/wp-admin/index.php?w87_native=1`, tick "Use the classic WordPress Dashboa
 Users with `manage_options`. Users with `edit_posts` see the Client view. Others keep native WordPress.
 
 == Changelog ==
+
+= 0.8.0 =
+Visual refinement pass: denser Medi with collapsible panels and thumbnail sizes, smaller sidebar logo, dark page around W87 screens, converter folded into W87 Medi. See CHANGELOG.md.
 
 = 0.7.1 =
 Links to the Lumi and Sona plugin settings from W87 Medi. See CHANGELOG.md.

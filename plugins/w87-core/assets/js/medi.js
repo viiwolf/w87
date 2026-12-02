@@ -70,6 +70,9 @@
 		page: 1,
 		perPage: ( cfg.perPage || [ 24 ] ).indexOf( perPage ) > -1 ? perPage : 24,
 		view: store( 'view' ) === 'list' ? 'list' : 'grid',
+		size: [ 's', 'm', 'l' ].indexOf( store( 'size' ) ) > -1 ? store( 'size' ) : 'm',
+		foldersOff: store( 'folders-off' ) === '1',
+		detailsOff: store( 'details-off' ) === '1',
 		tree: [],
 		total: 0,
 		unfiled: 0,
@@ -457,6 +460,10 @@
 			el( 'button', { type: 'button', class: 'w87-medi__thumb', 'aria-label': item.filename, onclick: function () {
 				state.current = item;
 				state.detailTab = 'details';
+				if ( state.detailsOff ) {
+					state.detailsOff = false;
+					store( 'details-off', '0' );
+				}
 				renderGrid();
 				renderDetails();
 			} }, thumbKids ),
@@ -573,6 +580,7 @@
 	function renderDetails() {
 		var item = state.current;
 		root.classList.toggle( 'has-details', !! item );
+		layout();
 		if ( ! item ) {
 			$.details.replaceChildren( el( 'p', { class: 'w87-note', text: t.noSelection } ) );
 			return;
@@ -862,6 +870,40 @@
 			menu.remove();
 		}
 	} );
+
+	/* ---------- layout: panels and thumbnail size ---------- */
+
+	function pressed( btn, on ) {
+		btn.classList.toggle( 'is-active', on );
+		btn.setAttribute( 'aria-pressed', on ? 'true' : 'false' );
+	}
+	function layout() {
+		root.classList.toggle( 'is-folders-off', state.foldersOff );
+		root.classList.toggle( 'is-details-off', state.detailsOff || ! state.current );
+		root.setAttribute( 'data-size', state.size );
+		Array.prototype.forEach.call( root.querySelectorAll( '[data-medi-toggle]' ), function ( b ) {
+			pressed( b, b.getAttribute( 'data-medi-toggle' ) === 'folders' ? ! state.foldersOff : ! state.detailsOff );
+		} );
+		Array.prototype.forEach.call( root.querySelectorAll( '[data-medi-size]' ), function ( b ) {
+			pressed( b, b.getAttribute( 'data-medi-size' ) === state.size );
+		} );
+	}
+	Array.prototype.forEach.call( root.querySelectorAll( '[data-medi-toggle]' ), function ( b ) {
+		b.addEventListener( 'click', function () {
+			var key = b.getAttribute( 'data-medi-toggle' ) === 'folders' ? 'foldersOff' : 'detailsOff';
+			state[ key ] = ! state[ key ];
+			store( key === 'foldersOff' ? 'folders-off' : 'details-off', state[ key ] ? '1' : '0' );
+			layout();
+		} );
+	} );
+	Array.prototype.forEach.call( root.querySelectorAll( '[data-medi-size]' ), function ( b ) {
+		b.addEventListener( 'click', function () {
+			state.size = b.getAttribute( 'data-medi-size' );
+			store( 'size', state.size );
+			layout();
+		} );
+	} );
+	layout();
 
 	refresh();
 }() );

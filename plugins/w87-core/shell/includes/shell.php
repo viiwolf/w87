@@ -24,8 +24,10 @@ if ( ! defined( 'W87CC_VERSION' ) ) {
  * @return array{hero:bool,skin:bool}
  */
 function w87cc_decide_support( $haystack, $page, $is_block ) {
-	$app  = (bool) preg_match( '/(avada|fusion|site-editor|customize|elementor|novamira|wp-toolkit|wpvibe)/i', $haystack );
-	$core = (bool) preg_match( '/^w87-core/', $page );
+	$app = (bool) preg_match( '/(avada|fusion|site-editor|customize|elementor|novamira|wp-toolkit|wpvibe)/i', $haystack );
+	// W87 product screens (Core, Medi, Lumi, Sona, the converter) draw
+	// themselves with the shared W87 tokens, so the shell only frames them.
+	$core = (bool) preg_match( '/^w87-/', $page );
 	return array(
 		'hero' => ! $is_block && ! $core && ! preg_match( '/(fusion-builder-live|site-editor|customize)/i', $haystack ),
 		'skin' => ! $is_block && ! $app && ! $core,

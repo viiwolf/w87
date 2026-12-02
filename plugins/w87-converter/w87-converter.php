@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       W87 WebP&M Converter
  * Description:       Converts the Media Library and new uploads to WebP images and WebM videos. Serve WebP copies alongside the originals, or replace the originals with WebP (backed up and restorable).
- * Version:           2.0.0
+ * Version:           2.0.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Wolf 1987
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'W87_CONVERTER_VERSION', '2.0.0' );
+define( 'W87_CONVERTER_VERSION', '2.0.1' );
 define( 'W87_CONVERTER_FILE', __FILE__ );
 define( 'W87_CONVERTER_URL', plugin_dir_url( __FILE__ ) );
 
@@ -955,7 +955,10 @@ final class W87_Converter {
 		if ( 'media_page_w87-converter' !== $hook ) {
 			return;
 		}
-		wp_enqueue_style( 'w87c-admin', W87_CONVERTER_URL . 'assets/admin.css', array(), W87_CONVERTER_VERSION );
+		// With W87 Core active, use its shared tokens so Light, Dark and brand
+		// colours match every other W87 screen.
+		$deps = wp_style_is( 'w87-core-tokens', 'registered' ) ? array( 'w87-core-tokens' ) : array();
+		wp_enqueue_style( 'w87c-admin', W87_CONVERTER_URL . 'assets/admin.css', $deps, W87_CONVERTER_VERSION );
 		wp_enqueue_script( 'w87c-admin', W87_CONVERTER_URL . 'assets/admin.js', array( 'jquery' ), W87_CONVERTER_VERSION, true );
 		wp_localize_script(
 			'w87c-admin',
@@ -979,7 +982,7 @@ final class W87_Converter {
 			'off'      => 'Off',
 		);
 		?>
-		<div class="wrap w87c">
+		<div class="wrap w87c<?php echo defined( 'W87_CORE_VERSION' ) ? ' w87-core-app' : ''; ?>">
 			<header class="w87c-head">
 				<div>
 					<h1>W87 WebP&amp;M Converter</h1>

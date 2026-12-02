@@ -81,7 +81,10 @@ body.w87cc {
  * Applied to Core screens now; the admin shell follows once its remaining
  * fixed colours are converted to these tokens.
  */
-.w87-appearance-dark .w87-core-app {
+/* Dark neutrals: on every W87 app surface, and on the whole page of W87
+   screens (body.w87-core-screen), so the page around the app matches. */
+.w87-appearance-dark .w87-core-app,
+body.w87-appearance-dark.w87-core-screen {
 	color-scheme: dark;
 	--w87-text: #d9ddf0;
 	--w87-ink: #f2f3fb;
@@ -112,7 +115,8 @@ body.w87cc {
 }
 
 @media (prefers-color-scheme: dark) {
-	.w87-appearance-auto .w87-core-app {
+	.w87-appearance-auto .w87-core-app,
+	body.w87-appearance-auto.w87-core-screen {
 		color-scheme: dark;
 		--w87-text: #d9ddf0;
 		--w87-ink: #f2f3fb;

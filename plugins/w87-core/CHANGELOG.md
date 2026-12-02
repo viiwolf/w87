@@ -2,6 +2,22 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.8.0
+
+Visual refinement pass against the approved Lumi and Sona mockups. Everything goes through the shared tokens and components; no design plugins and no override layers. The shell and the redirects are still off by default.
+
+### Changed
+- **Sidebar logo about 40% smaller** (custom logo 172 → 104 px, default badge 112 → 68 px), with a tighter brand block.
+- **Denser Medi screens that use the full width:** smaller gutters, panels and cards; the app no longer leaves an empty right margin.
+- **Adaptive thumbnail grid** with Small, Medium and Large sizes (remembered per browser). Tiles fill each row at any width.
+- **Collapsible folder panel and details inspector**, from two buttons in the title bar. The inspector also hides itself when nothing is selected, and opens again when you pick a file.
+- **W87 product screens draw themselves.** The shell now steps aside (no skin) on every `w87-` screen: Medi, the Lumi and Sona plugin settings and the converter. This fixes the near-invisible "SONA" heading on the Sona settings banner, which the shell skin had turned dark.
+- **Dark appearance covers the whole page** of W87 screens, not only the app panel (tokens apply to `body.w87-core-screen`).
+- **Converter folded into W87 Medi.** With the converter active, it is listed once, as W87 Medi > Convert (WebP+M), and no longer under Media. Its page and URL are unchanged, and W87 Medi stays highlighted while it is open.
+
+### Added
+- `folder` and `inspector` icons in the shared icon set.
+
 ## 0.7.1
 
 ### Changed

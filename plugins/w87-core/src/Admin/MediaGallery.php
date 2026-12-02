@@ -50,6 +50,10 @@ final class MediaGallery {
 	 */
 	public function hooks() {
 		add_action( 'admin_menu', array( $this, 'menu' ), 11 );
+		add_action( 'admin_menu', array( $this, 'fold_converter' ), 99 );
+		add_action( 'load-media_page_w87-converter', array( $this, 'converter_title' ) );
+		add_filter( 'parent_file', array( $this, 'converter_parent' ) );
+		add_filter( 'submenu_file', array( $this, 'converter_submenu' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
 	}
 
@@ -66,6 +70,59 @@ final class MediaGallery {
 		if ( self::converter_active() ) {
 			add_submenu_page( self::SLUG, __( 'Convert (WebP+M)', 'w87-core' ), __( 'Convert (WebP+M)', 'w87-core' ), 'upload_files', 'upload.php?page=w87-converter' );
 		}
+	}
+
+	/**
+	 * The converter keeps its page and URL (upload.php?page=w87-converter) but
+	 * is listed once, under W87 Medi, instead of also under Media.
+	 *
+	 * @return void
+	 */
+	public function fold_converter() {
+		if ( self::converter_active() ) {
+			remove_submenu_page( 'upload.php', 'w87-converter' );
+		}
+	}
+
+	/**
+	 * Keep the converter page's title once its Media entry is folded away.
+	 *
+	 * @return void
+	 */
+	public function converter_title() {
+		global $title;
+		$title = __( 'Convert (WebP+M)', 'w87-core' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+	}
+
+	/**
+	 * Highlight W87 Medi while the converter is open.
+	 *
+	 * @param string $parent_file Parent menu.
+	 * @return string
+	 */
+	public function converter_parent( $parent_file ) {
+		return self::on_converter() ? self::SLUG : $parent_file;
+	}
+
+	/**
+	 * Highlight the Convert entry while the converter is open.
+	 *
+	 * @param string|null $submenu_file Submenu.
+	 * @return string|null
+	 */
+	public function converter_submenu( $submenu_file ) {
+		return self::on_converter() ? 'upload.php?page=w87-converter' : $submenu_file;
+	}
+
+	/**
+	 * Is the converter page open?
+	 *
+	 * @return bool
+	 */
+	private static function on_converter() {
+		global $pagenow;
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		return 'upload.php' === $pagenow && isset( $_GET['page'] ) && 'w87-converter' === $_GET['page'] && self::converter_active();
 	}
 
 	/**
@@ -355,6 +412,15 @@ final class MediaGallery {
 				<p><?php echo esc_html( $intro ); ?></p>
 			</div>
 			<div class="w87-medi__tools">
+				<div class="w87-medi__views" role="group" aria-label="<?php esc_attr_e( 'Panels', 'w87-core' ); ?>">
+					<button type="button" class="is-active" data-medi-toggle="folders" aria-pressed="true" title="<?php echo esc_attr( $folders ); ?>"><?php echo UI::icon( 'folder' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="screen-reader-text"><?php echo esc_html( $folders ); ?></span></button>
+					<button type="button" class="is-active" data-medi-toggle="details" aria-pressed="true" title="<?php echo esc_attr( $details ); ?>"><?php echo UI::icon( 'inspector' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="screen-reader-text"><?php echo esc_html( $details ); ?></span></button>
+				</div>
+				<div class="w87-medi__views w87-medi__sizes" role="group" aria-label="<?php esc_attr_e( 'Thumbnail size', 'w87-core' ); ?>">
+					<button type="button" data-medi-size="s" aria-pressed="false" title="<?php esc_attr_e( 'Small thumbnails', 'w87-core' ); ?>">S</button>
+					<button type="button" class="is-active" data-medi-size="m" aria-pressed="true" title="<?php esc_attr_e( 'Medium thumbnails', 'w87-core' ); ?>">M</button>
+					<button type="button" data-medi-size="l" aria-pressed="false" title="<?php esc_attr_e( 'Large thumbnails', 'w87-core' ); ?>">L</button>
+				</div>
 				<div class="w87-medi__views" role="group" aria-label="<?php esc_attr_e( 'Layout', 'w87-core' ); ?>">
 					<button type="button" class="is-active" data-medi-view="grid" aria-pressed="true" title="<?php esc_attr_e( 'Grid', 'w87-core' ); ?>"><?php echo UI::icon( 'grid' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="screen-reader-text"><?php esc_html_e( 'Grid', 'w87-core' ); ?></span></button>
 					<button type="button" data-medi-view="list" aria-pressed="false" title="<?php esc_attr_e( 'List', 'w87-core' ); ?>"><?php echo UI::icon( 'list' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="screen-reader-text"><?php esc_html_e( 'List', 'w87-core' ); ?></span></button>

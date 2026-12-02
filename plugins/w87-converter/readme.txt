@@ -2,7 +2,7 @@
 Contributors: wolf1987
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 
 Converts the existing Media Library and new uploads to WebP. Originals are never modified.
@@ -53,6 +53,9 @@ Only active when the server's image editor can write WebP.
 * Don't run it alongside another WebP plugin (ShortPixel, Imagify, LiteSpeed image optimization, etc.).
 
 == Changelog ==
+
+= 2.0.1 =
+* The admin screen now uses the shared W87 design tokens (Jost, W87 palette, cards and buttons), with W87 brand fallbacks when W87 Core is not installed. With W87 Core it follows the Light, Dark and Auto appearance. No change to how images are converted.
 
 = 2.0.0 =
 * Every name now uses W87: plugin folder w87-converter, settings, image records, backup folder (uploads/w87c-originals), the uploads/.htaccess rule and the admin page (Media > W87 WebP&M Converter).

@@ -26,6 +26,7 @@ See README.md for architecture decisions, limitations and deviations from the mo
 == Changelog ==
 
 = 0.1.2 =
+* Bundled converter updated to 2.0.1 (admin screen on the shared W87 design tokens).
 * With W87 Core 0.7 or later active, Sona's settings move under W87 Medi > Sona Settings instead of a second top-level menu (same page and URL). Without Core nothing changes. Filter `w87_sona_in_medi` to opt out.
 
 = 0.1.1 =
