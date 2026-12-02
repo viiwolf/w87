@@ -2,6 +2,11 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.10.1
+
+### Fixed
+- Command Center on laptop widths (about 1280 to 1500 px, as seen on core.wolf1987.com): the header tools, the Task Board head and the column titles stay on one line.
+
 ## 0.10.0
 
 The Command Center's Studio view rebuilt to Vincent's Command Center mockup (2 Dec 2026). Every number is counted from the site itself; trend arrows from the mockup are left out because there is no history to compare against yet. The Client view is unchanged.

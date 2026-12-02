@@ -1788,3 +1788,53 @@ body.toplevel_page_w87-core #wpbody-content > .w87-cc,
 		display: none;
 	}
 }
+
+/* Laptop widths (about 1280–1500 px): keep the header and board head on one line. */
+.w87-cc-col h3 {
+	white-space: nowrap;
+}
+
+@media (max-width: 1500px) {
+	.w87-cc-search {
+		width: 220px;
+	}
+
+	.w87-core-app .w87-cc-pill {
+		width: 46px;
+		padding: 0;
+		justify-content: center;
+		font-size: 0;
+	}
+
+	.w87-cc-work {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.w87-cc-work__side {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.w87-cc-board__head p {
+		display: none;
+	}
+
+	.w87-core-app .w87-cc-col h3 {
+		font-size: 13px;
+		letter-spacing: 0.02em;
+	}
+
+	.w87-cc-cols {
+		gap: 10px;
+	}
+}
+
+@media (max-width: 1280px) {
+	.w87-cc-search {
+		width: 200px;
+	}
+
+	.w87-core-app .w87-cc-top h1 {
+		font-size: 26px;
+	}
+}
