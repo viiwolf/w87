@@ -2,6 +2,12 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.5.1
+
+### Fixed
+- The toolbar menu in the shell header was missing. WordPress empties its toolbar list once the black bar has drawn, so the items are now copied just before that happens.
+- The welcome banner heading wraps in balanced lines.
+
 ## 0.5.0
 
 Finishes the Shell milestone from the architecture report. The shell and the redirects are still off by default.

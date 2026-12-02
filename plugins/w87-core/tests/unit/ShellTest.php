@@ -168,4 +168,10 @@ class ShellTest extends W87_Core_TestCase {
 		$this->assertSame( 1, w87cc_defaults()['notice_inbox'] );
 		$this->assertSame( 0, w87cc_sanitize( array() )['notice_inbox'] );
 	}
+
+	public function test_toolbar_nodes_are_kept_after_capture() {
+		w87cc_toolbar_nodes( array( array( 'id' => 'comments', 'parent' => 'root-default', 'title' => 'Comments', 'href' => '/c' ) ) );
+		$this->assertSame( 'comments', w87cc_toolbar_items( w87cc_toolbar_nodes() )[0]['id'] );
+		w87cc_toolbar_nodes( array() );
+	}
 }

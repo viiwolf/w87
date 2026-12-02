@@ -97,16 +97,42 @@ function w87cc_toolbar_items( $nodes ) {
 }
 
 /**
+ * Remember the toolbar's nodes. WordPress empties get_nodes() once the bar has
+ * been drawn (it binds the nodes into a tree), and the shell header is printed
+ * after that, so the nodes are copied just before the bar renders.
+ *
+ * @param array|null $set Nodes to store (internal).
+ * @return array
+ */
+function w87cc_toolbar_nodes( $set = null ) {
+	static $nodes = array();
+	if ( null !== $set ) {
+		$nodes = (array) $set;
+	}
+	return $nodes;
+}
+
+/**
+ * Copy the nodes from the toolbar just before it renders.
+ */
+function w87cc_capture_toolbar() {
+	global $wp_admin_bar;
+	if ( is_object( $wp_admin_bar ) && method_exists( $wp_admin_bar, 'get_nodes' ) ) {
+		w87cc_toolbar_nodes( (array) $wp_admin_bar->get_nodes() );
+	}
+}
+add_action( 'wp_before_admin_bar_render', 'w87cc_capture_toolbar', 99999 );
+
+/**
  * The toolbar tray, printed in the shell header when the toolbar is hidden.
  *
  * @return string
  */
 function w87cc_toolbar_tray() {
-	global $wp_admin_bar;
-	if ( ! w87cc_get( 'hide_toolbar' ) || ! is_object( $wp_admin_bar ) || ! method_exists( $wp_admin_bar, 'get_nodes' ) ) {
+	if ( ! w87cc_get( 'hide_toolbar' ) ) {
 		return '';
 	}
-	$items = w87cc_toolbar_items( (array) $wp_admin_bar->get_nodes() );
+	$items = w87cc_toolbar_items( w87cc_toolbar_nodes() );
 	if ( ! $items ) {
 		return '';
 	}
