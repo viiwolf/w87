@@ -199,6 +199,32 @@ final class Folders {
 	}
 
 	/**
+	 * Files per folder for some MIME types (direct, not including subfolders),
+	 * or null when every type counts and the stored term counts are right.
+	 *
+	 * @param string[]|null $prefixes MIME prefixes such as 'audio'.
+	 * @return array<int,int>|null
+	 */
+	public function counts( $prefixes ) {
+		global $wpdb;
+		if ( null === $prefixes ) {
+			return null;
+		}
+		$likes = array();
+		foreach ( $prefixes as $prefix ) {
+			$likes[] = $wpdb->esc_like( $prefix . '/' ) . '%';
+		}
+		$where = implode( ' OR ', array_fill( 0, count( $likes ), 'p.post_mime_type LIKE %s' ) );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Placeholders are built above.
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT tt.term_id, COUNT(DISTINCT p.ID) AS n FROM {$wpdb->term_relationships} tr INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id INNER JOIN {$wpdb->posts} p ON p.ID = tr.object_id WHERE tt.taxonomy = %s AND p.post_type = 'attachment' AND p.post_status = 'inherit' AND ( $where ) GROUP BY tt.term_id", array_merge( array( self::TAXONOMY ), $likes ) ) );
+		$out  = array();
+		foreach ( (array) $rows as $row ) {
+			$out[ (int) $row->term_id ] = (int) $row->n;
+		}
+		return $out;
+	}
+
+	/**
 	 * Create a folder.
 	 *
 	 * @param string $name   Name.

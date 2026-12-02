@@ -131,30 +131,47 @@ final class Rest {
 	}
 
 	/**
-	 * Folder tree with counts.
+	 * Folder tree with counts. With ?type=audio (or another type) the counts
+	 * cover only files of that type.
 	 *
+	 * @param \WP_REST_Request|null $request Request.
 	 * @return \WP_REST_Response
 	 */
-	public function folders() {
-		$all   = wp_count_attachments();
-		$total = 0;
-		$skip  = array( 'trash' );
-		foreach ( (array) $all as $mime => $count ) {
-			if ( ! in_array( $mime, $skip, true ) ) {
-				$total += (int) $count;
+	public function folders( $request = null ) {
+		$type   = $request instanceof \WP_REST_Request ? (string) $request->get_param( 'type' ) : '';
+		$type   = in_array( $type, Library::TYPES, true ) ? $type : 'all';
+		$terms  = $this->folders->all();
+		$counts = $this->folders->counts( Library::mime_prefixes( $type ) );
+		if ( null !== $counts ) {
+			foreach ( $terms as $i => $term ) {
+				$term          = (array) $term;
+				$term['count'] = isset( $counts[ (int) $term['term_id'] ] ) ? $counts[ (int) $term['term_id'] ] : 0;
+				$terms[ $i ]   = $term;
 			}
 		}
-		$unfiled = new \WP_Query(
-			Library::query_args( Library::args( array( 'folder' => Library::UNFILED ) ) ) + array(
-				'fields'         => 'ids',
-				'posts_per_page' => 1,
-			)
-		);
+		$count = static function ( $folder ) use ( $type ) {
+			$query = new \WP_Query(
+				Library::query_args(
+					Library::args(
+						array(
+							'folder' => $folder,
+							'type'   => $type,
+						)
+					)
+				) + array(
+					'fields'                 => 'ids',
+					'posts_per_page'         => 1,
+					'update_post_meta_cache' => false,
+					'update_post_term_cache' => false,
+				)
+			);
+			return (int) $query->found_posts;
+		};
 		return rest_ensure_response(
 			array(
-				'tree'    => Folders::tree( $this->folders->all() ),
-				'total'   => $total,
-				'unfiled' => (int) $unfiled->found_posts,
+				'tree'    => Folders::tree( $terms ),
+				'total'   => $count( 0 ),
+				'unfiled' => $count( Library::UNFILED ),
 			)
 		);
 	}
@@ -237,7 +254,7 @@ final class Rest {
 			return new \WP_Error( 'w87_medi_forbidden', __( 'You cannot edit this file.', 'w87-core' ), array( 'status' => 403 ) );
 		}
 		$fields = array();
-		foreach ( array( 'title', 'alt', 'caption', 'description' ) as $key ) {
+		foreach ( array( 'title', 'alt', 'caption', 'description', 'artist', 'album', 'genre', 'poster' ) as $key ) {
 			if ( $request->has_param( $key ) ) {
 				$fields[ $key ] = (string) $request->get_param( $key );
 			}

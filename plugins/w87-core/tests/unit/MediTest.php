@@ -204,5 +204,90 @@ class MediTest extends W87_Core_TestCase {
 		$this->assertSame( 'gallery', MediaGallery::tab( 'evil' ) );
 		$this->assertSame( 'gallery', MediaGallery::tab( array( 'videos' ) ) );
 		$this->assertSame( 'convert', MediaGallery::tab( 'convert' ) );
+		$this->assertSame( 'library', MediaGallery::tab( '', 'sona' ) );
+		$this->assertSame( 'library', MediaGallery::tab( 'convert', 'sona' ) );
+		$this->assertSame( 'metadata', MediaGallery::tab( 'metadata', 'sona' ) );
+	}
+
+	public function test_products_share_one_browser() {
+		$this->assertSame( 'sona', MediaGallery::product( MediaGallery::SONA_SLUG ) );
+		$this->assertSame( 'lumi', MediaGallery::product( MediaGallery::SLUG ) );
+		$this->assertSame( 'lumi', MediaGallery::product( 'anything' ) );
+		$products = MediaGallery::products();
+		$this->assertSame( MediaGallery::TABS, array_keys( $products['lumi']['tabs'] ) );
+		$this->assertSame( MediaGallery::SONA_TABS, array_keys( $products['sona']['tabs'] ) );
+		$this->assertSame( 'audio', $products['sona']['tabs']['library'][2] );
+		$this->assertSame( 'visual', $products['lumi']['tabs']['gallery'][2] );
+		foreach ( $products as $def ) {
+			foreach ( $def['tabs'] as $tab ) {
+				$this->assertTrue( '' === $tab[2] || in_array( $tab[2], Library::TYPES, true ) );
+				$this->assertNotSame( '', \W87\Core\UI::icon( $tab[1] ), 'Every tab icon exists: ' . $tab[1] );
+			}
+		}
+	}
+
+	public function test_mime_prefixes() {
+		$this->assertNull( Library::mime_prefixes( 'all' ) );
+		$this->assertSame( array( 'image', 'video' ), Library::mime_prefixes( 'visual' ) );
+		$this->assertSame( array( 'audio' ), Library::mime_prefixes( 'audio' ) );
+		$this->assertSame( 'audio', Library::query_args( Library::args( array( 'type' => 'audio' ) ) )['post_mime_type'] );
+		$this->assertSame( array( 'image', 'video' ), Library::query_args( Library::args( array( 'type' => 'visual' ) ) )['post_mime_type'] );
+	}
+
+	public function test_fit_detects_transparent_images() {
+		$png = function ( $color_type ) {
+			return "\x89PNG\r\n\x1a\n" . pack( 'N', 13 ) . 'IHDR' . pack( 'NN', 10, 10 ) . chr( 8 ) . chr( $color_type ) . "\0\0\0" . str_repeat( "\0", 4 );
+		};
+		$this->assertSame( 'contain', Library::fit( 'image/png', $png( 6 ) ) );
+		$this->assertSame( 'contain', Library::fit( 'image/png', $png( 4 ) ) );
+		$this->assertSame( 'cover', Library::fit( 'image/png', $png( 2 ) ) );
+
+		$vp8x = function ( $flags ) {
+			return 'RIFF' . pack( 'V', 100 ) . 'WEBPVP8X' . pack( 'V', 10 ) . chr( $flags ) . str_repeat( "\0", 11 );
+		};
+		$this->assertSame( 'contain', Library::fit( 'image/webp', $vp8x( 0x10 ) ) );
+		$this->assertSame( 'cover', Library::fit( 'image/webp', $vp8x( 0 ) ) );
+
+		$vp8l = function ( $alpha ) {
+			return 'RIFF' . pack( 'V', 100 ) . 'WEBPVP8L' . pack( 'V', 10 ) . chr( 0x2f ) . "\0\0\0" . chr( $alpha ? 0x10 : 0 ) . str_repeat( "\0", 7 );
+		};
+		$this->assertSame( 'contain', Library::fit( 'image/webp', $vp8l( true ) ) );
+		$this->assertSame( 'cover', Library::fit( 'image/webp', $vp8l( false ) ) );
+
+		$this->assertSame( 'cover', Library::fit( 'image/webp', 'RIFF....WEBPVP8 ' . str_repeat( "\0", 16 ) ) );
+		$this->assertSame( 'contain', Library::fit( 'image/svg+xml', '' ) );
+		$this->assertSame( 'cover', Library::fit( 'image/jpeg', "\xff\xd8\xff" ) );
+		$this->assertSame( 'cover', Library::fit( 'image/png', '' ) );
+	}
+
+	public function test_audio_metadata_checks() {
+		$base = array(
+			'filename'    => 'mountain-rise.mp3',
+			'title'       => 'Mountain Rise',
+			'alt'         => '',
+			'mime'        => 'audio/mpeg',
+			'filesize'    => 1000,
+			'width'       => 0,
+			'artist'      => 'Sample Artist',
+			'album'       => 'Sample Album',
+			'description' => 'A short description.',
+			'poster'      => 12,
+		);
+		$all = $this->seo_map( $base );
+		$this->assertSame( array( 'filename', 'title', 'artist', 'album', 'description', 'poster', 'format' ), array_keys( $all ) );
+		$this->assertNotContains( false, $all );
+
+		$bare = $this->seo_map(
+			array(
+				'title'       => 'mountain-rise',
+				'artist'      => '',
+				'album'       => '',
+				'description' => '<p> </p>',
+				'poster'      => 0,
+				'mime'        => 'audio/wav',
+			) + $base
+		);
+		$this->assertTrue( $bare['filename'] );
+		$this->assertNotContains( true, array_diff_key( $bare, array( 'filename' => 1 ) ) );
 	}
 }

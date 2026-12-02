@@ -1,4 +1,4 @@
-# W87 Core 0.6.0 manual regression checklist
+# W87 Core 0.7.0 manual regression checklist
 
 Run on core.wolf1987.com (development) after installing. Tick each line.
 
@@ -88,9 +88,9 @@ One token stylesheet (`w87-core-tokens`) serves every W87 screen. There are no p
 - [ ] Untick "Notices" in Admin Shell settings: notices stay on the page and the bell links straight to Updates.
 - [ ] Only one header menu (account, toolbar, bell) is open at a time. Esc and a click elsewhere close it.
 
-## 6c. Lumi media gallery (new in 0.6.0) [Any]
+## 6c. Lumi media gallery (0.6.0, moved under W87 Medi in 0.7.0) [Any]
 Automated: `MediTest` covers the folder tree, query cleaning, SEO checks and usage matching.
-- [ ] W87 Core > Media Gallery opens for an Administrator and an Editor; an Author sees only their own uploads' edit buttons; a Subscriber cannot open it.
+- [ ] W87 Medi > W87 Lumi opens for an Administrator and an Editor; an Author sees only their own uploads' edit buttons; a Subscriber cannot open it.
 - [ ] Tabs: Gallery, Videos, Convert (WebP+M), Favicon, Settings. Videos lists only videos. Convert links to the converter when Sona or the converter is active, and says so when it is not.
 - [ ] Create a folder, a subfolder, rename one, delete one. Then open Media > Library: every file is still there, and the file URL of a file that was in the deleted folder is unchanged.
 - [ ] Moving files between folders (bulk "Move to folder" and drag onto a folder) never changes a file's URL. Check one URL before and after.
@@ -103,6 +103,19 @@ Automated: `MediTest` covers the folder tree, query cleaning, SEO checks and usa
 - [ ] "Delete permanently" asks first and says it cannot be undone.
 - [ ] Light and Dark appearance (W87 Core profile) both read clearly. No other page changes look.
 - [ ] Keyboard: Tab reaches folders, tabs, view buttons, search, each file and the details form, with visible focus.
+
+## 6d. Sona Audio Library (new in 0.7.0) [Any]
+Automated: `MediTest` covers the product tabs, audio checks, type filters and transparent-image detection.
+- [ ] The W87 Medi menu lists W87 Lumi, W87 Sona, Media Library and, when the converter is active, Convert (WebP+M). W87 Core no longer lists Media Gallery.
+- [ ] Sona shows only audio. Lumi's Gallery shows only photos and video. Folder counts match on each screen.
+- [ ] Upload Audio adds the file to the open folder. The file picker offers audio files.
+- [ ] Play starts a track, a second Play stops the first, and Pause stops it.
+- [ ] Edit Title, Artist, Album, Genre and Description, save, reload: the values stay. Open the file in Media > Library: Artist and Album show the same values.
+- [ ] Track Poster: Choose Image sets it from the library; Upload Image uploads and sets it; × removes it. The poster shows on the card and in the details. The image itself is not deleted.
+- [ ] Metadata (SEO) checks update after saving.
+- [ ] Playlists, Podcasts, Player and Metadata tabs show a "Coming in a later release" panel with a link back to the Library.
+- [ ] A transparent PNG or WebP logo and an SVG show whole in Lumi; photos still fill their tiles.
+- [ ] Site Profile appearance Light, Dark and Auto: both products read clearly in each (Auto follows the system setting).
 
 ## 7. Screens where the shell steps aside [Preview]
 Automated: `ShellTest::test_step_aside_rules` covers each rule below.

@@ -12,6 +12,8 @@
 	var api = window.wp.apiFetch;
 	var cfg = window.w87Medi || {};
 	var t = cfg.i18n || {};
+	var sona = cfg.product === 'sona';
+	var GENRES = [ 'Acoustic', 'Ambient', 'Americana', 'Blues', 'Classical', 'Country', 'Electronic', 'Folk', 'Gospel', 'Hip-Hop', 'Jazz', 'Latin', 'Podcast', 'Pop', 'R&B', 'Rock', 'Soul', 'Soundtrack', 'Spoken Word', 'World' ];
 
 	function fmt( str ) {
 		var args = Array.prototype.slice.call( arguments, 1 );
@@ -117,7 +119,7 @@
 	}
 
 	function loadFolders() {
-		return api( { path: '/w87/v1/medi/folders' } ).then( function ( res ) {
+		return api( { path: '/w87/v1/medi/folders?type=' + encodeURIComponent( state.type ) } ).then( function ( res ) {
 			state.tree = res.tree || [];
 			state.total = res.total || 0;
 			state.unfiled = res.unfiled || 0;
@@ -204,7 +206,7 @@
 
 	function renderTree() {
 		var box = el( 'div', { class: 'w87-medi__tree', role: 'tree' } );
-		box.appendChild( folderRow( t.allMedia, 0, state.total, 0, false, 'all' ) );
+		box.appendChild( folderRow( sona ? t.allAudio : t.allMedia, 0, state.total, 0, false, 'all' ) );
 		box.appendChild( folderRow( t.unfiled, -1, state.unfiled, 0, false, 'unfiled' ) );
 		if ( state.tree.length ) {
 			box.appendChild( el( 'p', { class: 'w87-medi__treeh', text: t.myFolders } ) );
@@ -389,7 +391,7 @@
 		( cfg.perPage || [ 24 ] ).forEach( function ( n ) {
 			per.appendChild( el( 'option', { value: n, selected: state.perPage === n, text: fmt( t.view, n ) } ) );
 		} );
-		var count = el( 'span', { class: 'w87-medi__count', text: ids.length ? fmt( t.selected, ids.length ) : ( state.found === 1 ? t.item : fmt( t.items, state.found ) ) } );
+		var count = el( 'span', { class: 'w87-medi__count', text: ids.length ? fmt( t.selected, ids.length ) : ( state.found === 1 ? ( sona ? t.track : t.item ) : fmt( sona ? t.tracks : t.items, state.found ) ) } );
 		var actions = el( 'div', { class: 'w87-medi__actions' } );
 		if ( ids.length ) {
 			var target = el( 'select', { 'aria-label': t.moveTo } );
@@ -434,7 +436,22 @@
 			renderBar();
 		} } );
 		box.checked = sel;
-		var media = item.kind === 'image' && item.thumb ? el( 'img', { src: item.thumb, alt: '', loading: 'lazy', draggable: 'false' } ) : el( 'span', { class: 'w87-medi__type', text: ( item.filename.split( '.' ).pop() || item.kind ).toUpperCase() } );
+		var ext = ( item.filename.split( '.' ).pop() || item.kind ).toUpperCase();
+		var media;
+		if ( item.thumb && ( item.kind === 'image' || item.kind === 'audio' || item.kind === 'video' ) ) {
+			media = el( 'img', { src: item.thumb, alt: '', loading: 'lazy', draggable: 'false', class: item.fit === 'contain' ? 'is-contain' : null } );
+		} else if ( item.kind === 'audio' ) {
+			media = el( 'span', { class: 'w87-medi__art', 'aria-hidden': 'true' } );
+		} else {
+			media = el( 'span', { class: 'w87-medi__type', text: ext } );
+		}
+		var thumbKids = [ media ];
+		if ( item.kind === 'audio' ) {
+			thumbKids.push( el( 'span', { class: 'w87-medi__wave', 'aria-hidden': 'true' } ) );
+		}
+		var cells = item.kind === 'audio'
+			? [ item.artist, item.album, item.duration, item.date_label ]
+			: [ item.mime, size( item.filesize ), item.width ? item.width + ' × ' + item.height : '', item.date_label ];
 		var node = el( 'article', { class: 'w87-medi__item' + ( sel ? ' is-selected' : '' ) + ( current ? ' is-current' : '' ), draggable: 'true' }, [
 			el( 'label', { class: 'w87-medi__pick' }, [ box ] ),
 			el( 'button', { type: 'button', class: 'w87-medi__thumb', 'aria-label': item.filename, onclick: function () {
@@ -442,14 +459,14 @@
 				state.detailTab = 'details';
 				renderGrid();
 				renderDetails();
-			} }, [ media ] ),
+			} }, thumbKids ),
 			el( 'div', { class: 'w87-medi__meta' }, [
+				item.kind === 'audio' ? playButton( item ) : null,
 				el( 'span', { class: 'w87-medi__name', title: item.filename, text: item.filename } ),
-				state.view === 'list' ? el( 'span', { class: 'w87-medi__cell', text: item.mime } ) : null,
-				state.view === 'list' ? el( 'span', { class: 'w87-medi__cell', text: size( item.filesize ) } ) : null,
-				state.view === 'list' ? el( 'span', { class: 'w87-medi__cell', text: item.width ? item.width + ' × ' + item.height : '' } ) : null,
-				state.view === 'list' ? el( 'span', { class: 'w87-medi__cell', text: item.date_label } ) : null,
-			] ),
+				state.view === 'grid' && item.duration ? el( 'span', { class: 'w87-medi__dur', text: item.duration } ) : null,
+			].concat( state.view === 'list' ? cells.map( function ( c ) {
+				return el( 'span', { class: 'w87-medi__cell', text: c || '' } );
+			} ) : [] ) ),
 		] );
 		node.addEventListener( 'dragstart', function ( e ) {
 			var ids = state.selected[ item.id ] ? selectedIds() : [ item.id ];
@@ -457,6 +474,42 @@
 			e.dataTransfer.effectAllowed = 'move';
 		} );
 		return node;
+	}
+
+	/* ---------- audio preview ---------- */
+
+	var player = null;
+	var playing = 0;
+	function playButton( item ) {
+		var on = playing === item.id;
+		return el( 'button', {
+			type: 'button',
+			class: 'w87-medi__play' + ( on ? ' is-playing' : '' ),
+			'aria-label': ( on ? t.pause : t.play ) + ': ' + item.filename,
+			'aria-pressed': on ? 'true' : 'false',
+			onclick: function () {
+				togglePlay( item );
+			},
+		} );
+	}
+	function togglePlay( item ) {
+		if ( ! player ) {
+			player = new window.Audio();
+			player.preload = 'none';
+			player.addEventListener( 'ended', function () {
+				playing = 0;
+				renderGrid();
+			} );
+		}
+		if ( playing === item.id ) {
+			player.pause();
+			playing = 0;
+		} else {
+			player.src = item.url;
+			player.play().catch( fail );
+			playing = item.id;
+		}
+		renderGrid();
 	}
 
 	function renderGrid() {
@@ -524,9 +577,21 @@
 			$.details.replaceChildren( el( 'p', { class: 'w87-note', text: t.noSelection } ) );
 			return;
 		}
-		var preview = item.kind === 'image' ? el( 'img', { src: item.thumb || item.url, alt: '' } ) : ( item.kind === 'video' ? el( 'video', { src: item.url, controls: true, preload: 'metadata' } ) : ( item.kind === 'audio' ? el( 'audio', { src: item.url, controls: true, preload: 'none' } ) : el( 'span', { class: 'w87-medi__type', text: item.mime } ) ) );
+		var preview;
+		if ( item.kind === 'image' ) {
+			preview = el( 'img', { src: item.thumb || item.url, alt: '', class: item.fit === 'contain' ? 'is-contain' : null } );
+		} else if ( item.kind === 'video' ) {
+			preview = el( 'video', { src: item.url, controls: true, preload: 'metadata', poster: item.poster_url || null } );
+		} else if ( item.kind === 'audio' ) {
+			preview = el( 'div', { class: 'w87-medi__track' }, [
+				item.poster_url ? el( 'img', { src: item.poster_url, alt: '' } ) : el( 'span', { class: 'w87-medi__art', 'aria-hidden': 'true' } ),
+				el( 'audio', { src: item.url, controls: true, preload: 'none' } ),
+			] );
+		} else {
+			preview = el( 'span', { class: 'w87-medi__type', text: item.mime } );
+		}
 		var head = el( 'div', { class: 'w87-medi__dhead' }, [
-			el( 'h2', { class: 'w87-card__title', text: t.details } ),
+			el( 'h2', { class: 'w87-card__title', text: item.kind === 'audio' ? t.trackDetails : t.details } ),
 			el( 'button', { type: 'button', class: 'w87-medi__close', 'aria-label': t.close, text: '×', onclick: function () {
 				state.current = null;
 				renderGrid();
@@ -534,7 +599,7 @@
 			} } ),
 		] );
 		var facts = [ item.mime, size( item.filesize ) ].filter( Boolean ).join( ' · ' );
-		var dims = [ item.width ? item.width + ' × ' + item.height : '', fmt( t.uploaded, item.date_label ) ].filter( Boolean ).join( ' · ' );
+		var dims = [ item.width ? item.width + ' × ' + item.height : '', item.duration ? t.duration + ': ' + item.duration : '', fmt( t.uploaded, item.date_label ) ].filter( Boolean ).join( ' · ' );
 		var copy = el( 'button', { type: 'button', class: 'w87-btn w87-btn--ghost', text: t.copyUrl, onclick: function () {
 			if ( navigator.clipboard ) {
 				navigator.clipboard.writeText( item.url ).then( function () {
@@ -548,7 +613,7 @@
 			copy,
 		] );
 		var tabs = el( 'div', { class: 'w87-medi__dtabs', role: 'tablist' } );
-		[ [ 'details', t.details ], [ 'seo', t.seo ], [ 'usage', t.usage ] ].forEach( function ( d ) {
+		[ [ 'details', t.details ], [ 'seo', item.kind === 'audio' ? t.metadata : t.seo ], [ 'usage', t.usage ] ].forEach( function ( d ) {
 			tabs.appendChild( el( 'button', { type: 'button', role: 'tab', 'aria-selected': state.detailTab === d[ 0 ] ? 'true' : 'false', class: state.detailTab === d[ 0 ] ? 'is-active' : '', text: d[ 1 ], onclick: function () {
 				state.detailTab = d[ 0 ];
 				renderDetails();
@@ -557,6 +622,9 @@
 		var body = el( 'div', { class: 'w87-medi__dbody', role: 'tabpanel' } );
 		if ( state.detailTab === 'details' ) {
 			body.appendChild( detailsForm( item ) );
+			if ( item.kind === 'audio' || item.kind === 'video' ) {
+				body.appendChild( posterBox( item ) );
+			}
 		} else if ( state.detailTab === 'seo' ) {
 			var passed = item.seo.filter( function ( c ) {
 				return c.pass;
@@ -596,17 +664,24 @@
 
 	function detailsForm( item ) {
 		var fields = [ [ 'title', t.title, 'input' ], [ 'alt', t.alt, 'input' ], [ 'caption', t.caption, 'textarea' ], [ 'description', t.description, 'textarea' ] ];
-		if ( item.kind !== 'image' ) {
+		if ( item.kind === 'audio' ) {
+			fields = [ [ 'title', t.title, 'input' ], [ 'artist', t.artist, 'input' ], [ 'album', t.album, 'input' ], [ 'genre', t.genre, 'input' ], [ 'description', t.description, 'textarea' ] ];
+		} else if ( item.kind !== 'image' ) {
 			fields.splice( 1, 1 );
 		}
 		var form = el( 'form', { class: 'w87-medi__form' } );
 		fields.forEach( function ( f ) {
 			var id = 'w87-medi-' + f[ 0 ];
-			var input = el( f[ 2 ], { id: id, name: f[ 0 ], rows: f[ 2 ] === 'textarea' ? '3' : null, disabled: ! item.can_edit } );
+			var input = el( f[ 2 ], { id: id, name: f[ 0 ], rows: f[ 2 ] === 'textarea' ? '3' : null, disabled: ! item.can_edit, list: f[ 0 ] === 'genre' ? 'w87-medi-genres' : null } );
 			input.value = item[ f[ 0 ] ] || '';
 			form.appendChild( el( 'label', { for: id, text: f[ 1 ] } ) );
 			form.appendChild( input );
 		} );
+		if ( item.kind === 'audio' ) {
+			form.appendChild( el( 'datalist', { id: 'w87-medi-genres' }, GENRES.map( function ( g ) {
+				return el( 'option', { value: g } );
+			} ) ) );
+		}
 		if ( item.can_edit ) {
 			var note = el( 'span', { class: 'w87-medi__saved', role: 'status' } );
 			form.appendChild( el( 'div', { class: 'w87-medi__formfoot' }, [ el( 'button', { type: 'submit', class: 'w87-btn w87-btn--primary', text: t.save } ), note ] ) );
@@ -633,6 +708,71 @@
 			} );
 		}
 		return form;
+	}
+
+	function saveItem( id, data ) {
+		return api( { path: '/w87/v1/medi/media/' + id, method: 'POST', data: data } ).then( function ( fresh ) {
+			state.items = state.items.map( function ( i ) {
+				return i.id === fresh.id ? fresh : i;
+			} );
+			state.current = fresh;
+			renderGrid();
+			renderDetails();
+			return fresh;
+		} );
+	}
+
+	// Track poster: the file's featured image, picked from the library or uploaded.
+	function posterBox( item ) {
+		var note = el( 'p', { class: 'w87-medi__dfacts', role: 'status' } );
+		var setPoster = function ( id ) {
+			note.textContent = t.loading;
+			saveItem( item.id, { poster: id } ).catch( function ( err ) {
+				note.textContent = ( err && err.message ) || t.error;
+			} );
+		};
+		var file = el( 'input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', class: 'screen-reader-text', tabindex: '-1' } );
+		file.addEventListener( 'change', function () {
+			if ( ! file.files.length ) {
+				return;
+			}
+			note.textContent = t.loading;
+			var body = new window.FormData();
+			body.append( 'file', file.files[ 0 ], file.files[ 0 ].name );
+			api( { path: '/wp/v2/media', method: 'POST', body: body } ).then( function ( m ) {
+				setPoster( m.id );
+			}, function ( err ) {
+				note.textContent = ( err && err.message ) || t.error;
+			} );
+		} );
+		var choose = window.wp && window.wp.media ? el( 'button', { type: 'button', class: 'w87-btn w87-btn--ghost', text: t.chooseImage, onclick: function () {
+			var frame = window.wp.media( { title: t.poster, library: { type: 'image' }, multiple: false, button: { text: t.chooseImage } } );
+			frame.on( 'select', function () {
+				setPoster( frame.state().get( 'selection' ).first().get( 'id' ) );
+			} );
+			frame.open();
+		} } ) : null;
+		var art = item.poster_url ? el( 'div', { class: 'w87-medi__posterimg' }, [
+			el( 'img', { src: item.poster_url, alt: '' } ),
+			item.can_edit ? el( 'button', { type: 'button', class: 'w87-medi__posterdel', 'aria-label': t.removePoster, title: t.removePoster, text: '×', onclick: function () {
+				setPoster( 0 );
+			} } ) : null,
+		] ) : el( 'div', { class: 'w87-medi__posterimg is-empty' }, [ el( 'span', { class: 'w87-medi__art', 'aria-hidden': 'true' } ) ] );
+		return el( 'section', { class: 'w87-medi__poster' }, [
+			el( 'h3', { text: t.poster } ),
+			el( 'div', { class: 'w87-medi__posterrow' }, [
+				art,
+				item.can_edit ? el( 'div', { class: 'w87-medi__posterbtns' }, [
+					choose,
+					el( 'button', { type: 'button', class: 'w87-btn w87-btn--ghost', text: t.uploadImage, onclick: function () {
+						file.click();
+					} } ),
+					file,
+				] ) : null,
+			] ),
+			el( 'p', { class: 'w87-medi__dfacts', text: t.posterHint } ),
+			note,
+		] );
 	}
 
 	/* ---------- upload ---------- */

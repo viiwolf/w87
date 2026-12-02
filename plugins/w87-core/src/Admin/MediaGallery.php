@@ -1,6 +1,6 @@
 <?php
 /**
- * W87 Medi: the Lumi media gallery screen.
+ * W87 Medi screens: the Lumi media gallery and the Sona audio library.
  *
  * @package W87Core
  */
@@ -8,20 +8,24 @@
 namespace W87\Core\Admin;
 
 use W87\Core\Plugin;
-use W87\Core\Redirects;
 use W87\Core\UI;
 use W87\Core\Medi\Library;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * W87 Core > Media Gallery. A folder browser over the normal Media Library:
- * files, URLs and the library itself are untouched; folders are labels.
+ * One folder browser over the normal Media Library, shown as two products:
+ * Lumi (photos and video) and Sona (audio). Files, URLs and the library
+ * itself are untouched; folders are labels. Both screens use Core's shared
+ * tokens and components: the product changes the name, icon, accent and the
+ * file types, never the design system.
  */
 final class MediaGallery {
 
-	const SLUG = 'w87-core-medi';
-	const TABS = array( 'gallery', 'videos', 'convert', 'favicon', 'settings' );
+	const SLUG      = 'w87-core-medi';
+	const SONA_SLUG = 'w87-core-sona';
+	const TABS      = array( 'gallery', 'videos', 'convert', 'favicon', 'settings' );
+	const SONA_TABS = array( 'library', 'playlists', 'podcasts', 'player', 'metadata', 'settings' );
 
 	/**
 	 * Plugin.
@@ -50,46 +54,127 @@ final class MediaGallery {
 	}
 
 	/**
-	 * Menu entry.
+	 * The W87 Medi menu: Lumi, Sona, the Media Library and the converter.
 	 *
 	 * @return void
 	 */
 	public function menu() {
-		add_submenu_page( Redirects::PAGE_SLUG, __( 'W87 Lumi Media Gallery', 'w87-core' ), __( 'Media Gallery', 'w87-core' ), 'upload_files', self::SLUG, array( $this, 'render' ) );
+		add_menu_page( __( 'W87 Medi', 'w87-core' ), __( 'W87 Medi', 'w87-core' ), 'upload_files', self::SLUG, array( $this, 'render' ), 'dashicons-format-gallery', 11 );
+		add_submenu_page( self::SLUG, __( 'W87 Lumi Media Gallery', 'w87-core' ), __( 'W87 Lumi', 'w87-core' ), 'upload_files', self::SLUG, array( $this, 'render' ) );
+		add_submenu_page( self::SLUG, __( 'W87 Sona Audio Library', 'w87-core' ), __( 'W87 Sona', 'w87-core' ), 'upload_files', self::SONA_SLUG, array( $this, 'render' ) );
+		add_submenu_page( self::SLUG, __( 'Media Library', 'w87-core' ), __( 'Media Library', 'w87-core' ), 'upload_files', 'upload.php' );
+		if ( self::converter_active() ) {
+			add_submenu_page( self::SLUG, __( 'Convert (WebP+M)', 'w87-core' ), __( 'Convert (WebP+M)', 'w87-core' ), 'upload_files', 'upload.php?page=w87-converter' );
+		}
+	}
+
+	/**
+	 * Is the WebP&M converter (standalone or inside Sona) active?
+	 *
+	 * @return bool
+	 */
+	private static function converter_active() {
+		return defined( 'W87C_VERSION' ) || class_exists( 'W87_Converter' );
+	}
+
+	/**
+	 * The two products. Pure.
+	 *
+	 * @return array<string,array>
+	 */
+	public static function products() {
+		return array(
+			'lumi' => array(
+				'slug'    => self::SLUG,
+				'name'    => __( 'W87 Lumi', 'w87-core' ),
+				'tagline' => __( 'Photo & Video Gallery', 'w87-core' ),
+				'icon'    => 'media',
+				'accept'  => 'image/*,video/*',
+				'upload'  => __( 'Upload Media', 'w87-core' ),
+				'tabs'    => array(
+					'gallery'  => array( __( 'Gallery', 'w87-core' ), 'media', 'visual' ),
+					'videos'   => array( __( 'Videos', 'w87-core' ), 'video', 'video' ),
+					'convert'  => array( __( 'Convert (WebP+M)', 'w87-core' ), 'convert', '' ),
+					'favicon'  => array( __( 'Favicon', 'w87-core' ), 'brush', '' ),
+					'settings' => array( __( 'Settings', 'w87-core' ), 'settings', '' ),
+				),
+			),
+			'sona' => array(
+				'slug'    => self::SONA_SLUG,
+				'name'    => __( 'W87 Sona', 'w87-core' ),
+				'tagline' => __( 'Audio & Podcast Studio', 'w87-core' ),
+				'icon'    => 'music',
+				'accept'  => 'audio/*',
+				'upload'  => __( 'Upload Audio', 'w87-core' ),
+				'tabs'    => array(
+					'library'   => array( __( 'Library', 'w87-core' ), 'music', 'audio' ),
+					'playlists' => array( __( 'Playlists', 'w87-core' ), 'list', '' ),
+					'podcasts'  => array( __( 'Podcasts', 'w87-core' ), 'mic', '' ),
+					'player'    => array( __( 'Player', 'w87-core' ), 'play', '' ),
+					'metadata'  => array( __( 'Metadata (SEO)', 'w87-core' ), 'tag', '' ),
+					'settings'  => array( __( 'Settings', 'w87-core' ), 'settings', '' ),
+				),
+			),
+		);
+	}
+
+	/**
+	 * Product for a page slug. Pure.
+	 *
+	 * @param mixed $page Page slug.
+	 * @return string lumi or sona.
+	 */
+	public static function product( $page ) {
+		return self::SONA_SLUG === $page ? 'sona' : 'lumi';
 	}
 
 	/**
 	 * Current tab. Pure.
 	 *
-	 * @param mixed $raw Raw value.
+	 * @param mixed  $raw     Raw value.
+	 * @param string $product lumi or sona.
 	 * @return string
 	 */
-	public static function tab( $raw ) {
-		return is_string( $raw ) && in_array( $raw, self::TABS, true ) ? $raw : 'gallery';
+	public static function tab( $raw, $product = 'lumi' ) {
+		$tabs = 'sona' === $product ? self::SONA_TABS : self::TABS;
+		return is_string( $raw ) && in_array( $raw, $tabs, true ) ? $raw : $tabs[0];
 	}
 
 	/**
 	 * Link to a tab.
 	 *
-	 * @param string $tab Tab.
+	 * @param string $tab     Tab.
+	 * @param string $product lumi or sona.
 	 * @return string
 	 */
-	public static function url( $tab = 'gallery' ) {
-		$args = array( 'page' => self::SLUG );
-		if ( 'gallery' !== $tab ) {
+	public static function url( $tab = '', $product = 'lumi' ) {
+		$args = array( 'page' => 'sona' === $product ? self::SONA_SLUG : self::SLUG );
+		if ( '' !== $tab && self::tab( '', $product ) !== $tab ) {
 			$args['tab'] = $tab;
 		}
 		return add_query_arg( $args, admin_url( 'admin.php' ) );
 	}
 
 	/**
-	 * Is this the gallery screen?
+	 * The product of this request, or '' when it is not a Medi screen.
 	 *
-	 * @return bool
+	 * @return string
 	 */
-	private static function is_screen() {
+	private static function current_product() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		return is_admin() && isset( $_GET['page'] ) && self::SLUG === $_GET['page'];
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		return is_admin() && in_array( $page, array( self::SLUG, self::SONA_SLUG ), true ) ? self::product( $page ) : '';
+	}
+
+	/**
+	 * Current tab of this request.
+	 *
+	 * @param string $product lumi or sona.
+	 * @return string
+	 */
+	private static function current_tab( $product ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		return self::tab( isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '', $product );
 	}
 
 	/**
@@ -98,19 +183,25 @@ final class MediaGallery {
 	 * @return void
 	 */
 	public function assets() {
-		if ( ! self::is_screen() ) {
+		$product = self::current_product();
+		if ( '' === $product ) {
 			return;
 		}
-		$url = W87_CORE_URL . 'assets/';
+		$def  = self::products()[ $product ];
+		$tab  = self::current_tab( $product );
+		$url  = W87_CORE_URL . 'assets/';
+		$deps = array( 'wp-api-fetch' );
+		if ( 'sona' === $product ) {
+			wp_enqueue_media(); // The poster picker uses the standard media modal.
+		}
 		wp_enqueue_style( 'w87-core-medi', $url . 'css/medi.css', array( 'w87-core-components' ), W87_CORE_VERSION );
-		wp_enqueue_script( 'w87-core-medi', $url . 'js/medi.js', array( 'wp-api-fetch' ), W87_CORE_VERSION, true );
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$tab = self::tab( isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '' );
+		wp_enqueue_script( 'w87-core-medi', $url . 'js/medi.js', $deps, W87_CORE_VERSION, true );
 		wp_localize_script(
 			'w87-core-medi',
 			'w87Medi',
 			array(
-				'type'      => 'videos' === $tab ? 'video' : 'all',
+				'product'   => $product,
+				'type'      => $def['tabs'][ $tab ][2] ? $def['tabs'][ $tab ][2] : 'all',
 				'perPage'   => Library::PER_PAGE,
 				'maxUpload' => wp_max_upload_size(),
 				'i18n'      => array(
@@ -173,6 +264,24 @@ final class MediaGallery {
 					'noSelection'   => __( 'Select a file to see its details.', 'w87-core' ),
 					/* translators: 1: checks passed, 2: total checks */
 					'passes'        => __( '%1$d of %2$d checks pass', 'w87-core' ),
+					'artist'        => __( 'Artist', 'w87-core' ),
+					'album'         => __( 'Album', 'w87-core' ),
+					'genre'         => __( 'Genre', 'w87-core' ),
+					'poster'        => __( 'Track Poster / Image', 'w87-core' ),
+					'posterHint'    => __( 'Recommended: 1000 × 1000 px (JPG, PNG, WebP). Saved as the track\'s featured image.', 'w87-core' ),
+					'chooseImage'   => __( 'Choose Image', 'w87-core' ),
+					'uploadImage'   => __( 'Upload Image', 'w87-core' ),
+					'removePoster'  => __( 'Remove poster', 'w87-core' ),
+					'play'          => __( 'Play', 'w87-core' ),
+					'pause'         => __( 'Pause', 'w87-core' ),
+					'metadata'      => __( 'Metadata (SEO)', 'w87-core' ),
+					'trackDetails'  => __( 'Track Details', 'w87-core' ),
+					'allAudio'      => __( 'All Audio', 'w87-core' ),
+					/* translators: %d: number of tracks */
+					'tracks'        => __( '%d tracks', 'w87-core' ),
+					'track'         => __( '1 track', 'w87-core' ),
+					'duration'      => __( 'Duration', 'w87-core' ),
+					'uploadedOn'    => __( 'Uploaded', 'w87-core' ),
 				),
 			)
 		);
@@ -187,95 +296,104 @@ final class MediaGallery {
 		if ( ! current_user_can( 'upload_files' ) ) {
 			wp_die( esc_html__( 'You do not have permission to manage media.', 'w87-core' ), 403 );
 		}
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$tab  = self::tab( isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '' );
-		$tabs = array(
-			'gallery'  => array( __( 'Gallery', 'w87-core' ), 'media' ),
-			'videos'   => array( __( 'Videos', 'w87-core' ), 'layers' ),
-			'convert'  => array( __( 'Convert (WebP+M)', 'w87-core' ), 'chart' ),
-			'favicon'  => array( __( 'Favicon', 'w87-core' ), 'brush' ),
-			'settings' => array( __( 'Settings', 'w87-core' ), 'settings' ),
-		);
-		echo '<div class="wrap w87-core-app w87-medi" data-tab="' . esc_attr( $tab ) . '">';
-		echo '<header class="w87-medi__head"><div class="w87-medi__brand"><span class="w87-medi__logo">' . UI::icon( 'media' ) . '</span><div><h1>' . esc_html__( 'W87 Lumi', 'w87-core' ) . '</h1><p>' . esc_html__( 'Media Gallery', 'w87-core' ) . '</p></div></div></header>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG.
+		$product = self::current_product();
+		$product = '' === $product ? 'lumi' : $product;
+		$def     = self::products()[ $product ];
+		$tab     = self::current_tab( $product );
+		$browse  = (bool) $def['tabs'][ $tab ][2];
+
+		echo '<div class="wrap w87-core-app w87-medi w87-medi--' . esc_attr( $product ) . '" data-tab="' . esc_attr( $tab ) . '">';
+		echo '<header class="w87-medi__head"><div class="w87-medi__brand"><span class="w87-medi__logo">' . UI::icon( $def['icon'] ) . '</span><div><h1>' . esc_html( $def['name'] ) . '</h1><p>' . esc_html( $def['tagline'] ) . '</p></div></div></header>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG.
 		echo '<hr class="wp-header-end">';
-		echo '<nav class="w87-medi__tabs" aria-label="' . esc_attr__( 'Media Gallery sections', 'w87-core' ) . '">';
-		foreach ( $tabs as $key => $def ) {
+		echo '<nav class="w87-medi__tabs" aria-label="' . esc_attr( $def['name'] ) . '">';
+		foreach ( $def['tabs'] as $key => $t ) {
 			printf(
 				'<a class="w87-medi__tab%1$s" href="%2$s"%3$s>%4$s<span>%5$s</span></a>',
 				$key === $tab ? ' is-active' : '',
-				esc_url( self::url( $key ) ),
+				esc_url( self::url( $key, $product ) ),
 				$key === $tab ? ' aria-current="page"' : '',
-				UI::icon( $def[1] ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG.
-				esc_html( $def[0] )
+				UI::icon( $t[1] ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG.
+				esc_html( $t[0] )
 			);
 		}
-		if ( in_array( $tab, array( 'gallery', 'videos' ), true ) ) {
-			echo '<label class="w87-btn w87-btn--primary w87-medi__upload">' . UI::icon( 'plus' ) . '<span>' . esc_html__( 'Upload Media', 'w87-core' ) . '</span><input type="file" multiple data-medi-upload class="screen-reader-text"></label>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG.
+		if ( $browse ) {
+			echo '<label class="w87-btn w87-btn--primary w87-medi__upload">' . UI::icon( 'plus' ) . '<span>' . esc_html( $def['upload'] ) . '</span><input type="file" multiple accept="' . esc_attr( $def['accept'] ) . '" data-medi-upload class="screen-reader-text"></label>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG.
 		}
 		echo '</nav>';
 
-		if ( in_array( $tab, array( 'gallery', 'videos' ), true ) ) {
-			$this->render_browser( $tab );
+		if ( $browse ) {
+			$this->render_browser( $product, $tab );
 		} else {
-			$this->render_panel( $tab );
+			$this->render_panel( $product, $tab );
 		}
 		echo '</div>';
 	}
 
 	/**
-	 * The browser: folders, grid and details. Filled by medi.js.
+	 * The browser: folders, files and details. Filled by medi.js.
 	 *
-	 * @param string $tab Tab.
+	 * @param string $product lumi or sona.
+	 * @param string $tab     Tab.
 	 * @return void
 	 */
-	private function render_browser( $tab ) {
+	private function render_browser( $product, $tab ) {
+		if ( 'sona' === $product ) {
+			$title   = __( 'Audio Library', 'w87-core' );
+			$intro   = __( 'Manage your music, podcasts and audio media.', 'w87-core' );
+			$folders = __( 'Audio Folders', 'w87-core' );
+			$details = __( 'Track Details', 'w87-core' );
+		} else {
+			$title   = 'videos' === $tab ? __( 'Videos', 'w87-core' ) : __( 'Media Gallery', 'w87-core' );
+			$intro   = __( 'Manage, organize and present your photos and videos.', 'w87-core' );
+			$folders = __( 'Media Folders', 'w87-core' );
+			$details = __( 'Media Details', 'w87-core' );
+		}
 		?>
 		<div class="w87-medi__titlebar">
 			<div>
-				<h2><?php echo 'videos' === $tab ? esc_html__( 'Videos', 'w87-core' ) : esc_html__( 'Media Gallery', 'w87-core' ); ?></h2>
-				<p><?php esc_html_e( 'Manage, organize and present your photos and videos.', 'w87-core' ); ?></p>
+				<h2><?php echo esc_html( $title ); ?></h2>
+				<p><?php echo esc_html( $intro ); ?></p>
 			</div>
 			<div class="w87-medi__tools">
 				<div class="w87-medi__views" role="group" aria-label="<?php esc_attr_e( 'Layout', 'w87-core' ); ?>">
 					<button type="button" class="is-active" data-medi-view="grid" aria-pressed="true" title="<?php esc_attr_e( 'Grid', 'w87-core' ); ?>"><?php echo UI::icon( 'grid' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="screen-reader-text"><?php esc_html_e( 'Grid', 'w87-core' ); ?></span></button>
-					<button type="button" data-medi-view="list" aria-pressed="false" title="<?php esc_attr_e( 'List', 'w87-core' ); ?>"><?php echo UI::icon( 'page' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="screen-reader-text"><?php esc_html_e( 'List', 'w87-core' ); ?></span></button>
+					<button type="button" data-medi-view="list" aria-pressed="false" title="<?php esc_attr_e( 'List', 'w87-core' ); ?>"><?php echo UI::icon( 'list' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="screen-reader-text"><?php esc_html_e( 'List', 'w87-core' ); ?></span></button>
 				</div>
-				<label class="w87-medi__search"><span class="screen-reader-text"><?php esc_html_e( 'Search media', 'w87-core' ); ?></span><input type="search" data-medi-search placeholder="<?php esc_attr_e( 'Search media…', 'w87-core' ); ?>"></label>
+				<label class="w87-medi__search"><span class="screen-reader-text"><?php esc_html_e( 'Search', 'w87-core' ); ?></span><input type="search" data-medi-search placeholder="<?php esc_attr_e( 'Search…', 'w87-core' ); ?>"></label>
 			</div>
 		</div>
 		<div class="w87-medi__body">
-			<aside class="w87-medi__folders w87-card" aria-label="<?php esc_attr_e( 'Media Folders', 'w87-core' ); ?>">
-				<h2 class="w87-card__title"><?php esc_html_e( 'Media Folders', 'w87-core' ); ?></h2>
+			<aside class="w87-medi__folders w87-card" aria-label="<?php echo esc_attr( $folders ); ?>">
+				<h2 class="w87-card__title"><?php echo esc_html( $folders ); ?></h2>
 				<div data-medi-tree><p class="w87-note"><?php esc_html_e( 'Loading…', 'w87-core' ); ?></p></div>
 				<button type="button" class="w87-medi__newfolder" data-medi-newfolder><?php echo UI::icon( 'plus' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'New Folder', 'w87-core' ); ?></button>
 			</aside>
-			<section class="w87-medi__main w87-card" aria-label="<?php esc_attr_e( 'Files', 'w87-core' ); ?>">
+			<section class="w87-medi__main w87-card" aria-label="<?php echo esc_attr( $title ); ?>">
 				<nav class="w87-medi__crumbs" data-medi-crumbs aria-label="<?php esc_attr_e( 'Folder path', 'w87-core' ); ?>"></nav>
 				<div class="w87-medi__bar" data-medi-bar></div>
 				<div class="w87-medi__status" data-medi-status role="status" aria-live="polite"></div>
 				<div class="w87-medi__grid" data-medi-grid></div>
 				<div class="w87-medi__pager" data-medi-pager></div>
 			</section>
-			<aside class="w87-medi__details w87-card" data-medi-details aria-label="<?php esc_attr_e( 'Media Details', 'w87-core' ); ?>"></aside>
+			<aside class="w87-medi__details w87-card" data-medi-details aria-label="<?php echo esc_attr( $details ); ?>"></aside>
 		</div>
 		<?php
 	}
 
 	/**
-	 * The Convert, Favicon and Settings tabs: honest pointers to the tools that
-	 * do the work today.
+	 * Tabs that do not browse files: honest pointers to what works today and
+	 * what is coming.
 	 *
-	 * @param string $tab Tab.
+	 * @param string $product lumi or sona.
+	 * @param string $tab     Tab.
 	 * @return void
 	 */
-	private function render_panel( $tab ) {
+	private function render_panel( $product, $tab ) {
 		echo '<section class="w87-card w87-medi__panel">';
 		if ( 'convert' === $tab ) {
-			$active = defined( 'W87C_VERSION' ) || class_exists( 'W87_Converter' );
 			echo '<h2 class="w87-card__title">' . esc_html__( 'Convert to WebP and MP4', 'w87-core' ) . '</h2>';
 			echo '<p>' . esc_html__( 'The W87 WebP&M Converter turns images into WebP and videos into MP4, keeps the originals as backups and updates the links on your pages. It moves into Medi as its processing pipeline in a later release.', 'w87-core' ) . '</p>';
-			if ( $active ) {
+			if ( self::converter_active() ) {
 				echo '<p><a class="w87-btn w87-btn--primary" href="' . esc_url( admin_url( 'upload.php?page=w87-converter' ) ) . '">' . esc_html__( 'Open the converter', 'w87-core' ) . '</a></p>';
 			} else {
 				echo '<p class="w87-note">' . esc_html__( 'The converter is not active on this site. It ships inside W87 Sona and as the standalone W87 WebP&M Converter plugin.', 'w87-core' ) . '</p>';
@@ -292,10 +410,10 @@ final class MediaGallery {
 			if ( current_user_can( 'manage_options' ) ) {
 				echo '<p><a class="w87-btn w87-btn--primary" href="' . esc_url( admin_url( 'options-general.php' ) ) . '">' . esc_html__( 'Set the Site Icon', 'w87-core' ) . '</a></p>';
 			}
-		} else {
+		} elseif ( 'settings' === $tab ) {
 			echo '<h2 class="w87-card__title">' . esc_html__( 'Settings', 'w87-core' ) . '</h2>';
 			echo '<ul class="w87-medi__facts">';
-			echo '<li>' . esc_html__( 'Folders are labels only. Creating, renaming, moving or deleting a folder never moves a file or changes a link.', 'w87-core' ) . '</li>';
+			echo '<li>' . esc_html__( 'Folders are labels only, shared by Lumi and Sona. Creating, renaming, moving or deleting a folder never moves a file or changes a link.', 'w87-core' ) . '</li>';
 			echo '<li>' . esc_html(
 				sprintf(
 					/* translators: %s: size */
@@ -303,11 +421,23 @@ final class MediaGallery {
 					size_format( wp_max_upload_size() )
 				)
 			) . '</li>';
+			echo '<li>' . esc_html__( 'Light, Dark or Auto appearance and the brand colours come from W87 Core > Site Profile, and move to W87 Noto when it ships.', 'w87-core' ) . '</li>';
 			echo '<li>' . esc_html__( 'Grid or list, and items per page, are remembered in this browser.', 'w87-core' ) . '</li>';
 			echo '</ul>';
 			if ( current_user_can( 'manage_options' ) ) {
 				echo '<p><a class="w87-btn w87-btn--ghost" href="' . esc_url( admin_url( 'options-media.php' ) ) . '">' . esc_html__( 'WordPress media settings (image sizes, upload folders)', 'w87-core' ) . '</a></p>';
 			}
+		} else {
+			$coming = array(
+				'playlists' => array( __( 'Playlists', 'w87-core' ), __( 'Group tracks into ordered playlists you can place on any page with one block or shortcode. Until then, WordPress\'s own Audio Playlist block works with the tracks in this library.', 'w87-core' ) ),
+				'podcasts'  => array( __( 'Podcasts', 'w87-core' ), __( 'Shows, episodes and a podcast feed for Apple Podcasts and Spotify, built on the tracks in this library.', 'w87-core' ) ),
+				'player'    => array( __( 'Player', 'w87-core' ), __( 'A W87 audio player for your pages that shows the track poster, title and artist, styled from your Site Profile brand.', 'w87-core' ) ),
+				'metadata'  => array( __( 'Metadata (SEO)', 'w87-core' ), __( 'A site-wide view of tracks missing an artist, album, description or poster. Today each track\'s checks are in the Metadata (SEO) tab of its details panel in the Library.', 'w87-core' ) ),
+			);
+			$c      = isset( $coming[ $tab ] ) ? $coming[ $tab ] : array( '', '' );
+			echo '<h2 class="w87-card__title">' . esc_html( $c[0] ) . ' ' . UI::chip( __( 'Coming in a later release', 'w87-core' ), 'planned' ) . '</h2>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped chip.
+			echo '<p>' . esc_html( $c[1] ) . '</p>';
+			echo '<p><a class="w87-btn w87-btn--ghost" href="' . esc_url( self::url( '', $product ) ) . '">' . esc_html__( 'Back to the Library', 'w87-core' ) . '</a></p>';
 		}
 		echo '</section>';
 	}

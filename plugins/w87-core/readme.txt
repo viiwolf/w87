@@ -4,7 +4,7 @@ Tags: admin, dashboard, command center
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.6.0
+Stable tag: 0.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,9 @@ Open `/wp-admin/index.php?w87_native=1`, tick "Use the classic WordPress Dashboa
 Users with `manage_options`. Users with `edit_posts` see the Client view. Others keep native WordPress.
 
 == Changelog ==
+
+= 0.7.0 =
+W87 Medi menu, Sona Audio Library (track details, poster, play, metadata checks), logos shown whole in Lumi. See CHANGELOG.md.
 
 = 0.6.0 =
 Lumi media gallery: virtual folders, grid and list views, bulk actions, details with SEO and usage. See CHANGELOG.md.

@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 final class Library {
 
 	const SORTS    = array( 'newest', 'oldest', 'name', 'name-desc' );
-	const TYPES    = array( 'all', 'image', 'video', 'audio', 'document' );
+	const TYPES    = array( 'all', 'visual', 'image', 'video', 'audio', 'document' );
 	const PER_PAGE = array( 24, 48, 96 );
 	const UNFILED  = -1;
 	const LARGE_KB = 500;
@@ -44,6 +44,23 @@ final class Library {
 	}
 
 	/**
+	 * MIME type prefixes for a type filter, or null for everything. Pure.
+	 *
+	 * @param string $type One of TYPES.
+	 * @return string[]|null
+	 */
+	public static function mime_prefixes( $type ) {
+		$map = array(
+			'visual'   => array( 'image', 'video' ),
+			'image'    => array( 'image' ),
+			'video'    => array( 'video' ),
+			'audio'    => array( 'audio' ),
+			'document' => array( 'application', 'text' ),
+		);
+		return isset( $map[ $type ] ) ? $map[ $type ] : null;
+	}
+
+	/**
 	 * WP_Query arguments for cleaned arguments. Pure.
 	 *
 	 * @param array $args From args().
@@ -64,14 +81,9 @@ final class Library {
 			'orderby'        => $order[ $args['sort'] ][0],
 			'order'          => $order[ $args['sort'] ][1],
 		);
-		$mimes = array(
-			'image'    => 'image',
-			'video'    => 'video',
-			'audio'    => 'audio',
-			'document' => array( 'application', 'text' ),
-		);
-		if ( isset( $mimes[ $args['type'] ] ) ) {
-			$q['post_mime_type'] = $mimes[ $args['type'] ];
+		$mimes = self::mime_prefixes( $args['type'] );
+		if ( null !== $mimes ) {
+			$q['post_mime_type'] = 1 === count( $mimes ) ? $mimes[0] : $mimes;
 		}
 		if ( '' !== $args['search'] ) {
 			$q['s'] = $args['search'];
@@ -142,6 +154,38 @@ final class Library {
 				'pass'  => in_array( $item['mime'], array( 'image/webp', 'image/avif', 'image/svg+xml' ), true ),
 			);
 		}
+		if ( 0 === strpos( (string) $item['mime'], 'audio/' ) ) {
+			$checks[] = array(
+				'key'   => 'title',
+				'label' => __( 'Has a title that is not the file name', 'w87-core' ),
+				'pass'  => '' !== trim( (string) $item['title'] ) && pathinfo( (string) $item['filename'], PATHINFO_FILENAME ) !== trim( (string) $item['title'] ),
+			);
+			$checks[] = array(
+				'key'   => 'artist',
+				'label' => __( 'Artist is filled in', 'w87-core' ),
+				'pass'  => ! empty( $item['artist'] ),
+			);
+			$checks[] = array(
+				'key'   => 'album',
+				'label' => __( 'Album is filled in', 'w87-core' ),
+				'pass'  => ! empty( $item['album'] ),
+			);
+			$checks[] = array(
+				'key'   => 'description',
+				'label' => __( 'Has a description', 'w87-core' ),
+				'pass'  => '' !== trim( wp_strip_all_tags( (string) $item['description'] ) ),
+			);
+			$checks[] = array(
+				'key'   => 'poster',
+				'label' => __( 'Has a track poster image', 'w87-core' ),
+				'pass'  => ! empty( $item['poster'] ),
+			);
+			$checks[] = array(
+				'key'   => 'format',
+				'label' => __( 'Plays in every browser (MP3 or M4A/AAC)', 'w87-core' ),
+				'pass'  => in_array( $item['mime'], array( 'audio/mpeg', 'audio/mp4', 'audio/x-m4a', 'audio/aac' ), true ),
+			);
+		}
 		return $checks;
 	}
 
@@ -171,6 +215,35 @@ final class Library {
 			}
 		}
 		return '' !== $stem && false !== strpos( $content, $stem );
+	}
+
+	/**
+	 * How a thumbnail should sit in its tile: 'contain' for logos and other
+	 * transparent images (SVG, PNG or WebP with alpha), 'cover' for the rest.
+	 * Reads only the file header. Pure.
+	 *
+	 * @param string $mime  MIME type.
+	 * @param string $bytes First 32 bytes of the file, or ''.
+	 * @return string
+	 */
+	public static function fit( $mime, $bytes ) {
+		if ( 'image/svg+xml' === $mime ) {
+			return 'contain';
+		}
+		$bytes = (string) $bytes;
+		if ( 'image/png' === $mime && strlen( $bytes ) > 25 && "\x89PNG" === substr( $bytes, 0, 4 ) ) {
+			return in_array( ord( $bytes[25] ), array( 4, 6 ), true ) ? 'contain' : 'cover';
+		}
+		if ( 'image/webp' === $mime && strlen( $bytes ) > 24 && 'RIFF' === substr( $bytes, 0, 4 ) && 'WEBP' === substr( $bytes, 8, 4 ) ) {
+			$chunk = substr( $bytes, 12, 4 );
+			if ( 'VP8X' === $chunk ) {
+				return ( ord( $bytes[20] ) & 0x10 ) ? 'contain' : 'cover';
+			}
+			if ( 'VP8L' === $chunk ) {
+				return ( ( ord( $bytes[24] ) >> 4 ) & 1 ) ? 'contain' : 'cover';
+			}
+		}
+		return 'cover';
 	}
 
 	/**
@@ -225,6 +298,20 @@ final class Library {
 			'can_edit'    => current_user_can( 'edit_post', $id ),
 			'can_delete'  => current_user_can( 'delete_post', $id ),
 		);
+		$item['fit'] = self::fit( $mime, $file && file_exists( $file ) ? (string) file_get_contents( $file, false, null, 0, 32 ) : '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- 32 header bytes of a local upload.
+		if ( 'audio' === $item['kind'] || 'video' === $item['kind'] ) {
+			$poster        = (int) get_post_thumbnail_id( $id );
+			$src           = $poster ? wp_get_attachment_image_src( $poster, 'medium' ) : false;
+			$item         += array(
+				'duration'   => isset( $meta['length_formatted'] ) ? (string) $meta['length_formatted'] : '',
+				'artist'     => isset( $meta['artist'] ) ? (string) $meta['artist'] : '',
+				'album'      => isset( $meta['album'] ) ? (string) $meta['album'] : '',
+				'genre'      => isset( $meta['genre'] ) ? (string) $meta['genre'] : '',
+				'poster'     => $src ? $poster : 0,
+				'poster_url' => $src ? (string) $src[0] : '',
+			);
+			$item['thumb'] = $item['poster_url'];
+		}
 		$item['seo'] = self::seo( $item );
 		return $item;
 	}
@@ -332,6 +419,27 @@ final class Library {
 		}
 		if ( isset( $fields['alt'] ) ) {
 			update_post_meta( $id, '_wp_attachment_image_alt', sanitize_text_field( $fields['alt'] ) );
+		}
+		$tags = array_intersect_key( $fields, array_flip( array( 'artist', 'album', 'genre' ) ) );
+		if ( $tags ) {
+			// Same place WordPress keeps ID3 tags, so the native screens and
+			// players see the same values.
+			$meta = wp_get_attachment_metadata( $id );
+			$meta = is_array( $meta ) ? $meta : array();
+			foreach ( $tags as $key => $value ) {
+				$meta[ $key ] = sanitize_text_field( $value );
+			}
+			wp_update_attachment_metadata( $id, $meta );
+		}
+		if ( isset( $fields['poster'] ) ) {
+			$poster = (int) $fields['poster'];
+			if ( 0 === $poster ) {
+				delete_post_thumbnail( $id );
+			} elseif ( wp_attachment_is_image( $poster ) ) {
+				set_post_thumbnail( $id, $poster );
+			} else {
+				return new \WP_Error( 'w87_medi_poster', __( 'The poster must be an image from the Media Library.', 'w87-core' ), array( 'status' => 400 ) );
+			}
 		}
 		return true;
 	}

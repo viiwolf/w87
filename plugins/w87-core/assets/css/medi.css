@@ -8,6 +8,7 @@
 .w87-medi {
 	--medi-folders: 250px;
 	--medi-details: 320px;
+	--medi-accent: var(--w87-grad-lumi, var(--w87-grad));
 	font-family: var(--w87-font);
 	color: var(--w87-text);
 	max-width: none;
@@ -58,7 +59,7 @@
 	width: 42px;
 	height: 42px;
 	border-radius: 12px;
-	background: var(--w87-grad);
+	background: var(--medi-accent);
 	color: #fff;
 }
 
@@ -97,7 +98,7 @@
 }
 
 .w87-medi__tab.is-active {
-	background: var(--w87-grad);
+	background: var(--medi-accent);
 	color: #fff;
 }
 
@@ -1018,4 +1019,222 @@
 
 .w87-medi__upload.w87-btn {
 	min-height: 40px;
+}
+
+/* Product identity ---------------------------------------------------------- */
+
+.w87-medi--sona {
+	--medi-accent: var(--w87-grad-sona, var(--w87-grad));
+}
+
+.w87-medi .w87-btn--primary {
+	background: var(--medi-accent);
+}
+
+/* Logos and transparent images show whole, on a soft backdrop. */
+
+.w87-medi img.is-contain {
+	object-fit: contain !important;
+	padding: 8%;
+	box-sizing: border-box;
+	background:
+		radial-gradient(circle at 30% 20%, var(--w87-page-glow), transparent 60%),
+		var(--w87-soft);
+}
+
+/* Audio ---------------------------------------------------------------------- */
+
+.w87-medi__thumb {
+	position: relative;
+}
+
+.w87-medi__art {
+	display: block;
+	width: 100%;
+	height: 100%;
+	min-height: 60px;
+	background:
+		radial-gradient(circle at 75% 25%, rgba(248, 77, 179, 0.45), transparent 55%),
+		var(--medi-accent);
+	-webkit-mask: none;
+}
+
+.w87-medi__art::after {
+	content: "";
+	display: block;
+	width: 100%;
+	height: 100%;
+	background: rgba(255, 255, 255, 0.85);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18V5l11-2v13'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Ccircle cx='17' cy='16' r='3'/%3E%3C/svg%3E") center / 34% no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18V5l11-2v13'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Ccircle cx='17' cy='16' r='3'/%3E%3C/svg%3E") center / 34% no-repeat;
+}
+
+/* A decorative waveform strip (not the track's real waveform). */
+.w87-medi__wave {
+	position: absolute;
+	left: 8%;
+	right: 8%;
+	bottom: 12%;
+	height: 22%;
+	pointer-events: none;
+	background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0 2px, transparent 2px 5px);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 9h3v2H0zM4 7h3v6H4zM8 4h3v12H8zM12 8h3v4h-3zM16 2h3v16h-3zM20 6h3v8h-3zM24 9h3v2h-3zM28 5h3v10h-3zM32 1h3v18h-3zM36 6h3v8h-3zM40 8h3v4h-3zM44 3h3v14h-3zM48 7h3v6h-3zM52 2h3v16h-3zM56 6h3v8h-3zM60 9h3v2h-3zM64 4h3v12h-3zM68 7h3v6h-3zM72 1h3v18h-3zM76 5h3v10h-3zM80 8h3v4h-3zM84 3h3v14h-3zM88 7h3v6h-3zM92 5h3v10h-3zM96 9h3v2h-3z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 9h3v2H0zM4 7h3v6H4zM8 4h3v12H8zM12 8h3v4h-3zM16 2h3v16h-3zM20 6h3v8h-3zM24 9h3v2h-3zM28 5h3v10h-3zM32 1h3v18h-3zM36 6h3v8h-3zM40 8h3v4h-3zM44 3h3v14h-3zM48 7h3v6h-3zM52 2h3v16h-3zM56 6h3v8h-3zM60 9h3v2h-3zM64 4h3v12h-3zM68 7h3v6h-3zM72 1h3v18h-3zM76 5h3v10h-3zM80 8h3v4h-3zM84 3h3v14h-3zM88 7h3v6h-3zM92 5h3v10h-3zM96 9h3v2h-3z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+	filter: drop-shadow(0 0 4px rgba(248, 77, 179, 0.6));
+}
+
+.w87-medi__grid.is-list .w87-medi__wave {
+	display: none;
+}
+
+.w87-medi__grid.is-grid .w87-medi__meta {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.w87-medi__grid.is-grid .w87-medi__name {
+	flex: 1;
+	min-width: 0;
+}
+
+.w87-medi__dur {
+	flex: none;
+	color: var(--w87-muted);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+
+.w87-medi__play {
+	flex: none;
+	position: relative;
+	width: 26px;
+	height: 26px;
+	border: 1.5px solid var(--w87-line-2);
+	border-radius: 50%;
+	background: var(--w87-card);
+	color: var(--w87-ink);
+	cursor: pointer;
+}
+
+.w87-medi__play::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 55%;
+	transform: translate(-50%, -50%);
+	border-style: solid;
+	border-width: 5px 0 5px 8px;
+	border-color: transparent transparent transparent currentColor;
+}
+
+.w87-medi__play.is-playing {
+	border-color: var(--w87-magenta);
+	color: var(--w87-magenta);
+	box-shadow: var(--w87-glow);
+}
+
+.w87-medi__play.is-playing::before {
+	left: 50%;
+	width: 8px;
+	height: 10px;
+	border: 0;
+	background: linear-gradient(90deg, currentColor 0 3px, transparent 3px 5px, currentColor 5px 8px);
+}
+
+.w87-medi__play:hover {
+	border-color: var(--w87-pink);
+}
+
+.w87-medi__grid.is-list .w87-medi__item:has(.w87-medi__play) .w87-medi__meta {
+	grid-template-columns: 26px minmax(0, 2fr) minmax(0, 1.2fr) minmax(0, 1.2fr) 60px 110px;
+}
+
+/* Track preview and poster */
+
+.w87-medi__track {
+	display: grid;
+	gap: 10px;
+	width: 100%;
+	padding: 12px;
+	box-sizing: border-box;
+}
+
+.w87-medi__track img,
+.w87-medi__track .w87-medi__art {
+	justify-self: center;
+	width: min(100%, 180px);
+	aspect-ratio: 1;
+	object-fit: cover;
+	border-radius: 10px;
+}
+
+.w87-medi__track audio {
+	width: 100%;
+}
+
+.w87-medi__poster {
+	margin-top: 16px;
+	padding: 14px;
+	border: 1px solid var(--w87-pink-line);
+	border-radius: 12px;
+	background: var(--w87-page-glow);
+	box-shadow: 0 0 0 1px rgba(248, 77, 179, 0.12);
+}
+
+.w87-medi__poster h3 {
+	margin: 0 0 10px;
+	color: var(--w87-ink);
+	font: 600 13px var(--w87-font);
+}
+
+.w87-medi__posterrow {
+	display: grid;
+	grid-template-columns: 112px 1fr;
+	gap: 10px;
+	align-items: start;
+}
+
+.w87-medi__posterimg {
+	position: relative;
+	aspect-ratio: 1;
+	border-radius: 10px;
+	overflow: hidden;
+	background: var(--w87-soft);
+}
+
+.w87-medi__posterimg img,
+.w87-medi__posterimg .w87-medi__art {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.w87-medi__posterdel {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	width: 26px;
+	height: 26px;
+	border: 0;
+	border-radius: 7px;
+	background: rgba(9, 19, 47, 0.7);
+	color: #fff;
+	font-size: 16px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.w87-medi__posterbtns {
+	display: grid;
+	gap: 8px;
+}
+
+.w87-medi__posterbtns .w87-btn {
+	justify-content: center;
+}
+
+.w87-medi__poster .w87-medi__dfacts {
+	margin-top: 8px;
 }

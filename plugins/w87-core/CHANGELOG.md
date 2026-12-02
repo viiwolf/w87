@@ -2,6 +2,27 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.7.0
+
+W87 Sona's Audio Library, built on the same Medi browser as Lumi, and both screens brought up to the Medi branding requirements. The shell and the redirects are still off by default.
+
+### Added
+- **W87 Medi menu** with W87 Lumi, W87 Sona, Media Library and (when the converter is active) Convert (WebP+M). The gallery moved here from W87 Core > Media Gallery.
+- **Sona Audio Library** (W87 Medi > W87 Sona) with Library, Playlists, Podcasts, Player, Metadata (SEO) and Settings tabs.
+  - Audio folders with counts of audio files only. Folders are the same labels Lumi uses, so a file can be found from either product.
+  - Track cards with the track poster, duration and a play button (one track plays at a time).
+  - Track Details: Title, Artist, Album, Genre and Description. Artist, album and genre are saved where WordPress keeps ID3 tags, so the native screens and players see them.
+  - Track Poster: the track's featured image, chosen from the Media Library or uploaded, and removable.
+  - Metadata (SEO) checks: title that is not the file name, artist, album, description, poster, and a format every browser plays.
+  - Playlists, Podcasts, Player and the site-wide Metadata view say plainly what is coming and what works today.
+- Folder counts follow the screen: Lumi counts photos and video, Sona counts audio.
+- Product accents as shared tokens (`--w87-grad-lumi`, `--w87-grad-sona`): one palette, one design system, a recognisable lead colour per product.
+
+### Changed
+- Lumi's Gallery shows photos and video. Documents stay in the Media Library.
+- Logos and transparent images (SVG, and PNG or WebP with an alpha channel) show whole instead of cropped. Only the file header is read to tell.
+- Light, Dark and Auto appearance come from the Site Profile, as on every other W87 Core screen.
+
 ## 0.6.0
 
 The first W87 Medi release: the Lumi media gallery, built from the mockup. The shell and the redirects are still off by default.

@@ -57,6 +57,7 @@ function w87cc_menu_icons() {
 		'w87cc_menu_icons',
 		array(
 			'w87-core'                           => 'home',
+			'w87-core-medi'                      => 'image',
 			'update-core.php'                    => 'zap',
 			'~^avada($|[-_?])'                   => 'triangle',
 			'edit.php'                           => 'pen',
