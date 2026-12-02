@@ -135,4 +135,37 @@ class ShellTest extends W87_Core_TestCase {
 			'shell settings'    => array( 'w87-core_page_w87cc-settings w87cc-settings', 'w87cc-settings', false, true, true ),
 		);
 	}
+
+	public function test_toolbar_items_move_into_the_tray() {
+		$nodes = array(
+			array( 'id' => 'top-secondary', 'group' => true ),
+			array( 'id' => 'root-default', 'group' => true ),
+			array( 'id' => 'wp-logo', 'parent' => 'root-default', 'title' => '<span class="ab-icon"></span>', 'href' => '/about' ),
+			array( 'id' => 'site-name', 'parent' => 'root-default', 'title' => 'Site', 'href' => '/' ),
+			array( 'id' => 'comments', 'parent' => 'root-default', 'title' => '<span class="ab-icon"></span><span class="count">0</span> <span class="screen-reader-text">0 Comments in moderation</span>', 'href' => '/wp-admin/edit-comments.php' ),
+			array( 'id' => 'new-content', 'parent' => 'root-default', 'title' => '<span class="ab-label">New</span>', 'href' => '/wp-admin/post-new.php' ),
+			array( 'id' => 'new-post', 'parent' => 'new-content', 'title' => 'Post', 'href' => '/wp-admin/post-new.php' ),
+			array( 'id' => 'new-page', 'parent' => 'new-content', 'title' => 'Page', 'href' => '/wp-admin/post-new.php?post_type=page' ),
+			array( 'id' => 'novamira', 'parent' => 'root-default', 'title' => 'Novamira <b>ON</b>', 'href' => '' ),
+			array( 'id' => 'novamira-group', 'parent' => 'novamira', 'group' => true ),
+			array( 'id' => 'novamira-off', 'parent' => 'novamira-group', 'title' => 'Turn Off AI Abilities', 'href' => '/wp-admin/admin.php?page=novamira&off=1' ),
+			array( 'id' => 'empty', 'parent' => 'root-default', 'title' => '', 'href' => '/x' ),
+			array( 'id' => 'nolink', 'parent' => 'root-default', 'title' => 'Label only', 'href' => '' ),
+			array( 'id' => 'my-account', 'parent' => 'top-secondary', 'title' => 'Howdy', 'href' => '/profile' ),
+			array( 'id' => 'logout', 'parent' => 'user-actions', 'title' => 'Log out', 'href' => '/logout' ),
+		);
+		$items = w87cc_toolbar_items( $nodes );
+		$this->assertSame( array( 'comments', 'new-content', 'novamira' ), array_column( $items, 'id' ) );
+		$this->assertSame( '0 0 Comments in moderation', $items[0]['label'] );
+		$this->assertSame( array( 'Post', 'Page' ), array_column( $items[1]['children'], 'label' ) );
+		$this->assertSame( 'Novamira ON', $items[2]['label'] );
+		$this->assertSame( '', $items[2]['href'] );
+		$this->assertSame( 'Turn Off AI Abilities', $items[2]['children'][0]['label'], 'Children inside a group are found.' );
+		$this->assertSame( array(), w87cc_toolbar_items( array() ) );
+	}
+
+	public function test_inbox_on_by_default() {
+		$this->assertSame( 1, w87cc_defaults()['notice_inbox'] );
+		$this->assertSame( 0, w87cc_sanitize( array() )['notice_inbox'] );
+	}
 }

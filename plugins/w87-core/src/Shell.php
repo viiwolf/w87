@@ -46,7 +46,7 @@ final class Shell {
 		define( 'W87CC_PATH', W87_CORE_DIR . 'shell/' );
 		define( 'W87CC_URL', W87_CORE_URL . 'shell/' );
 
-		foreach ( array( 'settings', 'icons', 'data', 'menu', 'shell', 'list-tables', 'plugins-screen' ) as $file ) {
+		foreach ( array( 'settings', 'icons', 'data', 'menu', 'shell', 'list-tables', 'plugins-screen', 'toolbar' ) as $file ) {
 			require_once W87CC_PATH . 'includes/' . $file . '.php';
 		}
 		// Core starts after plugins_loaded priority 1, so apply the per-browser switch now.

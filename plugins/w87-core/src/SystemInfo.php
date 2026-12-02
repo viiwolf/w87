@@ -96,4 +96,32 @@ final class SystemInfo {
 			)
 		);
 	}
+
+	/**
+	 * Keys shown first in the diagnostics card.
+	 *
+	 * @var string[]
+	 */
+	const ESSENTIALS = array( 'wordpress', 'php', 'ssl', 'environment', 'indexing' );
+
+	/**
+	 * Split items into essentials and details. Anything that needs attention
+	 * (state warn or bad) is always an essential. Pure.
+	 *
+	 * @param array $items Items from items().
+	 * @return array{0:array,1:array} Essentials, then the rest.
+	 */
+	public static function split( array $items ) {
+		$first = array();
+		$rest  = array();
+		foreach ( $items as $item ) {
+			$state = isset( $item['state'] ) ? $item['state'] : 'info';
+			if ( in_array( $item['key'], self::ESSENTIALS, true ) || in_array( $state, array( 'warn', 'bad' ), true ) ) {
+				$first[] = $item;
+			} else {
+				$rest[] = $item;
+			}
+		}
+		return array( $first, $rest );
+	}
 }

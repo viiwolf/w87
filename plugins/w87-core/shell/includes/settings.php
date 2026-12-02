@@ -28,6 +28,7 @@ function w87cc_defaults() {
 		// Off until someone turns it on, like every other W87 Core takeover.
 		'mode'         => defined( 'W87CC_DEFAULT_MODE' ) ? W87CC_DEFAULT_MODE : 'off',
 		'hide_toolbar' => 1,
+		'notice_inbox' => 1,
 		'list_enhance' => 1,
 		'seo_column'   => 1,
 		'brand_name'   => 'WOLF1987',
@@ -215,7 +216,7 @@ function w87cc_sanitize( $input ) {
 	$out      = array();
 
 	$out['mode'] = isset( $input['mode'] ) && in_array( $input['mode'], array( 'on', 'preview', 'off' ), true ) ? $input['mode'] : 'off';
-	foreach ( array( 'hide_toolbar', 'list_enhance', 'seo_column' ) as $flag ) {
+	foreach ( array( 'hide_toolbar', 'notice_inbox', 'list_enhance', 'seo_column' ) as $flag ) {
 		$out[ $flag ] = empty( $input[ $flag ] ) ? 0 : 1;
 	}
 	$out['logo_id'] = isset( $input['logo_id'] ) ? absint( $input['logo_id'] ) : 0;
@@ -297,7 +298,8 @@ function w87cc_render_settings() {
 					</fieldset>
 				</td></tr>
 				<?php
-				$check( 'hide_toolbar', __( 'Toolbar', 'w87-core' ), __( 'Hide the black WordPress toolbar on desktop screens in wp-admin (it stays on phones and on the front end).', 'w87-core' ) );
+				$check( 'hide_toolbar', __( 'Toolbar', 'w87-core' ), __( 'Hide the black WordPress toolbar on desktop screens in wp-admin (it stays on phones and on the front end). Its items move into the header.', 'w87-core' ) );
+				$check( 'notice_inbox', __( 'Notices', 'w87-core' ), __( 'Gather admin notices behind the bell. Error notices stay on the page.', 'w87-core' ) );
 				$check( 'list_enhance', __( 'Content lists', 'w87-core' ), __( 'Add thumbnails, author avatars, status pills and last-modified dates to Pages and Posts.', 'w87-core' ) );
 				$check( 'seo_column', __( 'SEO column', 'w87-core' ), __( 'Show the basic on-page SEO check on Pages and Posts.', 'w87-core' ) );
 				?>

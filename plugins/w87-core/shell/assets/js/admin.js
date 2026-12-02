@@ -97,12 +97,12 @@
 			}
 		}
 
-		// Esc closes the account menu (focus returns to its button) and leaves the search.
+		// Esc closes an open header menu (focus returns to its button) and leaves the search.
 		document.addEventListener( 'keydown', function ( e ) {
 			if ( e.key !== 'Escape' ) {
 				return;
 			}
-			var open = document.querySelector( 'details.w87cc-user[open]' );
+			var open = document.querySelector( 'details.w87cc-user[open], details.w87cc-pop[open]' );
 			if ( open ) {
 				open.removeAttribute( 'open' );
 				var summary = open.querySelector( 'summary' );
@@ -114,12 +114,58 @@
 			}
 		} );
 
-		// Close the account menu when clicking elsewhere.
-		var user = document.querySelector( '.w87cc-user' );
-		if ( user ) {
-			document.addEventListener( 'click', function ( e ) {
-				if ( user.open && ! user.contains( e.target ) ) {
-					user.open = false;
+		// Header menus: one open at a time; a click elsewhere closes them.
+		var pops = document.querySelectorAll( 'details.w87cc-user, details.w87cc-pop' );
+		Array.prototype.forEach.call( pops, function ( pop ) {
+			pop.addEventListener( 'toggle', function () {
+				if ( pop.open ) {
+					Array.prototype.forEach.call( pops, function ( other ) {
+						if ( other !== pop ) {
+							other.open = false;
+						}
+					} );
+				}
+			} );
+		} );
+		document.addEventListener( 'click', function ( e ) {
+			Array.prototype.forEach.call( pops, function ( pop ) {
+				if ( pop.open && ! pop.contains( e.target ) ) {
+					pop.open = false;
+				}
+			} );
+		} );
+
+		// Notices inbox: move non-error notices behind the bell. WordPress places
+		// notices after the page heading on ready, so this runs once the page has loaded.
+		var inbox = document.querySelector( '.w87cc-inbox' );
+		if ( inbox ) {
+			var gather = function () {
+				var list  = inbox.querySelector( '.w87cc-inbox__list' );
+				var count = inbox.querySelector( '.w87cc-inbox__count' );
+				var found = document.querySelectorAll( '#wpbody-content .notice, #wpbody-content div.updated, #wpbody-content .update-nag' );
+				var moved = 0;
+				Array.prototype.forEach.call( found, function ( n ) {
+					var isError = n.classList.contains( 'notice-error' ) || n.classList.contains( 'error' );
+					if ( isError || n.classList.contains( 'inline' ) || n.classList.contains( 'hidden' ) || n.closest( 'form, .w87cc-inbox, .w87-core-app' ) || n.offsetParent === null ) {
+						return;
+					}
+					list.appendChild( n );
+					moved++;
+				} );
+				var total = list.children.length;
+				if ( total ) {
+					count.textContent = total;
+					count.hidden = false;
+				} else {
+					count.hidden = true;
+				}
+				return moved;
+			};
+			window.addEventListener( 'load', gather );
+			// Dismissed notices leave the list: keep the count honest.
+			inbox.addEventListener( 'click', function ( e ) {
+				if ( e.target.closest( '.notice-dismiss' ) ) {
+					window.setTimeout( gather, 300 );
 				}
 			} );
 		}

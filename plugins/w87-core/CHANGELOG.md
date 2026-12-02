@@ -2,6 +2,23 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.5.0
+
+Finishes the Shell milestone from the architecture report. The shell and the redirects are still off by default.
+
+### Added
+- **The admin bar now lives inside the shell.** When the shell hides the black toolbar, the items that plugins put there (Novamira's status, + New, comments and so on) appear in a toolbar menu in the shell header, so nothing is lost. The skip list and grouping logic is a pure function with tests.
+- **Notices inbox.** Admin notices are gathered behind the bell, with a count, next to the updates line. Error notices stay on the page, and so do notices inside forms or marked inline. It is on by default whenever the shell is on, and you can switch it off in W87 Core > Admin Shell.
+- **Diagnostics shows the essentials first.** WordPress, PHP, HTTPS, environment and search indexing come first, plus anything that needs attention. The other checks sit behind "Show more details".
+- Header menus (account, toolbar and inbox) only open one at a time. Esc closes them, a click elsewhere closes them, and they show visible focus rings.
+
+### Changed
+- The Command Center welcome banner is shorter: a one-line heading, a one-line intro and a smaller badge.
+
+### Not yet
+- The horizontal W87 wordmark in the banner is waiting for the transparent logo files.
+- Dark appearance for the shell is waiting until its remaining fixed colours are on tokens and have been checked on screen.
+
 ## 0.4.1
 
 Fixes found while checking 0.4.0 on core.wolf1987.com in Preview mode, and the groundwork for a shared light and dark look. The shell and the redirects are still off by default.

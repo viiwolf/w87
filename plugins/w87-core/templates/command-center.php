@@ -78,8 +78,8 @@ $w87_core_initials = strtoupper( substr( (string) $w87_core_user->display_name, 
 					<section class="w87-hero" aria-labelledby="w87-hero-title">
 						<div class="w87-hero__text">
 							<div class="w87-hero__kicker"><?php echo $w87_core_studio ? esc_html__( 'W87 Studio', 'w87-core' ) : esc_html__( 'W87', 'w87-core' ); ?></div>
-							<h2 id="w87-hero-title"><?php esc_html_e( 'The power of WordPress.', 'w87-core' ); ?><br><?php esc_html_e( 'The simplicity of W87.', 'w87-core' ); ?></h2>
-							<p><?php echo $w87_core_studio ? esc_html__( 'Welcome to the W87 Studio Command Center, your workspace to build, manage and grow this WordPress site.', 'w87-core' ) : esc_html__( 'Your pages, posts and media, organised in one clean workspace.', 'w87-core' ); ?></p>
+							<h2 id="w87-hero-title"><?php esc_html_e( 'The power of WordPress.', 'w87-core' ); ?> <?php esc_html_e( 'The simplicity of W87.', 'w87-core' ); ?></h2>
+							<p><?php echo $w87_core_studio ? esc_html__( 'Build, manage and grow this WordPress site from one workspace.', 'w87-core' ) : esc_html__( 'Your pages, posts and media, organised in one clean workspace.', 'w87-core' ); ?></p>
 							<div class="w87-hero__actions">
 								<?php if ( current_user_can( 'edit_pages' ) ) : ?>
 									<a class="w87-btn w87-btn--primary" href="<?php echo esc_url( admin_url( 'post-new.php?post_type=page' ) ); ?>"><?php echo UI::icon( 'plus' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><?php esc_html_e( 'New page', 'w87-core' ); ?></a>

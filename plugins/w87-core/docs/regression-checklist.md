@@ -1,4 +1,4 @@
-# W87 Core 0.4.1 manual regression checklist
+# W87 Core 0.5.0 manual regression checklist
 
 Run on core.wolf1987.com (development) after installing. Tick each line.
 
@@ -15,20 +15,20 @@ Start every run in **Off** and finish in **Off**. Dashboard and login redirects 
 
 ## 1. Install, upgrade and rollback
 
-Keep the previous zips at hand: `w87-platform/core-0.4.0/w87-core-0.4.0.zip`, `core-0.3.0/w87-core-0.3.0.zip` and `milestone-1/w87-core-0.2.0.zip`.
+Keep the previous zips at hand: `w87-platform/core-0.4.1/w87-core-0.4.1.zip`, `core-0.4.0/w87-core-0.4.0.zip`, `core-0.3.0/w87-core-0.3.0.zip` and `milestone-1/w87-core-0.2.0.zip`.
 
 Before upgrading: W87 Core > Site Profile > **Download profile** and keep the file. It is the reference for the checks below.
 
-- [ ] **Upgrade 0.4.0 → 0.4.1.** Plugins > Add New Plugin > Upload Plugin, choose `w87-core-0.4.1.zip`, **Replace current with uploaded**. No errors; the plugin stays active.
-- [ ] **Upgrade 0.3.0 → 0.4.1** (on a site still on 0.3.0): same steps. The Migrations record keeps `0.3.0-profile` and nothing reruns.
-- [ ] The Plugins screen shows W87 Core 0.4.1, active.
+- [ ] **Upgrade 0.4.1 → 0.5.0.** Plugins > Add New Plugin > Upload Plugin, choose `w87-core-0.5.0.zip`, **Replace current with uploaded**. No errors; the plugin stays active.
+- [ ] **Upgrade 0.3.0 → 0.5.0** (on a site still on 0.3.0): same steps. The Migrations record keeps `0.3.0-profile` and nothing reruns.
+- [ ] The Plugins screen shows W87 Core 0.5.0, active.
 - [ ] W87 Core > Settings: both redirects are still off.
 - [ ] W87 Core > Admin Shell: Mode is still what it was before the upgrade (Off on a fresh upgrade).
-- [ ] **Profile survives the upgrade.** Download the profile again. Every value matches the file from before, and the only new line is `branding.appearance: ""`.
-- [ ] **Rollback to 0.4.0 or 0.3.0.** Upload the older zip the same way. Site Profile lists the same values. 0.3.0 does not know `branding.appearance` and ignores it.
-- [ ] **Re-upgrade to 0.4.1.** The profile is unchanged. If appearance had been set, it falls back to light, and everything else is kept.
-- [ ] **Rollback to 0.2.0.** The Command Center loads. 0.2.0 ignores `w87_profile`, `w87_profile_checkpoint`, `w87_core_jobs`, `w87_core_migrations` and `w87cc_settings`, and the shell is gone with it. Upload 0.4.1 again and the profile and shell settings are as they were.
-- [ ] Automated proof of the profile round trip: the `ProfileUpgradeTest` unit test runs the real 0.3.0 schema code against 0.4.1 profiles.
+- [ ] **Profile survives the upgrade.** Download the profile again. Every value matches the file from before, and the only new line (when coming from 0.4.0 or 0.3.0) is `branding.appearance: ""`.
+- [ ] **Rollback to 0.4.1, 0.4.0 or 0.3.0.** Upload the older zip the same way. Site Profile lists the same values. 0.3.0 does not know `branding.appearance` and ignores it.
+- [ ] **Re-upgrade to 0.5.0.** The profile is unchanged. If appearance had been set, it falls back to light, and everything else is kept.
+- [ ] **Rollback to 0.2.0.** The Command Center loads. 0.2.0 ignores `w87_profile`, `w87_profile_checkpoint`, `w87_core_jobs`, `w87_core_migrations` and `w87cc_settings`, and the shell is gone with it. Upload 0.5.0 again and the profile and shell settings are as they were.
+- [ ] Automated proof of the profile round trip: the `ProfileUpgradeTest` unit test runs the real 0.3.0 schema code against 0.5.0 profiles.
 
 ## 2. Site profile [Any]
 - [ ] W87 Core > Site Profile loads and lists the current profile.
@@ -47,7 +47,7 @@ One token stylesheet (`w87-core-tokens`) serves every W87 screen. There are no p
 - [ ] Import a profile with `branding.appearance: "dark"`. The Command Center, Site Profile and other W87 Core screens switch to dark neutrals. Brand magenta, cyan, pink and navy are unchanged, and text stays readable (cards, notices, status pills, Integrations card).
 - [ ] `"auto"` follows the operating system's light or dark setting. Switch the OS setting and reload.
 - [ ] Set it back to `""` (light) afterwards.
-- [ ] Known limit: the admin shell keeps its light look in 0.4.1. Its remaining fixed colours move onto the tokens in a later release.
+- [ ] Known limit: the admin shell keeps its light look in 0.5.0. Its remaining fixed colours move onto the tokens in a later release.
 
 ## 4. Integrations and jobs [Off]
 - [ ] The Studio Command Center shows the Integrations card, and Avada and WooCommerce match what is installed.
@@ -57,7 +57,8 @@ One token stylesheet (`w87-core-tokens`) serves every W87 screen. There are no p
 ## 5. Command Center [Off] then [Preview]
 - [ ] The Studio view loads as admin with no PHP notices in the debug log.
 - [ ] The numbers match the Pages, Posts, Media, Users and Comments screens. No invented figures anywhere.
-- [ ] System Diagnostics shows Environment: Development.
+- [ ] System Diagnostics shows the essentials first (WordPress, PHP, HTTPS, Environment: Development, search indexing), with the rest behind "Show more details". Any check that needs attention is always shown.
+- [ ] The welcome banner is short: a one-line heading, a one-line intro and a small badge.
 - [ ] Client preview shows the Client layout.
 - [ ] Every sidebar link and quick action opens the right native screen.
 - [ ] **[Preview]** The Command Center fills the page with its own sidebar. There is no empty band on the left and no second header. (This was a bug in 0.4.0 and is fixed in 0.4.1.)
@@ -75,6 +76,17 @@ One token stylesheet (`w87-core-tokens`) serves every W87 screen. There are no p
 - [ ] **[On]** Everyone sees the grouped sidebar (Command, Manage, WordPress, Configure), the W87 badge, and the header with search, bell and account menu.
 - [ ] **[On]** `?w87cc=off` still gives one browser the native admin.
 - [ ] Finish: set Mode back to **Off**.
+
+## 6b. Toolbar menu and notices inbox (new in 0.5.0) [Preview]
+- [ ] When "Hide the black WordPress toolbar" is ticked, a toolbar button (grid icon) sits in the header. It lists Novamira's status and its links, + New with Post, Media, Page and User, and Comments. The logo, account, search and updates entries are not repeated there.
+- [ ] Every link in the toolbar menu opens the same page the black toolbar would.
+- [ ] Untick the toolbar setting: the black toolbar comes back and the toolbar button disappears.
+- [ ] The bell opens a panel with the updates line and the "Notices" list. With no notices it says "No notices right now."
+- [ ] Trigger a success notice (for example, save Settings > General). It appears under the bell with a count instead of on the page.
+- [ ] An error notice (for example, an invalid email in Settings > General) stays on the page.
+- [ ] Dismissing a notice inside the panel removes it and updates the count.
+- [ ] Untick "Notices" in Admin Shell settings: notices stay on the page and the bell links straight to Updates.
+- [ ] Only one header menu (account, toolbar, bell) is open at a time. Esc and a click elsewhere close it.
 
 ## 7. Screens where the shell steps aside [Preview]
 Automated: `ShellTest::test_step_aside_rules` covers each rule below.

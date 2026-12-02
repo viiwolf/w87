@@ -466,17 +466,9 @@ function w87cc_render_hero() {
 		esc_attr( $query )
 	);
 
-	// Updates bell.
-	if ( current_user_can( 'update_plugins' ) || current_user_can( 'update_core' ) ) {
-		printf(
-			'<a class="w87cc-iconbtn" href="%1$s" title="%2$s">%3$s%4$s<span class="screen-reader-text">%2$s</span></a>',
-			esc_url( admin_url( 'update-core.php' ) ),
-			/* translators: %d: number of updates */
-			esc_attr( $updates['total'] ? sprintf( _n( '%d update available', '%d updates available', $updates['total'], 'w87-core' ), $updates['total'] ) : __( 'Everything is up to date', 'w87-core' ) ),
-			w87cc_icon( 'bell' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			$updates['total'] ? '<span class="w87cc-dot"></span>' : ''
-		);
-	}
+	// Toolbar tray and notifications.
+	echo w87cc_toolbar_tray(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo w87cc_inbox( $updates ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
 	// Account menu.
 	printf(

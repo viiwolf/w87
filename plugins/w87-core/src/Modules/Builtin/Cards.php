@@ -178,8 +178,31 @@ final class Cards {
 	 */
 	public function system( Context $context ) {
 		unset( $context );
+		list( $first, $rest ) = \W87\Core\SystemInfo::split( $this->plugin->system_info()->items() );
+		$this->system_rows( $first );
+		if ( $rest ) {
+			echo '<details class="w87-more"><summary>' . esc_html(
+				sprintf(
+					/* translators: %d: number of further checks */
+					_n( 'Show %d more detail', 'Show %d more details', count( $rest ), 'w87-core' ),
+					count( $rest )
+				)
+			) . '</summary>';
+			$this->system_rows( $rest );
+			echo '</details>';
+		}
+		echo '<p class="w87-note">' . esc_html__( 'Read-only. Nothing here changes settings or contacts other sites.', 'w87-core' ) . '</p>';
+	}
+
+	/**
+	 * Diagnostics rows.
+	 *
+	 * @param array $items Items.
+	 * @return void
+	 */
+	private function system_rows( array $items ) {
 		echo '<ul class="w87-list w87-list--system">';
-		foreach ( $this->plugin->system_info()->items() as $item ) {
+		foreach ( $items as $item ) {
 			echo '<li class="w87-list__row w87-list__row--' . esc_attr( $item['key'] ) . '">';
 			echo '<span class="w87-list__main"><span>' . esc_html( $item['label'] ) . '</span></span>';
 			echo '<strong class="w87-list__value">' . esc_html( $item['value'] ) . '</strong>';
@@ -187,7 +210,6 @@ final class Cards {
 			echo '</li>';
 		}
 		echo '</ul>';
-		echo '<p class="w87-note">' . esc_html__( 'Read-only. Nothing here changes settings or contacts other sites.', 'w87-core' ) . '</p>';
 	}
 
 	/**

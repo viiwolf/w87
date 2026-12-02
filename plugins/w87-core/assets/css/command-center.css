@@ -200,8 +200,8 @@ body.toplevel_page_w87-core #wpwrap {
 	align-items: center;
 	justify-content: space-between;
 	gap: 20px;
-	min-height: 260px;
-	padding: 34px clamp(22px, 3vw, 40px);
+	min-height: 0;
+	padding: 22px clamp(20px, 2.6vw, 34px);
 	border-radius: 18px;
 	color: #fff;
 	background: radial-gradient(circle at 80% 30%, #4b2a8a 0, #23175a 38%, #0b1233 78%);
@@ -227,7 +227,7 @@ body.toplevel_page_w87-core #wpwrap {
 }
 
 .w87-hero__kicker {
-	font-size: 15px;
+	font-size: 13px;
 	font-weight: 600;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
@@ -235,17 +235,17 @@ body.toplevel_page_w87-core #wpwrap {
 
 .w87-core-app .w87-hero h2 {
 	color: #fff;
-	font-size: clamp(26px, 3vw, 38px);
-	line-height: 1.12;
+	font-size: clamp(22px, 2.2vw, 30px);
+	line-height: 1.15;
 	font-weight: 700;
 	letter-spacing: -0.02em;
-	margin: 10px 0 12px;
+	margin: 6px 0 8px;
 }
 
 .w87-hero p {
 	color: #dcdff2;
-	font-size: 15px;
-	margin: 0 0 20px;
+	font-size: 14.5px;
+	margin: 0 0 14px;
 }
 
 .w87-hero__actions {
@@ -256,7 +256,7 @@ body.toplevel_page_w87-core #wpwrap {
 
 .w87-hero__badge {
 	position: relative;
-	width: clamp(140px, 16vw, 200px);
+	width: clamp(96px, 10vw, 132px);
 	height: auto;
 	flex: none;
 	filter: drop-shadow(0 0 28px rgba(248, 77, 179, 0.45));

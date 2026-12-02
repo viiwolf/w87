@@ -417,3 +417,22 @@ a.w87-stat:hover {
 	background: var(--w87-navy);
 	color: #fff;
 }
+
+/* Expandable details under a card's essentials (diagnostics). */
+.w87-core-app .w87-more {
+	margin-top: 6px;
+}
+
+.w87-core-app .w87-more > summary {
+	cursor: pointer;
+	padding: 8px 0;
+	color: var(--w87-magenta);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.w87-core-app .w87-more > summary:focus-visible {
+	outline: none;
+	box-shadow: var(--w87-focus);
+	border-radius: 6px;
+}
