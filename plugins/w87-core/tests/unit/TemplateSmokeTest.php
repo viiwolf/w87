@@ -21,8 +21,25 @@ class TemplateSmokeTest extends W87_Core_TestCase {
 				'submit_button'  => static function ( $text ) {
 					echo '<button>' . $text . '</button>';
 				},
+				'checked'        => static function ( $a, $b = true ) {
+					echo (string) $a === (string) $b ? ' checked' : '';
+				},
 			)
 		);
+	}
+
+	public function test_profile_screen_has_appearance_switch() {
+		$html = $this->render(
+			array(
+				'profile'    => array( 'branding' => array( 'appearance' => 'dark' ) ),
+				'pending'    => false,
+				'checkpoint' => null,
+				'notice'     => 'appearance',
+			)
+		);
+		$this->assertStringContainsString( 'w87_core_profile_appearance', $html );
+		$this->assertStringContainsString( 'value="dark"  checked', $html );
+		$this->assertStringContainsString( 'Appearance saved.', $html );
 	}
 
 	private function render( array $data ) {

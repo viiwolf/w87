@@ -11,15 +11,18 @@ use W87\Core\Profile\Schema;
 
 defined( 'ABSPATH' ) || exit;
 
-$w87_core_post    = admin_url( 'admin-post.php' );
-$w87_core_pending = is_array( $w87_core['pending'] ) ? $w87_core['pending'] : null;
-$w87_core_notices = array(
-	'imported'  => array( 'success', __( 'The profile was imported. The previous profile is kept below so you can restore it.', 'w87-core' ) ),
-	'restored'  => array( 'success', __( 'The previous profile was restored.', 'w87-core' ) ),
-	'cancelled' => array( 'info', __( 'The import was cancelled. Nothing changed.', 'w87-core' ) ),
-	'failed'    => array( 'error', __( 'The import failed. Nothing changed.', 'w87-core' ) ),
-	'nothing'   => array( 'warning', __( 'There was nothing to apply.', 'w87-core' ) ),
+$w87_core_post       = admin_url( 'admin-post.php' );
+$w87_core_pending    = is_array( $w87_core['pending'] ) ? $w87_core['pending'] : null;
+$w87_core_notices    = array(
+	'imported'   => array( 'success', __( 'The profile was imported. The previous profile is kept below so you can restore it.', 'w87-core' ) ),
+	'restored'   => array( 'success', __( 'The previous profile was restored.', 'w87-core' ) ),
+	'cancelled'  => array( 'info', __( 'The import was cancelled. Nothing changed.', 'w87-core' ) ),
+	'failed'     => array( 'error', __( 'The import failed. Nothing changed.', 'w87-core' ) ),
+	'nothing'    => array( 'warning', __( 'There was nothing to apply.', 'w87-core' ) ),
+	'appearance' => array( 'success', __( 'Appearance saved.', 'w87-core' ) ),
 );
+$w87_core_appearance = isset( $w87_core['profile']['branding']['appearance'] ) ? Schema::appearance( $w87_core['profile']['branding']['appearance'] ) : '';
+$w87_core_appearance = '' === $w87_core_appearance ? 'light' : $w87_core_appearance;
 ?>
 <div class="wrap w87-core-profile">
 	<h1><?php esc_html_e( 'W87 Site Profile', 'w87-core' ); ?></h1>
@@ -61,6 +64,26 @@ $w87_core_notices = array(
 			<?php submit_button( __( 'Cancel', 'w87-core' ), 'secondary', 'submit', false ); ?>
 		</form>
 	<?php endif; ?>
+
+	<h2><?php esc_html_e( 'Appearance', 'w87-core' ); ?></h2>
+	<p><?php esc_html_e( 'Light, Dark or Auto (follows each person\'s system setting) for every W87 screen on this site. W87 Noto takes this over when it ships.', 'w87-core' ); ?></p>
+	<form method="post" action="<?php echo esc_url( $w87_core_post ); ?>">
+		<input type="hidden" name="action" value="w87_core_profile_appearance">
+		<?php wp_nonce_field( 'w87_core_profile_appearance' ); ?>
+		<fieldset>
+			<legend class="screen-reader-text"><?php esc_html_e( 'Appearance', 'w87-core' ); ?></legend>
+			<?php
+			foreach ( array(
+				'light' => __( 'Light', 'w87-core' ),
+				'dark'  => __( 'Dark', 'w87-core' ),
+				'auto'  => __( 'Auto', 'w87-core' ),
+			) as $w87_core_key => $w87_core_label ) :
+				?>
+				<label style="margin-right:16px"><input type="radio" name="w87_appearance" value="<?php echo esc_attr( $w87_core_key ); ?>" <?php checked( $w87_core_appearance, $w87_core_key ); ?>> <?php echo esc_html( $w87_core_label ); ?></label>
+			<?php endforeach; ?>
+		</fieldset>
+		<?php submit_button( __( 'Save appearance', 'w87-core' ), 'primary', 'submit', false ); ?>
+	</form>
 
 	<h2><?php esc_html_e( 'Export', 'w87-core' ); ?></h2>
 	<p>

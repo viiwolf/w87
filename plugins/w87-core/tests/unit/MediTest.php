@@ -215,7 +215,11 @@ class MediTest extends W87_Core_TestCase {
 
 	public function test_products_share_one_browser() {
 		$this->assertSame( 'sona', MediaGallery::product( MediaGallery::SONA_SLUG ) );
-		$this->assertSame( 'medi', MediaGallery::product( MediaGallery::LIB_SLUG ) );
+		$this->assertSame( 'medi', MediaGallery::product( MediaGallery::SLUG, 'library' ) );
+		$this->assertSame( 'medi', MediaGallery::product( MediaGallery::SLUG, 'settings' ) );
+		$this->assertSame( 'lumi', MediaGallery::product( MediaGallery::SLUG, 'videos' ) );
+		$this->assertSame( 'sona', MediaGallery::product( MediaGallery::SONA_SLUG, 'settings' ) );
+		$this->assertSame( 'lumi', MediaGallery::product( MediaGallery::LIB_SLUG ) );
 		$this->assertSame( 'lumi', MediaGallery::product( MediaGallery::SLUG ) );
 		$this->assertSame( 'lumi', MediaGallery::product( 'anything' ) );
 		$products = MediaGallery::products();
@@ -246,12 +250,13 @@ class MediTest extends W87_Core_TestCase {
 
 	public function test_legacy_addresses() {
 		$this->assertSame( array( 'converter', '' ), MediaGallery::legacy_target( MediaGallery::SLUG, 'convert', true ) );
-		$this->assertSame( array( 'medi', 'convert' ), MediaGallery::legacy_target( MediaGallery::SLUG, 'convert', false ) );
-		$this->assertSame( array( 'medi', 'settings' ), MediaGallery::legacy_target( MediaGallery::SLUG, 'settings', true ) );
+		$this->assertNull( MediaGallery::legacy_target( MediaGallery::SLUG, 'convert', false ), 'Without the converter, Medi shows its own Convert panel.' );
+		$this->assertNull( MediaGallery::legacy_target( MediaGallery::SLUG, 'settings', true ), 'Medi Settings lives on the W87 Medi page.' );
+		$this->assertNull( MediaGallery::legacy_target( MediaGallery::SLUG, 'library', true ), 'No redirect loop on the Library.' );
 		$this->assertSame( array( 'medi', 'settings' ), MediaGallery::legacy_target( MediaGallery::SONA_SLUG, 'settings', false ) );
+		$this->assertSame( array( 'medi', 'library' ), MediaGallery::legacy_target( MediaGallery::LIB_SLUG, '', true ) );
+		$this->assertSame( array( 'medi', 'settings' ), MediaGallery::legacy_target( MediaGallery::LIB_SLUG, 'settings', true ) );
 		$this->assertNull( MediaGallery::legacy_target( MediaGallery::SLUG, 'videos', true ) );
-		$this->assertNull( MediaGallery::legacy_target( MediaGallery::LIB_SLUG, 'settings', true ), 'No redirect loop on the Library.' );
-		$this->assertNull( MediaGallery::legacy_target( MediaGallery::LIB_SLUG, 'convert', false ) );
 		$this->assertNull( MediaGallery::legacy_target( 'w87-lumi', 'settings', true ), 'Plugin settings pages are left alone.' );
 	}
 

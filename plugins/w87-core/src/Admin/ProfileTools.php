@@ -9,6 +9,7 @@ namespace W87\Core\Admin;
 
 use W87\Core\Plugin;
 use W87\Core\Redirects;
+use W87\Core\Profile\Schema;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -44,7 +45,7 @@ final class ProfileTools {
 	 */
 	public function hooks() {
 		add_action( 'admin_menu', array( $this, 'menu' ), 11 );
-		foreach ( array( 'export', 'preview', 'apply', 'cancel', 'restore' ) as $action ) {
+		foreach ( array( 'export', 'preview', 'apply', 'cancel', 'restore', 'appearance' ) as $action ) {
 			add_action( 'admin_post_w87_core_profile_' . $action, array( $this, 'handle_' . $action ) );
 		}
 	}
@@ -166,6 +167,29 @@ final class ProfileTools {
 		self::guard( 'w87_core_profile_restore' );
 		$notice = $this->plugin->profile()->restore() ? 'restored' : 'nothing';
 		wp_safe_redirect( self::url( array( 'w87_notice' => $notice ) ) );
+		exit;
+	}
+
+	/**
+	 * Save the shared appearance (light, dark or auto) in the profile.
+	 *
+	 * @return void
+	 */
+	public function handle_appearance() {
+		self::guard( 'w87_core_profile_appearance' );
+		$value = isset( $_POST['w87_appearance'] ) ? Schema::appearance( sanitize_key( wp_unslash( $_POST['w87_appearance'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked in guard().
+		if ( '' === $value ) {
+			wp_safe_redirect( self::url( array( 'w87_notice' => 'nothing' ) ) );
+			exit;
+		}
+		$profile  = $this->plugin->profile();
+		$data     = $profile->get();
+		$branding = isset( $data['branding'] ) && is_array( $data['branding'] ) ? $data['branding'] : array();
+
+		$branding['appearance'] = $value;
+		$data['branding']       = $branding;
+		$profile->save( $data );
+		wp_safe_redirect( self::url( array( 'w87_notice' => 'appearance' ) ) );
 		exit;
 	}
 

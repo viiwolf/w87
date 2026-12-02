@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
 final class MediaGallery {
 
 	const SLUG      = 'w87-core-medi';
-	const LIB_SLUG  = 'w87-core-library';
+	const LIB_SLUG  = 'w87-core-library'; // 0.9.0 only; now redirects.
 	const SONA_SLUG = 'w87-core-sona';
 	const HUB_TABS  = array( 'library', 'convert', 'settings' );
 	const TABS      = array( 'gallery', 'videos', 'favicon' );
@@ -76,8 +76,6 @@ final class MediaGallery {
 		if ( self::converter_active() ) {
 			add_submenu_page( self::SLUG, __( 'Convert (WebP+M)', 'w87-core' ), __( 'Convert (WebP+M)', 'w87-core' ), 'upload_files', 'upload.php?page=w87-converter' );
 		}
-		// A page with no sidebar entry: its parent is a slug no menu displays.
-		add_submenu_page( 'options.php', __( 'W87 Medi Library', 'w87-core' ), __( 'W87 Medi Library', 'w87-core' ), 'upload_files', self::LIB_SLUG, array( $this, 'render' ) );
 	}
 
 	/**
@@ -92,8 +90,8 @@ final class MediaGallery {
 	}
 
 	/**
-	 * Old addresses keep working: Settings and Convert moved from the Lumi
-	 * and Sona pages to the Medi Library sections.
+	 * Old addresses keep working: Convert goes to the converter, Sona's old
+	 * Settings tab and the short-lived Library page go to the Medi sections.
 	 *
 	 * @return void
 	 */
@@ -118,13 +116,16 @@ final class MediaGallery {
 	 * @return array{0:string,1:string}|null Product (or 'converter') and tab.
 	 */
 	public static function legacy_target( $page, $tab, $converter ) {
-		if ( ! in_array( $page, array( self::SLUG, self::SONA_SLUG, self::LIB_SLUG ), true ) ) {
+		if ( self::LIB_SLUG === $page ) {
+			return array( 'medi', self::tab( $tab, 'medi' ) );
+		}
+		if ( ! in_array( $page, array( self::SLUG, self::SONA_SLUG ), true ) ) {
 			return null;
 		}
 		if ( 'convert' === $tab && $converter ) {
 			return array( 'converter', '' );
 		}
-		if ( self::LIB_SLUG !== $page && in_array( $tab, array( 'settings', 'convert' ), true ) ) {
+		if ( self::SONA_SLUG === $page && in_array( $tab, array( 'settings', 'convert' ), true ) ) {
 			return array( 'medi', $tab );
 		}
 		return null;
@@ -155,17 +156,18 @@ final class MediaGallery {
 	}
 
 	/**
-	 * Highlight W87 Medi on the converter and the Medi Library.
+	 * Highlight W87 Medi on the converter.
 	 *
 	 * @param string $parent_file Parent menu.
 	 * @return string
 	 */
 	public function parent_file( $parent_file ) {
-		return self::on_converter() || self::LIB_SLUG === self::get_page() ? self::SLUG : $parent_file;
+		return self::on_converter() ? self::SLUG : $parent_file;
 	}
 
 	/**
-	 * Highlight Convert on the converter and Media Library on the Medi Library.
+	 * Highlight Convert on the converter, Media Library on the Medi Library
+	 * and nothing extra on Medi Settings (it is not W87 Lumi).
 	 *
 	 * @param string|null $submenu_file Submenu.
 	 * @return string|null
@@ -174,7 +176,10 @@ final class MediaGallery {
 		if ( self::on_converter() ) {
 			return 'upload.php?page=w87-converter';
 		}
-		return self::LIB_SLUG === self::get_page() ? 'upload.php' : $submenu_file;
+		if ( 'medi' === self::current_product() ) {
+			return 'library' === self::current_tab( 'medi' ) ? 'upload.php' : '';
+		}
+		return $submenu_file;
 	}
 
 	/**
@@ -214,7 +219,7 @@ final class MediaGallery {
 	public static function products() {
 		return array(
 			'medi' => array(
-				'slug'   => self::LIB_SLUG,
+				'slug'   => self::SLUG,
 				'accept' => '',
 				'tabs'   => array(
 					'library'  => array( __( 'Library', 'w87-core' ), 'folder', 'all' ),
@@ -246,16 +251,18 @@ final class MediaGallery {
 	}
 
 	/**
-	 * Product for a page slug. Pure.
+	 * Product for a page slug and tab. Pure. The W87 Medi menu page is Lumi,
+	 * and its library, convert and settings tabs are the Medi sections.
 	 *
 	 * @param mixed $page Page slug.
-	 * @return string medi, lumi or sona (lumi is the W87 Medi menu page).
+	 * @param mixed $tab  Tab.
+	 * @return string medi, lumi or sona.
 	 */
-	public static function product( $page ) {
+	public static function product( $page, $tab = '' ) {
 		if ( self::SONA_SLUG === $page ) {
 			return 'sona';
 		}
-		return self::LIB_SLUG === $page ? 'medi' : 'lumi';
+		return self::SLUG === $page && is_string( $tab ) && in_array( $tab, self::HUB_TABS, true ) ? 'medi' : 'lumi';
 	}
 
 	/**
@@ -282,7 +289,9 @@ final class MediaGallery {
 		$products = self::products();
 		$product  = isset( $products[ $product ] ) ? $product : 'lumi';
 		$args     = array( 'page' => $products[ $product ]['slug'] );
-		if ( '' !== $tab && self::tab( '', $product ) !== $tab ) {
+		if ( 'medi' === $product ) {
+			$args['tab'] = self::tab( $tab, 'medi' ); // The Medi sections share Lumi's page, so the tab is always named.
+		} elseif ( '' !== $tab && self::tab( '', $product ) !== $tab ) {
 			$args['tab'] = $tab;
 		}
 		return add_query_arg( $args, admin_url( 'admin.php' ) );
@@ -321,7 +330,9 @@ final class MediaGallery {
 	 */
 	private static function current_product() {
 		$page = self::get_page();
-		return is_admin() && in_array( $page, array( self::SLUG, self::LIB_SLUG, self::SONA_SLUG ), true ) ? self::product( $page ) : '';
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
+		return is_admin() && in_array( $page, array( self::SLUG, self::SONA_SLUG ), true ) ? self::product( $page, $tab ) : '';
 	}
 
 	/**

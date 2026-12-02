@@ -2,6 +2,15 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.9.1
+
+### Added
+- **Appearance switch on W87 Core > Site Profile:** Light, Dark or Auto for every W87 screen. Until now it could only be set through a profile import.
+
+### Changed
+- **The Medi Library and Medi Settings now live on the W87 Medi page** (`admin.php?page=w87-core-medi&tab=library` and `&tab=settings`), so the sidebar keeps W87 Medi open and lights Media Library while you are there. The 0.9.0 address `page=w87-core-library` redirects.
+- Denser toolbar, panels and tiles on screens up to 1500 px wide, so the toolbar stays on one line and more tiles fit.
+
 ## 0.9.0
 
 W87 Medi built to Vincent's approved Media Library mockup. The sidebar is unchanged. Shared tokens and components only; the shell and the redirects are still off by default.

@@ -1640,8 +1640,43 @@
 
 @media (max-width: 1500px) {
 	.w87-medi {
-		--medi-folders: 232px;
-		--medi-details: 300px;
+		--medi-folders: 220px;
+		--medi-details: 280px;
+		--medi-tile: 140px;
+	}
+
+	.w87-medi[data-size="s"] {
+		--medi-tile: 112px;
+	}
+
+	.w87-medi[data-size="l"] {
+		--medi-tile: 200px;
+	}
+
+	.w87-medi__toolbar,
+	.w87-medi__bar {
+		gap: 8px;
+	}
+
+	.w87-medi__bar select {
+		min-height: 36px;
+		padding: 0 26px 0 10px;
+		font-size: 13px;
+	}
+
+	.w87-medi__checkall,
+	.w87-medi__views button {
+		width: 36px;
+		height: 36px;
+	}
+
+	.w87-medi__count {
+		margin-left: 0;
+		font-size: 13px;
+	}
+
+	.w87-medi__body > .w87-card {
+		padding: 14px;
 	}
 
 	.w87-medi__section {

@@ -4,7 +4,7 @@ Tags: admin, dashboard, command center
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.9.0
+Stable tag: 0.9.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,9 @@ Open `/wp-admin/index.php?w87_native=1`, tick "Use the classic WordPress Dashboa
 Users with `manage_options`. Users with `edit_posts` see the Client view. Others keep native WordPress.
 
 == Changelog ==
+
+= 0.9.1 =
+* Appearance switch (Light, Dark, Auto) on the Site Profile screen. The Medi Library and Settings live on the W87 Medi page so the sidebar stays highlighted. Denser layout on laptop screens.
 
 = 0.9.0 =
 * W87 Medi built to the approved Media Library mockup: section strip (Lumi, Sona, Library, Convert, Settings) on every Medi screen, an all-media Library, header search, mockup tiles, toolbar, folder panel and details inspector. Sidebar unchanged.
