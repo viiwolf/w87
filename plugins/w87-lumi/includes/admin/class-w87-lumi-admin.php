@@ -240,8 +240,8 @@ final class W87_Lumi_Admin {
 		}
 		$url = wp_nonce_url( admin_url( 'admin-post.php?action=w87_lumi_deactivate_old' ), 'w87_lumi_deactivate_old' );
 		echo '<div class="notice notice-info"><p><strong>W87 Lumi</strong> ';
-		esc_html_e( 'has replaced Wolf Shark Lightbox. The old plugin is paused while Lumi is active, and its settings were imported. You can now deactivate it.', 'w87-lumi' );
-		echo '</p><p><a class="button button-primary" href="' . esc_url( $url ) . '">' . esc_html__( 'Deactivate Wolf Shark Lightbox', 'w87-lumi' ) . '</a></p></div>';
+		esc_html_e( 'has replaced the earlier lightbox plugin. The old plugin is paused while Lumi is active, and its settings were imported. You can now deactivate it.', 'w87-lumi' );
+		echo '</p><p><a class="button button-primary" href="' . esc_url( $url ) . '">' . esc_html__( 'Deactivate the earlier lightbox plugin', 'w87-lumi' ) . '</a></p></div>';
 	}
 
 	public static function deactivate_old() {
@@ -362,7 +362,7 @@ final class W87_Lumi_Admin {
 			<hr class="wp-header-end"><?php // WordPress moves admin notices below this marker instead of into the header. ?>
 			<?php settings_errors(); ?>
 			<?php if ( isset( $_GET['old'] ) && 'deactivated' === $_GET['old'] ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
-				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Wolf Shark Lightbox was deactivated. W87 Lumi is now handling all media.', 'w87-lumi' ); ?></p></div>
+				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'The earlier lightbox plugin was deactivated. W87 Lumi is now handling all media.', 'w87-lumi' ); ?></p></div>
 			<?php endif; ?>
 
 

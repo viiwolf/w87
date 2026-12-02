@@ -1,6 +1,7 @@
 <?php
 /**
- * Migration from Wolf Shark Lightbox (wolfshark-lightbox) and coexistence.
+ * Migration from the earlier lightbox plugin (1.x, before the W87 name) and coexistence. Its
+ * identifiers below are kept only to find and import that plugin's data.
  *
  * @package W87_Lumi
  */
@@ -18,7 +19,7 @@ final class W87_Lumi_Migration {
 	}
 
 	/**
-	 * First activation: import Wolf Shark Lightbox settings when present.
+	 * First activation: import the earlier lightbox plugin's settings when present.
 	 */
 	public static function on_activate() {
 		if ( false !== get_option( W87_Lumi_Settings::OPTION, false ) ) {

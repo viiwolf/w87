@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-final class Wolfshark_WebP_Sizes {
+final class W87_Converter_Sizes {
 
 	private static $checking  = false;
 	private static $supported = null;
@@ -25,7 +25,7 @@ final class Wolfshark_WebP_Sizes {
 	}
 
 	public static function enabled() {
-		$s = Wolfshark_WebP::settings();
+		$s = W87_Converter::settings();
 		return ! empty( $s['sizes'] );
 	}
 
@@ -43,7 +43,7 @@ final class Wolfshark_WebP_Sizes {
 		if ( self::$checking || ! self::enabled() ) {
 			return $formats;
 		}
-		if ( ! in_array( $mime_type, Wolfshark_WebP::MIMES, true ) || ! empty( $formats[ $mime_type ] ) ) {
+		if ( ! in_array( $mime_type, W87_Converter::MIMES, true ) || ! empty( $formats[ $mime_type ] ) ) {
 			return $formats; // Not JPEG/PNG, or another plugin already chose a format.
 		}
 		if ( ! self::supported() ) {
@@ -57,6 +57,6 @@ final class Wolfshark_WebP_Sizes {
 		if ( 'image/webp' !== $mime_type || ! self::enabled() ) {
 			return $quality;
 		}
-		return (int) Wolfshark_WebP::settings()['quality'];
+		return (int) W87_Converter::settings()['quality'];
 	}
 }

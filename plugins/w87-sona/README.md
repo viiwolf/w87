@@ -2,7 +2,7 @@
 
 Sona is a seamless audio player for WordPress. It is a persistent player docked at the bottom of the screen, and it keeps playing while visitors move between pages.
 
-The prototype is built on the W87 WebP&M Converter 1.5.1 codebase. Sona is where the converter grows. The converter code ships inside Sona unchanged; this experiment covers only the player.
+The prototype is built on the W87 WebP&M Converter codebase. Sona is where the converter grows. The converter 2.0.0 code ships inside Sona unchanged; this experiment covers only the player.
 
 **Status:** experimental. It is not a commercial release and has no licensing or edition limits. Do not install it on client sites yet.
 

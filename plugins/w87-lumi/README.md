@@ -5,14 +5,14 @@ One viewer for images, video and mixed galleries, with **Studio** and **Minimal*
 
 - No jQuery, no libraries: one script (~9.7 KB gzipped) and one stylesheet.
 - Works on any theme. Avada and WooCommerce support is opt-in and never required.
-- Replaces Wolf Shark Lightbox (settings are imported automatically).
+- Replaces the earlier lightbox plugin (settings are imported automatically).
 
 ---
 
 ## Contents
 
 1. [Install](#install)
-2. [Coming from Wolf Shark Lightbox](#coming-from-wolf-shark-lightbox)
+2. [Coming from the earlier lightbox plugin](#coming-from-the-earlier-lightbox-plugin)
 3. [Modes and how Lumi chooses one](#modes-and-how-lumi-chooses-one)
 4. [What opens in Lumi](#what-opens-in-lumi)
 5. [Trigger examples](#trigger-examples)
@@ -36,11 +36,11 @@ Settings are documented in [docs/SETTINGS.md](docs/SETTINGS.md). Changes are in 
 
 Requires WordPress 5.8+ and PHP 7.4+.
 
-## Coming from Wolf Shark Lightbox
+## Coming from the earlier lightbox plugin
 
 - On first activation Lumi imports the old `wsl_settings` (accent colour, backdrop opacity, blur, radius, loop, zoom, back button, backdrop click, linked images, captions, Avada takeover).
 - While both plugins are active, Lumi pauses the old one, so only one viewer ever runs.
-- An admin notice offers a one-click (nonce-protected) **Deactivate Wolf Shark Lightbox**.
+- An admin notice offers a one-click (nonce-protected) **Deactivate the earlier lightbox plugin**.
 - Links using the old `class="wsl"`, `data-wsl-group`, `data-wsl-src`, `data-wsl-type` and `data-wsl="off"` keep working.
 
 ## Modes and how Lumi chooses one
@@ -181,7 +181,7 @@ Keyboard: ← → previous/next, Home/End, Esc (zoom out, then close), + − 0 z
 
 ## Compatibility and known limitations
 
-Tested in a local WordPress 6.8 install (Twenty Twenty-Five, SQLite) with Chrome on desktop and phone emulation, WooCommerce 9.9.5, migration from Wolf Shark Lightbox 1.0.1, activation, deactivation and uninstall. See CHANGELOG for the test summary.
+Tested in a local WordPress 6.8 install (Twenty Twenty-Five, SQLite) with Chrome on desktop and phone emulation, WooCommerce 9.9.5, migration from the earlier lightbox plugin 1.0.1, activation, deactivation and uninstall. See CHANGELOG for the test summary.
 
 - **Avada:** verified on a live Avada 7.16 site (wakunah.com) after release. Other Avada versions are untested.
 - **Safari:** confirmed working on iPhone and macOS. iPhone Safari has no element fullscreen, so the Fullscreen button hides itself there.
@@ -199,7 +199,7 @@ includes/class-w87-lumi-settings.php schema, defaults, sanitising (tab-scoped sa
 includes/class-w87-lumi-rules.php    page rules
 includes/class-w87-lumi-frontend.php asset loading + viewer config
 includes/class-w87-lumi-shortcode.php [w87_lumi]
-includes/class-w87-lumi-migration.php Wolf Shark Lightbox import + coexistence
+includes/class-w87-lumi-migration.php the earlier lightbox plugin import + coexistence
 includes/adapters/                   adapter interface, Avada, WooCommerce
 includes/admin/class-w87-lumi-admin.php settings screen, page search, notices
 assets/js/lumi.js / .min.js          viewer

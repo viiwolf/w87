@@ -55,6 +55,11 @@ final class Products {
 	}
 
 	/**
+	 * Plugin file of converter 1.x, used only to report an install that still needs the 2.0 upgrade.
+	 */
+	const LEGACY_CONVERTER = 'wolfshark-webp/wolfshark-webp.php';
+
+	/**
 	 * Old product keys that a "W87 Product" header may still use.
 	 */
 	const ALIASES = array(
@@ -108,7 +113,7 @@ final class Products {
 		$defs = array(
 			'lumi'      => self::def( 'W87 Lumi', __( 'Photo and video galleries, lightbox', 'w87-core' ), 'plugin', array( 'w87-lumi/w87-lumi.php' ) ),
 			'sona'      => self::def( 'W87 Sona', __( 'Audio player, playlists and podcasts', 'w87-core' ), 'plugin', array( 'w87-sona/w87-sona.php' ) ),
-			'converter' => self::def( 'W87 WebP&M Converter', __( 'Image conversion, moving into Medi', 'w87-core' ), 'plugin', array( 'wolfshark-webp/wolfshark-webp.php', 'w87-webp-converter/w87-webp-converter.php' ) ),
+			'converter' => self::def( 'W87 WebP&M Converter', __( 'Image conversion, moving into Medi', 'w87-core' ), 'plugin', array( 'w87-converter/w87-converter.php', self::LEGACY_CONVERTER ) ),
 			'tema'      => self::def( 'W87 Tema', __( 'Block theme and kits', 'w87-core' ), 'theme', array( 'w87-tema', 'w87-theme', 'w87' ), true ),
 			'viza'      => self::def( 'W87 Viza', __( 'Visual builder on the block editor', 'w87-core' ), 'plugin', array( 'w87-viza/w87-viza.php', 'w87-visual-builder/w87-visual-builder.php' ), true ),
 			'medi'      => self::def( 'W87 Medi', __( 'Media library, folders and usage', 'w87-core' ), 'module', array(), true ),

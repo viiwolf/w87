@@ -1,5 +1,13 @@
 # W87 repository changelog
 
+## No more WolfShark names (2 Dec 2026)
+
+- W87 WebP&M Converter 2.0.0: folder `w87-converter`, classes `W87_Converter*`, settings `w87c_*`, image records `_w87c_*`, backups in `uploads/w87c-originals`, server rule marker "W87 Converter", admin page `w87-converter`. A one-time upgrade carries over everything saved by 1.x, turns off a 1.x copy, and keeps the 1.x ffmpeg constant and admin link working. Rollback: `wp eval 'W87_Converter_Migration::reverse();'`, then install 1.5.1.
+- W87 Sona 0.1.1: bundles converter 2.0.0.
+- W87 Lumi 1.0.2: wording only.
+- W87 Core 0.3.0: detects the converter in its new folder (and a 1.x install).
+- Not released to any live site.
+
 ## Core 0.3.0, shared services (2 Dec 2026)
 
 - W87 Core 0.3.0: site profile with export, import preview and undo; integrations registry; design tokens; background jobs; migrations; official product names. See plugins/w87-core/CHANGELOG.md.

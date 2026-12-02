@@ -2,11 +2,12 @@
 /**
  * Media converter module.
  *
- * Sona grows out of W87 WebP&M Converter. The converter's 1.5.1 code ships
- * unchanged in modules/converter and is loaded here, unless the standalone
+ * Sona grows out of W87 WebP&M Converter. The converter's 2.0.0 code ships
+ * unchanged in modules/converter and is loaded here, unless a standalone
  * converter plugin is still active on the site. Both share the same option
  * names, post meta and converted files, so handing over from the standalone
- * plugin to Sona keeps every setting and every WebP/WebM copy.
+ * plugin to Sona keeps every setting and every WebP/WebM copy. The converter's
+ * own one-time upgrade moves data saved by its 1.x releases to the W87 names.
  *
  * @package W87_Sona
  */
@@ -15,7 +16,9 @@ defined( 'ABSPATH' ) || exit;
 
 final class W87_Sona_Converter {
 
-	const MAIN_FILE   = 'wolfshark-webp.php';
+	const MAIN_FILE   = 'w87-converter.php';
+	/** Main file name of converter 1.x, only used to find an older standalone copy. */
+	const LEGACY_MAIN_FILE = 'wolfshark-webp.php';
 	const RESYNC_FLAG = 'w87_sona_converter_resync';
 
 	/** @var bool Whether Sona loaded its own copy of the converter. */
@@ -30,7 +33,7 @@ final class W87_Sona_Converter {
 	public static function maybe_load() {
 		self::$standalone = self::find_standalone();
 
-		if ( '' !== self::$standalone || class_exists( 'Wolfshark_WebP', false ) || defined( 'WSW_VERSION' ) ) {
+		if ( '' !== self::$standalone || class_exists( 'W87_Converter', false ) || defined( 'W87_CONVERTER_VERSION' ) ) {
 			return;
 		}
 		if ( ! apply_filters( 'w87_sona_load_converter', true ) ) {
@@ -53,7 +56,7 @@ final class W87_Sona_Converter {
 			$active = array_merge( $active, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
 		}
 		foreach ( $active as $basename ) {
-			if ( self::MAIN_FILE === basename( (string) $basename ) ) {
+			if ( in_array( basename( (string) $basename ), array( self::MAIN_FILE, self::LEGACY_MAIN_FILE ), true ) ) {
 				return (string) $basename;
 			}
 		}
@@ -69,14 +72,14 @@ final class W87_Sona_Converter {
 	}
 
 	public static function version() {
-		return defined( 'WSW_VERSION' ) ? WSW_VERSION : '';
+		return defined( 'W87_CONVERTER_VERSION' ) ? W87_CONVERTER_VERSION : '';
 	}
 
 	/**
 	 * Admin URL of the converter screen (registered by the converter itself).
 	 */
 	public static function screen_url() {
-		return admin_url( 'upload.php?page=wolfshark-webp' );
+		return admin_url( 'upload.php?page=w87-converter' );
 	}
 
 	public static function init() {
@@ -87,15 +90,15 @@ final class W87_Sona_Converter {
 	}
 
 	public static function activate() {
-		if ( self::$loaded && class_exists( 'Wolfshark_WebP', false ) ) {
-			Wolfshark_WebP::activate();
+		if ( self::$loaded && class_exists( 'W87_Converter', false ) ) {
+			W87_Converter::activate();
 		}
 	}
 
 	public static function deactivate() {
 		// Only undo what Sona's own copy set up; never touch the standalone plugin's rules.
-		if ( self::$loaded && class_exists( 'Wolfshark_WebP', false ) ) {
-			Wolfshark_WebP::deactivate();
+		if ( self::$loaded && class_exists( 'W87_Converter', false ) ) {
+			W87_Converter::deactivate();
 		}
 	}
 
@@ -108,8 +111,8 @@ final class W87_Sona_Converter {
 			return;
 		}
 		delete_option( self::RESYNC_FLAG );
-		if ( class_exists( 'Wolfshark_WebP', false ) ) {
-			Wolfshark_WebP::instance()->sync_htaccess();
+		if ( class_exists( 'W87_Converter', false ) ) {
+			W87_Converter::instance()->sync_htaccess();
 		}
 	}
 

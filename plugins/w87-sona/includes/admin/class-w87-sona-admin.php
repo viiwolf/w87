@@ -644,7 +644,7 @@ final class W87_Sona_Admin {
 		}
 		?>
 		<div class="w87-grid-admin">
-			<?php self::card_open( __( 'Media converter', 'w87-sona' ), __( 'Sona grows out of W87 WebP&M Converter. Its 1.5.1 code ships inside Sona unchanged.', 'w87-sona' ), 'images-alt2' ); ?>
+			<?php self::card_open( __( 'Media converter', 'w87-sona' ), __( 'Sona grows out of W87 WebP&M Converter. Its 2.0.0 code ships inside Sona unchanged.', 'w87-sona' ), 'images-alt2' ); ?>
 				<?php if ( $loaded ) : ?>
 					<span class="w87-status is-on"><?php esc_html_e( 'Running inside Sona', 'w87-sona' ); ?></span>
 					<dl class="w87-kv">

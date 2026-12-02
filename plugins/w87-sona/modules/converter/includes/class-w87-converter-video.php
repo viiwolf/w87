@@ -13,14 +13,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-final class Wolfshark_WebP_Video {
+final class W87_Converter_Video {
 
-	const OPTION      = 'wsw_video_settings';
-	const META_STATUS = '_wsw_webm_status'; // queued | converting | converted | skipped | error
-	const META_BYTES  = '_wsw_webm_bytes';
-	const META_NOTE   = '_wsw_webm_note';
+	const OPTION      = 'w87c_video_settings';
+	const META_STATUS = '_w87c_webm_status'; // queued | converting | converted | skipped | error
+	const META_BYTES  = '_w87c_webm_bytes';
+	const META_NOTE   = '_w87c_webm_note';
 	const MIMES       = array( 'video/mp4', 'video/quicktime', 'video/x-m4v' );
-	const CHECK_HOOK  = 'wsw_video_check';
+	const CHECK_HOOK  = 'w87c_video_check';
 
 	private static $instance = null;
 
@@ -39,12 +39,12 @@ final class Wolfshark_WebP_Video {
 		add_filter( 'do_shortcode_tag', array( $this, 'filter_shortcode' ), 20, 2 );
 		add_filter( 'wp_video_shortcode', array( $this, 'add_webm_source' ), 20 );
 
-		add_action( 'wsw_after_page', array( $this, 'render_panel' ) );
-		add_action( 'admin_post_wsw_video', array( $this, 'handle_action' ) );
+		add_action( 'w87c_after_page', array( $this, 'render_panel' ) );
+		add_action( 'admin_post_w87c_video', array( $this, 'handle_action' ) );
 
 		// Piece-by-piece uploader: gets around the web server's ~128 MB limit per request.
-		add_action( 'wp_ajax_wsw_video_chunk', array( $this, 'ajax_chunk' ) );
-		add_action( 'wp_ajax_wsw_video_finish', array( $this, 'ajax_finish' ) );
+		add_action( 'wp_ajax_w87c_video_chunk', array( $this, 'ajax_chunk' ) );
+		add_action( 'wp_ajax_w87c_video_finish', array( $this, 'ajax_finish' ) );
 	}
 
 	/* ------------------------------------------------------------------
@@ -67,7 +67,7 @@ final class Wolfshark_WebP_Video {
 		if ( ! current_user_can( 'upload_files' ) ) {
 			wp_send_json_error( array( 'message' => 'You do not have permission to upload files.' ), 403 );
 		}
-		check_ajax_referer( 'wsw_video_chunk', 'nonce' );
+		check_ajax_referer( 'w87c_video_chunk', 'nonce' );
 		$uid = isset( $_POST['upload_id'] ) ? sanitize_key( wp_unslash( $_POST['upload_id'] ) ) : ''; // phpcs:ignore
 		if ( ! preg_match( '/^[a-z0-9]{16,40}$/', $uid ) ) {
 			wp_send_json_error( array( 'message' => 'Bad upload id.' ), 400 );
@@ -192,8 +192,11 @@ final class Wolfshark_WebP_Video {
 		}
 		$path       = '';
 		$candidates = array();
-		if ( defined( 'WSW_FFMPEG' ) ) {
-			$candidates[] = WSW_FFMPEG;
+		if ( defined( 'W87_CONVERTER_FFMPEG' ) ) {
+			$candidates[] = W87_CONVERTER_FFMPEG;
+		} elseif ( defined( 'WSW_FFMPEG' ) ) {
+			// Older wp-config.php files may still use the previous constant name.
+			$candidates[] = constant( 'WSW_FFMPEG' );
 		}
 		if ( function_exists( 'posix_getpwuid' ) && function_exists( 'posix_geteuid' ) ) {
 			$pw = posix_getpwuid( posix_geteuid() );
@@ -218,7 +221,7 @@ final class Wolfshark_WebP_Video {
 
 	private static function jobs_dir() {
 		$u   = wp_get_upload_dir();
-		$dir = trailingslashit( $u['basedir'] ) . 'wsw-video-jobs';
+		$dir = trailingslashit( $u['basedir'] ) . 'w87c-video-jobs';
 		if ( ! is_dir( $dir ) ) {
 			wp_mkdir_p( $dir );
 			@file_put_contents( $dir . '/.htaccess', "Require all denied\nDeny from all\n" ); // phpcs:ignore
@@ -236,7 +239,7 @@ final class Wolfshark_WebP_Video {
 		return preg_replace( '/\.[^.\/]+$/', '', $file ) . '-web.mp4';
 	}
 
-	const META_MOBILE = '_wsw_mobile_bytes';
+	const META_MOBILE = '_w87c_mobile_bytes';
 
 	private static function is_video( $id ) {
 		return in_array( get_post_mime_type( $id ), self::MIMES, true );
@@ -352,13 +355,13 @@ final class Wolfshark_WebP_Video {
 		}
 		proc_close( $p );
 		update_post_meta( $id, self::META_STATUS, 'converting' );
-		update_post_meta( $id, '_wsw_webm_started', time() );
+		update_post_meta( $id, '_w87c_webm_started', time() );
 	}
 
 	private function finish_if_done( $id ) {
 		$status = self::jobs_dir() . '/' . $id . '.status';
 		if ( ! file_exists( $status ) ) {
-			$started = (int) get_post_meta( $id, '_wsw_webm_started', true );
+			$started = (int) get_post_meta( $id, '_w87c_webm_started', true );
 			if ( $started && time() - $started > 3 * HOUR_IN_SECONDS ) {
 				$this->mark( $id, 'error', 'The conversion did not finish within 3 hours.' );
 			}
@@ -380,7 +383,7 @@ final class Wolfshark_WebP_Video {
 			delete_post_meta( $id, self::META_MOBILE );
 		}
 		if ( 0 !== $code || ! file_exists( $dst ) ) {
-			$this->mark( $id, 'error', 'ffmpeg stopped with an error (code ' . $code . '). See wsw-video-jobs/' . $id . '.log.' );
+			$this->mark( $id, 'error', 'ffmpeg stopped with an error (code ' . $code . '). See w87c-video-jobs/' . $id . '.log.' );
 			return;
 		}
 		$orig = (int) filesize( $src );
@@ -436,7 +439,7 @@ final class Wolfshark_WebP_Video {
 	}
 
 	public function add_webm_source( $html ) {
-		if ( ! is_string( $html ) || false === stripos( $html, '<source' ) || false !== stripos( $html, 'data-wsw' ) ) {
+		if ( ! is_string( $html ) || false === stripos( $html, '<source' ) || false !== stripos( $html, 'data-w87c' ) ) {
 			return $html;
 		}
 		$u       = wp_get_upload_dir();
@@ -453,10 +456,10 @@ final class Wolfshark_WebP_Video {
 				$base = preg_replace( '/\.(mp4|m4v|mov)$/i', '', $m[2] );
 				$add  = '';
 				if ( file_exists( $basedir . $rel . '-web.mp4' ) ) {
-					$add .= '<source src="' . esc_url( $base . '-web.mp4' ) . '" type="video/mp4" data-wsw="mobile">';
+					$add .= '<source src="' . esc_url( $base . '-web.mp4' ) . '" type="video/mp4" data-w87c="mobile">';
 				}
 				if ( file_exists( $basedir . $rel . '.webm' ) ) {
-					$add .= '<source src="' . esc_url( $base . '.webm' ) . '" type="video/webm" data-wsw="webm">';
+					$add .= '<source src="' . esc_url( $base . '.webm' ) . '" type="video/webm" data-w87c="webm">';
 				}
 				if ( '' === $add ) {
 					return $m[0];
@@ -468,7 +471,7 @@ final class Wolfshark_WebP_Video {
 		);
 		if ( $changed ) {
 			// Drop any other WebM source (e.g. a theme "WebM" field) so the order above wins.
-			$html = preg_replace( '#<source\b(?![^>]*data-wsw)[^>]*type=(["\'])video/webm\1[^>]*>#i', '', $html );
+			$html = preg_replace( '#<source\b(?![^>]*data-w87c)[^>]*type=(["\'])video/webm\1[^>]*>#i', '', $html );
 		}
 		return $html;
 	}
@@ -481,7 +484,7 @@ final class Wolfshark_WebP_Video {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( 'You do not have permission to do this.', 403 );
 		}
-		check_admin_referer( 'wsw_video' );
+		check_admin_referer( 'w87c_video' );
 		$do = isset( $_POST['do'] ) ? sanitize_key( wp_unslash( $_POST['do'] ) ) : ''; // phpcs:ignore
 		$id = isset( $_POST['id'] ) ? (int) $_POST['id'] : 0; // phpcs:ignore
 
@@ -511,7 +514,7 @@ final class Wolfshark_WebP_Video {
 		}
 		// Start work straight away instead of waiting for the next visitor to trigger WP-Cron.
 		$this->tick();
-		wp_safe_redirect( admin_url( 'upload.php?page=wolfshark-webp#wsw-videos' ) );
+		wp_safe_redirect( admin_url( 'upload.php?page=w87-converter#w87c-videos' ) );
 		exit;
 	}
 
@@ -544,8 +547,8 @@ final class Wolfshark_WebP_Video {
 		$form = function ( $do, $label, $id = 0, $class = 'button' ) {
 			?>
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:inline">
-				<?php wp_nonce_field( 'wsw_video' ); ?>
-				<input type="hidden" name="action" value="wsw_video">
+				<?php wp_nonce_field( 'w87c_video' ); ?>
+				<input type="hidden" name="action" value="w87c_video">
 				<input type="hidden" name="do" value="<?php echo esc_attr( $do ); ?>">
 				<?php if ( $id ) : ?><input type="hidden" name="id" value="<?php echo (int) $id; ?>"><?php endif; ?>
 				<button type="submit" class="<?php echo esc_attr( $class ); ?>"><?php echo esc_html( $label ); ?></button>
@@ -553,7 +556,7 @@ final class Wolfshark_WebP_Video {
 			<?php
 		};
 		?>
-		<section class="wsw-panel" id="wsw-videos">
+		<section class="w87c-panel" id="w87c-videos">
 			<h2>Videos → Phone MP4 + WebM</h2>
 			<p class="description">Makes two smaller copies of every MP4 / MOV video: a phone-friendly 720p MP4 that plays on every phone and browser (iPhones included), and a .webm for browsers without MP4 support. Originals are never changed. Conversions run in the background, one at a time, and a one-minute video usually takes a few minutes.</p>
 			<?php if ( ! $ok ) : ?>
@@ -562,31 +565,31 @@ final class Wolfshark_WebP_Video {
 				<p>
 					<?php $form( 'convert_all', 'Convert all videos', 0, 'button button-primary' ); ?>
 					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:inline;margin-left:12px">
-						<?php wp_nonce_field( 'wsw_video' ); ?>
-						<input type="hidden" name="action" value="wsw_video">
+						<?php wp_nonce_field( 'w87c_video' ); ?>
+						<input type="hidden" name="action" value="w87c_video">
 						<input type="hidden" name="do" value="auto">
 						<label><input type="checkbox" name="auto" value="1" <?php checked( $s['auto'] ); ?> onchange="this.form.submit()"> Convert new video uploads automatically</label>
 					</form>
 				</p>
-				<div class="wsw-upload" id="wsw-video-upload" style="max-width:980px;margin:18px 0;padding:16px 18px;border:2px dashed #c3c4c7;border-radius:8px;background:#fff">
+				<div class="w87c-upload" id="w87c-video-upload" style="max-width:980px;margin:18px 0;padding:16px 18px;border:2px dashed #c3c4c7;border-radius:8px;background:#fff">
 					<h3 style="margin:0 0 6px">Upload a large video</h3>
 					<p class="description" style="margin:0 0 12px">Use this for videos over 128 MB (up to 4 GB). The file is sent in small pieces, added to the Media Library, and converted to WebM automatically. MP4, M4V or MOV. Keep this tab open until it says Done.</p>
 					<p style="margin:0 0 10px">
-						<input type="file" id="wsw-vu-file" accept="video/mp4,video/quicktime,video/x-m4v,.mp4,.m4v,.mov">
-						<button type="button" class="button button-primary" id="wsw-vu-go" disabled>Upload video</button>
-						<button type="button" class="button" id="wsw-vu-cancel" style="display:none">Cancel</button>
+						<input type="file" id="w87c-vu-file" accept="video/mp4,video/quicktime,video/x-m4v,.mp4,.m4v,.mov">
+						<button type="button" class="button button-primary" id="w87c-vu-go" disabled>Upload video</button>
+						<button type="button" class="button" id="w87c-vu-cancel" style="display:none">Cancel</button>
 					</p>
-					<div id="wsw-vu-bar" style="display:none;height:14px;background:#f0f0f1;border-radius:7px;overflow:hidden;max-width:620px"><div id="wsw-vu-fill" style="height:100%;width:0;background:#2271b1;transition:width .2s"></div></div>
-					<p id="wsw-vu-msg" style="margin:8px 0 0"></p>
+					<div id="w87c-vu-bar" style="display:none;height:14px;background:#f0f0f1;border-radius:7px;overflow:hidden;max-width:620px"><div id="w87c-vu-fill" style="height:100%;width:0;background:#2271b1;transition:width .2s"></div></div>
+					<p id="w87c-vu-msg" style="margin:8px 0 0"></p>
 				</div>
 				<script>
 				(function () {
 					var CHUNK = <?php echo (int) self::CHUNK_BYTES; ?>, MAX = <?php echo (int) self::MAX_UPLOAD; ?>;
 					var ajax = <?php echo wp_json_encode( admin_url( 'admin-ajax.php' ) ); ?>;
-					var nonce = <?php echo wp_json_encode( wp_create_nonce( 'wsw_video_chunk' ) ); ?>;
-					var input = document.getElementById('wsw-vu-file'), go = document.getElementById('wsw-vu-go'),
-						cancel = document.getElementById('wsw-vu-cancel'), bar = document.getElementById('wsw-vu-bar'),
-						fill = document.getElementById('wsw-vu-fill'), msg = document.getElementById('wsw-vu-msg');
+					var nonce = <?php echo wp_json_encode( wp_create_nonce( 'w87c_video_chunk' ) ); ?>;
+					var input = document.getElementById('w87c-vu-file'), go = document.getElementById('w87c-vu-go'),
+						cancel = document.getElementById('w87c-vu-cancel'), bar = document.getElementById('w87c-vu-bar'),
+						fill = document.getElementById('w87c-vu-fill'), msg = document.getElementById('w87c-vu-msg');
 					var stop = false, busy = false;
 					function mb(b) { return (b / 1048576).toFixed(1) + ' MB'; }
 					function say(t, err) { msg.textContent = t; msg.style.color = err ? '#b32d2e' : ''; }
@@ -613,7 +616,7 @@ final class Wolfshark_WebP_Video {
 					async function sendPiece(base, offset, blob) {
 						for (var attempt = 1; ; attempt++) {
 							try {
-								var d = Object.assign({ action: 'wsw_video_chunk', offset: offset }, base);
+								var d = Object.assign({ action: 'w87c_video_chunk', offset: offset }, base);
 								d.chunk = blob;
 								return await post(d);
 							} catch (e) {
@@ -642,10 +645,10 @@ final class Wolfshark_WebP_Video {
 							}
 							say('Adding to the Media Library…');
 							var title = f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ');
-							var res = await post(Object.assign({ action: 'wsw_video_finish', title: title }, base));
+							var res = await post(Object.assign({ action: 'w87c_video_finish', title: title }, base));
 							busy = false;
 							say('Done: "' + res.title + '" is in the Media Library and converting to WebM now. Reloading…');
-							setTimeout(function () { location.href = location.pathname + location.search + '#wsw-videos'; location.reload(); }, 1500);
+							setTimeout(function () { location.href = location.pathname + location.search + '#w87c-videos'; location.reload(); }, 1500);
 						} catch (e) {
 							busy = false;
 							say(e.message, true);
@@ -684,7 +687,7 @@ final class Wolfshark_WebP_Video {
 								}
 								if ( 'converted' === $st ) {
 									echo ' ';
-									$form( 'remove', 'Remove WebM', $id, 'button wsw-danger' );
+									$form( 'remove', 'Remove WebM', $id, 'button w87c-danger' );
 								}
 								?>
 							</td>

@@ -2,35 +2,36 @@
 /**
  * Plugin Name:       W87 WebP&M Converter
  * Description:       Converts the Media Library and new uploads to WebP images and WebM videos. Serve WebP copies alongside the originals, or replace the originals with WebP (backed up and restorable).
- * Version:           1.5.1
+ * Version:           2.0.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Wolf 1987
  * Author URI:        https://wolf1987.com
  * License:           GPL-2.0-or-later
- * Text Domain:       wolfshark-webp
+ * Text Domain:       w87-converter
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WSW_VERSION', '1.5.1' );
-define( 'WSW_FILE', __FILE__ );
-define( 'WSW_URL', plugin_dir_url( __FILE__ ) );
+define( 'W87_CONVERTER_VERSION', '2.0.0' );
+define( 'W87_CONVERTER_FILE', __FILE__ );
+define( 'W87_CONVERTER_URL', plugin_dir_url( __FILE__ ) );
 
-require_once __DIR__ . '/includes/class-wsw-replacer.php';
-require_once __DIR__ . '/includes/class-wsw-video.php';
-require_once __DIR__ . '/includes/class-wsw-sizes.php';
+require_once __DIR__ . '/includes/class-w87-converter-replacer.php';
+require_once __DIR__ . '/includes/class-w87-converter-video.php';
+require_once __DIR__ . '/includes/class-w87-converter-sizes.php';
+require_once __DIR__ . '/includes/class-w87-converter-migration.php';
 
-final class Wolfshark_WebP {
+final class W87_Converter {
 
-	const OPTION      = 'wsw_settings';
-	const MARKER      = 'Wolf Shark WebP';
-	const META_STATUS = '_wsw_status';     // converted | skipped | error
-	const META_ORIG   = '_wsw_orig_bytes';
-	const META_WEBP   = '_wsw_webp_bytes';
-	const META_NOTE   = '_wsw_note';
+	const OPTION      = 'w87c_settings';
+	const MARKER      = 'W87 Converter';
+	const META_STATUS = '_w87c_status';     // converted | skipped | error
+	const META_ORIG   = '_w87c_orig_bytes';
+	const META_WEBP   = '_w87c_webp_bytes';
+	const META_NOTE   = '_w87c_note';
 	const MIMES       = array( 'image/jpeg', 'image/png' );
 
 	private static $instance = null;
@@ -46,22 +47,22 @@ final class Wolfshark_WebP {
 		add_action( 'admin_menu', array( $this, 'admin_menu' ) );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
-		add_filter( 'plugin_action_links_' . plugin_basename( WSW_FILE ), array( $this, 'action_links' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( W87_CONVERTER_FILE ), array( $this, 'action_links' ) );
 
-		add_action( 'wp_ajax_wsw_convert_batch', array( $this, 'ajax_convert_batch' ) );
-		add_action( 'wp_ajax_wsw_revert_batch', array( $this, 'ajax_revert_batch' ) );
-		add_action( 'wp_ajax_wsw_stats', array( $this, 'ajax_stats' ) );
-		add_action( 'wp_ajax_wsw_retry_skipped', array( $this, 'ajax_retry' ) );
-		add_action( 'wp_ajax_wsw_test_delivery', array( $this, 'ajax_test_delivery' ) );
-		add_action( 'wp_ajax_wsw_replace_batch', array( $this, 'ajax_replace_batch' ) );
-		add_action( 'wp_ajax_wsw_restore_batch', array( $this, 'ajax_restore_batch' ) );
-		add_action( 'wp_ajax_wsw_purge_batch', array( $this, 'ajax_purge_batch' ) );
-		add_action( 'wp_ajax_wsw_finish', array( $this, 'ajax_finish' ) );
+		add_action( 'wp_ajax_w87c_convert_batch', array( $this, 'ajax_convert_batch' ) );
+		add_action( 'wp_ajax_w87c_revert_batch', array( $this, 'ajax_revert_batch' ) );
+		add_action( 'wp_ajax_w87c_stats', array( $this, 'ajax_stats' ) );
+		add_action( 'wp_ajax_w87c_retry_skipped', array( $this, 'ajax_retry' ) );
+		add_action( 'wp_ajax_w87c_test_delivery', array( $this, 'ajax_test_delivery' ) );
+		add_action( 'wp_ajax_w87c_replace_batch', array( $this, 'ajax_replace_batch' ) );
+		add_action( 'wp_ajax_w87c_restore_batch', array( $this, 'ajax_restore_batch' ) );
+		add_action( 'wp_ajax_w87c_purge_batch', array( $this, 'ajax_purge_batch' ) );
+		add_action( 'wp_ajax_w87c_finish', array( $this, 'ajax_finish' ) );
 
 		// Replace mode for new uploads: runs once all sizes exist, before the upload response is sent.
 		add_filter( 'wp_generate_attachment_metadata', array( $this, 'on_generate_metadata' ), 99, 2 );
 		add_filter( 'wp_generate_attachment_metadata', array( $this, 'fix_upload_permissions' ), 100, 2 );
-		add_action( 'delete_attachment', array( 'Wolfshark_WebP_Replacer', 'on_delete_attachment' ) );
+		add_action( 'delete_attachment', array( 'W87_Converter_Replacer', 'on_delete_attachment' ) );
 
 		// New uploads and image edits.
 		add_filter( 'wp_update_attachment_metadata', array( $this, 'on_metadata_update' ), 20, 2 );
@@ -97,7 +98,7 @@ final class Wolfshark_WebP {
 
 	public function register_settings() {
 		register_setting(
-			'wsw_settings_group',
+			'w87c_settings_group',
 			self::OPTION,
 			array( 'sanitize_callback' => array( $this, 'sanitize_settings' ) )
 		);
@@ -279,7 +280,7 @@ final class Wolfshark_WebP {
 			} else {
 				$img = $is_png ? @imagecreatefrompng( $src ) : @imagecreatefromjpeg( $src ); // phpcs:ignore
 				if ( ! $img ) {
-					return new WP_Error( 'wsw_read', 'Could not read the image.' );
+					return new WP_Error( 'w87c_read', 'Could not read the image.' );
 				}
 				if ( $is_png ) {
 					if ( function_exists( 'imagepalettetotruecolor' ) ) {
@@ -297,7 +298,7 @@ final class Wolfshark_WebP {
 			if ( file_exists( $dest ) ) {
 				wp_delete_file( $dest );
 			}
-			return new WP_Error( 'wsw_convert', $e->getMessage() );
+			return new WP_Error( 'w87c_convert', $e->getMessage() );
 		}
 
 		clearstatcache( true, $dest );
@@ -305,7 +306,7 @@ final class Wolfshark_WebP {
 			if ( file_exists( $dest ) ) {
 				@unlink( $dest ); // phpcs:ignore
 			}
-			return new WP_Error( 'wsw_write', 'Could not write the WebP file (check folder permissions).' );
+			return new WP_Error( 'w87c_write', 'Could not write the WebP file (check folder permissions).' );
 		}
 
 		$webp = (int) filesize( $dest );
@@ -446,7 +447,7 @@ final class Wolfshark_WebP {
 	 * ---------------------------------------------------------------- */
 
 	public function on_metadata_update( $meta, $id ) {
-		if ( ! self::settings()['auto'] || get_post_meta( $id, Wolfshark_WebP_Replacer::META_REPLACED, true ) ) {
+		if ( ! self::settings()['auto'] || get_post_meta( $id, W87_Converter_Replacer::META_REPLACED, true ) ) {
 			return $meta;
 		}
 		if ( ! in_array( get_post_mime_type( $id ), self::MIMES, true ) ) {
@@ -470,7 +471,7 @@ final class Wolfshark_WebP {
 		if ( 'converted' !== $result[0] ) {
 			return $meta;
 		}
-		$done = Wolfshark_WebP_Replacer::replace_attachment( $id, $meta, false );
+		$done = W87_Converter_Replacer::replace_attachment( $id, $meta, false );
 		return is_wp_error( $done ) ? $meta : $done['meta'];
 	}
 
@@ -616,7 +617,7 @@ final class Wolfshark_WebP {
 					 LEFT JOIN {$wpdb->postmeta} r ON ( r.post_id = s.post_id AND r.meta_key = %s )
 					 WHERE s.meta_key = %s AND r.meta_id IS NULL
 					 ORDER BY s.post_id ASC LIMIT %d",
-					Wolfshark_WebP_Replacer::META_REPLACED,
+					W87_Converter_Replacer::META_REPLACED,
 					self::META_STATUS,
 					$limit
 				)
@@ -640,7 +641,7 @@ final class Wolfshark_WebP {
 					   AND r.meta_id IS NULL AND ( s.meta_id IS NULL OR s.meta_value = 'converted' )
 					 ORDER BY p.ID ASC LIMIT %d",
 					self::META_STATUS,
-					Wolfshark_WebP_Replacer::META_REPLACED,
+					W87_Converter_Replacer::META_REPLACED,
 					$limit
 				)
 			)
@@ -688,7 +689,7 @@ final class Wolfshark_WebP {
 		$mimes = "'" . implode( "','", array_map( 'esc_sql', self::MIMES ) ) . "'";
 
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		$replaced = $this->count_meta( Wolfshark_WebP_Replacer::META_REPLACED );
+		$replaced = $this->count_meta( W87_Converter_Replacer::META_REPLACED );
 		$total    = $replaced + (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_mime_type IN ( $mimes )" );
 
 		$rows = $wpdb->get_results(
@@ -735,7 +736,7 @@ final class Wolfshark_WebP {
 		$out['progress']  = $total > 0 ? round( ( $done / $total ) * 100, 1 ) : 100;
 		$out['replaced']  = $replaced;
 		$out['copies']    = max( 0, $done - $replaced );
-		$out['backups']   = $this->count_meta( Wolfshark_WebP_Replacer::META_BACKUP, Wolfshark_WebP_Replacer::META_PURGED );
+		$out['backups']   = $this->count_meta( W87_Converter_Replacer::META_BACKUP, W87_Converter_Replacer::META_PURGED );
 		$out['to_replace'] = max( 0, ( $out['converted'] + $out['remaining'] ) - $replaced );
 		return $out;
 	}
@@ -760,7 +761,7 @@ final class Wolfshark_WebP {
 	 * ---------------------------------------------------------------- */
 
 	private function guard() {
-		check_ajax_referer( 'wsw_nonce', 'nonce' );
+		check_ajax_referer( 'w87c_nonce', 'nonce' );
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( array( 'message' => 'You do not have permission to do this.' ), 403 );
 		}
@@ -849,7 +850,7 @@ final class Wolfshark_WebP {
 		}
 
 		$res = wp_remote_get(
-			add_query_arg( 'wsw', time(), $url ),
+			add_query_arg( 'w87c', time(), $url ),
 			array(
 				'headers'   => array( 'Accept' => 'image/avif,image/webp,image/*,*/*;q=0.8' ),
 				'timeout'   => 15,
@@ -888,7 +889,7 @@ final class Wolfshark_WebP {
 					continue;
 				}
 			}
-			$done = Wolfshark_WebP_Replacer::replace_attachment( $id );
+			$done = W87_Converter_Replacer::replace_attachment( $id );
 			if ( is_wp_error( $done ) ) {
 				// Mark so the loop can't get stuck on it; it stays a JPEG/PNG with its WebP copy.
 				update_post_meta( $id, self::META_STATUS, 'skipped' );
@@ -899,41 +900,41 @@ final class Wolfshark_WebP {
 			$map  += $done['map'];
 			$log[] = array( 'id' => $id, 'title' => get_the_title( $id ), 'status' => 'replaced', 'note' => count( $done['map'] ) . ' files' );
 		}
-		$rows = Wolfshark_WebP_Replacer::replace_urls( $map );
+		$rows = W87_Converter_Replacer::replace_urls( $map );
 		wp_send_json_success( array( 'log' => $log, 'rows' => $rows, 'stats' => $this->stats() ) );
 	}
 
 	public function ajax_restore_batch() {
 		$this->guard();
-		$ids = $this->meta_ids( Wolfshark_WebP_Replacer::META_REPLACED, 10 );
+		$ids = $this->meta_ids( W87_Converter_Replacer::META_REPLACED, 10 );
 		$map = array();
 		$log = array();
 		foreach ( $ids as $id ) {
-			$reverse = Wolfshark_WebP_Replacer::restore_attachment( $id );
+			$reverse = W87_Converter_Replacer::restore_attachment( $id );
 			if ( is_wp_error( $reverse ) ) {
 				// Originals are gone: keep it as WebP but stop tracking it as restorable.
-				delete_post_meta( $id, Wolfshark_WebP_Replacer::META_REPLACED );
+				delete_post_meta( $id, W87_Converter_Replacer::META_REPLACED );
 				$log[] = array( 'id' => $id, 'title' => get_the_title( $id ), 'status' => 'error', 'note' => $reverse->get_error_message() );
 				continue;
 			}
 			$map  += $reverse;
 			$log[] = array( 'id' => $id, 'title' => get_the_title( $id ), 'status' => 'restored', 'note' => '' );
 		}
-		Wolfshark_WebP_Replacer::replace_urls( $map );
+		W87_Converter_Replacer::replace_urls( $map );
 		wp_send_json_success( array( 'log' => $log, 'stats' => $this->stats() ) );
 	}
 
 	public function ajax_purge_batch() {
 		$this->guard();
-		foreach ( $this->meta_ids( Wolfshark_WebP_Replacer::META_BACKUP, 25, Wolfshark_WebP_Replacer::META_PURGED ) as $id ) {
-			Wolfshark_WebP_Replacer::purge_backup( $id );
+		foreach ( $this->meta_ids( W87_Converter_Replacer::META_BACKUP, 25, W87_Converter_Replacer::META_PURGED ) as $id ) {
+			W87_Converter_Replacer::purge_backup( $id );
 		}
 		wp_send_json_success( array( 'stats' => $this->stats() ) );
 	}
 
 	public function ajax_finish() {
 		$this->guard();
-		Wolfshark_WebP_Replacer::flush_caches();
+		W87_Converter_Replacer::flush_caches();
 		wp_send_json_success( array( 'stats' => $this->stats() ) );
 	}
 
@@ -942,26 +943,26 @@ final class Wolfshark_WebP {
 	 * ---------------------------------------------------------------- */
 
 	public function admin_menu() {
-		add_media_page( 'W87 WebP&amp;M Converter', 'W87 WebP&amp;M Converter', 'manage_options', 'wolfshark-webp', array( $this, 'render_page' ) );
+		add_media_page( 'W87 WebP&amp;M Converter', 'W87 WebP&amp;M Converter', 'manage_options', 'w87-converter', array( $this, 'render_page' ) );
 	}
 
 	public function action_links( $links ) {
-		array_unshift( $links, '<a href="' . esc_url( admin_url( 'upload.php?page=wolfshark-webp' ) ) . '">Open converter</a>' );
+		array_unshift( $links, '<a href="' . esc_url( admin_url( 'upload.php?page=w87-converter' ) ) . '">Open converter</a>' );
 		return $links;
 	}
 
 	public function assets( $hook ) {
-		if ( 'media_page_wolfshark-webp' !== $hook ) {
+		if ( 'media_page_w87-converter' !== $hook ) {
 			return;
 		}
-		wp_enqueue_style( 'wsw-admin', WSW_URL . 'assets/admin.css', array(), WSW_VERSION );
-		wp_enqueue_script( 'wsw-admin', WSW_URL . 'assets/admin.js', array( 'jquery' ), WSW_VERSION, true );
+		wp_enqueue_style( 'w87c-admin', W87_CONVERTER_URL . 'assets/admin.css', array(), W87_CONVERTER_VERSION );
+		wp_enqueue_script( 'w87c-admin', W87_CONVERTER_URL . 'assets/admin.js', array( 'jquery' ), W87_CONVERTER_VERSION, true );
 		wp_localize_script(
-			'wsw-admin',
-			'WSW',
+			'w87c-admin',
+			'W87C',
 			array(
 				'ajax'  => admin_url( 'admin-ajax.php' ),
-				'nonce' => wp_create_nonce( 'wsw_nonce' ),
+				'nonce' => wp_create_nonce( 'w87c_nonce' ),
 			)
 		);
 	}
@@ -978,31 +979,31 @@ final class Wolfshark_WebP {
 			'off'      => 'Off',
 		);
 		?>
-		<div class="wrap wsw">
-			<header class="wsw-head">
+		<div class="wrap w87c">
+			<header class="w87c-head">
 				<div>
 					<h1>W87 WebP&amp;M Converter</h1>
-					<p class="wsw-sub">Creates a WebP copy of every JPEG and PNG and a WebM copy of every video in the Media Library. Originals stay exactly as they are.</p>
+					<p class="w87c-sub">Creates a WebP copy of every JPEG and PNG and a WebM copy of every video in the Media Library. Originals stay exactly as they are.</p>
 				</div>
-				<span class="wsw-brand">W87</span>
+				<span class="w87c-brand">W87</span>
 			</header>
 
 			<?php if ( ! $engine ) : ?>
 				<div class="notice notice-error"><p><strong>This server cannot create WebP files.</strong> Neither Imagick nor GD has WebP support enabled. Ask your host to enable it, then reload this page.</p></div>
 			<?php endif; ?>
 
-			<section class="wsw-panel wsw-run" aria-labelledby="wsw-run-title">
-				<h2 id="wsw-run-title" class="screen-reader-text">Conversion</h2>
+			<section class="w87c-panel w87c-run" aria-labelledby="w87c-run-title">
+				<h2 id="w87c-run-title" class="screen-reader-text">Conversion</h2>
 
-				<div class="wsw-meter">
-					<div class="wsw-saved">
-						<span class="wsw-saved-num" data-stat="saved_h"><?php echo esc_html( $st['saved'] ? $st['saved_h'] : '0 B' ); ?></span>
-						<span class="wsw-saved-label">saved so far<span data-stat="percent_label"><?php echo $st['percent'] ? esc_html( ', ' . $st['percent'] . '% smaller' ) : ''; ?></span></span>
+				<div class="w87c-meter">
+					<div class="w87c-saved">
+						<span class="w87c-saved-num" data-stat="saved_h"><?php echo esc_html( $st['saved'] ? $st['saved_h'] : '0 B' ); ?></span>
+						<span class="w87c-saved-label">saved so far<span data-stat="percent_label"><?php echo $st['percent'] ? esc_html( ', ' . $st['percent'] . '% smaller' ) : ''; ?></span></span>
 					</div>
-					<div class="wsw-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?php echo esc_attr( $st['progress'] ); ?>" aria-label="Library progress">
+					<div class="w87c-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?php echo esc_attr( $st['progress'] ); ?>" aria-label="Library progress">
 						<span style="width:<?php echo esc_attr( $st['progress'] ); ?>%"></span>
 					</div>
-					<dl class="wsw-counts">
+					<dl class="w87c-counts">
 						<div><dt>Images</dt><dd data-stat="total"><?php echo esc_html( number_format_i18n( $st['total'] ) ); ?></dd></div>
 						<div><dt>Converted</dt><dd data-stat="converted"><?php echo esc_html( number_format_i18n( $st['converted'] ) ); ?></dd></div>
 						<div><dt>Left to do</dt><dd data-stat="remaining"><?php echo esc_html( number_format_i18n( $st['remaining'] ) ); ?></dd></div>
@@ -1011,12 +1012,12 @@ final class Wolfshark_WebP {
 					</dl>
 				</div>
 
-				<div class="wsw-actions">
-					<button type="button" class="button button-primary button-hero" id="wsw-start" <?php disabled( ! $engine || 0 === $st['remaining'] ); ?>>
+				<div class="w87c-actions">
+					<button type="button" class="button button-primary button-hero" id="w87c-start" <?php disabled( ! $engine || 0 === $st['remaining'] ); ?>>
 						<?php echo $st['converted'] ? 'Convert remaining images' : 'Convert library'; ?>
 					</button>
-					<button type="button" class="button button-hero" id="wsw-pause" hidden>Pause</button>
-					<p class="wsw-hint" id="wsw-status" aria-live="polite">
+					<button type="button" class="button button-hero" id="w87c-pause" hidden>Pause</button>
+					<p class="w87c-hint" id="w87c-status" aria-live="polite">
 						<?php
 						if ( 0 === $st['total'] ) {
 							echo 'No JPEG or PNG images in the Media Library yet.';
@@ -1029,46 +1030,46 @@ final class Wolfshark_WebP {
 					</p>
 				</div>
 
-				<ol class="wsw-log" id="wsw-log" aria-label="Recently processed"></ol>
+				<ol class="w87c-log" id="w87c-log" aria-label="Recently processed"></ol>
 			</section>
 
-			<section class="wsw-panel wsw-replace" aria-labelledby="wsw-replace-title">
-				<div class="wsw-replace-head">
+			<section class="w87c-panel w87c-replace" aria-labelledby="w87c-replace-title">
+				<div class="w87c-replace-head">
 					<div>
-						<h2 id="wsw-replace-title">Replace originals with WebP</h2>
-						<p>Turns each JPEG and PNG into a real WebP image in the Media Library. Links in pages, Avada layouts, theme options and products are updated to the new .webp files. The originals are moved to <code>uploads/<?php echo esc_html( Wolfshark_WebP_Replacer::BACKUP_DIR ); ?>/</code>, so you can restore them any time.</p>
+						<h2 id="w87c-replace-title">Replace originals with WebP</h2>
+						<p>Turns each JPEG and PNG into a real WebP image in the Media Library. Links in pages, Avada layouts, theme options and products are updated to the new .webp files. The originals are moved to <code>uploads/<?php echo esc_html( W87_Converter_Replacer::BACKUP_DIR ); ?>/</code>, so you can restore them any time.</p>
 					</div>
-					<dl class="wsw-mini">
+					<dl class="w87c-mini">
 						<div><dt>Replaced</dt><dd data-stat="replaced"><?php echo esc_html( number_format_i18n( $st['replaced'] ) ); ?></dd></div>
 						<div><dt>Still JPEG/PNG</dt><dd data-stat="to_replace"><?php echo esc_html( number_format_i18n( $st['to_replace'] ) ); ?></dd></div>
 						<div><dt>Restorable</dt><dd data-stat="backups"><?php echo esc_html( number_format_i18n( $st['backups'] ) ); ?></dd></div>
 					</dl>
 				</div>
 
-				<div class="wsw-warn">
+				<div class="w87c-warn">
 					<strong>Before you run this:</strong> take a full backup (Duplicator), and run it on staging first. Images written into theme or plugin files (not the database) keep their old links; on Apache and LiteSpeed those old links are redirected to the new .webp automatically.
 				</div>
 
-				<div class="wsw-actions wsw-actions-flat">
-					<button type="button" class="button button-primary" id="wsw-replace" <?php disabled( ! $engine || 0 === $st['to_replace'] ); ?>>Replace originals with WebP</button>
-					<button type="button" class="button" id="wsw-replace-pause" hidden>Pause</button>
-					<button type="button" class="button" id="wsw-restore" <?php disabled( 0 === $st['replaced'] ); ?>>Restore originals</button>
-					<button type="button" class="button wsw-danger" id="wsw-purge" <?php disabled( 0 === $st['backups'] ); ?>>Delete backed-up originals</button>
+				<div class="w87c-actions w87c-actions-flat">
+					<button type="button" class="button button-primary" id="w87c-replace" <?php disabled( ! $engine || 0 === $st['to_replace'] ); ?>>Replace originals with WebP</button>
+					<button type="button" class="button" id="w87c-replace-pause" hidden>Pause</button>
+					<button type="button" class="button" id="w87c-restore" <?php disabled( 0 === $st['replaced'] ); ?>>Restore originals</button>
+					<button type="button" class="button w87c-danger" id="w87c-purge" <?php disabled( 0 === $st['backups'] ); ?>>Delete backed-up originals</button>
 				</div>
-				<p class="wsw-hint wsw-pad" id="wsw-replace-status" aria-live="polite"></p>
-				<ol class="wsw-log" id="wsw-replace-log" aria-label="Recently replaced"></ol>
+				<p class="w87c-hint w87c-pad" id="w87c-replace-status" aria-live="polite"></p>
+				<ol class="w87c-log" id="w87c-replace-log" aria-label="Recently replaced"></ol>
 			</section>
 
-			<div class="wsw-grid">
-				<section class="wsw-panel">
+			<div class="w87c-grid">
+				<section class="w87c-panel">
 					<h2>Settings</h2>
 					<form method="post" action="options.php">
-						<?php settings_fields( 'wsw_settings_group' ); ?>
+						<?php settings_fields( 'w87c_settings_group' ); ?>
 						<table class="form-table" role="presentation">
 							<tr>
-								<th scope="row"><label for="wsw-quality">Quality</label></th>
+								<th scope="row"><label for="w87c-quality">Quality</label></th>
 								<td>
-									<input type="number" id="wsw-quality" name="<?php echo esc_attr( self::OPTION ); ?>[quality]" value="<?php echo esc_attr( $s['quality'] ); ?>" min="40" max="100" class="small-text">
+									<input type="number" id="w87c-quality" name="<?php echo esc_attr( self::OPTION ); ?>[quality]" value="<?php echo esc_attr( $s['quality'] ); ?>" min="40" max="100" class="small-text">
 									<p class="description">82 is the sweet spot for product photos. Go to 88–90 for hero images where detail matters most.</p>
 								</td>
 							</tr>
@@ -1076,7 +1077,7 @@ final class Wolfshark_WebP {
 								<th scope="row">New uploads</th>
 								<td>
 									<label><input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[auto]" value="1" <?php checked( $s['auto'] ); ?>> Convert new images automatically when they're uploaded</label>
-									<fieldset class="wsw-radios">
+									<fieldset class="w87c-radios">
 										<legend class="screen-reader-text">What to do with new uploads</legend>
 										<label><input type="radio" name="<?php echo esc_attr( self::OPTION ); ?>[new_mode]" value="copy" <?php checked( $s['new_mode'], 'copy' ); ?>> Keep the original and add a WebP copy</label>
 										<label><input type="radio" name="<?php echo esc_attr( self::OPTION ); ?>[new_mode]" value="replace" <?php checked( $s['new_mode'], 'replace' ); ?>> Replace the original with WebP (original is backed up)</label>
@@ -1087,13 +1088,13 @@ final class Wolfshark_WebP {
 								<th scope="row">Resized sizes</th>
 								<td>
 									<label><input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[sizes]" value="1" <?php checked( $s['sizes'] ); ?>> Save thumbnails and resized sizes of new uploads as WebP</label>
-									<p class="description">WordPress writes the smaller sizes straight to WebP, so they are much lighter. The uploaded original is kept and images already in the library are not changed.<?php echo Wolfshark_WebP_Sizes::supported() ? '' : ' <strong>Not available: this server\'s image editor cannot write WebP.</strong>'; ?></p>
+									<p class="description">WordPress writes the smaller sizes straight to WebP, so they are much lighter. The uploaded original is kept and images already in the library are not changed.<?php echo W87_Converter_Sizes::supported() ? '' : ' <strong>Not available: this server\'s image editor cannot write WebP.</strong>'; ?></p>
 								</td>
 							</tr>
 							<tr>
-								<th scope="row"><label for="wsw-delivery">Serve WebP by</label></th>
+								<th scope="row"><label for="w87c-delivery">Serve WebP by</label></th>
 								<td>
-									<select id="wsw-delivery" name="<?php echo esc_attr( self::OPTION ); ?>[delivery]">
+									<select id="w87c-delivery" name="<?php echo esc_attr( self::OPTION ); ?>[delivery]">
 										<option value="auto" <?php selected( $s['delivery'], 'auto' ); ?>>Detect automatically (recommended)</option>
 										<option value="htaccess" <?php selected( $s['delivery'], 'htaccess' ); ?>>Server rule in uploads/.htaccess (Apache, LiteSpeed)</option>
 										<option value="rewrite" <?php selected( $s['delivery'], 'rewrite' ); ?>>Rewrite image links in page HTML (Nginx)</option>
@@ -1103,9 +1104,9 @@ final class Wolfshark_WebP {
 								</td>
 							</tr>
 							<tr>
-								<th scope="row"><label for="wsw-batch">Images per step</label></th>
+								<th scope="row"><label for="w87c-batch">Images per step</label></th>
 								<td>
-									<input type="number" id="wsw-batch" name="<?php echo esc_attr( self::OPTION ); ?>[batch_size]" value="<?php echo esc_attr( $s['batch_size'] ); ?>" min="1" max="20" class="small-text">
+									<input type="number" id="w87c-batch" name="<?php echo esc_attr( self::OPTION ); ?>[batch_size]" value="<?php echo esc_attr( $s['batch_size'] ); ?>" min="1" max="20" class="small-text">
 									<p class="description">Lower this to 1–2 on budget shared hosting if steps time out.</p>
 								</td>
 							</tr>
@@ -1114,9 +1115,9 @@ final class Wolfshark_WebP {
 					</form>
 				</section>
 
-				<section class="wsw-panel">
+				<section class="w87c-panel">
 					<h2>Server check</h2>
-					<ul class="wsw-checks">
+					<ul class="w87c-checks">
 						<li class="<?php echo $engine ? 'is-ok' : 'is-bad'; ?>">
 							<strong>WebP encoder</strong>
 							<span><?php echo $engine ? esc_html( 'imagick' === $engine ? 'Imagick' : 'GD' ) : 'Not available'; ?></span>
@@ -1132,28 +1133,28 @@ final class Wolfshark_WebP {
 						</li>
 						<?php endif; ?>
 					</ul>
-					<p><button type="button" class="button" id="wsw-test">Test delivery</button></p>
-					<p class="wsw-test-result" id="wsw-test-result" aria-live="polite"></p>
+					<p><button type="button" class="button" id="w87c-test">Test delivery</button></p>
+					<p class="w87c-test-result" id="w87c-test-result" aria-live="polite"></p>
 
 					<h3>Start over</h3>
 					<p class="description">Retry images that were kept as originals or failed, for example after raising the quality.</p>
-					<p><button type="button" class="button" id="wsw-retry" <?php disabled( 0 === ( $st['skipped'] + $st['errors'] ) ); ?>>Retry kept and failed images</button></p>
+					<p><button type="button" class="button" id="w87c-retry" <?php disabled( 0 === ( $st['skipped'] + $st['errors'] ) ); ?>>Retry kept and failed images</button></p>
 					<p class="description">Remove every WebP copy this plugin made. Originals are not touched.</p>
-					<p><button type="button" class="button wsw-danger" id="wsw-revert" <?php disabled( 0 === $st['copies'] ); ?>>Remove all WebP copies</button></p>
+					<p><button type="button" class="button w87c-danger" id="w87c-revert" <?php disabled( 0 === $st['copies'] ); ?>>Remove all WebP copies</button></p>
 				</section>
 			</div>
 
 			<?php if ( $errors ) : ?>
-			<section class="wsw-panel">
+			<section class="w87c-panel">
 				<h2>Recent failures</h2>
-				<ul class="wsw-errors">
+				<ul class="w87c-errors">
 					<?php foreach ( $errors as $e ) : ?>
 						<li><a href="<?php echo esc_url( get_edit_post_link( $e->post_id ) ); ?>"><?php echo esc_html( get_the_title( $e->post_id ) ? get_the_title( $e->post_id ) : '#' . $e->post_id ); ?></a> — <?php echo esc_html( $e->note ); ?></li>
 					<?php endforeach; ?>
 				</ul>
 			</section>
 			<?php endif; ?>
-			<?php do_action( 'wsw_after_page' ); ?>
+			<?php do_action( 'w87c_after_page' ); ?>
 		</div>
 		<?php
 	}
@@ -1163,6 +1164,7 @@ final class Wolfshark_WebP {
 	 * ---------------------------------------------------------------- */
 
 	public static function activate() {
+		W87_Converter_Migration::run();
 		if ( false === get_option( self::OPTION ) ) {
 			add_option( self::OPTION, self::defaults() );
 		}
@@ -1180,8 +1182,9 @@ final class Wolfshark_WebP {
 	}
 }
 
-register_activation_hook( __FILE__, array( 'Wolfshark_WebP', 'activate' ) );
-register_deactivation_hook( __FILE__, array( 'Wolfshark_WebP', 'deactivate' ) );
-add_action( 'plugins_loaded', array( 'Wolfshark_WebP', 'instance' ) );
-add_action( 'plugins_loaded', array( 'Wolfshark_WebP_Video', 'instance' ) );
-add_action( 'plugins_loaded', array( 'Wolfshark_WebP_Sizes', 'init' ) );
+register_activation_hook( __FILE__, array( 'W87_Converter', 'activate' ) );
+register_deactivation_hook( __FILE__, array( 'W87_Converter', 'deactivate' ) );
+W87_Converter_Migration::hooks();
+add_action( 'plugins_loaded', array( 'W87_Converter', 'instance' ) );
+add_action( 'plugins_loaded', array( 'W87_Converter_Video', 'instance' ) );
+add_action( 'plugins_loaded', array( 'W87_Converter_Sizes', 'init' ) );

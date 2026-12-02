@@ -4,7 +4,7 @@
  *
  * For each attachment:
  *  - photo.jpg.webp copies are renamed to photo.webp
- *  - the original JPEG/PNG files are MOVED to uploads/wsw-originals/ (same sub-folders)
+ *  - the original JPEG/PNG files are MOVED to uploads/w87c-originals/ (same sub-folders)
  *  - the attachment's file path, metadata and MIME type are switched to WebP
  *  - every URL in posts, post meta, term meta and options is updated
  *    (serialized data and JSON-escaped URLs are handled safely)
@@ -15,16 +15,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-final class Wolfshark_WebP_Replacer {
+final class W87_Converter_Replacer {
 
-	const META_REPLACED = '_wsw_replaced';
-	const META_BACKUP   = '_wsw_backup';
-	const META_PURGED   = '_wsw_backup_purged';
-	const BACKUP_DIR    = 'wsw-originals';
+	const META_REPLACED = '_w87c_replaced';
+	const META_BACKUP   = '_w87c_backup';
+	const META_PURGED   = '_w87c_backup_purged';
+	const BACKUP_DIR    = 'w87c-originals';
 
 	/** Meta keys that must never be touched by the URL search/replace. */
 	private static $protected_keys = array(
-		'_wsw_backup',
+		'_w87c_backup',
 		'_wp_attached_file',
 		'_wp_attachment_metadata',
 		'_wp_attachment_backup_sizes',
@@ -39,7 +39,10 @@ final class Wolfshark_WebP_Replacer {
 	}
 
 	public static function backup_root() {
-		return self::basedir() . self::BACKUP_DIR . '/';
+		// After an upgrade where the backup folder could not be renamed, keep using the earlier one.
+		$dir = (string) get_option( 'w87c_backup_dir', '' );
+		$dir = '' !== $dir ? sanitize_file_name( $dir ) : self::BACKUP_DIR;
+		return self::basedir() . $dir . '/';
 	}
 
 	/** Absolute path -> path relative to uploads, e.g. 2026/07/photo.jpg */
@@ -75,8 +78,8 @@ final class Wolfshark_WebP_Replacer {
 			@unlink( $from ); // phpcs:ignore
 			$moved = true;
 		}
-		if ( $moved && class_exists( 'Wolfshark_WebP' ) ) {
-			Wolfshark_WebP::make_readable( $to );
+		if ( $moved && class_exists( 'W87_Converter' ) ) {
+			W87_Converter::make_readable( $to );
 		}
 		return $moved;
 	}
@@ -93,7 +96,7 @@ final class Wolfshark_WebP_Replacer {
 	 */
 	public static function replace_attachment( $id, $meta = null, $write_meta = true ) {
 		if ( get_post_meta( $id, self::META_REPLACED, true ) ) {
-			return new WP_Error( 'wsw_done', 'Already replaced.' );
+			return new WP_Error( 'w87c_done', 'Already replaced.' );
 		}
 		if ( null === $meta ) {
 			$meta = wp_get_attachment_metadata( $id );
@@ -103,7 +106,7 @@ final class Wolfshark_WebP_Replacer {
 		$attached = get_post_meta( $id, '_wp_attached_file', true );
 		$main     = get_attached_file( $id );
 		if ( ! $main || ! file_exists( $main ) ) {
-			return new WP_Error( 'wsw_missing', 'The image file is missing on the server.' );
+			return new WP_Error( 'w87c_missing', 'The image file is missing on the server.' );
 		}
 		$dir = trailingslashit( wp_normalize_path( dirname( $main ) ) );
 
@@ -122,7 +125,7 @@ final class Wolfshark_WebP_Replacer {
 
 		// The main file must have a WebP copy, otherwise we leave the attachment alone.
 		if ( ! file_exists( $sources['main'] . '.webp' ) ) {
-			return new WP_Error( 'wsw_nocopy', 'No WebP copy for the main image (it was kept as original).' );
+			return new WP_Error( 'w87c_nocopy', 'No WebP copy for the main image (it was kept as original).' );
 		}
 
 		$snapshot = array(
@@ -176,7 +179,7 @@ final class Wolfshark_WebP_Replacer {
 				self::move( self::basedir() . $new_rel, self::basedir() . $old_rel . '.webp' );
 				self::move( self::backup_root() . $old_rel, self::basedir() . $old_rel );
 			}
-			return new WP_Error( 'wsw_move', 'Could not move files (check folder permissions).' );
+			return new WP_Error( 'w87c_move', 'Could not move files (check folder permissions).' );
 		}
 
 		// Rebuild metadata.
@@ -236,10 +239,10 @@ final class Wolfshark_WebP_Replacer {
 	public static function restore_attachment( $id ) {
 		$snap = get_post_meta( $id, self::META_BACKUP, true );
 		if ( ! is_array( $snap ) || empty( $snap['map'] ) ) {
-			return new WP_Error( 'wsw_nosnap', 'No backup record for this image.' );
+			return new WP_Error( 'w87c_nosnap', 'No backup record for this image.' );
 		}
 		if ( get_post_meta( $id, self::META_PURGED, true ) ) {
-			return new WP_Error( 'wsw_purged', 'The original files for this image were deleted, so it cannot be restored.' );
+			return new WP_Error( 'w87c_purged', 'The original files for this image were deleted, so it cannot be restored.' );
 		}
 
 		$base    = self::basedir();

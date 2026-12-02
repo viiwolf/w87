@@ -4,7 +4,7 @@ Tags: lightbox, gallery, video, avada, woocommerce
 Requires at least: 5.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,9 +31,12 @@ Full documentation: README.md and docs/SETTINGS.md inside the plugin folder.
 
 == Changelog ==
 
+= 1.0.2 =
+* Wording only: no more old brand names in the admin.
+
 = 1.0.1 =
 * Thumbnail strip is centred when it doesn't need to scroll.
 * Browser tab title shows the open settings tab.
 
 = 1.0.0 =
-* First release; replaces Wolf Shark Lightbox (settings imported automatically).
+* First release; replaces the earlier lightbox plugin (settings imported automatically).

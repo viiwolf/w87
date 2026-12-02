@@ -8,15 +8,17 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-delete_option( 'wsw_settings' );
+delete_option( 'w87c_settings' );
+delete_option( 'w87c_migrated' );
+delete_option( 'w87c_backup_dir' );
 
 global $wpdb;
-$wpdb->query( "DELETE FROM {$wpdb->postmeta} WHERE meta_key IN ( '_wsw_status', '_wsw_orig_bytes', '_wsw_webp_bytes', '_wsw_note' )" ); // phpcs:ignore
+$wpdb->query( "DELETE FROM {$wpdb->postmeta} WHERE meta_key IN ( '_w87c_status', '_w87c_orig_bytes', '_w87c_webp_bytes', '_w87c_note' )" ); // phpcs:ignore
 
 if ( ! function_exists( 'insert_with_markers' ) ) {
 	require_once ABSPATH . 'wp-admin/includes/misc.php';
 }
-$wsw_htaccess = trailingslashit( wp_get_upload_dir()['basedir'] ) . '.htaccess';
-if ( file_exists( $wsw_htaccess ) && wp_is_writable( $wsw_htaccess ) ) {
-	insert_with_markers( $wsw_htaccess, 'Wolf Shark WebP', array() );
+$w87c_htaccess = trailingslashit( wp_get_upload_dir()['basedir'] ) . '.htaccess';
+if ( file_exists( $w87c_htaccess ) && wp_is_writable( $w87c_htaccess ) ) {
+	insert_with_markers( $w87c_htaccess, 'W87 Converter', array() );
 }

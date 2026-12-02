@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 — 2026-12-02
+
+### Changed
+- Wording only: the plugin Lumi replaces is now called "the earlier lightbox plugin". No behaviour change; its old settings and link attributes are still imported and honoured.
+
 ## 1.0.1 — 2026-11-26
 
 ### Changed
@@ -11,7 +16,7 @@
 
 ## 1.0.0 — 2026-11-26
 
-First release of W87 Lumi, the successor to Wolf Shark Lightbox.
+First release of W87 Lumi, the successor to the earlier lightbox plugin.
 
 ### Added
 - One viewer for images, self-hosted video (MP4/WebM/OGG/MOV), YouTube (privacy-enhanced) and Vimeo (do-not-track), including mixed galleries.
@@ -24,13 +29,13 @@ First release of W87 Lumi, the successor to Wolf Shark Lightbox.
 - `data-lumi-*` attributes, custom include/exclude selectors, JavaScript API (`W87Lumi.open/next/prev/close/isOpen/mode`) and `lumi:open/change/close` events.
 - Adapters: Avada (opt-in replacement of iLightBox, deep linking off) and WooCommerce (opt-in replacement of PhotoSwipe, slider and zoom kept, zoom overlay clicks handled).
 - Admin: W87 Lumi menu with General, Display Modes, Page Rules, Integrations and Advanced tabs, official W87 logo, live preview, per-tab reset.
-- Migration from Wolf Shark Lightbox: settings import, old plugin paused while Lumi is active, nonce-protected one-click deactivate notice, legacy `wsl` attributes still honoured.
+- Migration from the earlier lightbox plugin: settings import, old plugin paused while Lumi is active, nonce-protected one-click deactivate notice, legacy `wsl` attributes still honoured.
 - Accessibility: modal dialog semantics, focus trap and restore, live announcements, keyboard controls, reduced-motion and forced-colours support.
 - Video lifecycle: playback stops and the player is removed on close and on slide change.
 
 ### Tested (local WordPress 6.8, Twenty Twenty-Five, Chrome desktop and phone emulation)
 - 55 automated checks: admin (16), desktop viewer (25), mobile and device rule (11), WooCommerce 9.9.5 adapter off and on (3).
-- Activation, deactivation, reactivation, uninstall and fresh-install defaults; migration from Wolf Shark Lightbox 1.0.1.
+- Activation, deactivation, reactivation, uninstall and fresh-install defaults; migration from the earlier lightbox plugin 1.0.1.
 
 ### Not yet tested
 - Safari (macOS / iOS) and Firefox. Avada versions other than 7.16.

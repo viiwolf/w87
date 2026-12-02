@@ -2,7 +2,7 @@
 Contributors: wolf1987
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 1.5.1
+Stable tag: 2.0.0
 License: GPLv2 or later
 
 Converts the existing Media Library and new uploads to WebP. Originals are never modified.
@@ -24,7 +24,7 @@ Media > W87 WebP&M Converter > "Replace originals with WebP":
 * photo.jpg becomes photo.webp in the Media Library (file, all sizes, metadata, MIME type).
 * Every link in posts, pages, Avada layouts, post meta, term meta and options is updated
   (serialized and JSON-escaped data handled safely).
-* Originals are MOVED to wp-content/uploads/wsw-originals/ and can be restored with one click.
+* Originals are MOVED to wp-content/uploads/w87c-originals/ and can be restored with one click.
 * "Delete backed-up originals" frees the disk space permanently (no restore after that).
 * Apache/LiteSpeed: old .jpg/.png links (external sites, theme files) 301-redirect to the .webp.
 * New uploads can be set to "Replace the original with WebP" under Settings.
@@ -42,7 +42,7 @@ Only active when the server's image editor can write WebP.
 
 == Using it ==
 
-1. Upload and activate.
+1. Upload and activate. Coming from 1.x: activate 2.0.0; the earlier copy is turned off and its data carried over.
 2. Media > W87 WebP&M Converter > Convert library. Keep the tab open; pause any time.
 3. Click "Test delivery".
 4. Purge any page cache / CDN cache.
@@ -53,6 +53,13 @@ Only active when the server's image editor can write WebP.
 * Don't run it alongside another WebP plugin (ShortPixel, Imagify, LiteSpeed image optimization, etc.).
 
 == Changelog ==
+
+= 2.0.0 =
+* Every name now uses W87: plugin folder w87-converter, settings, image records, backup folder (uploads/w87c-originals), the uploads/.htaccess rule and the admin page (Media > W87 WebP&M Converter).
+* One-time upgrade on first load: settings, image and video records, backed-up originals, the server rule and the scheduled video check carry over from 1.x. Nothing in the Media Library changes. If the backup folder cannot be renamed, the earlier one keeps being used.
+* Turns off a 1.x copy of the plugin if it is still active, and old links to the converter screen still open it.
+* An ffmpeg path set in wp-config.php under the 1.x constant name still works; W87_CONVERTER_FFMPEG is the new name.
+* Rollback: run `wp eval 'W87_Converter_Migration::reverse();'`, then install 1.5.1.
 
 = 1.5.1 =
 * Fix: WebP files, replaced images and new uploads are now always web-readable (0644 minimum). On hosts with 0711 upload folders they were saved as 0600 and returned 403.

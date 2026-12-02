@@ -19,11 +19,14 @@ Proof of concept by Wolf 1987. Not a commercial release.
 * Checkout and account pages always load normally.
 * Themes: W87 Signature, Dark, Light, Minimal. Custom colours, gradients, typography, height, opacity, radius, glow, control visibility, W87 or client branding.
 * Live appearance preview in the admin, with a phone view.
-* Includes the W87 WebP&M Converter 1.5.1 media converter, unchanged.
+* Includes the W87 WebP&M Converter 2.0.0 media converter.
 
 See README.md for architecture decisions, limitations and deviations from the mockups.
 
 == Changelog ==
+
+= 0.1.1 =
+* Bundled converter updated to W87 WebP&M Converter 2.0.0 (W87 names; data saved by 1.x is carried over automatically).
 
 = 0.1.0 =
 * First experimental prototype.
