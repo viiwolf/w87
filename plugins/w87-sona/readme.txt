@@ -1,0 +1,29 @@
+=== W87 Sona (Experimental) ===
+Contributors: wolf1987
+Tags: audio player, music, persistent player, seamless playback, playlist
+Requires at least: 6.0
+Tested up to: 6.8
+Requires PHP: 7.4
+Stable tag: 0.1.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Experimental seamless audio player. A persistent player docked at the bottom of the screen keeps playing while visitors move between pages.
+
+== Description ==
+
+Proof of concept by Wolf 1987. Not a commercial release.
+
+* Persistent player: artwork, title, artist, play, pause, previous, next, shuffle, repeat, seek, time, volume, playlist, minimise.
+* Seamless playback across pages, with working address bar, page titles and back/forward buttons.
+* Checkout and account pages always load normally.
+* Themes: W87 Signature, Dark, Light, Minimal. Custom colours, gradients, typography, height, opacity, radius, glow, control visibility, W87 or client branding.
+* Live appearance preview in the admin, with a phone view.
+* Includes the W87 WebP&M Converter 1.5.1 media converter, unchanged.
+
+See README.md for architecture decisions, limitations and deviations from the mockups.
+
+== Changelog ==
+
+= 0.1.0 =
+* First experimental prototype.
