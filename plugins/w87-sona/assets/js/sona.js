@@ -1173,7 +1173,8 @@
 			if (S.repeat === 'one') {
 				audio.currentTime = 0;
 				play();
-			} else if (P.autoplayNext !== false) {
+			} else if (P.autoplayNext !== false && !(cur() && cur().stop)) {
+				// A playlist with autoplay off marks its tracks "stop".
 				next(true);
 			} else {
 				updatePlayState();

@@ -68,7 +68,7 @@ final class W87_Sona_Frontend {
 
 		return array(
 			'v'          => W87_SONA_VERSION,
-			'tracks'     => W87_Sona_Tracks::get( $s['playlist'] ),
+			'tracks'     => W87_Sona_Tracks::site(),
 			'appearance' => W87_Sona_Settings::appearance(),
 			'player'     => array(
 				'autoplayNext'   => (bool) $s['autoplay_next'],

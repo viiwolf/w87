@@ -4,7 +4,7 @@ Tags: admin, dashboard, command center
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.11.0
+Stable tag: 0.12.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,9 @@ Open `/wp-admin/index.php?w87_native=1`, tick "Use the classic WordPress Dashboa
 Users with `manage_options`. Users with `edit_posts` see the Client view. Others keep native WordPress.
 
 == Changelog ==
+
+= 0.12.0 =
+* Sona Playlists: a playlist is a Medi folder. Order tracks by dragging, choose the site player playlist, autoplay and subfolders, and place a playlist with the W87 Sona Playlist block or [w87_sona folder="..."] (W87 Sona 0.2).
 
 = 0.9.1 =
 * Appearance switch (Light, Dark, Auto) on the Site Profile screen. The Medi Library and Settings live on the W87 Medi page so the sidebar stays highlighted. Denser layout on laptop screens.

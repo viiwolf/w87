@@ -232,3 +232,20 @@ Record the result for each product with versions, date and screenshots in `w87-p
 - [ ] Light, Dark and Auto all read well (Site Profile appearance).
 - [ ] On the Medi Library and Medi Settings the sidebar keeps W87 Medi open; Library lights Media Library.
 - [ ] W87 Core > Site Profile > Appearance: Light, Dark and Auto save and apply on the next page load.
+
+## 16. Sona Playlists 0.12.0 [Core + Sona 0.2]
+- [ ] W87 Medi > Sona > Playlists lists every folder that holds audio, with track count and total length; empty folders do not show.
+- [ ] Opening a playlist shows its tracks; Play and Shuffle preview in the page; the playing track is marked.
+- [ ] Manual order: drag a track, or focus it and press Alt + up or down; the ⋯ menu moves to top, up, down, bottom. Save changes keeps the order after reload.
+- [ ] A file uploaded to the folder later appears at the end of a manual playlist.
+- [ ] Newest, Oldest and By title sort automatically and turn dragging off.
+- [ ] Remove from playlist takes the file out of the folder only; it stays in the Media Library.
+- [ ] Include subfolders adds tracks from folders below.
+- [ ] Use as site player playlist (admin only): the docked Sona player plays that folder in that order; Sona > Player shows a note naming it. Switching it off brings back Sona's own default playlist.
+- [ ] Autoplay next track off: the player stops after each track of that playlist.
+- [ ] Block "W87 Sona Playlist": pick a folder, choose List or Grid, optional heading; the page shows the tracks and plays them in Sona.
+- [ ] `[w87_sona folder="slug"]` and `[w87_sona_button folder="slug"]` work; the slug shown on the Playlists screen is the one to use.
+- [ ] Deleting a folder that is the site playlist returns the player to Sona's own list.
+- [ ] Sona 0.2 without W87 Core: the player, default playlist and shortcodes work as before and the block is not offered.
+- [ ] Light, Dark and Auto read well; the screen fits laptop widths (1280 to 1500 px).
+

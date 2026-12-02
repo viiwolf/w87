@@ -4,7 +4,7 @@ Tags: audio player, music, persistent player, seamless playback, playlist
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.1.2
+Stable tag: 0.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,6 +24,13 @@ Proof of concept by Wolf 1987. Not a commercial release.
 See README.md for architecture decisions, limitations and deviations from the mockups.
 
 == Changelog ==
+
+= 0.2.0 =
+* Playlists from W87 Medi folders (needs W87 Core 0.12 or later). A playlist is a Medi folder: its audio files, in the order set in W87 Medi > Sona > Playlists.
+* New "W87 Sona Playlist" block and `[w87_sona folder="slug"]` shortcode (also on `[w87_sona_button]`).
+* The site player can play a Medi playlist; Sona's own default playlist is used when none is chosen.
+* A playlist with "Autoplay next track" off stops after each track.
+* Without W87 Core nothing changes: the default playlist, shortcodes and player work as before, and the block is not offered.
 
 = 0.1.2 =
 * Bundled converter updated to 2.0.1 (admin screen on the shared W87 design tokens).

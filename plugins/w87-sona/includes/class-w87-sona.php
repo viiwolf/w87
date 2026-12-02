@@ -22,6 +22,7 @@ final class W87_Sona {
 	private function __construct() {
 		W87_Sona_Frontend::init();
 		W87_Sona_Shortcode::init();
+		W87_Sona_Block::init();
 		W87_Sona_Converter::init();
 		add_action( 'rest_api_init', array( 'W87_Sona_Tracks', 'register_rest' ) );
 

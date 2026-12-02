@@ -65,7 +65,7 @@
 
 	var perPage = parseInt( store( 'per-page' ), 10 );
 	var state = {
-		folder: 0,
+		folder: parseInt( cfg.folder, 10 ) || 0,
 		type: cfg.type || 'all',
 		search: cfg.search || '',
 		sort: 'newest',

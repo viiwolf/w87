@@ -368,6 +368,19 @@ final class MediaGallery {
 		wp_enqueue_script( 'w87-core-medi', $url . 'js/medi.js', array( 'wp-api-fetch' ), W87_CORE_VERSION, true );
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
+		if ( 'sona' === $product && 'playlists' === $tab ) {
+			wp_enqueue_script( 'w87-core-playlists', $url . 'js/playlists.js', array( 'wp-api-fetch' ), W87_CORE_VERSION, true );
+			wp_localize_script(
+				'w87-core-playlists',
+				'w87Playlists',
+				array(
+					'library' => self::url( 'library', 'sona' ),
+					'i18n'    => self::playlist_strings(),
+				)
+			);
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$folder = isset( $_GET['folder'] ) ? (int) $_GET['folder'] : 0;
 		wp_localize_script(
 			'w87-core-medi',
 			'w87Medi',
@@ -377,8 +390,74 @@ final class MediaGallery {
 				'perPage'   => Library::PER_PAGE,
 				'maxUpload' => wp_max_upload_size(),
 				'search'    => $search,
+				'folder'    => max( 0, $folder ),
 				'i18n'      => self::strings(),
 			)
+		);
+	}
+
+	/**
+	 * Interface strings for playlists.js.
+	 *
+	 * @return array<string,string>
+	 */
+	private static function playlist_strings() {
+		return array(
+			'loading'     => __( 'Loading playlists…', 'w87-core' ),
+			'empty'       => __( 'No playlists yet. Put audio files in a Medi folder and it appears here as a playlist.', 'w87-core' ),
+			'noTracks'    => __( 'This folder has no audio files yet.', 'w87-core' ),
+			/* translators: %d: number of tracks */
+			'tracks'      => __( '%d tracks', 'w87-core' ),
+			'oneTrack'    => __( '1 track', 'w87-core' ),
+			/* translators: %s: date */
+			'updated'     => __( 'Updated %s', 'w87-core' ),
+			'folder'      => __( 'Medi folder', 'w87-core' ),
+			'play'        => __( 'Play', 'w87-core' ),
+			'pause'       => __( 'Pause', 'w87-core' ),
+			'shuffle'     => __( 'Shuffle', 'w87-core' ),
+			'addTracks'   => __( 'Add tracks', 'w87-core' ),
+			'title'       => __( 'Title', 'w87-core' ),
+			'length'      => __( 'Length', 'w87-core' ),
+			'moveUp'      => __( 'Move up', 'w87-core' ),
+			'moveDown'    => __( 'Move down', 'w87-core' ),
+			'toTop'       => __( 'Move to top', 'w87-core' ),
+			'toBottom'    => __( 'Move to bottom', 'w87-core' ),
+			'edit'        => __( 'Edit in Library', 'w87-core' ),
+			'remove'      => __( 'Remove from playlist', 'w87-core' ),
+			'removed'     => __( 'Removed from this playlist. The file stays in your Media Library.', 'w87-core' ),
+			'more'        => __( 'More actions', 'w87-core' ),
+			'drag'        => __( 'Drag to reorder, or focus and press Alt with the up or down arrow.', 'w87-core' ),
+			'orderNote'   => __( 'Drag to reorder. The order is saved on the folder, so every player that uses it stays in sync.', 'w87-core' ),
+			'sortedNote'  => __( 'Sorted automatically. Choose Manual to set your own order.', 'w87-core' ),
+			'settings'    => __( 'Playlist settings', 'w87-core' ),
+			'order'       => __( 'Track order', 'w87-core' ),
+			'manual'      => __( 'Manual (drag to reorder)', 'w87-core' ),
+			'newest'      => __( 'Newest first', 'w87-core' ),
+			'oldest'      => __( 'Oldest first', 'w87-core' ),
+			'byTitle'     => __( 'By title', 'w87-core' ),
+			'site'        => __( 'Use as site player playlist', 'w87-core' ),
+			'siteAdmin'   => __( 'Only an administrator can change the site player playlist.', 'w87-core' ),
+			'autoplay'    => __( 'Autoplay next track', 'w87-core' ),
+			'subfolders'  => __( 'Include subfolders', 'w87-core' ),
+			'place'       => __( 'Place it on a page', 'w87-core' ),
+			'blockHint'   => __( 'Block: W87 Sona Playlist, then pick this folder. Or paste this shortcode:', 'w87-core' ),
+			'copy'        => __( 'Copy shortcode', 'w87-core' ),
+			'copied'      => __( 'Copied.', 'w87-core' ),
+			'sourceTitle' => __( 'One source of truth.', 'w87-core' ),
+			'source'      => __( 'Tracks, titles and artwork come from Medi. Edit a track once and every playlist and player shows the change.', 'w87-core' ),
+			'save'        => __( 'Save changes', 'w87-core' ),
+			'saved'       => __( 'Playlist saved.', 'w87-core' ),
+			'unsaved'     => __( 'You have unsaved changes.', 'w87-core' ),
+			'openLibrary' => __( 'Open in Library', 'w87-core' ),
+			'newFolder'   => __( 'New playlist folder', 'w87-core' ),
+			'folderName'  => __( 'Folder name', 'w87-core' ),
+			'create'      => __( 'Create', 'w87-core' ),
+			'cancel'      => __( 'Cancel', 'w87-core' ),
+			'created'     => __( 'Folder created. Add audio files to it in the Library and it shows here.', 'w87-core' ),
+			'intro'       => __( 'Each playlist is a Medi folder. Add a folder in the Library and it appears here.', 'w87-core' ),
+			'noSona'      => __( 'W87 Sona is not active, so playlists cannot play on your pages yet. Your playlists and their order are kept.', 'w87-core' ),
+			'error'       => __( 'Something went wrong. Please try again.', 'w87-core' ),
+			'preview'     => __( 'Preview in this page only. Visitors hear playlists through the W87 Sona player.', 'w87-core' ),
 		);
 	}
 
@@ -492,6 +571,9 @@ final class MediaGallery {
 		echo '<hr class="wp-header-end">';
 		if ( $def['tabs'][ $tab ][2] ) {
 			$this->render_browser( $product, $tab );
+		} elseif ( 'sona' === $product && 'playlists' === $tab ) {
+			$this->render_titlebar( $product, $tab, false );
+			$this->render_playlists();
 		} else {
 			$this->render_titlebar( $product, $tab, false );
 			$this->render_panel( $product, $tab );
@@ -723,5 +805,26 @@ final class MediaGallery {
 			echo '<a class="w87-btn w87-btn--ghost" href="' . esc_url( self::url( '', $product ) ) . '">' . esc_html__( 'Back to the Library', 'w87-core' ) . '</a></p>';
 		}
 		echo '</section>';
+	}
+
+	/**
+	 * Sona Playlists: playlist folders, the open playlist and its settings.
+	 * Filled by playlists.js.
+	 *
+	 * @return void
+	 */
+	private function render_playlists() {
+		?>
+		<div class="w87-medi__body w87-pl" data-w87-playlists<?php echo defined( 'W87_SONA_VERSION' ) ? '' : ' data-no-sona'; ?>>
+			<aside class="w87-card w87-pl__lists" aria-label="<?php esc_attr_e( 'Playlists', 'w87-core' ); ?>">
+				<h3 class="w87-pl__h"><?php esc_html_e( 'Playlists', 'w87-core' ); ?></h3>
+				<p class="w87-pl__hint"><?php esc_html_e( 'Each playlist is a Medi folder. Add a folder in the Library and it appears here.', 'w87-core' ); ?></p>
+				<ul class="w87-pl__items" data-pl-lists><li class="w87-pl__wait"><?php esc_html_e( 'Loading playlists…', 'w87-core' ); ?></li></ul>
+				<div data-pl-new></div>
+			</aside>
+			<section class="w87-card w87-pl__main" data-pl-main aria-live="polite"></section>
+			<aside class="w87-card w87-pl__side" data-pl-side aria-label="<?php esc_attr_e( 'Playlist settings', 'w87-core' ); ?>"></aside>
+		</div>
+		<?php
 	}
 }

@@ -2,6 +2,23 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.12.0
+
+Sona playlists from Medi folders, built to the Playlists mockup Vincent approved on 2 Dec 2026. A playlist is a Medi folder, so there is no second playlist store: tracks, titles and artwork come from the Media Library, and the only extra data is a small settings record saved on the folder.
+
+### Added
+- **W87 Medi > Sona > Playlists:** every folder that holds audio, the open playlist (cover, track count, total length, Play, Shuffle, Add tracks) with its tracks, and Playlist settings: track order (manual, newest, oldest, by title), use as site player playlist (administrators only), autoplay next track, include subfolders, the block and shortcode to place it, Save changes and Open in Library.
+- Manual order by drag and drop, by Alt + up or down arrow on a focused track, or from each track's ⋯ menu (move to top, up, down, bottom). The menu also opens the track in the Library and removes it from the playlist (the file stays in the Media Library).
+- Play and Shuffle preview the playlist in the admin page only.
+- New playlist folder from the Playlists column.
+- REST: `GET /wp-json/w87/v1/medi/playlists`, `GET` and `POST /wp-json/w87/v1/medi/playlists/{id}` (upload_files; the site player choice needs manage_options).
+- Filters for W87 Sona 0.2: `w87_medi_playlist` (a playlist by folder ID or slug) and `w87_sona_site_playlist` (the site player's playlist). A deleted folder stops being the site playlist.
+- Library links accept `&folder=ID` to open a folder.
+
+### Notes
+- Settings are stored as term meta `w87_playlist` on the folder; the site player choice is the option `w87_medi_site_playlist`.
+- Playlists hold up to 300 tracks.
+
 ## 0.11.0
 
 Sites, Projects and Tasks screens, built to the mockups Vincent approved on 2 Dec 2026. They sit inside the Command Center frame (same sidebar and header) and read and write the same `ws_site`, `ws_project` and `ws_task` records, so there is still one data model.

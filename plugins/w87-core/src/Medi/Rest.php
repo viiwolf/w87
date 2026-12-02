@@ -33,14 +33,23 @@ final class Rest {
 	private $library;
 
 	/**
+	 * Playlists.
+	 *
+	 * @var Playlists
+	 */
+	private $playlists;
+
+	/**
 	 * Constructor.
 	 *
-	 * @param Folders $folders Folders.
-	 * @param Library $library Library.
+	 * @param Folders        $folders   Folders.
+	 * @param Library        $library   Library.
+	 * @param Playlists|null $playlists Playlists.
 	 */
-	public function __construct( Folders $folders, Library $library ) {
-		$this->folders = $folders;
-		$this->library = $library;
+	public function __construct( Folders $folders, Library $library, $playlists = null ) {
+		$this->folders   = $folders;
+		$this->library   = $library;
+		$this->playlists = $playlists instanceof Playlists ? $playlists : new Playlists( $folders );
 	}
 
 	/**
@@ -118,6 +127,28 @@ final class Rest {
 			$base + array(
 				'methods'  => \WP_REST_Server::CREATABLE,
 				'callback' => array( $this, 'save' ),
+			)
+		);
+		register_rest_route(
+			self::NS,
+			'/medi/playlists',
+			$base + array(
+				'methods'  => \WP_REST_Server::READABLE,
+				'callback' => array( $this, 'playlists' ),
+			)
+		);
+		register_rest_route(
+			self::NS,
+			'/medi/playlists/(?P<id>\d+)',
+			array(
+				$base + array(
+					'methods'  => \WP_REST_Server::READABLE,
+					'callback' => array( $this, 'playlist' ),
+				),
+				$base + array(
+					'methods'  => \WP_REST_Server::CREATABLE,
+					'callback' => array( $this, 'save_playlist' ),
+				),
 			)
 		);
 		register_rest_route(
@@ -275,5 +306,52 @@ final class Rest {
 			return new \WP_Error( 'w87_medi_forbidden', __( 'You cannot view this file.', 'w87-core' ), array( 'status' => 403 ) );
 		}
 		return rest_ensure_response( array( 'usage' => $this->library->usage( $id ) ) );
+	}
+
+	/**
+	 * Every folder that holds audio, as playlists.
+	 *
+	 * @return \WP_REST_Response
+	 */
+	public function playlists() {
+		return rest_ensure_response(
+			array(
+				'playlists' => $this->playlists->all(),
+				'canSite'   => current_user_can( 'manage_options' ),
+			)
+		);
+	}
+
+	/**
+	 * One playlist with its tracks.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function playlist( $request ) {
+		$result = $this->playlists->one( (int) $request['id'], $this->library );
+		return is_wp_error( $result ) ? $result : rest_ensure_response( $result );
+	}
+
+	/**
+	 * Save a playlist's order and settings.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function save_playlist( $request ) {
+		$data = array();
+		foreach ( array( 'order', 'sort', 'autoplay', 'subfolders', 'remove', 'site' ) as $key ) {
+			if ( $request->has_param( $key ) ) {
+				$data[ $key ] = $request->get_param( $key );
+			}
+		}
+		foreach ( array( 'autoplay', 'subfolders', 'site' ) as $key ) {
+			if ( isset( $data[ $key ] ) ) {
+				$data[ $key ] = rest_sanitize_boolean( $data[ $key ] );
+			}
+		}
+		$result = $this->playlists->save( (int) $request['id'], $data );
+		return is_wp_error( $result ) ? $result : $this->playlist( $request );
 	}
 }
