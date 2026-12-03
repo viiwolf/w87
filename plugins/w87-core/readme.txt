@@ -4,7 +4,7 @@ Tags: admin, dashboard, command center
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.17.0
+Stable tag: 0.17.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,9 @@ Open `/wp-admin/index.php?w87_native=1`, tick "Use the classic WordPress Dashboa
 Users with `manage_options`. Users with `edit_posts` see the Client view. Others keep native WordPress.
 
 == Changelog ==
+
+= 0.17.1 =
+* Activating W87 Tema from Appearance > Themes now also saves a restore point. Tema screens fit next to both sidebars, and the preview covers the screen.
 
 = 0.17.0 =
 * W87 Tema: Overview, Site Kits, Templates, Patterns, Global Sections, Header & Footer and Theme Settings, built to Vincent's Tema mockups, with one Universal Preview (desktop, tablet, mobile; Noto or original design) that never changes the live site.

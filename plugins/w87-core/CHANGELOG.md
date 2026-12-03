@@ -2,6 +2,16 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.17.1
+
+Fixes from the first check on core.wolf1987.com (W87 Tema 1.0.0-rc2).
+
+### Fixed
+- Activating W87 Tema from Appearance > Themes now saves a restore point too, so it can be undone from Tema > Overview.
+- Tema screens fit the space next to the WordPress menu and the W87 sidebar (kit cards, the three steps and the search box no longer squeeze).
+- The Universal Preview covers the screen fully.
+- Theme: pages built on the W87 canvas template (such as W87 Home) keep their own header and full width under Tema, using the new "Tema blank" template; the header fits on phones.
+
 ## 0.17.0
 
 W87 Tema screens, built to Vincent's six Tema mockups (3 Dec 2026), with one Universal Preview and restore points for every live change. Ships with the W87 Tema theme 1.0.0-rc1 (internal acceptance build).

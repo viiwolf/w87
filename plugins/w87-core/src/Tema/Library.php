@@ -255,7 +255,7 @@ class Library {
 					'title'    => $text( $page['title'], 80 ),
 					'slug'     => sanitize_title( (string) $page['slug'] ),
 					'front'    => ! empty( $page['front'] ),
-					'template' => isset( $page['template'] ) && in_array( $page['template'], array( 'page-canvas', 'page', 'page-legal' ), true ) ? $page['template'] : 'page-canvas',
+					'template' => isset( $page['template'] ) && in_array( $page['template'], array( 'page-canvas', 'page', 'page-legal', 'page-blank' ), true ) ? $page['template'] : 'page-canvas',
 					'patterns' => $patterns,
 				);
 			}

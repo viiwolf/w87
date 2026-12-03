@@ -21,6 +21,63 @@ class Recovery {
 	const TYPES  = array( 'theme', 'kit', 'settings', 'part' );
 
 	/**
+	 * True while activate() switches the theme, so the switch is not recorded twice.
+	 *
+	 * @var bool
+	 */
+	private static $switching = false;
+
+	/**
+	 * Keep a restore point when W87 Tema is activated anywhere else, such as
+	 * Appearance > Themes, so it can still be undone from Tema > Overview.
+	 *
+	 * @return void
+	 */
+	public static function hooks() {
+		add_action( 'switch_theme', array( __CLASS__, 'switched' ), 10, 3 );
+	}
+
+	/**
+	 * The theme changed outside Tema's Activate button.
+	 *
+	 * @param string         $new_name  New theme name.
+	 * @param \WP_Theme      $new_theme New theme.
+	 * @param \WP_Theme|null $old_theme Previous theme.
+	 * @return void
+	 */
+	public static function switched( $new_name, $new_theme = null, $old_theme = null ) {
+		$point = self::outside_point( $new_theme ? $new_theme->get_stylesheet() : '', $old_theme ? $old_theme->get_stylesheet() : '', $old_theme ? $old_theme->get_template() : '', $old_theme ? (string) $old_theme->get( 'Name' ) : '', self::$switching );
+		if ( $point ) {
+			self::record( 'theme', $point['label'], $point['undo'] );
+		}
+	}
+
+	/**
+	 * The restore point for an outside activation, or null. Pure.
+	 *
+	 * @param string $new      New stylesheet.
+	 * @param string $old      Old stylesheet.
+	 * @param string $template Old template.
+	 * @param string $name     Old theme name.
+	 * @param bool   $ours     Whether activate() is switching.
+	 * @return array|null
+	 */
+	public static function outside_point( $new, $old, $template, $name, $ours ) {
+		if ( $ours || Library::THEME !== $new || '' === $old || Library::THEME === $old ) {
+			return null;
+		}
+		return array(
+			/* translators: %s: previous theme name. */
+			'label' => sprintf( __( 'W87 Tema activated from Appearance > Themes (was %s)', 'w87-core' ), '' !== $name ? $name : $old ),
+			'undo'  => array(
+				'stylesheet' => $old,
+				'template'   => '' !== $template ? $template : $old,
+				'name'       => $name,
+			),
+		);
+	}
+
+	/**
 	 * Every restore point, newest first.
 	 *
 	 * @return array[]
@@ -206,7 +263,9 @@ class Recovery {
 				'front'      => self::front_snapshot(),
 			)
 		);
+		self::$switching = true;
 		switch_theme( Library::THEME );
+		self::$switching = false;
 		return true;
 	}
 

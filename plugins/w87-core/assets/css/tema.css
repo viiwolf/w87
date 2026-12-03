@@ -263,7 +263,7 @@ a.w87-tema-tile:hover, .w87-tema-tile.is-selected { box-shadow: 0 0 0 2px #f84db
 
 /* The Universal Preview dialog */
 .w87-tema-noscroll { overflow: hidden; }
-.w87-tema-pv { position: fixed; inset: 0; z-index: 100000; display: flex; flex-direction: column; background: rgba(5, 9, 26, 0.94); backdrop-filter: blur(6px); }
+.w87-tema-pv { position: fixed; inset: 0; z-index: 100000; display: flex; flex-direction: column; background: #05091a; }
 .w87-tema-pv[hidden], .w87-tema-dialog[hidden] { display: none; }
 .w87-tema-pv__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid rgba(46, 200, 255, 0.35); color: #fff; --w87-cc-head: #fff; --w87-cc-line-cyan: rgba(46, 200, 255, 0.55); }
 .w87-tema-pv__bar strong { flex: 1 1 200px; font-size: 18px; }
@@ -283,21 +283,26 @@ a.w87-tema-tile:hover, .w87-tema-tile.is-selected { box-shadow: 0 0 0 2px #f84db
 .w87-tema-dialog h2 svg { width: 30px; height: 30px; color: #f84db3; }
 .w87-tema-dialog .w87-tema-actions .w87-noto-btn { flex: 1; }
 
-@media (max-width: 1280px) {
+/* Breakpoints follow the width of the screen's main column, not the window,
+   because the WordPress menu and the W87 sidebar can both take space. */
+.w87-tema .w87-cc-main { container: tema-main / inline-size; }
+@container tema-main (max-width: 1180px) {
 	.w87-tema-grid { grid-template-columns: minmax(0, 1fr); }
 	.w87-tema-kits.is-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.w87-tema-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 12px; }
 	.w87-tema-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-@media (max-width: 900px) {
+@container tema-main (max-width: 760px) {
 	.w87-tema-trio, .w87-tema-steps ol, .w87-tema-bar.is-actions { grid-template-columns: minmax(0, 1fr); }
 	.w87-tema-brand { grid-template-columns: 1fr 90px; }
 	.w87-tema-brand .w87-tema-facts { grid-column: 1 / -1; }
 	.w87-tema-stat { border-right: 0; }
 }
-@media (max-width: 600px) {
+@container tema-main (max-width: 500px) {
 	.w87-tema-kits.is-row, .w87-tema-strip, .w87-tema-quick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.w87-tema-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.w87-tema-strip li { border-right: 0; }
+}
+@media (max-width: 600px) {
 	.w87-tema-pv__safe { display: none; }
 }

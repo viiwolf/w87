@@ -113,6 +113,7 @@ final class Plugin {
 		$this->services['report_hub']->hooks();
 		$this->services['reporter']->hooks();
 		$this->services['tema_preview']->hooks();
+		Tema\Recovery::hooks();
 		add_action( 'init', array( $this, 'boot_integrations' ), 5 );
 
 		Shell::load();

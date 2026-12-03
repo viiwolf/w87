@@ -52,6 +52,14 @@ class TemaTest extends W87_Core_TestCase {
 		$this->assertSame( -1, Recovery::find( $list, 'p0' ), 'The oldest fell off.' );
 	}
 
+	public function test_activation_outside_tema_keeps_a_restore_point() {
+		$p = Recovery::outside_point( 'w87-tema', 'twentytwentyfive', 'twentytwentyfive', 'Twenty Twenty-Five', false );
+		$this->assertSame( 'twentytwentyfive', $p['undo']['stylesheet'] );
+		$this->assertStringContainsString( 'Twenty Twenty-Five', $p['label'] );
+		$this->assertNull( Recovery::outside_point( 'w87-tema', 'twentytwentyfive', '', '', true ), 'The Activate button records its own point.' );
+		$this->assertNull( Recovery::outside_point( 'twentytwentyfive', 'w87-tema', '', '', false ), 'Leaving Tema is not recorded here.' );
+	}
+
 	public function test_kit_placeholders_are_filled_and_escaped() {
 		\Brain\Monkey\Functions\when( 'esc_url' )->alias(
 			static function ( $u ) {

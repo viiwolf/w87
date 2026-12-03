@@ -167,3 +167,11 @@ body:not(.tema-plain-badges) .tema-badge { display: inline-block; padding: 4px 1
 .tema-header--center { position: sticky; }
 .tema-wordmark--small { font-size: 20px; }
 .tema-footer--minimal .wp-block-navigation a, .tema-foot-copy { color: rgba(255, 255, 255, 0.7); font-size: 14px; margin: 0; }
+
+/* Header on phones: keep the logo, shrink the wordmark, and leave the call to action to the menu. */
+.tema-header .wp-block-site-logo { flex: none; }
+@media (max-width: 781px) {
+	.tema-header .tema-header-cta { display: none; }
+	.tema-wordmark { font-size: 20px; }
+	.tema-header .tema-tagline { display: none; }
+}

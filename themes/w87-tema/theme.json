@@ -107,6 +107,7 @@
 	],
 	"customTemplates": [
 		{ "name": "page-canvas", "title": "Tema canvas (no page title)", "postTypes": [ "page" ] },
-		{ "name": "page-legal", "title": "Tema legal page", "postTypes": [ "page" ] }
+		{ "name": "page-legal", "title": "Tema legal page", "postTypes": [ "page" ] },
+		{ "name": "page-blank", "title": "Tema blank (no header or footer)", "postTypes": [ "page" ] }
 	]
 }

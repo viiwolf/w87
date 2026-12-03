@@ -81,3 +81,19 @@ add_action(
 function w87_tema_image( $file ) {
 	return esc_url( get_template_directory_uri() . '/assets/images/' . rawurlencode( $file ) );
 }
+
+/*
+ * W87 pages built before Tema use the "w87-canvas" page template: a blank
+ * full-width page that brings its own header and footer. Tema maps it to its
+ * page-blank template, so those pages keep their look when Tema is active.
+ */
+add_filter(
+	'page_template_hierarchy',
+	static function ( $templates ) {
+		$at = array_search( 'w87-canvas', $templates, true );
+		if ( false !== $at ) {
+			array_splice( $templates, $at + 1, 0, array( 'page-blank' ) );
+		}
+		return $templates;
+	}
+);
