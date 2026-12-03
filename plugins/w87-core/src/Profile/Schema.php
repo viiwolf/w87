@@ -30,7 +30,7 @@ final class Schema {
 	 *
 	 * @var string[]
 	 */
-	const COLORS = array( 'navy', 'magenta', 'cyan', 'pink', 'light' );
+	const COLORS = array( 'navy', 'magenta', 'cyan', 'pink', 'light', 'highlight' );
 
 	/**
 	 * Default profile.

@@ -145,6 +145,7 @@ final class Noto {
 			'accent'    => __( 'Accent', 'w87-core' ),
 			'deep'      => __( 'Deep', 'w87-core' ),
 			'light'     => __( 'Light', 'w87-core' ),
+			'highlight' => __( 'Highlight', 'w87-core' ),
 		);
 	}
 

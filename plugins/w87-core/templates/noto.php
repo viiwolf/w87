@@ -138,8 +138,9 @@ $w87_core_soon = static function ( $title, $text ) {
 						<ul class="w87-noto-fonts">
 							<li><span class="aa">Aa</span><div><b>Jost</b><small>AaBbCcDdEeFfGg 0123456789</small></div><em><?php esc_html_e( 'Headings', 'w87-core' ); ?></em></li>
 							<li><span class="aa is-light">Aa</span><div><b>Jost</b><small>AaBbCcDdEeFfGg 0123456789</small></div><em><?php esc_html_e( 'Body', 'w87-core' ); ?></em></li>
+							<li><span class="aa is-num">12</span><div><b>Alata</b><small>0123456789 $ % +</small></div><em><?php esc_html_e( 'Numbers', 'w87-core' ); ?></em></li>
 						</ul>
-						<p class="w87-noto-note"><?php esc_html_e( 'One typeface everywhere, served from this site.', 'w87-core' ); ?></p>
+						<p class="w87-noto-note"><?php esc_html_e( 'Jost for text, Alata for numbers. Both are served from this site.', 'w87-core' ); ?></p>
 					</section>
 
 					<section class="w87-noto-card">
@@ -235,7 +236,7 @@ $w87_core_soon = static function ( $title, $text ) {
 			<?php elseif ( 'colors' === $w87_core_tab ) : ?>
 				<section class="w87-noto-card">
 					<header><h2><?php echo $w87_core_icon( 'brush' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><?php echo esc_html( sprintf( /* translators: %s: brand name */ __( 'Colors · %s', 'w87-core' ), $w87_core_brand['name'] ) ); ?></h2></header>
-					<p class="w87-noto-note"><?php esc_html_e( 'Five colours drive every W87 screen. Each one shows the most readable text colour on it and its contrast ratio (4.5 : 1 or more passes for all text).', 'w87-core' ); ?></p>
+					<p class="w87-noto-note"><?php esc_html_e( 'Five colours drive every W87 screen, plus an optional Highlight for badges and special accents. Each one shows the most readable text colour on it and its contrast ratio (4.5 : 1 or more passes for all text).', 'w87-core' ); ?></p>
 					<form method="post" action="<?php echo esc_url( $w87_core_post ); ?>">
 						<?php $w87_core_form( 'save', $w87_core_brand['id'], 'colors' ); ?>
 						<div class="w87-noto-colors">
@@ -290,7 +291,7 @@ $w87_core_soon = static function ( $title, $text ) {
 							<li style="font-weight:300">Light 300</li><li style="font-weight:400">Regular 400</li><li style="font-weight:500">Medium 500</li><li style="font-weight:600">Semibold 600</li><li style="font-weight:700">Bold 700</li>
 						</ul>
 					</div>
-					<p class="w87-noto-note"><?php esc_html_e( 'W87 uses one typeface, Jost, for headings and body text. It is bundled with W87 Core and served from this site, so no font requests leave it.', 'w87-core' ); ?></p>
+					<p class="w87-noto-note"><?php esc_html_e( 'W87 uses Jost for headings and body text and Alata for numbers (prices, stats, counters). Both are bundled with W87 Core and served from this site, so no font requests leave it.', 'w87-core' ); ?></p>
 				</section>
 
 			<?php elseif ( 'assets' === $w87_core_tab ) : ?>

@@ -7,13 +7,14 @@ class NotoTest extends W87_Core_TestCase {
 
 	public function test_default_colors_follow_the_core_palette() {
 		$c = Brands::default_colors();
-		$this->assertSame( array( 'primary', 'secondary', 'accent', 'deep', 'light' ), array_keys( $c ) );
+		$this->assertSame( array( 'primary', 'secondary', 'accent', 'deep', 'light', 'highlight' ), array_keys( $c ) );
 		$this->assertSame( '#c90078', strtolower( $c['primary'] ) );
 		$this->assertSame( '#008fe0', strtolower( $c['secondary'] ) );
 		$this->assertSame( '#f84db3', strtolower( $c['accent'] ) );
 		$this->assertSame( '#09132f', strtolower( $c['deep'] ), 'Navy stays #09132F (Vincent, 3 Dec 2026).' );
 		$this->assertSame( '#f3f0fa', strtolower( $c['light'] ) );
 		$this->assertSame( '#f3f0fa', Tokens::defaults()['colors']['light'] );
+		$this->assertSame( '#ffc857', strtolower( $c['highlight'] ), 'Highlight: the gold from the Tema Theme Settings mockup.' );
 	}
 
 	public function test_clean_always_has_one_valid_active_brand() {
@@ -80,7 +81,7 @@ class NotoTest extends W87_Core_TestCase {
 
 	public function test_profile_round_trip_stores_defaults_as_empty() {
 		$this->assertSame(
-			array( 'magenta' => '', 'cyan' => '', 'pink' => '', 'navy' => '', 'light' => '' ),
+			array( 'magenta' => '', 'cyan' => '', 'pink' => '', 'navy' => '', 'light' => '', 'highlight' => '' ),
 			Brands::to_profile( Brands::default_colors() ),
 			'The default palette prints no extra CSS.'
 		);

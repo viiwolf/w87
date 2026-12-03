@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 <div class="wp-block-columns tema-cards"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:group {"className":"tema-card tema-reveal","layout":{"type":"default"}} -->
 <div class="wp-block-group tema-card tema-reveal"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"tema-shot"} -->
-<figure class="wp-block-image size-full tema-shot"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/placeholder-project.svg" alt="<?php echo esc_html_x( 'Project image', 'Pattern content', 'w87-tema' ); ?>"/></figure>
+<figure class="wp-block-image size-full tema-shot"><img src="<?php echo esc_url( wp_get_theme( 'w87-tema' )->get_stylesheet_directory_uri() ); ?>/assets/images/placeholder-project.svg" alt="<?php echo esc_html_x( 'Project image', 'Pattern content', 'w87-tema' ); ?>"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:group {"className":"tema-card__body","layout":{"type":"default"}} -->
@@ -39,7 +39,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:group {"className":"tema-card tema-reveal","layout":{"type":"default"}} -->
 <div class="wp-block-group tema-card tema-reveal"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"tema-shot"} -->
-<figure class="wp-block-image size-full tema-shot"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/placeholder-project.svg" alt="<?php echo esc_html_x( 'Project image', 'Pattern content', 'w87-tema' ); ?>"/></figure>
+<figure class="wp-block-image size-full tema-shot"><img src="<?php echo esc_url( wp_get_theme( 'w87-tema' )->get_stylesheet_directory_uri() ); ?>/assets/images/placeholder-project.svg" alt="<?php echo esc_html_x( 'Project image', 'Pattern content', 'w87-tema' ); ?>"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:group {"className":"tema-card__body","layout":{"type":"default"}} -->
@@ -57,7 +57,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:group {"className":"tema-card tema-reveal","layout":{"type":"default"}} -->
 <div class="wp-block-group tema-card tema-reveal"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"tema-shot"} -->
-<figure class="wp-block-image size-full tema-shot"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/placeholder-project.svg" alt="<?php echo esc_html_x( 'Project image', 'Pattern content', 'w87-tema' ); ?>"/></figure>
+<figure class="wp-block-image size-full tema-shot"><img src="<?php echo esc_url( wp_get_theme( 'w87-tema' )->get_stylesheet_directory_uri() ); ?>/assets/images/placeholder-project.svg" alt="<?php echo esc_html_x( 'Project image', 'Pattern content', 'w87-tema' ); ?>"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:group {"className":"tema-card__body","layout":{"type":"default"}} -->
@@ -75,7 +75,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:group {"className":"tema-card tema-reveal","layout":{"type":"default"}} -->
 <div class="wp-block-group tema-card tema-reveal"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"tema-shot"} -->
-<figure class="wp-block-image size-full tema-shot"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/placeholder-project.svg" alt="<?php echo esc_html_x( 'Project image', 'Pattern content', 'w87-tema' ); ?>"/></figure>
+<figure class="wp-block-image size-full tema-shot"><img src="<?php echo esc_url( wp_get_theme( 'w87-tema' )->get_stylesheet_directory_uri() ); ?>/assets/images/placeholder-project.svg" alt="<?php echo esc_html_x( 'Project image', 'Pattern content', 'w87-tema' ); ?>"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:group {"className":"tema-card__body","layout":{"type":"default"}} -->

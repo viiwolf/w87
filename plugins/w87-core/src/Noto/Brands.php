@@ -34,6 +34,7 @@ final class Brands {
 		'accent'    => 'pink',
 		'deep'      => 'navy',
 		'light'     => 'light',
+		'highlight' => 'highlight',
 	);
 
 	/**

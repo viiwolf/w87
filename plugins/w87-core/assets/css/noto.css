@@ -374,7 +374,7 @@
 /* Palette */
 .w87-noto-swatches {
 	display: grid;
-	grid-template-columns: repeat(5, minmax(0, 1fr));
+	grid-template-columns: repeat(6, minmax(0, 1fr));
 	gap: 10px;
 	margin: 0;
 	padding: 0;
@@ -973,4 +973,15 @@ div.w87-noto-tile {
 .w87-noto-card > form .w87-noto-row > *,
 .w87-noto-card > form.w87-noto-row > * {
 	flex: 0 0 auto;
+}
+
+.w87-noto-fonts .aa.is-num {
+	font-family: var(--w87-font-num);
+	font-weight: 400;
+}
+
+.w87-noto-tile b,
+.w87-noto-swatches b {
+	font-family: var(--w87-font-num);
+	font-weight: 400;
 }

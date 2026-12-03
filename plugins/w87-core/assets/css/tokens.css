@@ -22,6 +22,15 @@
 	unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+/* Alata: numbers (prices, stats). SIL Open Font Licence, see ../fonts/OFL-Alata.txt. */
+@font-face {
+	font-family: "Alata";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/alata-latin-400-normal.woff2") format("woff2");
+}
+
 /*
  * Brand and semantic tokens, shared by Core screens and the admin shell.
  * Products depend on the w87-core-tokens handle; none ships its own palette.
@@ -41,6 +50,7 @@ body.w87cc {
 	--w87-lavender: #e9e5f5;
 	--w87-ivory: #f9f8fc;
 	--w87-light: #f3f0fa;
+	--w87-highlight: #ffc857;
 	--w87-page: var(--w87-light);
 	--w87-line: #ece6f8;
 	--w87-line-2: #dcd4ee;
@@ -71,6 +81,7 @@ body.w87cc {
 	/* Product accents: one palette, a recognisable lead colour per product. */
 	--w87-grad-lumi: linear-gradient(135deg, #c90078 0%, #f84db3 100%);
 	--w87-grad-sona: linear-gradient(135deg, #c90078 0%, #7751aa 55%, #008fe0 100%);
+	--w87-font-num: "Alata", "Jost", sans-serif;
 	--w87-font: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 	--w87-focus: 0 0 0 3px rgba(0, 143, 224, 0.55);
 }

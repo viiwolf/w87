@@ -12,8 +12,8 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:cover {"url":"<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/hero-neon-wolf.webp","dimRatio":50,"overlayColor":"night","minHeight":600,"align":"full","className":"tema-hero has-strip","layout":{"type":"constrained","contentSize":"1600px"}} -->
-<div class="wp-block-cover alignfull tema-hero has-strip" style="min-height:600px"><span aria-hidden="true" class="wp-block-cover__background has-night-background-color has-background-dim"></span><img class="wp-block-cover__image-background" alt="" src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/hero-neon-wolf.webp" data-object-fit="cover"/><div class="wp-block-cover__inner-container"><!-- wp:group {"layout":{"type":"constrained","contentSize":"620px","justifyContent":"left"}} -->
+<!-- wp:cover {"url":"<?php echo esc_url( wp_get_theme( 'w87-tema' )->get_stylesheet_directory_uri() ); ?>/assets/images/hero-neon-wolf.webp","dimRatio":50,"overlayColor":"night","minHeight":600,"align":"full","className":"tema-hero has-strip","layout":{"type":"constrained","contentSize":"1600px"}} -->
+<div class="wp-block-cover alignfull tema-hero has-strip" style="min-height:600px"><span aria-hidden="true" class="wp-block-cover__background has-night-background-color has-background-dim"></span><img class="wp-block-cover__image-background" alt="" src="<?php echo esc_url( wp_get_theme( 'w87-tema' )->get_stylesheet_directory_uri() ); ?>/assets/images/hero-neon-wolf.webp" data-object-fit="cover"/><div class="wp-block-cover__inner-container"><!-- wp:group {"layout":{"type":"constrained","contentSize":"620px","justifyContent":"left"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"tema-eyebrow"} -->
 <p class="tema-eyebrow"><?php echo esc_html_x( 'Premium digital solutions', 'Pattern content', 'w87-tema' ); ?></p>
 <!-- /wp:paragraph -->

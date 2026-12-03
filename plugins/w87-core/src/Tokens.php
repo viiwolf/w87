@@ -26,11 +26,12 @@ final class Tokens {
 	public static function defaults() {
 		return array(
 			'colors'     => array(
-				'navy'    => '#09132f',
-				'magenta' => '#c90078',
-				'cyan'    => '#008fe0',
-				'pink'    => '#f84db3',
-				'light'   => '#f3f0fa',
+				'navy'      => '#09132f',
+				'magenta'   => '#c90078',
+				'cyan'      => '#008fe0',
+				'pink'      => '#f84db3',
+				'light'     => '#f3f0fa',
+				'highlight' => '#ffc857',
 			),
 			'font'       => 'Jost',
 			'appearance' => 'light',
