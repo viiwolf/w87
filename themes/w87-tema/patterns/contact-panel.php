@@ -11,6 +11,10 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+
+require_once dirname( __DIR__ ) . '/inc/site.php';
+
+$w87_tema_mail = '' !== w87_tema_email() ? w87_tema_email() : 'hello@example.com';
 ?>
 <!-- wp:group {"layout":{"type":"constrained","contentSize":"var(--tema-container, 1600px)"}} -->
 <div class="wp-block-group"><!-- wp:columns {"className":"tema-overlap"} -->
@@ -30,7 +34,7 @@ defined( 'ABSPATH' ) || exit;
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="mailto:hello@example.com"><?php echo esc_html_x( 'Email us', 'Pattern content', 'w87-tema' ); ?></a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( 'mailto:' . $w87_tema_mail ); ?>"><?php echo esc_html_x( 'Email us', 'Pattern content', 'w87-tema' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></div>
@@ -43,7 +47,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><a href="mailto:hello@example.com">hello@example.com</a></p>
+<p><a href="<?php echo esc_url( 'mailto:' . $w87_tema_mail ); ?>"><?php echo esc_html( $w87_tema_mail ); ?></a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":3} -->

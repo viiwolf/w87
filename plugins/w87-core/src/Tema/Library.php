@@ -373,7 +373,30 @@ class Library {
 		$image = is_callable( $image ) ? $image : static function ( $file ) use ( $kit ) {
 			return self::url( 'kits/' . $kit['slug'] . '/images/' . $file );
 		};
-		return self::fill( $html, $link, $image, untrailingslashit( self::url( '' ) ) );
+		return self::email( self::fill( $html, $link, $image, untrailingslashit( self::url( '' ) ) ) );
+	}
+
+	/**
+	 * Put the site's contact email (Tema > Theme Settings) in place of the
+	 * kits' sample address. Without one the sample stays, to be replaced.
+	 *
+	 * @param string $html Markup.
+	 * @return string
+	 */
+	public static function email( $html ) {
+		$email = function_exists( 'w87_core' ) ? (string) w87_core()->profile()->value( 'site.email', '' ) : '';
+		return self::swap_email( $html, $email );
+	}
+
+	/**
+	 * Replace the sample address. Pure.
+	 *
+	 * @param string $html  Markup.
+	 * @param string $email Email, or ''.
+	 * @return string
+	 */
+	public static function swap_email( $html, $email ) {
+		return '' === $email ? (string) $html : str_replace( 'hello@example.com', $email, (string) $html );
 	}
 
 	/**
@@ -394,13 +417,15 @@ class Library {
 		$link = is_callable( $link ) ? $link : static function ( $slug ) {
 			return home_url( '/' . $slug . '/' );
 		};
-		return self::fill(
-			$html,
-			$link,
-			static function () {
-				return '';
-			},
-			untrailingslashit( self::url( '' ) )
+		return self::email(
+			self::fill(
+				$html,
+				$link,
+				static function () {
+					return '';
+				},
+				untrailingslashit( self::url( '' ) )
+			)
 		);
 	}
 

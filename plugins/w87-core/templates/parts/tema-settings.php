@@ -130,6 +130,13 @@ else :
 					<?php endforeach; ?>
 				</section>
 			</div>
+
+			<section class="w87-noto-card w87-tema-contact">
+				<header><h2><?php echo $w87_core_icon( 'info' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><?php esc_html_e( 'Site contact', 'w87-core' ); ?> <small><?php esc_html_e( 'Shown in Tema\'s footer and contact sections, and filled into every kit you apply. Leave it empty to hide it.', 'w87-core' ); ?></small></h2></header>
+				<label class="w87-tema-field"><span><?php esc_html_e( 'Contact email', 'w87-core' ); ?></span>
+					<input type="email" name="contact_email" value="<?php echo esc_attr( $w87_core['email'] ); ?>" placeholder="hello@yoursite.com" autocomplete="email">
+				</label>
+			</section>
 		</div>
 
 		<aside class="w87-noto-card w87-tema-col is-side">

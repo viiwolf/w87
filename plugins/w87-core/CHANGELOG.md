@@ -2,6 +2,24 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.17.7
+
+For W87 Tema 1.0.0.
+
+### Added
+- Site Profile: `site.email`, the site's contact email (checked; '' when unset). Set it in Tema > Theme Settings > Site contact; it saves with any button on that form.
+- Tema kits: applying a kit, previewing it and publishing its header and footer put the contact email in place of the kits' sample `hello@example.com`. Without an email the sample stays, ready to replace.
+
+## 0.17.6
+
+### Fixed
+- Tema: undoing a kit (or its publish) now also undoes the restore points that came with it, newest first: the publish and the kit's header and footer. A header or footer you chose after the kit is left alone. Works for restore points saved by earlier versions too.
+- Tema: publishing a kit no longer gives a page a "-2" address when the site already has a page with that address; the kit's name goes in front instead ("restaurant-home").
+
+### Changed
+- Tema: a kit applied as drafts shows **Publish** on its card, which opens the kit with the publish box in view.
+- Shell: the sidebar card's View Portfolio link defaults to https://wolf1987.com/portfolio/ (a value saved in Settings still wins).
+
 ## 0.17.5
 
 ### Fixed

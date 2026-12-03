@@ -1,0 +1,15 @@
+=== W87 Tema ===
+
+The W87 block theme: industry site kits, patterns, templates and global sections. Runs through W87 Core (Tema screens, kits, preview and restore points) and takes its colours and logo from W87 Noto. Works on its own with the Wolf 1987 palette.
+
+== Changelog ==
+
+= 1.0.0 =
+* The default header and footer show only real site content. The footer lists the site's own published pages, the contact email from W87 Core (Tema > Theme Settings > Site contact) and a Get in touch button; the header button goes to the Contact page. Anything the site does not have is left out: no sample email, no links to pages that do not exist, no agency text.
+* The footer's bottom bar links the Privacy Policy when the site has a published one.
+* The contact section pattern uses the site's contact email.
+* The site name in headers and footers is no longer a page heading, so each page has one main heading.
+* Needs W87 Core 0.17.7 or later for the contact email (without it the email is simply left out).
+
+= 1.0.0-rc4 =
+* Kits bring their own header and footer. No white strip between header, page and footer.

@@ -103,7 +103,7 @@ require __DIR__ . '/tema-stats.php';
 					</form>
 					<p class="w87-tema-note"><?php esc_html_e( 'Applying adds the kit’s pages as drafts and its images to Medi. Nothing becomes public until you publish.', 'w87-core' ); ?></p>
 				<?php elseif ( 'draft' === $w87_core_ss['state'] ) : ?>
-					<form method="post" action="<?php echo esc_url( $w87_core_post ); ?>" class="w87-tema-publish">
+					<form method="post" action="<?php echo esc_url( $w87_core_post ); ?>" class="w87-tema-publish" id="w87-tema-publish">
 						<?php $w87_core_form( 'kit_publish', $w87_core_sk['slug'], 'kits' ); ?>
 						<label><input type="checkbox" name="front" value="1" checked> <?php esc_html_e( 'Use the kit’s Home page as my home page', 'w87-core' ); ?></label>
 						<button type="submit" class="w87-noto-btn is-green"><?php echo $w87_core_icon( 'rocket' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><?php esc_html_e( 'Publish kit pages', 'w87-core' ); ?></button>
