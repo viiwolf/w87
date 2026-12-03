@@ -276,3 +276,16 @@ Record the result for each product with versions, date and screenshots in `w87-p
 - [ ] Core reporting to itself (hub address = its own address) works without a network request.
 - [ ] Light, Dark and Auto read well; the screens fit laptop widths.
 
+## 19. Medi Convert 0.15.0 [Core + converter or Sona]
+- [ ] W87 Medi > Convert (sidebar item and section strip) opens the Convert tab in the Medi design; the old Media > W87 WebP&M Converter address opens the same tab.
+- [ ] The meter shows the converter's real numbers; Convert library starts, the numbers and bar move, Pause stops; the latest images list fills as it runs.
+- [ ] Show failures lists failed images with the converter's reason.
+- [ ] Settings: change quality, new uploads, resized sizes, delivery and images per step, Save; the page comes back with "Settings saved." and the values kept.
+- [ ] Test delivery answers in the Server check card.
+- [ ] Videos: Convert, Convert again, Remove copies and Convert all videos come back to the Videos card; the automatic toggle saves on change; a large upload shows progress, Cancel works, Done reloads.
+- [ ] Replace originals, Restore originals and Delete backed-up originals ask first and run (staging only).
+- [ ] Retry kept and failed images and Remove all WebP copies ask first and run.
+- [ ] An editor (no manage_options) sees a plain note, not the controls.
+- [ ] The standalone converter without W87 Core keeps its own page and works as before.
+- [ ] Light, Dark and Auto read well; the screen fits laptop widths.
+

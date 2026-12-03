@@ -2,6 +2,20 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.15.0
+
+Medi Convert, built to the mockup Vincent approved on 3 Dec 2026. The W87 WebP&M Converter now lives on the W87 Medi Convert tab, in the Medi design.
+
+### Added
+- **Convert tab:** savings and progress meter (images, converted, left to do, kept, failed), Convert library / Pause in the title bar, the latest images with their before and after sizes, and the failures with the converter's reason.
+- **Videos card:** phone MP4 + WebM copies per video with Convert, Convert again and Remove copies, Convert all videos, the automatic toggle and the large video upload (up to 4 GB, sent in pieces).
+- **Replace originals** (marked optional, with the backup warning), **Settings** (quality slider, new uploads, resized sizes, delivery, images per step), **Server check** with Test delivery, and **Start over**.
+
+### Changed
+- One engine, one set of settings: the tab reads the converter's own numbers, saves through its registered `w87c_settings` option and runs its own AJAX actions and `admin.js`. Nothing is converted or stored twice, and the converter still works on its own without W87 Core.
+- The sidebar's Convert (WebP+M) item and the Medi section strip open the tab. The old `upload.php?page=w87-converter` address redirects there. An older converter that Medi cannot draw keeps its own page.
+- Wording: Medi now says a phone MP4 and a WebM are made for videos (it said MP4 only).
+
 ## 0.14.0
 
 Site Reporting, built to the design note and mockups Vincent approved on 2 and 3 Dec 2026. Each site sends its own report to the hub (core.wolf1987.com), so the Sites screen shows real Updates and Health per site. Our own monitoring: no third-party service.

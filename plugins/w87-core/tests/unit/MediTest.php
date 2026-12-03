@@ -250,6 +250,9 @@ class MediTest extends W87_Core_TestCase {
 
 	public function test_legacy_addresses() {
 		$this->assertSame( array( 'converter', '' ), MediaGallery::legacy_target( MediaGallery::SLUG, 'convert', true ) );
+		$this->assertNull( MediaGallery::legacy_target( MediaGallery::SLUG, 'convert', true, true ), 'Medi draws the converter on its own Convert tab.' );
+		$this->assertSame( array( 'medi', 'convert' ), MediaGallery::legacy_target( 'w87-converter', '', true, true ), 'The old converter page opens the Medi tab.' );
+		$this->assertNull( MediaGallery::legacy_target( 'w87-converter', '', true, false ), 'An older converter keeps its own page.' );
 		$this->assertNull( MediaGallery::legacy_target( MediaGallery::SLUG, 'convert', false ), 'Without the converter, Medi shows its own Convert panel.' );
 		$this->assertNull( MediaGallery::legacy_target( MediaGallery::SLUG, 'settings', true ), 'Medi Settings lives on the W87 Medi page.' );
 		$this->assertNull( MediaGallery::legacy_target( MediaGallery::SLUG, 'library', true ), 'No redirect loop on the Library.' );

@@ -74,7 +74,7 @@ final class MediaGallery {
 		add_submenu_page( self::SLUG, __( 'W87 Sona Audio Library', 'w87-core' ), __( 'W87 Sona', 'w87-core' ), 'upload_files', self::SONA_SLUG, array( $this, 'render' ) );
 		add_submenu_page( self::SLUG, __( 'Media Library', 'w87-core' ), __( 'Media Library', 'w87-core' ), 'upload_files', 'upload.php' );
 		if ( self::converter_active() ) {
-			add_submenu_page( self::SLUG, __( 'Convert (WebP+M)', 'w87-core' ), __( 'Convert (WebP+M)', 'w87-core' ), 'upload_files', 'upload.php?page=w87-converter' );
+			add_submenu_page( self::SLUG, __( 'Convert (WebP+M)', 'w87-core' ), __( 'Convert (WebP+M)', 'w87-core' ), 'upload_files', self::convert_slug() );
 		}
 	}
 
@@ -100,7 +100,7 @@ final class MediaGallery {
 		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
 		$tab  = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
 		// phpcs:enable
-		$to = self::legacy_target( $page, $tab, self::converter_active() );
+		$to = self::legacy_target( $page, $tab, self::converter_active(), MediConvert::ready() );
 		if ( null !== $to ) {
 			wp_safe_redirect( 'converter' === $to[0] ? admin_url( 'upload.php?page=w87-converter' ) : self::url( $to[1], $to[0] ) );
 			exit;
@@ -113,16 +113,20 @@ final class MediaGallery {
 	 * @param string $page      Page slug.
 	 * @param string $tab       Tab.
 	 * @param bool   $converter Is the converter active.
+	 * @param bool   $drawn     Does Medi draw the converter's screen itself.
 	 * @return array{0:string,1:string}|null Product (or 'converter') and tab.
 	 */
-	public static function legacy_target( $page, $tab, $converter ) {
+	public static function legacy_target( $page, $tab, $converter, $drawn = false ) {
+		if ( 'w87-converter' === $page ) {
+			return $converter && $drawn ? array( 'medi', 'convert' ) : null;
+		}
 		if ( self::LIB_SLUG === $page ) {
 			return array( 'medi', self::tab( $tab, 'medi' ) );
 		}
 		if ( ! in_array( $page, array( self::SLUG, self::SONA_SLUG ), true ) ) {
 			return null;
 		}
-		if ( 'convert' === $tab && $converter ) {
+		if ( 'convert' === $tab && $converter && ! $drawn ) {
 			return array( 'converter', '' );
 		}
 		if ( self::SONA_SLUG === $page && in_array( $tab, array( 'settings', 'convert' ), true ) ) {
@@ -177,7 +181,11 @@ final class MediaGallery {
 			return 'upload.php?page=w87-converter';
 		}
 		if ( 'medi' === self::current_product() ) {
-			return 'library' === self::current_tab( 'medi' ) ? 'upload.php' : '';
+			$tab = self::current_tab( 'medi' );
+			if ( 'convert' === $tab && self::medi_converts() ) {
+				return self::convert_slug();
+			}
+			return 'library' === $tab ? 'upload.php' : '';
 		}
 		return $submenu_file;
 	}
@@ -200,6 +208,25 @@ final class MediaGallery {
 	private static function on_converter() {
 		global $pagenow;
 		return 'upload.php' === $pagenow && 'w87-converter' === self::get_page() && self::converter_active();
+	}
+
+	/**
+	 * Does Medi show the converter on its own Convert tab?
+	 *
+	 * @return bool
+	 */
+	private static function medi_converts() {
+		return self::converter_active() && MediConvert::ready();
+	}
+
+	/**
+	 * Menu slug of Convert: the Medi tab, or the converter's own page when
+	 * an older converter is installed that Medi cannot draw.
+	 *
+	 * @return string
+	 */
+	private static function convert_slug() {
+		return self::medi_converts() ? 'admin.php?page=' . self::SLUG . '&tab=convert' : 'upload.php?page=w87-converter';
 	}
 
 	/**
@@ -308,7 +335,7 @@ final class MediaGallery {
 			'lumi'     => array( __( 'Lumi', 'w87-core' ), __( 'Photos & Video', 'w87-core' ), 'camera', self::url( '', 'lumi' ) ),
 			'sona'     => array( __( 'Sona', 'w87-core' ), __( 'Audio & Podcasts', 'w87-core' ), 'wave', self::url( '', 'sona' ) ),
 			'library'  => array( __( 'Library', 'w87-core' ), __( 'All Media', 'w87-core' ), 'folder', self::url( '', 'medi' ) ),
-			'convert'  => array( __( 'Convert', 'w87-core' ), __( 'WebP + More', 'w87-core' ), 'convert', self::converter_active() ? admin_url( 'upload.php?page=w87-converter' ) : self::url( 'convert', 'medi' ) ),
+			'convert'  => array( __( 'Convert', 'w87-core' ), __( 'WebP + More', 'w87-core' ), 'convert', self::converter_active() && ! MediConvert::ready() ? admin_url( 'upload.php?page=w87-converter' ) : self::url( 'convert', 'medi' ) ),
 			'settings' => array( __( 'Settings', 'w87-core' ), __( 'Medi Options', 'w87-core' ), 'settings', self::url( 'settings', 'medi' ) ),
 		);
 	}
@@ -369,6 +396,9 @@ final class MediaGallery {
 		wp_enqueue_script( 'w87-core-medi', $url . 'js/medi.js', array( 'wp-api-fetch' ), W87_CORE_VERSION, true );
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
+		if ( 'medi' === $product && 'convert' === $tab && self::medi_converts() ) {
+			MediConvert::enqueue();
+		}
 		if ( 'sona' === $product && 'playlists' === $tab ) {
 			wp_enqueue_script( 'w87-core-playlists', $url . 'js/playlists.js', array( 'wp-api-fetch' ), W87_CORE_VERSION, true );
 			wp_localize_script(
@@ -657,6 +687,9 @@ final class MediaGallery {
 		} elseif ( 'sona' === $product && 'playlists' === $tab ) {
 			$this->render_titlebar( $product, $tab, false );
 			$this->render_playlists();
+		} elseif ( 'medi' === $product && 'convert' === $tab && self::medi_converts() ) {
+			$this->render_titlebar( $product, $tab, false );
+			MediConvert::render();
 		} else {
 			$this->render_titlebar( $product, $tab, false );
 			$this->render_panel( $product, $tab );
@@ -716,7 +749,7 @@ final class MediaGallery {
 		$titles = array(
 			'medi' => array(
 				'library'  => array( __( 'Media Library', 'w87-core' ), __( 'Manage, organize and present all your media in one place.', 'w87-core' ) ),
-				'convert'  => array( __( 'Convert', 'w87-core' ), __( 'WebP for images and MP4 for videos, with originals kept as backups.', 'w87-core' ) ),
+				'convert'  => array( __( 'Convert', 'w87-core' ), __( 'Lighter images and videos for faster pages. Originals stay exactly as they are unless you choose to replace them.', 'w87-core' ) ),
 				'settings' => array( __( 'Settings', 'w87-core' ), __( 'How Medi, Lumi and Sona work on this site.', 'w87-core' ) ),
 			),
 			'lumi' => array(
@@ -755,6 +788,11 @@ final class MediaGallery {
 						?>
 					</nav>
 				<?php endif; ?>
+				<?php
+				if ( 'medi' === $product && 'convert' === $tab && self::medi_converts() ) {
+					MediConvert::render_tools();
+				}
+				?>
 				<?php if ( $browse ) : ?>
 					<label class="w87-btn w87-btn--primary w87-medi__upload"><?php echo UI::icon( 'plus' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><span><?php esc_html_e( 'Upload', 'w87-core' ); ?></span><input type="file" multiple<?php echo $def['accept'] ? ' accept="' . esc_attr( $def['accept'] ) . '"' : ''; ?> data-medi-upload class="screen-reader-text"></label>
 				<?php endif; ?>
@@ -837,8 +875,8 @@ final class MediaGallery {
 	private function render_panel( $product, $tab ) {
 		echo '<section class="w87-card w87-medi__panel">';
 		if ( 'convert' === $tab ) {
-			echo '<h2 class="w87-card__title">' . esc_html__( 'Convert to WebP and MP4', 'w87-core' ) . '</h2>';
-			echo '<p>' . esc_html__( 'The W87 WebP&M Converter turns images into WebP and videos into MP4, keeps the originals as backups and updates the links on your pages.', 'w87-core' ) . '</p>';
+			echo '<h2 class="w87-card__title">' . esc_html__( 'Convert to WebP, phone MP4 and WebM', 'w87-core' ) . '</h2>';
+			echo '<p>' . esc_html__( 'The W87 WebP&M Converter adds a WebP copy of every JPEG and PNG and makes a phone MP4 and a WebM of every video. Originals stay as they are unless you choose to replace them.', 'w87-core' ) . '</p>';
 			echo '<p class="w87-note">' . esc_html__( 'The converter is not active on this site. It ships inside W87 Sona and as the standalone W87 WebP&M Converter plugin.', 'w87-core' ) . '</p>';
 		} elseif ( 'favicon' === $tab ) {
 			$icon = get_site_icon_url( 96 );
