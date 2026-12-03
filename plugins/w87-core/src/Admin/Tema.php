@@ -257,8 +257,26 @@ final class Tema {
 				'brand'     => $this->brands->active(),
 				'noto'      => admin_url( 'admin.php?page=' . Noto::SLUG ),
 				'look'      => (string) $this->plugin->profile()->value( 'branding.appearance', '' ),
+				'email'     => (string) $this->plugin->profile()->value( 'site.email', '' ),
 			)
 		);
+	}
+
+	/**
+	 * Save the site's contact email in the Site Profile ('' clears it).
+	 *
+	 * @param string $email Email.
+	 * @return true|\WP_Error
+	 */
+	private function save_email( $email ) {
+		$clean = \W87\Core\Profile\Schema::email( $email );
+		if ( '' !== trim( $email ) && '' === $clean ) {
+			return new \WP_Error( 'w87_tema_email', __( 'That contact email does not look right. Nothing was saved.', 'w87-core' ) );
+		}
+		$profile                  = $this->plugin->profile()->get();
+		$profile['site']['email'] = $clean;
+		$this->plugin->profile()->save( $profile );
+		return true;
 	}
 
 	/**
@@ -280,7 +298,18 @@ final class Tema {
 		$msg  = $do;
 		$go   = '';
 
+		// The contact email sits on the Theme Settings form but lives in the
+		// Site Profile: it is saved straight away, whichever button was used.
+		if ( in_array( $do, array( 'activate', 'settings_draft', 'settings_publish' ), true ) && isset( $_POST['contact_email'] ) ) {
+			$res = $this->save_email( sanitize_text_field( wp_unslash( $_POST['contact_email'] ) ) );
+			if ( is_wp_error( $res ) ) {
+				$do = 'error';
+			}
+		}
+
 		switch ( $do ) {
+			case 'error':
+				break;
 			case 'activate':
 				// Activate from Theme Settings: the settings on screen go live with it.
 				if ( isset( $_POST['tema'] ) && is_array( $_POST['tema'] ) ) {

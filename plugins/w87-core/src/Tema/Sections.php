@@ -165,6 +165,7 @@ class Sections {
 				'post'    => $post ? (int) $post->ID : 0,
 				'content' => $post ? $post->post_content : null,
 				'preset'  => $post ? (string) get_post_meta( $post->ID, '_w87_tema_preset', true ) : '',
+				'by'      => (string) $preset,
 			)
 		);
 		if ( $post ) {

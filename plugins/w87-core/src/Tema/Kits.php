@@ -177,11 +177,12 @@ class Kits {
 				'front'     => Recovery::front_snapshot(),
 			)
 		);
-		foreach ( $state['pages'] as $id ) {
+		foreach ( $state['pages'] as $page => $id ) {
 			wp_update_post(
 				array(
 					'ID'          => $id,
 					'post_status' => 'publish',
+					'post_name'   => self::free_slug( (string) $page, $slug, (int) $id ),
 				)
 			);
 		}
@@ -210,6 +211,49 @@ class Kits {
 		}
 		update_option( self::OPTION, $all, false );
 		return true;
+	}
+
+	/**
+	 * The address for a kit page: its own slug when no other live page uses
+	 * it, otherwise the kit's name in front ("restaurant-home"), so WordPress
+	 * never falls back to "home-2".
+	 *
+	 * @param string $page Kit page slug.
+	 * @param string $kit  Kit slug.
+	 * @param int    $id   The kit page's own ID.
+	 * @return string
+	 */
+	public static function free_slug( $page, $kit, $id ) {
+		$taken = static function ( $name ) use ( $id ) {
+			return (bool) get_posts(
+				array(
+					'post_type'   => 'page',
+					'post_status' => array( 'publish', 'private', 'future' ),
+					'name'        => $name,
+					'post_parent' => 0,
+					'exclude'     => array( (int) $id ),
+					'numberposts' => 1,
+					'fields'      => 'ids',
+				)
+			);
+		};
+		return self::pick_slug( $page, $kit, $taken );
+	}
+
+	/**
+	 * Pick a page slug. Pure apart from the callback.
+	 *
+	 * @param string   $page  Kit page slug.
+	 * @param string   $kit   Kit slug.
+	 * @param callable $taken name => bool.
+	 * @return string
+	 */
+	public static function pick_slug( $page, $kit, callable $taken ) {
+		if ( ! $taken( $page ) ) {
+			return $page;
+		}
+		// WordPress adds -2 itself if even this one is taken.
+		return 0 === strpos( $page, $kit . '-' ) ? $page : $kit . '-' . $page;
 	}
 
 	/**

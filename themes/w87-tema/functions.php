@@ -16,6 +16,7 @@ define( 'W87_TEMA_VERSION', wp_get_theme( get_template() )->get( 'Version' ) );
 
 require_once __DIR__ . '/inc/brand.php';
 require_once __DIR__ . '/inc/settings.php';
+require_once __DIR__ . '/inc/site.php';
 
 add_action(
 	'after_setup_theme',

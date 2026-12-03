@@ -125,6 +125,7 @@ class TemaScreenTest extends W87_Core_TestCase {
 			'brand'     => array( 'name' => 'Wolf 1987', 'colors' => $colors, 'logos' => array( 'primary' => 0, 'dark' => 0, 'mark' => 0, 'favicon' => 0, 'banner' => 0 ) ),
 			'noto'      => 'https://example.test/wp-admin/admin.php?page=w87-core-noto',
 			'look'      => 'dark',
+			'email'     => 'hello@example.test',
 		);
 	}
 

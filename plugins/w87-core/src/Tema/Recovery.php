@@ -168,9 +168,19 @@ class Recovery {
 		if ( $i < 0 || ! empty( $list[ $i ]['done'] ) ) {
 			return new \WP_Error( 'w87_tema_undo', __( 'That restore point was already used or no longer exists.', 'w87-core' ) );
 		}
-		$p   = $list[ $i ];
-		$u   = is_array( $p['undo'] ) ? $p['undo'] : array();
-		$res = true;
+		// A kit's later changes go back first, newest first: undoing a kit
+		// also undoes its publish and the header and footer it set.
+		foreach ( self::linked( $list, $i ) as $linked ) {
+			$res = self::undo( $linked );
+			if ( is_wp_error( $res ) ) {
+				return $res;
+			}
+		}
+		$list = self::all();
+		$i    = self::find( $list, (string) $id );
+		$p    = $list[ $i ];
+		$u    = is_array( $p['undo'] ) ? $p['undo'] : array();
+		$res  = true;
 		switch ( $p['type'] ) {
 			case 'theme':
 				$res = self::undo_theme( $u );
@@ -194,6 +204,74 @@ class Recovery {
 		$list[ $i ]['undone'] = time();
 		update_option( self::OPTION, $list, false );
 		return true;
+	}
+
+	/**
+	 * Restore points that belong to a kit point and came after it, still to be
+	 * undone, newest first. Pure.
+	 *
+	 * Undoing an apply takes the kit's publish and its header and footer with
+	 * it; undoing a publish takes its header and footer. A kit's header or
+	 * footer is only taken when it is still the latest change to that area, so
+	 * a header chosen later by hand is never overwritten.
+	 *
+	 * @param array $points Points, newest first.
+	 * @param int   $at     Index of the point being undone.
+	 * @return string[] Restore point IDs.
+	 */
+	public static function linked( array $points, $at ) {
+		$p = isset( $points[ $at ] ) ? $points[ $at ] : null;
+		if ( ! $p || 'kit' !== $p['type'] || empty( $p['undo']['kit'] ) ) {
+			return array();
+		}
+		$kit     = (string) $p['undo']['kit'];
+		$apply   = empty( $p['undo']['unpublish'] );
+		$out     = array();
+		$publish = array( (int) $p['time'] );
+		$newer   = array_slice( $points, 0, $at );
+		// Publish points of this kit (only when the apply itself is undone).
+		foreach ( $newer as $q ) {
+			if ( ! empty( $q['done'] ) || 'kit' !== $q['type'] || empty( $q['undo']['unpublish'] ) || ! isset( $q['undo']['kit'] ) || $kit !== $q['undo']['kit'] ) {
+				continue;
+			}
+			if ( $apply ) {
+				$out[ $q['id'] ] = true;
+			}
+			$publish[] = (int) $q['time'];
+		}
+		if ( ! $apply ) {
+			$publish = array( (int) $p['time'] );
+		}
+		// The kit's header and footer: latest change to each area only.
+		$seen = array();
+		foreach ( $newer as $q ) {
+			if ( 'part' !== $q['type'] || ! isset( $q['undo']['area'] ) ) {
+				continue;
+			}
+			$area = (string) $q['undo']['area'];
+			if ( isset( $seen[ $area ] ) ) {
+				continue;
+			}
+			if ( ! empty( $q['done'] ) ) {
+				continue;
+			}
+			$seen[ $area ] = true;
+			$by            = isset( $q['undo']['by'] ) ? (string) $q['undo']['by'] : '';
+			// Points saved before 0.17.6 have no "by": they were written in the
+			// same request as the kit's publish point.
+			$ours = '' !== $by ? 'kit:' . $kit === $by : in_array( (int) $q['time'], $publish, true );
+			if ( $ours ) {
+				$out[ $q['id'] ] = true;
+			}
+		}
+		// Newest first, as they appear in the list.
+		$ids = array();
+		foreach ( $newer as $q ) {
+			if ( isset( $out[ $q['id'] ] ) ) {
+				$ids[] = $q['id'];
+			}
+		}
+		return $ids;
 	}
 
 	/**

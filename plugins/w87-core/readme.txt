@@ -4,7 +4,7 @@ Tags: admin, dashboard, command center
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.17.6
+Stable tag: 0.17.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,8 +44,17 @@ Users with `manage_options`. Users with `edit_posts` see the Client view. Others
 
 == Changelog ==
 
-= 0.17.6 =
+= 0.17.8 =
 * Projects can be linked to a W87 product and given a website label (Planned, In development, In testing, Experimental, Live on this site, In use on our sites, Released). Status pills on the website marked with that product follow the project, so the site updates as the work moves.
+
+= 0.17.7 =
+* Tema > Theme Settings has a Site contact email. W87 Tema 1.0.0 shows it in the footer and contact sections, and every kit you apply uses it instead of the sample address.
+
+= 0.17.6 =
+* Undoing a kit now undoes everything it changed: its publish and the header and footer it set (unless you picked another header or footer since).
+* A kit card shows Publish once its pages are drafts, and opens straight at the publish box.
+* Published kit pages keep tidy addresses: when a page such as "home" already exists, the kit's page becomes "restaurant-home", not "home-2".
+* The sidebar's View Portfolio card links to https://wolf1987.com/portfolio/ by default.
 
 = 0.17.5 =
 * Use Kit on a kit card now applies the kit (after a quick confirm): its pages are added as drafts and its images go to Medi. You land on that kit, ready to check and publish.

@@ -39,7 +39,7 @@ function w87cc_defaults() {
 		'promo_sub'    => 'Web & Graphic Design',
 		'promo_text'   => 'Websites. Brands. Visuals. Built to Perform.',
 		'promo_label'  => 'View Portfolio',
-		'promo_url'    => home_url( '/portfolio/' ),
+		'promo_url'    => 'https://wolf1987.com/portfolio/',
 		'support_url'  => home_url( '/contact/' ),
 		'footer_left'  => '© {year} WOLF1987. Web Design & Graphic Design. All rights reserved.',
 		'footer_right' => 'Strength. Resilience. Purpose.',

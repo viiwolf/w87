@@ -54,6 +54,8 @@ $w87_core_sel   = isset( $w87_core_selected ) && $w87_core_selected === $w87_cor
 					<?php $w87_core_form( 'kit_apply', $w87_core_kit['slug'], 'kits' ); ?>
 					<button type="submit" class="w87-noto-btn is-sm is-primary"><?php esc_html_e( 'Use Kit', 'w87-core' ); ?></button>
 				</form>
+			<?php elseif ( 'draft' === $w87_core_state['state'] ) : ?>
+				<a class="w87-noto-btn is-sm is-primary" href="<?php echo esc_url( Tema::url( 'kits', array( 'kit' => $w87_core_kit['slug'] ) ) . '#w87-tema-publish' ); ?>"><?php esc_html_e( 'Publish', 'w87-core' ); ?></a>
 			<?php else : ?>
 				<a class="w87-noto-btn is-sm is-primary" href="<?php echo esc_url( Tema::url( 'kits', array( 'kit' => $w87_core_kit['slug'] ) ) ); ?>"><?php esc_html_e( 'Manage', 'w87-core' ); ?></a>
 			<?php endif; ?>
