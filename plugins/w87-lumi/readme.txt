@@ -4,7 +4,7 @@ Tags: lightbox, gallery, video, avada, woocommerce
 Requires at least: 5.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,6 +30,9 @@ Full documentation: README.md and docs/SETTINGS.md inside the plugin folder.
 3. On Avada sites, enable Integrations > Avada > Replace the Avada lightbox.
 
 == Changelog ==
+= 1.1.2 =
+* Dark appearance: section headings in the code examples are readable.
+
 = 1.1.1 =
 * With W87 Core active, the Lumi settings screen follows the Light, Dark or Auto appearance chosen in W87 Core > Settings. Without Core it stays light.
 * Switches use the shared W87 switch style.

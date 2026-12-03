@@ -268,3 +268,7 @@ body.w87-appearance-dark .w87-lumi-admin .lumi-chip-remove:hover { background: #
 @media (prefers-color-scheme: dark) {
 	body.w87-appearance-auto .w87-lumi-admin .lumi-chip-remove:hover { background: #2a1838; color: #ff8cc8; }
 }
+body.w87-appearance-dark .w87-lumi-admin :is(h2, h3, h4) { color: var(--lumi-ink); }
+@media (prefers-color-scheme: dark) {
+	body.w87-appearance-auto .w87-lumi-admin :is(h2, h3, h4) { color: var(--lumi-ink); }
+}

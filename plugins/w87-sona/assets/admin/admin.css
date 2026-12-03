@@ -401,3 +401,7 @@ body.w87-appearance-dark .w87-sona-admin .w87-chip-remove:hover { background: #2
 	body.w87-appearance-auto .w87-sona-admin .w87-track-placeholder { background: #1a2246; border-color: #6b2a55; }
 	body.w87-appearance-auto .w87-sona-admin .w87-chip-remove:hover { background: #2a1838; color: #ff8cc8; }
 }
+body.w87-appearance-dark .w87-sona-admin :is(h2, h3, h4) { color: var(--w87-ink); }
+@media (prefers-color-scheme: dark) {
+	body.w87-appearance-auto .w87-sona-admin :is(h2, h3, h4) { color: var(--w87-ink); }
+}

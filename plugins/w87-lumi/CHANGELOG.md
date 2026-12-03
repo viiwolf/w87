@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2 — 2026-12-03
+
+### Fixed
+- Dark appearance: the code-example headings on the Advanced tab were near-black on the dark card.
+
 ## 1.1.1 — 2026-12-03
 
 ### Changed

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       W87 Sona (Experimental)
  * Description:       Experimental seamless audio player: a persistent, bottom-docked player that keeps playing while visitors move between pages. Includes the W87 WebP&M Converter 2.0.0 media converter.
- * Version:           0.2.1
+ * Version:           0.2.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Wolf 1987
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'W87_SONA_VERSION', '0.2.1' );
+define( 'W87_SONA_VERSION', '0.2.2' );
 define( 'W87_SONA_FILE', __FILE__ );
 define( 'W87_SONA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'W87_SONA_URL', plugin_dir_url( __FILE__ ) );
