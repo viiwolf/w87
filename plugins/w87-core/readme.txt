@@ -4,7 +4,7 @@ Tags: admin, dashboard, command center
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.18.3
+Stable tag: 0.18.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,9 @@ Open `/wp-admin/index.php?w87_native=1`, tick "Use the classic WordPress Dashboa
 Users with `manage_options`. Users with `edit_posts` see the Client view. Others keep native WordPress.
 
 == Changelog ==
+
+= 0.18.4 =
+* The W87 Ecosystem sidebar is gone from every Command Center screen. The main sidebar on the left keeps all the W87 navigation, and each screen gets the full width.
 
 = 0.18.3 =
 * Hide the duplicate W87 Ecosystem sidebar on Tema Builder; Viza provides its own editor navigation. Other Tema screens retain the sidebar.

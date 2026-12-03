@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.4
+
+### Changed
+- The W87 Ecosystem sidebar (`templates/parts/studio-sidebar.php`) is no longer drawn on any Command Center screen: Dashboard, Sites, Projects, Tasks, Reporting, Noto and Tema. The main WordPress sidebar on the left keeps the W87 navigation. A site can bring it back with `add_filter( 'w87_core_ecosystem_sidebar', '__return_true' )`.
+
 ## 0.18.3
 
 ### Fixed

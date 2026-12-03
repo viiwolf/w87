@@ -1,0 +1,40 @@
+/* W87 Viza blocks: settings panels in the editor. */
+
+.w87-viza-icons {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 4px;
+	margin: 8px 0 16px;
+}
+
+.w87-viza-icons .components-button.w87-viza-icons__btn {
+	justify-content: center;
+	height: 40px;
+	border-radius: 8px;
+	box-shadow: inset 0 0 0 1px #ddd;
+}
+
+.w87-viza-icons .components-button.w87-viza-icons__btn.is-on {
+	background: #c90078;
+	box-shadow: none;
+	color: #fff;
+}
+
+.w87-viza-media {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 8px 0 16px;
+}
+
+.w87-viza-media img {
+	width: 100%;
+	max-height: 140px;
+	border-radius: 8px;
+	object-fit: cover;
+}
+
+.w87-viza-media__acts {
+	display: flex;
+	gap: 8px;
+}
