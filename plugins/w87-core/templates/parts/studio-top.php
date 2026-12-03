@@ -28,7 +28,9 @@ if ( ! empty( $w87_core_user->roles ) ) {
 ?>
 			<header class="w87-cc-top">
 				<div class="w87-cc-top__title">
-					<?php if ( ! empty( $w87_core['title'] ) ) : ?>
+					<?php if ( ! empty( $w87_core['hero'] ) ) : ?>
+						<?php // The screen draws its own hero title below. ?>
+					<?php elseif ( ! empty( $w87_core['title'] ) ) : ?>
 						<h1><?php echo esc_html( $w87_core['title'] ); ?></h1>
 						<p><?php echo esc_html( $w87_core['subtitle'] ); ?></p>
 					<?php else : ?>

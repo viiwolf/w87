@@ -40,7 +40,8 @@ body.w87cc {
 	--w87-purple: #7751aa;
 	--w87-lavender: #e9e5f5;
 	--w87-ivory: #f9f8fc;
-	--w87-page: #f3f0fa;
+	--w87-light: #f3f0fa;
+	--w87-page: var(--w87-light);
 	--w87-line: #ece6f8;
 	--w87-line-2: #dcd4ee;
 	--w87-card: #fff;

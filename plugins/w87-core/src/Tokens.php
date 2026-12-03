@@ -30,6 +30,7 @@ final class Tokens {
 				'magenta' => '#c90078',
 				'cyan'    => '#008fe0',
 				'pink'    => '#f84db3',
+				'light'   => '#f3f0fa',
 			),
 			'font'       => 'Jost',
 			'appearance' => 'light',

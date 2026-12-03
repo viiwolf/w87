@@ -2,6 +2,24 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.16.0
+
+W87 Noto, built to Vincent's Noto mockup (3 Dec 2026), and the W87 Ecosystem sidebar.
+
+### Added
+- **W87 Noto** (W87 Core > Noto): Brand, Colors, Typography, Assets, Components, Templates, Themes, Export and Settings.
+  - Brand: active brand switcher with its banner or logo, palette, Jost typography, brand asset counts from the brand's Medi folder, style kits, quick actions (new brand, import assets, export kit, duplicate) and a system overview, plus Manage Brands (add, make active, delete).
+  - Colors: five roles (Primary, Secondary, Accent, Deep, Light) with a picker, hex field and the readable text colour and WCAG contrast ratio for each.
+  - Assets: brand name, Medi folder and five logo slots (primary, on dark, mark, favicon, banner) picked from the Media Library and used exactly as uploaded.
+  - Export: a brand kit JSON per brand (name, colours, typeface, logo addresses; no secrets or customer data).
+  - Settings: Light/Dark/Auto for W87 screens, and the brand favicon as the WordPress Site Icon (opt-in).
+  - Templates, theme presets and more style kits show honest empty states: they arrive with W87 Tema.
+- **Light** colour token (`--w87-light`, #F3F0FA), the light-mode page colour.
+
+### Changed
+- One source of truth: the active brand's colours live in the Site Profile (`branding.colors`); Noto keeps the brand list, logos and folders in `w87_noto`. Lumi and Sona read the colours through W87 Core.
+- **Sidebar:** the Command Center sidebar is now the W87 Ecosystem list from the mockup. Core opens to Dashboard, Sites, Projects, Tasks, Clients, Site Health, Reporting, Tools and Settings; Tema, Viza, Forj and Taso are marked Planned; Noto opens to Brands, Style Kits, Assets, Templates and Settings.
+
 ## 0.15.0
 
 Medi Convert, built to the mockup Vincent approved on 3 Dec 2026. The W87 WebP&M Converter now lives on the W87 Medi Convert tab, in the Medi design.

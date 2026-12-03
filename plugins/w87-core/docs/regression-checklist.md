@@ -289,3 +289,14 @@ Record the result for each product with versions, date and screenshots in `w87-p
 - [ ] The standalone converter without W87 Core keeps its own page and works as before.
 - [ ] Light, Dark and Auto read well; the screen fits laptop widths.
 
+## 20. W87 Noto and Ecosystem sidebar 0.16.0 [Core]
+- [ ] The sidebar shows W87 Ecosystem: Core, Tema, Viza, Forj, Taso (Planned), Medi, Lumi, Sona, Noto. Core opens on Dashboard, Sites, Projects, Tasks and Reporting with the right sub-item highlighted; Noto opens on every Noto tab.
+- [ ] W87 Core > Noto opens the Brand tab; the hero, tab tiles and cards match the mockup in Light and Dark.
+- [ ] A fresh site shows one brand named after the site with the W87 palette and no logos; nothing on other screens changes colour.
+- [ ] Colors: change Primary, Save; the Command Center buttons and highlights use the new colour. Reset returns the W87 palette.
+- [ ] Assets: choose each logo from the Media Library, Save; the banner shows on the Brand tab; Remove clears a slot. Logos are not cropped or recoloured.
+- [ ] Add brand, Make active (colours switch), Duplicate, Delete (asks first; the active brand cannot be deleted).
+- [ ] Export downloads a brand kit JSON with no keys or customer data.
+- [ ] Settings: Appearance saves; the favicon option sets the Site Icon only when ticked.
+- [ ] Templates, Themes and Components show the "arrives with W87 Tema" notes, no sample items.
+- [ ] An editor (no manage_options) cannot open Noto.

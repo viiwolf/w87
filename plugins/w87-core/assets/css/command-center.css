@@ -600,7 +600,7 @@ body.w87-cc-frame #wpbody-content > .w87-cc,
 
 .w87-cc-side__foot {
 	margin-top: auto;
-	padding-top: 120px;
+	padding-top: 60px;
 }
 
 .w87-cc-version {
@@ -634,6 +634,74 @@ body.w87-cc-frame #wpbody-content > .w87-cc,
 
 .w87-cc-version .is-muted {
 	color: #c2c9e6;
+}
+
+/* W87 Ecosystem list (Noto mockup, 3 Dec 2026) */
+.w87-cc-side > .w87-cc-nav__label:first-of-type {
+	margin-top: 0;
+}
+
+.w87-cc-econav .w87-cc-nav__item .w87-i:first-child {
+	color: #f84db3;
+}
+
+.w87-cc-econav .is-core .w87-i:first-child,
+.w87-cc-econav .is-viza .w87-i:first-child,
+.w87-cc-econav .is-sona .w87-i:first-child {
+	color: #2ec8ff;
+}
+
+.w87-core-app .w87-cc-econav .w87-cc-nav__item.is-current .w87-i:first-child {
+	color: #fff;
+}
+
+.w87-core-app .w87-cc-eco__item.is-planned {
+	color: #aab3d8;
+}
+
+.w87-cc-eco__item.is-planned .w87-i:first-child {
+	opacity: 0.7;
+}
+
+.w87-cc-eco__item small {
+	margin-left: auto;
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.08);
+	color: #aab3d8;
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+}
+
+.w87-cc-eco__subs {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	margin: 6px 0 8px 22px;
+	padding-left: 14px;
+	border-left: 1px solid rgba(248, 77, 179, 0.35);
+}
+
+.w87-core-app .w87-cc-eco__sub {
+	display: block;
+	padding: 6px 10px;
+	border-radius: 8px;
+	color: #d6dcf0;
+	font-size: 14.5px;
+	text-decoration: none;
+}
+
+.w87-core-app .w87-cc-eco__sub:hover {
+	background: rgba(255, 255, 255, 0.07);
+	color: #fff;
+}
+
+.w87-core-app .w87-cc-eco__sub.is-current {
+	background: rgba(248, 77, 179, 0.16);
+	color: #fff;
+	font-weight: 600;
+	box-shadow: inset 3px 0 0 #f84db3;
 }
 
 /* Main column */
