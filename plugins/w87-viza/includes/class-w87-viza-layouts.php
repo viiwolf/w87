@@ -39,8 +39,8 @@ final class W87_Viza_Layouts {
 		$n = array( __CLASS__, 'n' );
 		return array(
 			'hero'         => array(
-				__( 'Hero', 'w87-viza' ),
-				__( 'Big opening with buttons', 'w87-viza' ),
+				__( 'Hero with call to action', 'w87-viza' ),
+				__( 'Headline · supporting text · buttons', 'w87-viza' ),
 				'sparkle',
 				$n(
 					'section',
@@ -62,8 +62,8 @@ final class W87_Viza_Layouts {
 				),
 			),
 			'features'     => array(
-				__( 'Features', 'w87-viza' ),
-				__( 'Heading and three cards', 'w87-viza' ),
+				__( 'Three feature columns', 'w87-viza' ),
+				__( 'Heading · 3 cards · optional icons', 'w87-viza' ),
 				'layers',
 				$n(
 					'section',
@@ -73,6 +73,39 @@ final class W87_Viza_Layouts {
 						$n( 'column', array( 'width' => '1/3' ), array( $n( 'card', array( 'title' => __( 'Build', 'w87-viza' ) ), '<p>' . __( 'Shape a page with ready-to-use sections.', 'w87-viza' ) . '</p>' ) ) ),
 						$n( 'column', array( 'width' => '1/3' ), array( $n( 'card', array( 'title' => __( 'Manage', 'w87-viza' ) ), '<p>' . __( 'Keep the details organised as you go.', 'w87-viza' ) . '</p>' ) ) ),
 						$n( 'column', array( 'width' => '1/3' ), array( $n( 'card', array( 'title' => __( 'Deliver', 'w87-viza' ) ), '<p>' . __( 'Preview clearly before you publish.', 'w87-viza' ) . '</p>' ) ) ),
+					)
+				),
+			),
+			'quote_image'   => array(
+				__( 'Quote & image', 'w87-viza' ),
+				__( 'Editorial layout · two columns', 'w87-viza' ),
+				'quote',
+				$n(
+					'section',
+					array( 'name' => __( 'Quote and image', 'w87-viza' ), 'gap' => '64' ),
+					array(
+						$n( 'column', array( 'width' => '1/2', 'valign' => 'center' ), array( $n( 'image', array( 'ratio' => '4-3', 'mb' => '0' ) ) ) ),
+						$n(
+							'column',
+							array( 'width' => '1/2', 'valign' => 'center' ),
+							array(
+								$n( 'quote', array(), __( 'A short line that says what makes this work different.', 'w87-viza' ) ),
+								$n( 'text', array( 'mb' => '0' ), '<p>' . __( 'Name, role', 'w87-viza' ) . '</p>' ),
+							)
+						),
+					)
+				),
+			),
+			'contact_strip' => array(
+				__( 'Contact strip', 'w87-viza' ),
+				__( 'Short message · contact button', 'w87-viza' ),
+				'mail',
+				$n(
+					'section',
+					array( 'name' => __( 'Contact strip', 'w87-viza' ), 'bg' => 'color', 'bg_color' => 'light', 'pad_top' => '56', 'pad_bottom' => '56', 'gap' => '32' ),
+					array(
+						$n( 'column', array( 'width' => '2/3', 'valign' => 'center' ), array( $n( 'heading', array( 'tag' => 'h3', 'mb' => '0' ), __( 'Have a project in mind? Let us talk.', 'w87-viza' ) ) ) ),
+						$n( 'column', array( 'width' => '1/3', 'valign' => 'center', 'text_align' => 'right' ), array( $n( 'button', array( 'label' => __( 'Talk to us', 'w87-viza' ), 'url' => '#', 'look' => 'primary', 'mb' => '0' ) ) ) ),
 					)
 				),
 			),
