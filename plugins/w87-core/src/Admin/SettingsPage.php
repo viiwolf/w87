@@ -272,7 +272,7 @@ final class SettingsPage {
 				'shell'      => Shell::loaded() && function_exists( 'w87cc_get' ),
 				'products'   => 'products' === $tab ? $this->products() : array(),
 				'profile'    => $profile->get(),
-				'later'      => Tema::viza() ? 'Forj, Taso' : 'Viza, Forj, Taso',
+				'later'      => Tema::viza() ? 'Taso' : 'Viza, Taso',
 				'pending'    => get_transient( ProfileTools::PENDING . get_current_user_id() ),
 				'checkpoint' => $profile->checkpoint(),
 				'noto'       => admin_url( 'admin.php?page=' . Noto::SLUG ),

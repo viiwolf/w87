@@ -56,7 +56,7 @@ class SettingsScreenTest extends W87_Core_TestCase {
 				'pending'    => false,
 				'checkpoint' => null,
 				'noto'       => 'https://example.test/wp-admin/admin.php?page=w87-core-noto',
-				'later'      => 'Viza, Forj, Taso',
+				'later'      => 'Viza, Taso',
 			),
 			$more
 		);
@@ -110,7 +110,7 @@ class SettingsScreenTest extends W87_Core_TestCase {
 		$html = $this->render( $this->data( 'products' ) );
 		$this->assertSame( 1, substr_count( $html, 'name="product"' ) );
 		$this->assertStringContainsString( 'Not installed', $html );
-		$this->assertStringContainsString( 'Viza, Forj, Taso', $html );
+		$this->assertStringContainsString( 'Viza, Taso', $html );
 	}
 
 	public function test_backup_without_and_with_checkpoint() {
