@@ -1,5 +1,11 @@
 # W87 repository changelog
 
+## Taso 0.1.1, foundation fixes (3 Dec 2026)
+
+- W87 Taso 0.1.1 (from Vincent's 0.1.0): no client names in the admin; catalogue stays private (no public pages, archives, search, sitemaps or anonymous REST) until booking works, with /services/, /practitioners/ and /classes/ ready for later; prices stored in the currency's own minor unit with the currency code, rounded half up, and refused (never capped) when too large; catalogue editing limited to Administrators and Editors; database upgrade on update; uninstall removes its data; personal data export and erase for booking customers. UI unchanged: the W87 design waits for Taso mockups.
+- Taso passes WordPress Coding Standards (0.1.0 had 25 errors, 13 warnings) and PHP 7.4+ compatibility; 39 unit tests pass.
+- Not installed on any site.
+
 ## No more WolfShark names (2 Dec 2026)
 
 - W87 WebP&M Converter 2.0.0: folder `w87-converter`, classes `W87_Converter*`, settings `w87c_*`, image records `_w87c_*`, backups in `uploads/w87c-originals`, server rule marker "W87 Converter", admin page `w87-converter`. A one-time upgrade carries over everything saved by 1.x, turns off a 1.x copy, and keeps the 1.x ffmpeg constant and admin link working. Rollback: `wp eval 'W87_Converter_Migration::reverse();'`, then install 1.5.1.

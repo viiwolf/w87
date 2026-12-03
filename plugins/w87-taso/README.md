@@ -1,24 +1,32 @@
-# W87 Taso 0.1.0 — Foundation
+# W87 Taso 0.1.1 — Foundation
 
 Taso is W87's booking, scheduling, and reservation product. It is intended to reduce dependence on per-site booking software such as Amelia while keeping the familiar WordPress workflow.
 
 ## What this first build establishes
 
 - Separate catalog entries for bookable services, practitioners, and group events such as classes and workshops.
-- Service duration, price in the site's smallest currency unit, and buffer metadata.
+- Service duration, price, and buffer metadata. Prices are whole numbers of the currency's ISO 4217 minor unit (cents for USD) with the currency code saved beside them, so WooCommerce's display setting for decimals never changes a stored price.
 - Group event capacity and price metadata.
 - A private booking table for appointment and event reservations. Customer contact details do not live in public post metadata.
 - A foundation admin area that states clearly that public booking, availability, confirmations, and payments are not ready yet.
 
-## Solace-informed product flow
+## A sample booking journey
 
-Solace's current public journey establishes the first experience to support:
+The first experience to support:
 
 1. Choose a service or group experience.
 2. For appointments, select a practitioner, date, and available time. For events, select a scheduled session.
 3. Confirm and receive appointment details and next steps.
 
-The public classes page is a separate event-list workflow. Taso should treat events as capacity-limited group registrations, not as appointments with a different label. Solace already relies on WooCommerce for checkout, coupons, gift cards, and related customer accounts, so WooCommerce is the planned payment bridge instead of a new payment processor.
+The public classes page is a separate event-list workflow. Taso should treat events as capacity-limited group registrations, not as appointments with a different label. Many sites already rely on WooCommerce for checkout, coupons, gift cards, and customer accounts, so WooCommerce is the planned payment bridge instead of a new payment processor.
+
+## Privacy and access (0.1.1)
+
+- The catalogue is private until the public booking flow exists: no front-end pages, archives, search results or sitemap entries, and the REST API answers only people who can edit it. When it goes public its addresses are `/services/`, `/practitioners/` and `/classes/`. Sites that already use those addresses can change them with the `w87_taso_catalogue_slugs` filter. The `w87_taso_catalogue_public` filter turns public pages on.
+- Only Administrators and Editors can manage the catalogue (their own `*_w87_taso_items` capabilities). The `w87_taso_catalogue_roles` filter changes which roles get them.
+- Booking customers are covered by Tools > Export Personal Data and Erase Personal Data. Erasing anonymises the name, email and phone but keeps the booking row so schedules stay correct. Suggested privacy policy text is added under Settings > Privacy.
+- Updating the plugin by uploading a new zip runs any needed database upgrade on the next page load.
+- Deleting the plugin from Plugins removes its bookings table, catalogue, settings and capabilities. Add `define( 'W87_TASO_KEEP_DATA', true );` to wp-config.php first to keep them.
 
 ## Development sequence
 
