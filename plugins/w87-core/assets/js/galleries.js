@@ -223,7 +223,7 @@
 		var ratio = x.width && x.height ? ( x.width / x.height ) : 4 / 3;
 		var media = src ? '<img src="' + esc( src ) + '" alt="" loading="lazy">' :
 			( video && x.url ? '<video src="' + esc( x.url ) + '#t=0.5" muted preload="metadata"></video>' : '<span class="w87-gl__ph"></span>' );
-		return '<li class="w87-gl__tile" data-id="' + id + '" style="--r:' + ratio.toFixed( 4 ) + '"' + ( manual ? ' draggable="true" tabindex="0" aria-label="' + esc( ( x.title || x.filename ) + '. ' + t.drag ) + '"' : '' ) + '>' +
+		return '<li class="w87-gl__tile' + ( 'contain' === x.fit ? ' is-contain' : '' ) + '" data-id="' + id + '" style="--r:' + ratio.toFixed( 4 ) + '"' + ( manual ? ' draggable="true" tabindex="0" aria-label="' + esc( ( x.title || x.filename ) + '. ' + t.drag ) + '"' : '' ) + '>' +
 			'<button type="button" class="w87-gl__open" data-gl-view="' + i + '">' + media + '<span class="screen-reader-text">' + esc( t.preview + ': ' + ( x.title || x.filename ) ) + '</span></button>' +
 			'<span class="w87-gl__no">' + ( i + 1 ) + '</span>' +
 			( manual ? '<span class="w87-gl__grip">' + icon( 'grip' ) + '</span>' : '' ) +

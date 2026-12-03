@@ -2351,6 +2351,15 @@
 	object-fit: cover;
 	pointer-events: none;
 }
+/* Logos and transparent images fit inside the tile instead of being cropped. */
+.w87-gl__tile.is-contain {
+	background: var(--w87-soft);
+}
+.w87-gl__tile.is-contain .w87-gl__open img {
+	padding: 14% 10%;
+	box-sizing: border-box;
+	object-fit: contain;
+}
 .w87-gl__ph {
 	display: block;
 	width: 100%;
