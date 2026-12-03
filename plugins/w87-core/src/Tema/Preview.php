@@ -179,13 +179,17 @@ class Preview {
 		}
 		$this->active  = $data;
 		self::$current = $this;
-		$theme         = static function () {
+		$sheet         = Library::site_theme();
+		$theme         = static function () use ( $sheet ) {
+			return $sheet;
+		};
+		$parent        = static function () {
 			return Library::THEME;
 		};
 		add_filter( 'pre_option_stylesheet', $theme );
-		add_filter( 'pre_option_template', $theme );
+		add_filter( 'pre_option_template', $parent );
 		add_filter( 'stylesheet', $theme );
-		add_filter( 'template', $theme );
+		add_filter( 'template', $parent );
 		add_filter( 'show_admin_bar', '__return_false' );
 		add_filter( 'wp_robots', 'wp_robots_no_robots' );
 		add_action( 'send_headers', 'nocache_headers' );

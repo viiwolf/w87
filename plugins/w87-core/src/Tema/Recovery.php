@@ -63,7 +63,7 @@ class Recovery {
 	 * @return array|null
 	 */
 	public static function outside_point( $new, $old, $template, $name, $ours ) {
-		if ( $ours || Library::THEME !== $new || '' === $old || Library::THEME === $old ) {
+		if ( $ours || ! in_array( $new, array( Library::THEME, Library::CHILD ), true ) || '' === $old || in_array( $old, array( Library::THEME, Library::CHILD ), true ) ) {
 			return null;
 		}
 		return array(
@@ -244,7 +244,7 @@ class Recovery {
 		if ( ! $theme->exists() ) {
 			return new \WP_Error( 'w87_tema_missing', __( 'W87 Tema is not installed. Upload the W87 Tema theme under Appearance > Themes first.', 'w87-core' ) );
 		}
-		if ( Library::THEME === get_stylesheet() ) {
+		if ( Library::is_active() ) {
 			return new \WP_Error( 'w87_tema_active', __( 'W87 Tema is already the active theme.', 'w87-core' ) );
 		}
 		$errors = $theme->errors();
@@ -264,7 +264,7 @@ class Recovery {
 			)
 		);
 		self::$switching = true;
-		switch_theme( Library::THEME );
+		switch_theme( Library::site_theme() );
 		self::$switching = false;
 		return true;
 	}

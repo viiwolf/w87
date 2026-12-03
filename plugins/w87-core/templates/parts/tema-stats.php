@@ -53,6 +53,9 @@ $w87_core_state = $w87_core_st['active'] ? array( 'is-good', __( 'Active', 'w87-
 			<?php
 			/* translators: %s: Tema version. */
 			echo esc_html( sprintf( __( 'W87 Tema v%s', 'w87-core' ), $w87_core_st['version'] ) );
+			if ( ! empty( $w87_core_st['child'] ) ) {
+				echo ' <small>' . esc_html__( '+ child theme', 'w87-core' ) . '</small>';
+			}
 			?>
 			</b>
 			<em><?php echo esc_html( $w87_core_state[1] ); ?></em>

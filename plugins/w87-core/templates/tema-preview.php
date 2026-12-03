@@ -48,11 +48,11 @@ if ( ! empty( $w87_core_pv['kit'] ) ) {
 
 $w87_core_markup = '';
 if ( $w87_core_pv['header'] ) {
-	$w87_core_markup .= '<!-- wp:template-part {"slug":"header","theme":"' . Library::THEME . '","tagName":"div"} /-->';
+	$w87_core_markup .= '<!-- wp:template-part {"slug":"header","theme":"' . Library::site_theme() . '","tagName":"div"} /-->';
 }
 $w87_core_markup .= '<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"0","bottom":"0"},"blockGap":"0"}},"layout":{"type":"default"}} --><main class="wp-block-group" style="padding-top:0;padding-bottom:0">' . $w87_core_pv['content'] . '</main><!-- /wp:group -->';
 if ( $w87_core_pv['footer'] ) {
-	$w87_core_markup .= '<!-- wp:template-part {"slug":"footer","theme":"' . Library::THEME . '","tagName":"div"} /-->';
+	$w87_core_markup .= '<!-- wp:template-part {"slug":"footer","theme":"' . Library::site_theme() . '","tagName":"div"} /-->';
 }
 // Render before wp_head, as WordPress does for block themes, so block styles load.
 $w87_core_html = do_blocks( $w87_core_markup );

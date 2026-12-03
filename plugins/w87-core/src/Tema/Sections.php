@@ -72,7 +72,7 @@ class Sections {
 					array(
 						'taxonomy' => 'wp_theme',
 						'field'    => 'name',
-						'terms'    => Library::THEME,
+						'terms'    => Library::site_theme(),
 					),
 				),
 			)
@@ -164,7 +164,7 @@ class Sections {
 					'post_title'   => 'header' === $area ? __( 'Header', 'w87-core' ) : __( 'Footer', 'w87-core' ),
 					'post_content' => wp_slash( $content ),
 					'tax_input'    => array(
-						'wp_theme'              => array( Library::THEME ),
+						'wp_theme'              => array( Library::site_theme() ),
 						'wp_template_part_area' => array( $area ),
 					),
 				),
@@ -172,7 +172,7 @@ class Sections {
 			);
 			if ( ! is_wp_error( $id ) ) {
 				// tax_input needs a user who can assign terms; set them directly too.
-				wp_set_object_terms( $id, Library::THEME, 'wp_theme' );
+				wp_set_object_terms( $id, Library::site_theme(), 'wp_theme' );
 				wp_set_object_terms( $id, $area, 'wp_template_part_area' );
 			}
 		}
@@ -214,7 +214,7 @@ class Sections {
 			if ( is_wp_error( $id ) ) {
 				return $id;
 			}
-			wp_set_object_terms( $id, Library::THEME, 'wp_theme' );
+			wp_set_object_terms( $id, Library::site_theme(), 'wp_theme' );
 			wp_set_object_terms( $id, $area, 'wp_template_part_area' );
 			update_post_meta( $id, '_w87_tema_preset', (string) $u['preset'] );
 			return true;
@@ -320,7 +320,7 @@ class Sections {
 		return add_query_arg(
 			array(
 				'postType' => $type,
-				'postId'   => rawurlencode( Library::THEME . '//' . $slug ),
+				'postId'   => rawurlencode( Library::site_theme() . '//' . $slug ),
 				'canvas'   => 'edit',
 			),
 			admin_url( 'site-editor.php' )

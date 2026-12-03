@@ -1,0 +1,17 @@
+/*
+Theme Name: W87 Tema Child
+Theme URI: https://core.wolf1987.com/platform/
+Author: Wolf 1987
+Author URI: https://wolf1987.com/
+Description: The place for this site's own code and CSS on top of W87 Tema. W87 Tema updates never touch this theme. Activate it from W87 Core > Tema, not from Appearance > Themes.
+Template: w87-tema
+Requires at least: 6.4
+Tested up to: 7.1
+Requires PHP: 7.4
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: w87-tema-child
+*/
+
+/* Add this site's CSS below. It loads after W87 Tema's own styles. */

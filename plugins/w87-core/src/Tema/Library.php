@@ -23,6 +23,42 @@ class Library {
 	const THEME = 'w87-tema';
 
 	/**
+	 * Child theme folder name. When installed, Tema runs through it so that
+	 * per-site code and CSS survive theme updates.
+	 */
+	const CHILD = 'w87-tema-child';
+
+	/**
+	 * The stylesheet Tema runs as on this site: the child theme when it is
+	 * installed, otherwise W87 Tema itself.
+	 *
+	 * @return string
+	 */
+	public static function site_theme() {
+		$child = wp_get_theme( self::CHILD );
+		return self::pick_site_theme( $child->exists() ? (string) $child->get_template() : '' );
+	}
+
+	/**
+	 * The child only counts when it really is a child of W87 Tema. Pure.
+	 *
+	 * @param string $child_parent The installed child's parent folder, or ''.
+	 * @return string
+	 */
+	public static function pick_site_theme( $child_parent ) {
+		return self::THEME === $child_parent ? self::CHILD : self::THEME;
+	}
+
+	/**
+	 * Whether W87 Tema (or its child) is the active theme.
+	 *
+	 * @return bool
+	 */
+	public static function is_active() {
+		return self::THEME === get_template();
+	}
+
+	/**
 	 * Pattern categories that make a pattern a Global Section.
 	 */
 	const GLOBAL_CATEGORY = 'w87-tema-global';
@@ -46,7 +82,8 @@ class Library {
 		$theme = wp_get_theme( self::THEME );
 		return array(
 			'installed' => $theme->exists(),
-			'active'    => $theme->exists() && get_stylesheet() === self::THEME,
+			'active'    => $theme->exists() && self::is_active(),
+			'child'     => self::CHILD === self::site_theme(),
 			'version'   => $theme->exists() ? (string) $theme->get( 'Version' ) : '',
 			'name'      => $theme->exists() ? (string) $theme->get( 'Name' ) : 'W87 Tema',
 		);

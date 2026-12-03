@@ -60,6 +60,14 @@ class TemaTest extends W87_Core_TestCase {
 		$this->assertNull( Recovery::outside_point( 'twentytwentyfive', 'w87-tema', '', '', false ), 'Leaving Tema is not recorded here.' );
 	}
 
+	public function test_the_child_theme_is_used_only_when_it_belongs_to_tema() {
+		$this->assertSame( 'w87-tema-child', Library::pick_site_theme( 'w87-tema' ) );
+		$this->assertSame( 'w87-tema', Library::pick_site_theme( '' ), 'No child installed.' );
+		$this->assertSame( 'w87-tema', Library::pick_site_theme( 'twentytwentyfive' ), 'A child of another theme is ignored.' );
+		$this->assertNotNull( Recovery::outside_point( 'w87-tema-child', 'twentytwentyfive', '', '', false ), 'Activating the child from Appearance keeps a restore point.' );
+		$this->assertNull( Recovery::outside_point( 'w87-tema-child', 'w87-tema', '', '', false ), 'Moving from Tema to its child is not a new restore point.' );
+	}
+
 	public function test_kit_placeholders_are_filled_and_escaped() {
 		\Brain\Monkey\Functions\when( 'esc_url' )->alias(
 			static function ( $u ) {

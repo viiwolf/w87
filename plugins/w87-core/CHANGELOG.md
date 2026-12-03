@@ -2,6 +2,15 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.17.3
+
+W87 Tema Child 1.0.0.
+
+### Added
+- **W87 Tema Child** theme (`themes/w87-tema-child`): the place for a site's own CSS and PHP, which W87 Tema updates never touch.
+- When the child is installed, Tema runs through it: Activate switches to the child (with a restore point), previews and header/footer assignments use it, and Overview shows "+ child theme".
+- Activating the child from Appearance > Themes also keeps a restore point.
+
 ## 0.17.2
 
 All eight W87 Tema site kits (theme 1.0.0-rc3).

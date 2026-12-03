@@ -20,7 +20,7 @@ for dir in "$ROOT"/plugins/*/ "$ROOT"/themes/*/; do
   (cd "$dir" && find . -type f | sed 's#^\./##' | grep -Ev "$EXCLUDE" | sort) > "$stage/list"
   mkdir -p "$stage/$slug"
   while read -r f; do mkdir -p "$stage/$slug/$(dirname "$f")"; cp "$dir$f" "$stage/$slug/$f"; done < "$stage/list"
-  (cd "$dir" && find . -mindepth 1 -type d | sed "s#^\./##" | grep -Ev "^tests" ) | while read -r d; do mkdir -p "$stage/$slug/$d"; done
+  (cd "$dir" && find . -mindepth 1 -type d | sed "s#^\./##" | { grep -Ev "^tests" || true; } ) | while read -r d; do mkdir -p "$stage/$slug/$d"; done
   find "$stage/$slug" -exec touch -h -d '2026-01-01T00:00:00Z' {} +
   (cd "$stage" && find "$slug" -print | sort | zip -q -X -@ "$DIST/$slug-$version.zip")
   rm -rf "$stage"
