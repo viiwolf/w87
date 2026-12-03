@@ -1,0 +1,225 @@
+<?php
+/**
+ * W87 Forj engine: manifest, archive safety, portable content.
+ *
+ * @package W87Core
+ */
+
+use W87\Core\Forj\Archive;
+use W87\Core\Forj\Content;
+use W87\Core\Forj\Manifest;
+use W87\Core\Forj\Packages;
+
+final class ForjTest extends W87_Core_TestCase {
+
+	/**
+	 * Temporary files.
+	 *
+	 * @var string[]
+	 */
+	private $tmp = array();
+
+	protected function tearDown(): void {
+		foreach ( $this->tmp as $f ) {
+			if ( is_file( $f ) ) {
+				unlink( $f );
+			}
+		}
+		parent::tearDown();
+	}
+
+	private function tmp() {
+		$f           = tempnam( sys_get_temp_dir(), 'forj' );
+		$this->tmp[] = $f;
+		return $f;
+	}
+
+	private static function png() {
+		return base64_decode( 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==' );
+	}
+
+	private function files() {
+		return array(
+			'profile.json'      => '{"format":"w87-profile","schema":1,"profile":{}}',
+			'pages/home.json'   => '{"title":"Home","content":"<p>Hi</p>"}',
+			'media/logo.png'    => self::png(),
+		);
+	}
+
+	public function test_paths_allow_only_json_and_images() {
+		$this->assertTrue( Manifest::allowed_path( 'profile.json' ) );
+		$this->assertTrue( Manifest::allowed_path( 'pages/about-us.json' ) );
+		$this->assertTrue( Manifest::allowed_path( 'media/hero-1.webp' ) );
+		foreach ( array( '../profile.json', '/profile.json', 'media/x.svg', 'media/x.php', 'pages/a.php', 'evil.json', 'media/../x.png', 'media\\x.png', 'pages/Home.json', 'media/x.png.php', '' ) as $bad ) {
+			$this->assertFalse( Manifest::allowed_path( $bad ), $bad );
+		}
+	}
+
+	public function test_build_and_validate_manifest() {
+		$m = Manifest::build(
+			array( 'name' => 'Wellness <b>starter</b>' ),
+			$this->files(),
+			array(
+				'w87-core'          => '0.19.0',
+				'plugin:woocommerce' => '8.0',
+				'bad key'           => '1.0',
+				'w87-tema'          => 'latest',
+			)
+		);
+		$this->assertSame( 'w87-forj', $m['format'] );
+		$this->assertSame( 'wellness-b-starter-b', $m['id'] );
+		$this->assertSame( array( 'profile', 'pages', 'media' ), $m['sections'] );
+		$this->assertSame( array( 'plugin:woocommerce' => '8.0', 'w87-core' => '0.19.0' ), $m['requires'] );
+		$this->assertCount( 3, $m['files'] );
+		$this->assertSame( array(), Manifest::validate( $m ) );
+
+		$newer            = $m;
+		$newer['version'] = 2;
+		$this->assertStringContainsString( 'newer W87 Core', Manifest::validate( $newer )[0] );
+		$this->assertSame( array( 'This file is not a W87 Forj package.' ), Manifest::validate( array( 'format' => 'x' ) ) );
+		$bad                     = $m;
+		$bad['files'][0]['path'] = '../x.json';
+		$this->assertNotEmpty( Manifest::validate( $bad ) );
+	}
+
+	public function test_requirements() {
+		$r = Manifest::check_requirements(
+			array(
+				'w87-core'           => '0.19.0',
+				'w87-tema'           => '1.0.0',
+				'plugin:woocommerce' => '0',
+			),
+			array(
+				'w87-core'           => '0.19.1',
+				'w87-tema'           => '1.0.0-rc4',
+				'plugin:woocommerce' => '',
+			)
+		);
+		$this->assertTrue( $r[0]['ok'] );
+		$this->assertFalse( $r[1]['ok'], 'A release candidate does not meet the release.' );
+		$this->assertFalse( $r[2]['ok'], 'Missing plugin.' );
+	}
+
+	public function test_archive_round_trip() {
+		$f = $this->tmp();
+		$w = Archive::write( $f, array( 'name' => 'Test' ), $this->files(), array( 'w87-core' => '0.19.0' ) );
+		$this->assertTrue( $w['ok'], $w['error'] );
+		$r = Archive::read( $f );
+		$this->assertTrue( $r['ok'], implode( ' ', $r['errors'] ) );
+		$this->assertSame( $this->files()['media/logo.png'], $r['files']['media/logo.png'] );
+		$this->assertSame( 'Test', $r['manifest']['name'] );
+	}
+
+	public function test_archive_refuses_disallowed_files_when_writing() {
+		$w = Archive::write( $this->tmp(), array(), array( 'x.php' => '<?php' ), array() );
+		$this->assertFalse( $w['ok'] );
+	}
+
+	private function zip( array $entries ) {
+		$f   = $this->tmp();
+		$zip = new ZipArchive();
+		$zip->open( $f, ZipArchive::CREATE | ZipArchive::OVERWRITE );
+		foreach ( $entries as $name => $bytes ) {
+			$zip->addFromString( $name, $bytes );
+		}
+		$zip->close();
+		return $f;
+	}
+
+	public function test_archive_rejects_tampering_and_extra_files() {
+		$files    = $this->files();
+		$manifest = json_encode( Manifest::build( array( 'name' => 'T' ), $files, array() ) );
+
+		// Changed after building: checksum fails.
+		$changed                   = $files;
+		$changed['pages/home.json'] = '{"title":"Hacked"}';
+		$r                         = Archive::read( $this->zip( array( 'manifest.json' => $manifest ) + $changed ) );
+		$this->assertFalse( $r['ok'] );
+		$this->assertStringContainsString( 'checksum', implode( ' ', $r['errors'] ) );
+
+		// Code smuggled in.
+		$r = Archive::read( $this->zip( array( 'manifest.json' => $manifest, 'shell.php' => '<?php' ) + $files ) );
+		$this->assertFalse( $r['ok'] );
+		$this->assertStringContainsString( 'does not accept', implode( ' ', $r['errors'] ) );
+
+		// Path traversal.
+		$r = Archive::read( $this->zip( array( 'manifest.json' => $manifest, '../../wp-config.json' => '{}' ) + $files ) );
+		$this->assertFalse( $r['ok'] );
+
+		// Allowed name but not in the manifest.
+		$r = Archive::read( $this->zip( array( 'manifest.json' => $manifest, 'brand.json' => '{}' ) + $files ) );
+		$this->assertFalse( $r['ok'] );
+		$this->assertStringContainsString( 'not in its manifest', implode( ' ', $r['errors'] ) );
+
+		// No manifest at all.
+		$r = Archive::read( $this->zip( $files ) );
+		$this->assertFalse( $r['ok'] );
+	}
+
+	public function test_archive_rejects_fake_images() {
+		$files                   = $this->files();
+		$files['media/logo.png'] = '<?php echo 1; ?>';
+		$manifest                = json_encode( Manifest::build( array(), $files, array() ) );
+		$r                       = Archive::read( $this->zip( array( 'manifest.json' => $manifest ) + $files ) );
+		$this->assertFalse( $r['ok'] );
+		$this->assertStringContainsString( 'not the image', implode( ' ', $r['errors'] ) );
+	}
+
+	public function test_sniff() {
+		$this->assertSame( 'image/png', Archive::sniff( self::png() ) );
+		$this->assertSame( 'image/jpeg', Archive::sniff( "\xFF\xD8\xFF\xE0rest" ) );
+		$this->assertSame( 'image/webp', Archive::sniff( 'RIFF0000WEBPVP8 ' ) );
+		$this->assertSame( '', Archive::sniff( '<svg/>' ) );
+	}
+
+	public function test_content_round_trip() {
+		$html = '<!-- wp:image {"id":12,"sizeSlug":"large"} --><figure class="wp-block-image size-large"><img src="https://a.test/wp-content/uploads/2026/12/hero-1024x512.jpg" class="wp-image-12"/></figure><!-- /wp:image -->'
+			. '<!-- wp:cover {"url":"https://a.test/wp-content/uploads/2026/12/hero.jpg","id":12} --><div class="wp-block-cover"></div><!-- /wp:cover -->'
+			. '<!-- wp:paragraph --><p><a href="https://a.test/about/">About</a> <a href="https://a.test/?page_id=7">Team</a> <a href="https://a.test/elsewhere/">Other</a> <img src="https://a.test/wp-content/uploads/x.jpg" class="wp-image-99"/></p><!-- /wp:paragraph -->';
+		$media = array(
+			12 => array(
+				'file' => 'hero.jpg',
+				'urls' => array( 'https://a.test/wp-content/uploads/2026/12/hero.jpg', 'https://a.test/wp-content/uploads/2026/12/hero-1024x512.jpg' ),
+			),
+		);
+		$out   = Content::export( $html, $media, array( 'https://a.test/about/' => 'about' ), array( 7 => 'team' ), 'https://a.test/' );
+
+		$this->assertStringNotContainsString( 'a.test/wp-content/uploads/2026', $out );
+		$this->assertStringContainsString( '"id":{{forj-id:hero.jpg}}', $out );
+		$this->assertStringContainsString( 'wp-image-{{forj-id:hero.jpg}}', $out );
+		$this->assertStringContainsString( 'href="forj://page/about"', $out );
+		$this->assertStringContainsString( 'href="forj://page/team"', $out );
+		$this->assertStringContainsString( 'https://a.test/elsewhere/', $out, 'Pages outside the package keep their address.' );
+		$this->assertStringContainsString( 'wp-image-99', $out, 'Images outside the package are left alone.' );
+
+		$in = Content::import(
+			$out,
+			array(
+				'hero.jpg' => array(
+					'id'  => 501,
+					'url' => 'https://b.test/wp-content/uploads/hero.jpg',
+				),
+			),
+			array( 'about' => 'https://b.test/?page_id=40' ),
+			'https://b.test/'
+		);
+		$this->assertStringContainsString( '{"id":501,"sizeSlug":"large"}', $in );
+		$this->assertStringContainsString( 'class="wp-image-501"', $in );
+		$this->assertStringContainsString( '"url":"https://b.test/wp-content/uploads/hero.jpg","id":501', $in );
+		$this->assertStringContainsString( 'href="https://b.test/?page_id=40"', $in );
+		$this->assertStringContainsString( 'href="https://b.test/">Team', $in, 'Links to pages that did not come along go home.' );
+		$this->assertStringNotContainsString( 'forj', $in );
+	}
+
+	public function test_attachment_ids() {
+		$html = '<!-- wp:image {"id":5} --><img class="wp-image-5"/><!-- /wp:image --><!-- wp:media-text {"mediaId":8,"mediaType":"image"} --><!-- /wp:media-text --><!-- wp:navigation {"ref":3} /-->';
+		$this->assertSame( array( 5, 8 ), Content::attachment_ids( $html ) );
+	}
+
+	public function test_plugin_blocks_and_media_names() {
+		$this->assertSame( array( 'w87-lumi', 'woocommerce' ), Packages::plugin_blocks( '<!-- wp:woocommerce/cart /--><!-- wp:w87-lumi/gallery /--><!-- wp:core/x /--><!-- wp:w87-lumi/x /-->' ) );
+		$this->assertSame( 'hero.jpg', Packages::pick_media_name( 'Hero.JPG', 4, array() ) );
+		$this->assertSame( '4-hero.jpg', Packages::pick_media_name( 'hero.jpg', 4, array( 'hero.jpg' ) ) );
+		$this->assertSame( 'image.png', Packages::pick_media_name( 'ü.png', 9, array() ) );
+	}
+}
