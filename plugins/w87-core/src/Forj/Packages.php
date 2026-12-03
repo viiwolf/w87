@@ -309,6 +309,21 @@ final class Packages {
 	}
 
 	/**
+	 * Copy an uploaded package into Forj's protected folder for review.
+	 *
+	 * @param string $tmp Uploaded file.
+	 * @return string New path, or '' on failure.
+	 */
+	public static function incoming( $tmp ) {
+		$dir = self::ensure_dir();
+		if ( '' === $dir ) {
+			return '';
+		}
+		$path = $dir . 'incoming-' . strtolower( wp_generate_password( 16, false, false ) ) . '.' . Archive::EXT;
+		return copy( $tmp, $path ) ? $path : '';
+	}
+
+	/**
 	 * Every address of the chosen attachments, full size first.
 	 *
 	 * @param array<int,string> $media ID => file.

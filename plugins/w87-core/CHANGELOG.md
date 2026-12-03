@@ -2,6 +2,17 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.19.0
+
+### Added
+- **W87 Forj**, built to Vincent's two Forj mockups (3 Dec 2026): W87 Core > Forj with Overview (the Forj Command Center), Build package, Release review and History.
+  - A Forj package (`.forj`) carries configuration and images only, never code: the site profile, the active Noto brand with its logo files, Tema settings with this site's header and footer, chosen pages, and the images they use. Requirements (W87 Core, W87 Tema, plugins whose blocks the pages use) are listed, never bundled.
+  - Every file has a SHA-256 in the manifest. Reading a package never extracts to disk; names, sizes, checksums and image types are checked, and anything else (code, SVG, unlisted files, path tricks) is refused.
+  - Release review shows source and destination, preflight checks and every change before anything happens. Deploy saves a restore point first, adds pages as drafts, Tema settings as a Tema draft, touches the header and footer only while Tema is not live, adds the brand to Noto (active only when ticked), and puts images in a Medi folder "Forj: <package>". The same package cannot be deployed twice while it is in place.
+  - History lists every deploy with Undo: pages go to the trash, the profile, brands, Tema draft, header and footer go back. Images stay in Media.
+  - Overview: project queue from Core projects with real task progress, package builder, destinations, Forj tools, recent activity and real counts. Sending to a connected site, site cloner, migration and backups say "Coming later".
+- Forj is now part of Core in Settings > Products and the dashboard (no longer "Planned").
+
 ## 0.18.6
 
 ### Fixed

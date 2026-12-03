@@ -222,4 +222,28 @@ final class ForjTest extends W87_Core_TestCase {
 		$this->assertSame( '4-hero.jpg', Packages::pick_media_name( 'hero.jpg', 4, array( 'hero.jpg' ) ) );
 		$this->assertSame( 'image.png', Packages::pick_media_name( 'ü.png', 9, array() ) );
 	}
+
+	public function test_screen_queue_and_activity() {
+		$this->assertSame( 'active', \W87\Core\Admin\Forj::queue( 'on-track' ) );
+		$this->assertSame( 'active', \W87\Core\Admin\Forj::queue( 'at-risk' ) );
+		$this->assertSame( 'queued', \W87\Core\Admin\Forj::queue( 'planning' ) );
+		$this->assertSame( 'queued', \W87\Core\Admin\Forj::queue( '' ) );
+		$this->assertSame( 'ready', \W87\Core\Admin\Forj::queue( 'completed' ) );
+		$rows = \W87\Core\Admin\Forj::activity(
+			array( array( 'name' => 'A', 'built' => 10 ) ),
+			array( array( 'name' => 'A', 'time' => 20, 'undone' => 30 ) )
+		);
+		$this->assertSame( array( 30, 20, 10 ), wp_list_pluck_test( $rows ) );
+		$this->assertSame( 'overview', \W87\Core\Admin\Forj::tab( 'nope' ) );
+		$this->assertSame( 'deploy', \W87\Core\Admin\Forj::tab( 'deploy' ) );
+	}
+}
+
+function wp_list_pluck_test( array $rows ) {
+	return array_map(
+		static function ( $r ) {
+			return $r['time'];
+		},
+		$rows
+	);
 }
