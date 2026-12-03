@@ -195,3 +195,6 @@ body:not(.tema-plain-badges) .tema-badge { display: inline-block; padding: 4px 1
 .tema-menu__item strong { font-weight: 700; }
 .tema-menu__price { float: right; font-family: var(--wp--preset--font-family--alata); color: var(--tema-primary); }
 .tema-menu__desc { color: rgba(9, 19, 47, 0.68); font-size: 15px; }
+
+/* Header, page and footer meet edge to edge: no page-level gap between them. */
+.wp-site-blocks > * + * { margin-block-start: 0; }

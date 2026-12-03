@@ -25,6 +25,11 @@ require __DIR__ . '/tema-stats.php';
 			$w87_core_ps      = $w87_core['parts'][ $w87_core_area ];
 			$w87_core_presets = Sections::presets( $w87_core['patterns'], $w87_core_area );
 			$w87_core_now     = '' !== $w87_core_ps['preset'] && isset( $w87_core_presets[ $w87_core_ps['preset'] ] ) ? $w87_core_presets[ $w87_core_ps['preset'] ]['title'] : ( $w87_core_ps['custom'] ? __( 'Customised', 'w87-core' ) : __( 'Tema original', 'w87-core' ) );
+			$w87_core_from    = 0 === strpos( $w87_core_ps['preset'], 'kit:' ) ? substr( $w87_core_ps['preset'], 4 ) : '';
+			if ( '' !== $w87_core_from && isset( $w87_core['kits'][ $w87_core_from ] ) ) {
+				/* translators: %s: kit name. */
+				$w87_core_now = sprintf( __( 'From the %s kit', 'w87-core' ), $w87_core['kits'][ $w87_core_from ]['name'] );
+			}
 			?>
 			<section class="w87-noto-card w87-tema-part" id="w87-tema-<?php echo esc_attr( $w87_core_area ); ?>">
 				<header>

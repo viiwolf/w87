@@ -46,13 +46,29 @@ if ( ! empty( $w87_core_pv['kit'] ) ) {
 	);
 }
 
+// A kit with its own header and footer shows them, with links that stay in the preview.
+$w87_core_parts = array();
+if ( ! empty( $w87_core_pv['kit'] ) ) {
+	$w87_core_link = static function ( $slug ) {
+		return add_query_arg(
+			array(
+				Preview::QUERY  => Preview::$current ? Preview::$current->active()['token'] : '',
+				'w87_tema_page' => $slug,
+			),
+			home_url( '/' )
+		);
+	};
+	foreach ( array( 'header', 'footer' ) as $w87_core_area ) {
+		$w87_core_parts[ $w87_core_area ] = Library::kit_part( $w87_core_pv['kit'], $w87_core_area, $w87_core_link );
+	}
+}
 $w87_core_markup = '';
 if ( $w87_core_pv['header'] ) {
-	$w87_core_markup .= '<!-- wp:template-part {"slug":"header","theme":"' . Library::site_theme() . '","tagName":"div"} /-->';
+	$w87_core_markup .= ! empty( $w87_core_parts['header'] ) ? $w87_core_parts['header'] : '<!-- wp:template-part {"slug":"header","theme":"' . Library::site_theme() . '","tagName":"div"} /-->';
 }
 $w87_core_markup .= '<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"0","bottom":"0"},"blockGap":"0"}},"layout":{"type":"default"}} --><main class="wp-block-group" style="padding-top:0;padding-bottom:0">' . $w87_core_pv['content'] . '</main><!-- /wp:group -->';
 if ( $w87_core_pv['footer'] ) {
-	$w87_core_markup .= '<!-- wp:template-part {"slug":"footer","theme":"' . Library::site_theme() . '","tagName":"div"} /-->';
+	$w87_core_markup .= ! empty( $w87_core_parts['footer'] ) ? $w87_core_parts['footer'] : '<!-- wp:template-part {"slug":"footer","theme":"' . Library::site_theme() . '","tagName":"div"} /-->';
 }
 // Render before wp_head, as WordPress does for block themes, so block styles load.
 $w87_core_html = do_blocks( $w87_core_markup );

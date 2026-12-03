@@ -2,6 +2,16 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.17.4
+
+Kits bring their own header and footer (W87 Tema 1.0.0-rc4).
+
+### Added
+- Each industry kit has its own header button (for example "Book a table" or "Book a treatment") and its own footer links and tagline. The preview shows them, and publishing the kit makes them the site's header and footer, each with a restore point. Header & Footer shows "From the … kit".
+
+### Fixed
+- Theme: no white strip between the header, the page and the footer.
+
 ## 0.17.3
 
 W87 Tema Child 1.0.0.

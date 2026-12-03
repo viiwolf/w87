@@ -209,9 +209,37 @@ def contact(title, text, side_title, ticks, email='hello@example.com', form='Add
     return wrap(columns([column(left, '58%'), column(right)], 'tema-overlap'), pad=False)
 
 
+def header_part(cta_text, cta_page):
+    """The theme's own header with this kit's call to action."""
+    with open(os.path.join(ROOT, '..', 'parts', 'header.html')) as fh:
+        html = fh.read()
+    old = '<a class="wp-block-button__link wp-element-button" href="/contact/">Start a project →</a>'
+    assert old in html, 'header.html changed: update header_part()'
+    return html.replace(old, f'<a class="wp-block-button__link wp-element-button" href="{P(cta_page)}">{esc(cta_text)} →</a>')
+
+
+def footer_part(columns_, tagline, cta_text, cta_page):
+    """Footer in the same shape as the footer-columns pattern. columns_: (title, [(text, page)])."""
+    def links(items):
+        li = ''.join(f'<!-- wp:list-item -->\n<li><a href="{P(pg)}">{esc(t)}</a></li>\n<!-- /wp:list-item -->' for t, pg in items)
+        return f'<!-- wp:list -->\n<ul class="wp-block-list">{li}</ul>\n<!-- /wp:list -->'
+    brand = ('<!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap"}} -->\n<div class="wp-block-group"><!-- wp:site-logo {"width":54,"shouldSyncIcon":false} /-->\n\n'
+             '<!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","orientation":"vertical"}} -->\n<div class="wp-block-group"><!-- wp:site-title {"className":"tema-wordmark"} /-->\n\n'
+             '<!-- wp:site-tagline {"className":"tema-tagline"} /--></div>\n<!-- /wp:group --></div>\n<!-- /wp:group -->')
+    cols = [column(brand, '28%')]
+    cols += [column(h(esc(t), 4) + '\n\n' + links(items)) for t, items in columns_]
+    cols.append(column(h('Let&#039;s connect', 4) + '\n\n' + p('<a href="mailto:hello@example.com">hello@example.com</a>') + '\n\n' + buttons([(esc(cta_text) + ' →', P(cta_page))])))
+    bottom = ('<!-- wp:group {"className":"tema-foot-bot","style":{"spacing":{"padding":{"top":"18px","bottom":"18px"}}},"layout":{"type":"flex","justifyContent":"space-between","flexWrap":"wrap"}} -->\n'
+              '<div class="wp-block-group tema-foot-bot" style="padding-top:18px;padding-bottom:18px">' + p('© {{site}}. All rights reserved.') + '\n\n' + p(esc(tagline)) + '</div>\n<!-- /wp:group -->')
+    return ('<!-- wp:group {"tagName":"footer","className":"tema-footer","backgroundColor":"night","textColor":"white",' + W + '} -->\n'
+            '<footer class="wp-block-group tema-footer has-white-color has-text-color has-night-background-color has-background">'
+            '<!-- wp:columns {"style":{"spacing":{"padding":{"top":"60px","bottom":"40px"}}}} -->\n<div class="wp-block-columns">' + '\n\n'.join(cols)
+            + '</div>\n<!-- /wp:columns -->\n\n' + bottom + '</footer>\n<!-- /wp:group -->\n')
+
+
 # Kits -----------------------------------------------------------------------
 
-def kit(slug, folder, meta, pages):
+def kit(slug, folder, meta, pages, site=None):
     out = os.path.join(ROOT, slug)
     if os.path.isdir(out):
         shutil.rmtree(out)
@@ -232,12 +260,17 @@ def kit(slug, folder, meta, pages):
         manifest_pages.append(entry)
     for f in sorted(used):
         shutil.copy(os.path.join(src, f), f'{out}/images/{f}')
+    if site:
+        with open(out + '/header.html', 'w') as fh:
+            fh.write(header_part(*site['cta']))
+        with open(out + '/footer.html', 'w') as fh:
+            fh.write(footer_part(site['columns'], site['tagline'], *site['cta']))
     data = dict(meta)
     data['features'] = [f'{len(pages)} ready pages: ' + ', '.join(t for t, _, _ in pages),
                         f'{len(used)} royalty-free images made for this kit',
                         'Uses your Noto brand colours and logo',
                         'Native WordPress blocks, editable anywhere',
-                        'Header and footer from Tema']
+                        'Its own header button and footer, set when you publish' if site else 'Header and footer from Tema']
     data['pages'] = manifest_pages
     data['images'] = [{'file': f, 'source': 'AI-generated for Wolf 1987 (owned)', 'licence': 'Wolf 1987, licensed with W87 Tema'} for f in sorted(used)]
     with open(out + '/kit.json', 'w') as fh:
@@ -289,7 +322,7 @@ KITS['wellness'] = lambda: kit('wellness', 'wellness-cuts', {
         hero('wellness-contact-hero.webp', 'Contact', 'We would love [to hear from you.]', 'Book a treatment, ask a question or plan a visit.', right=True),
         contact('Book or ask a question', 'Tell us what you would like and when. We reply within one business day.', 'What to expect', ['A friendly reply', 'Help choosing a treatment', 'Times that suit you']),
     ]),
-])
+], site={'cta': ('Book a treatment', 'contact'), 'tagline': 'Slow down / Breathe / Restore', 'columns': [('Treatments', [('Massage', 'treatments'), ('Facials', 'treatments'), ('Yoga', 'treatments'), ('Sound baths', 'treatments')]), ('Visit', [('About', 'about'), ('Gift cards', 'gift-cards'), ('Contact', 'contact')])]})
 
 KITS['ecommerce'] = lambda: kit('ecommerce', 'ecommerce-cuts', {
     'name': 'E-commerce', 'industry': 'Retail', 'tagline': 'Modern online store',
@@ -327,7 +360,7 @@ KITS['ecommerce'] = lambda: kit('ecommerce', 'ecommerce-cuts', {
         hero('shop-contact-hero.webp', 'Contact', 'We are [here to help.]', 'Orders, sizes, gifts or anything else.'),
         contact('Send us a message', 'Tell us your order number if you have one. We reply within one business day.', 'We can help with', ['Orders and delivery', 'Returns and exchanges', 'Gifts and special requests']),
     ]),
-])
+], site={'cta': ('Shop now', 'shop'), 'tagline': 'Made to be noticed', 'columns': [('Shop', [('New in', 'shop'), ('Accessories', 'shop'), ('Lifestyle', 'shop'), ('Gifts', 'shop')]), ('Help', [('Delivery & returns', 'delivery'), ('About us', 'about'), ('Contact', 'contact')])]})
 
 KITS['hospitality'] = lambda: kit('hospitality', 'hospitality-cuts', {
     'name': 'Hospitality', 'industry': 'Hospitality', 'tagline': 'Hotels, resorts & venues',
@@ -366,7 +399,7 @@ KITS['hospitality'] = lambda: kit('hospitality', 'hospitality-cuts', {
         hero('hotel-contact-hero.webp', 'Contact', 'We look forward [to welcoming you.]', 'Ask about dates, rooms, dining or events.'),
         contact('Check availability', 'Tell us your dates, number of guests and any requests. We reply within one business day.', 'Good to know', ['Check-in and check-out times', 'Parking and arrival', 'Special requests welcome']),
     ]),
-])
+], site={'cta': ('Check availability', 'contact'), 'tagline': 'Stay somewhere special', 'columns': [('Stay', [('Rooms & suites', 'rooms'), ('Dining', 'dining'), ('Events & weddings', 'events')]), ('Plan', [('Check availability', 'contact'), ('Contact', 'contact')])]})
 
 KITS['restaurant'] = lambda: kit('restaurant', 'restaurant-cuts', {
     'name': 'Restaurant', 'industry': 'Food & drink', 'tagline': 'Restaurants, cafés & bars',
@@ -407,7 +440,7 @@ KITS['restaurant'] = lambda: kit('restaurant', 'restaurant-cuts', {
         hero('resto-contact-hero.webp', 'Reservations', 'Book [a table.]', 'Tell us when you would like to come and how many you are.'),
         contact('Reserve a table', 'Add your booking form or reservation widget here, or let guests email you. We confirm every booking.', 'Good to know', ['Opening hours', 'Groups and private dining', 'Dietary needs welcome'], form='Add your reservation form here (your booking tool, a form plugin or a form block).'),
     ]),
-])
+], site={'cta': ('Book a table', 'reservations'), 'tagline': 'Seasonal food / Warm evenings', 'columns': [('Eat & drink', [('Menu', 'menu'), ('Private dining', 'private-dining'), ('Reservations', 'reservations')]), ('About', [('Our story', 'about'), ('Find us', 'reservations')])]})
 
 KITS['transportation-tourism'] = lambda: kit('transportation-tourism', 'transportation-cuts', {
     'name': 'Transportation & Tourism', 'industry': 'Travel', 'tagline': 'Tours, transfers & travel',
@@ -447,7 +480,7 @@ KITS['transportation-tourism'] = lambda: kit('transportation-tourism', 'transpor
         hero('tour-contact-hero.webp', 'Contact', 'Plan your [next trip.]', 'Tours, transfers and tailor-made travel.'),
         contact('Send an enquiry', 'Tell us your dates, number of travellers and what you would like to see. We reply within one business day.', 'What to expect', ['A clear plan and price', 'Help with dates and routes', 'Changes made easy']),
     ]),
-])
+], site={'cta': ('Plan a trip', 'contact'), 'tagline': 'Go further / See more', 'columns': [('Travel', [('Tours', 'tours'), ('Transfers', 'transfers'), ('Private trips', 'tours')]), ('Company', [('About us', 'about'), ('Contact', 'contact')])]})
 
 KITS['music-entertainment'] = lambda: kit('music-entertainment', 'music-cuts', {
     'name': 'Music & Entertainment', 'industry': 'Music', 'tagline': 'Artists, studios & events',
@@ -485,7 +518,7 @@ KITS['music-entertainment'] = lambda: kit('music-entertainment', 'music-cuts', {
         hero('music-contact-hero.webp', 'Contact', 'Let us make [some noise.]', 'Bookings, studio time, press and collaborations.'),
         contact('Bookings & enquiries', 'Tell us the date, venue and type of event. We reply within one business day.', 'We can help with', ['Live bookings', 'Studio sessions', 'Press and collaborations']),
     ]),
-])
+], site={'cta': ('Book us', 'contact'), 'tagline': 'Live / Studio / Events', 'columns': [('Listen', [('Music', 'music'), ('Events', 'events'), ('Studio', 'studio')]), ('Contact', [('Bookings', 'contact'), ('Press', 'contact')])]})
 
 KITS['photography-visual-arts'] = lambda: kit('photography-visual-arts', 'photography-cuts', {
     'name': 'Photography & Visual Arts', 'industry': 'Photography', 'tagline': 'Portfolios & galleries',
@@ -524,7 +557,7 @@ KITS['photography-visual-arts'] = lambda: kit('photography-visual-arts', 'photog
         hero('photo-contact-hero.webp', 'Contact', 'Let us [talk pictures.]', 'Bookings, prints, licensing and collaborations.'),
         contact('Book or enquire', 'Tell us what you need, where and when. We reply within one business day.', 'What to expect', ['A quick reply', 'A clear quote', 'A plan for the day']),
     ]),
-])
+], site={'cta': ('Book a shoot', 'contact'), 'tagline': 'Moments, made lasting', 'columns': [('Work', [('Portfolio', 'portfolio'), ('Services', 'services'), ('Prints', 'services')]), ('Studio', [('About', 'about'), ('Contact', 'contact')])]})
 
 if __name__ == '__main__':
     want = sys.argv[2:] or list(KITS)

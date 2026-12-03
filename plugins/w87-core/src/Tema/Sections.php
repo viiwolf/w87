@@ -134,12 +134,32 @@ class Sections {
 		if ( ! isset( $presets[ $preset ] ) ) {
 			return new \WP_Error( 'w87_tema_part', __( 'That preset was not found in W87 Tema.', 'w87-core' ) );
 		}
-		$content = Library::pattern_content( $preset );
-		$post    = self::custom_part( $area );
+		return self::set_part(
+			$area,
+			Library::pattern_content( $preset ),
+			$preset,
+			/* translators: 1: Header or Footer, 2: preset name. */
+			sprintf( __( '%1$s set to %2$s', 'w87-core' ), 'header' === $area ? __( 'Header', 'w87-core' ) : __( 'Footer', 'w87-core' ), $presets[ $preset ]['title'] )
+		);
+	}
+
+	/**
+	 * Save a header or footer as the site's template part, with a restore point.
+	 *
+	 * @param string $area    header or footer.
+	 * @param string $content Block markup.
+	 * @param string $preset  What it came from (a pattern slug or kit:slug).
+	 * @param string $label   Restore point label.
+	 * @return true|\WP_Error
+	 */
+	public static function set_part( $area, $content, $preset, $label ) {
+		if ( ! in_array( $area, self::AREAS, true ) || '' === trim( (string) $content ) ) {
+			return new \WP_Error( 'w87_tema_part', __( 'Only the header and footer can be assigned here.', 'w87-core' ) );
+		}
+		$post = self::custom_part( $area );
 		Recovery::record(
 			'part',
-			/* translators: 1: Header or Footer, 2: preset name. */
-			sprintf( __( '%1$s set to %2$s', 'w87-core' ), 'header' === $area ? __( 'Header', 'w87-core' ) : __( 'Footer', 'w87-core' ), $presets[ $preset ]['title'] ),
+			$label,
 			array(
 				'area'    => $area,
 				'post'    => $post ? (int) $post->ID : 0,

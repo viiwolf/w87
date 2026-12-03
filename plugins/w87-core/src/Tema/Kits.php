@@ -185,6 +185,23 @@ class Kits {
 				)
 			);
 		}
+		// The kit's own header and footer (its call to action and links) become
+		// the site's, each with its own restore point.
+		if ( isset( $kits[ $slug ] ) ) {
+			$ids  = $state['pages'];
+			$link = static function ( $page ) use ( $ids ) {
+				return isset( $ids[ $page ] ) ? (string) get_permalink( $ids[ $page ] ) : home_url( '/' );
+			};
+			foreach ( $kits[ $slug ]['parts'] as $area ) {
+				Sections::set_part(
+					$area,
+					Library::kit_part( $kits[ $slug ], $area, $link ),
+					'kit:' . $slug,
+					/* translators: 1: Header or Footer, 2: kit name. */
+					sprintf( __( '%1$s set to the %2$s kit', 'w87-core' ), 'header' === $area ? __( 'Header', 'w87-core' ) : __( 'Footer', 'w87-core' ), $kits[ $slug ]['name'] )
+				);
+			}
+		}
 		$all = self::applied();
 		if ( $front && $home ) {
 			update_option( 'show_on_front', 'page' );

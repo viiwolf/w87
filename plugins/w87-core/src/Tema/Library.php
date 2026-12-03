@@ -255,6 +255,14 @@ class Library {
 			$kit = self::clean_kit( json_decode( (string) file_get_contents( $file ), true ), basename( dirname( $file ) ) );
 			if ( $kit ) {
 				$kit['dir']          = trailingslashit( dirname( $file ) );
+				$kit['parts']        = array_values(
+					array_filter(
+						array( 'header', 'footer' ),
+						static function ( $area ) use ( $kit ) {
+							return is_readable( $kit['dir'] . $area . '.html' );
+						}
+					)
+				);
 				$out[ $kit['slug'] ] = $kit;
 			}
 		}
@@ -366,6 +374,34 @@ class Library {
 			return self::url( 'kits/' . $kit['slug'] . '/images/' . $file );
 		};
 		return self::fill( $html, $link, $image, untrailingslashit( self::url( '' ) ) );
+	}
+
+	/**
+	 * A kit's own header or footer, with its links filled, or '' when the kit
+	 * uses the theme's.
+	 *
+	 * @param array         $kit  Kit from kits().
+	 * @param string        $area header or footer.
+	 * @param callable|null $link slug => URL.
+	 * @return string
+	 */
+	public static function kit_part( array $kit, $area, $link = null ) {
+		if ( empty( $kit['parts'] ) || ! in_array( $area, $kit['parts'], true ) ) {
+			return '';
+		}
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local theme file.
+		$html = str_replace( '{{site}}', esc_html( get_bloginfo( 'name' ) ), (string) file_get_contents( $kit['dir'] . $area . '.html' ) );
+		$link = is_callable( $link ) ? $link : static function ( $slug ) {
+			return home_url( '/' . $slug . '/' );
+		};
+		return self::fill(
+			$html,
+			$link,
+			static function () {
+				return '';
+			},
+			untrailingslashit( self::url( '' ) )
+		);
 	}
 
 	/**
