@@ -224,7 +224,7 @@ def footer_part(columns_, tagline, cta_text, cta_page):
         li = ''.join(f'<!-- wp:list-item -->\n<li><a href="{P(pg)}">{esc(t)}</a></li>\n<!-- /wp:list-item -->' for t, pg in items)
         return f'<!-- wp:list -->\n<ul class="wp-block-list">{li}</ul>\n<!-- /wp:list -->'
     brand = ('<!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap"}} -->\n<div class="wp-block-group"><!-- wp:site-logo {"width":54,"shouldSyncIcon":false} /-->\n\n'
-             '<!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","orientation":"vertical"}} -->\n<div class="wp-block-group"><!-- wp:site-title {"className":"tema-wordmark"} /-->\n\n'
+             '<!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","orientation":"vertical"}} -->\n<div class="wp-block-group"><!-- wp:site-title {"level":0,"className":"tema-wordmark"} /-->\n\n'
              '<!-- wp:site-tagline {"className":"tema-tagline"} /--></div>\n<!-- /wp:group --></div>\n<!-- /wp:group -->')
     cols = [column(brand, '28%')]
     cols += [column(h(esc(t), 4) + '\n\n' + links(items)) for t, items in columns_]

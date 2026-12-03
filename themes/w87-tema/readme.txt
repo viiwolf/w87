@@ -4,6 +4,10 @@ The W87 block theme: industry site kits, patterns, templates and global sections
 
 == Changelog ==
 
+= 1.0.1 =
+* Kit acceptance testing fixes. The site name in the headers and footers of seven kits (all but Creative Agency) was still a page heading, so their pages had three main headings; it is now plain text, so each kit page has one.
+* Kit heroes have more room above the small heading, so long headlines (Wellness, Hospitality, Restaurant) no longer sit tight under the site header.
+
 = 1.0.0 =
 * The default header and footer show only real site content. The footer lists the site's own published pages, the contact email from W87 Core (Tema > Theme Settings > Site contact) and a Get in touch button; the header button goes to the Contact page. Anything the site does not have is left out: no sample email, no links to pages that do not exist, no agency text.
 * The footer's bottom bar links the Privacy Policy when the site has a published one.
