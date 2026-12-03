@@ -714,6 +714,8 @@ final class Workspace {
 					'ws_progress'       => array( __( 'Progress (%)', 'w87-core' ), 'number', array() ),
 					'ws_due'            => array( __( 'Due date', 'w87-core' ), 'date', array() ),
 					'ws_project_site'   => array( __( 'Site', 'w87-core' ), 'select', $sites() ),
+					'ws_product'        => array( __( 'W87 product', 'w87-core' ), 'select', array( '' => __( 'None', 'w87-core' ) ) + PublicStatus::products() ),
+					'ws_public_stage'   => array( __( 'Website label', 'w87-core' ), 'select', array( '' => __( 'Not shown', 'w87-core' ) ) + PublicStatus::stages() ),
 				);
 			case self::TASK:
 				$projects = array( '' => __( 'None', 'w87-core' ) );

@@ -93,6 +93,7 @@ final class Plugin {
 		$this->services['medi_gals']    = new Medi\Galleries( $this->services['medi_folders'] );
 		$this->services['medi_rest']    = new Medi\Rest( $this->services['medi_folders'], $this->services['medi_library'], $this->services['medi_lists'], $this->services['medi_gals'] );
 		$this->services['workspace']    = new Workspace();
+		$this->services['public_stat']  = new PublicStatus();
 		$this->services['report_hub']   = new Reporting\Hub();
 		$this->services['reporter']     = new Reporting\Reporter( $this->stats(), $this->services['report_hub'] );
 		$this->services['noto_brands']  = new Noto\Brands( $this->profile() );
@@ -105,6 +106,7 @@ final class Plugin {
 		$this->services['rest']->hooks();
 		$this->services['tokens']->hooks();
 		$this->services['jobs']->hooks();
+		$this->services['public_stat']->hooks();
 		$this->services['medi_folders']->hooks();
 		$this->services['medi_lists']->hooks();
 		$this->services['medi_gals']->hooks();

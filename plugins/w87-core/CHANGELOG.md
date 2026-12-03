@@ -2,6 +2,11 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.17.6
+
+### Added
+- Projects > Details has two new fields: **W87 product** and **Website label**. On the front end, any status pill marked `data-w87-product="<product>"` inside a Custom HTML block shows the label of the project that tracks that product (newest change wins). Pills without a linked project keep the text written on the page, so nothing breaks without Core. Only labels from a fixed list can appear; no free text reaches the website.
+
 ## 0.17.5
 
 ### Fixed

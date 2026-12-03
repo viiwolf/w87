@@ -4,7 +4,7 @@ Tags: admin, dashboard, command center
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.17.5
+Stable tag: 0.17.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,9 @@ Open `/wp-admin/index.php?w87_native=1`, tick "Use the classic WordPress Dashboa
 Users with `manage_options`. Users with `edit_posts` see the Client view. Others keep native WordPress.
 
 == Changelog ==
+
+= 0.17.6 =
+* Projects can be linked to a W87 product and given a website label (Planned, In development, In testing, Experimental, Live on this site, In use on our sites, Released). Status pills on the website marked with that product follow the project, so the site updates as the work moves.
 
 = 0.17.5 =
 * Use Kit on a kit card now applies the kit (after a quick confirm): its pages are added as drafts and its images go to Medi. You land on that kit, ready to check and publish.
