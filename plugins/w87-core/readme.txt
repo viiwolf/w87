@@ -4,7 +4,7 @@ Tags: admin, dashboard, command center
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.18.5
+Stable tag: 0.18.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,10 @@ Open `/wp-admin/index.php?w87_native=1`, tick "Use the classic WordPress Dashboa
 Users with `manage_options`. Users with `edit_posts` see the Client view. Others keep native WordPress.
 
 == Changelog ==
+
+= 0.18.6 =
+* Settings > Admin Shell: the On for everyone, Preview only and Off buttons sit on one row, as in the mockup.
+* Screens under W87 Medi, including Lumi and Sona settings, get the dark page background in Dark and Auto.
 
 = 0.18.5 =
 * Includes everything in 0.18.4, plus the 0.17.8 changes below that 0.18.x was built without.

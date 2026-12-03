@@ -2,6 +2,12 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.18.6
+
+### Fixed
+- Settings > Admin Shell: the three mode buttons (On for everyone, Preview only, Off) share one row at laptop widths, as in the mockup. Off no longer wraps to a second line.
+- Every screen under W87 Medi, including the Lumi and Sona settings, now gets the dark page background in Dark (and Auto at night), not only Core's own screens.
+
 ## 0.18.5
 
 Vincent's 0.18.4 plus what 0.17.8 added (0.18.x was built without it): the Settings screen and the website status labels.

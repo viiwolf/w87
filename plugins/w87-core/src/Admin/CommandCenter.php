@@ -66,6 +66,18 @@ final class CommandCenter {
 	}
 
 	/**
+	 * Whether a screen is a W87 screen whose whole page follows the W87
+	 * appearance: Core's own screens and every screen under W87 Medi,
+	 * which includes the Lumi and Sona settings. Pure.
+	 *
+	 * @param string $screen_id Screen id.
+	 * @return bool
+	 */
+	public static function is_w87_screen( $screen_id ) {
+		return false !== strpos( $screen_id, 'w87-core' ) || 0 === strpos( $screen_id, 'w87-medi_page_' );
+	}
+
+	/**
 	 * Body class on W87 Core screens.
 	 *
 	 * @param string $classes Classes.
@@ -73,7 +85,7 @@ final class CommandCenter {
 	 */
 	public function body_class( $classes ) {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( $screen && false !== strpos( (string) $screen->id, 'w87-core' ) ) {
+		if ( $screen && self::is_w87_screen( (string) $screen->id ) ) {
 			$classes .= ' w87-core-screen';
 		}
 		// Screens drawn in the Command Center frame, with its own sidebar.
