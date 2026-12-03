@@ -251,3 +251,85 @@
 			} );
 	} );
 }() );
+
+/**
+ * Site Reporting connect dialog: copy the key, and watch for the first
+ * report so the card updates by itself.
+ */
+( function () {
+	'use strict';
+
+	var overlay = document.querySelector( '[data-w87-connect]' );
+	if ( ! overlay ) {
+		return;
+	}
+
+	var copy = overlay.querySelector( '[data-w87-copy]' );
+	var field = copy ? overlay.querySelector( copy.getAttribute( 'data-w87-copy' ) ) : null;
+	if ( copy && field ) {
+		copy.addEventListener( 'click', function () {
+			var label = copy.querySelector( 'span' );
+			var done = function () {
+				if ( label ) {
+					label.textContent = copy.getAttribute( 'data-w87-copied' ) || 'Copied';
+				}
+			};
+			field.focus();
+			field.select();
+			var copied = false;
+			try {
+				copied = document.execCommand( 'copy' );
+			} catch ( e ) {
+				copied = false;
+			}
+			if ( copied ) {
+				done();
+			} else if ( window.navigator.clipboard ) {
+				window.navigator.clipboard.writeText( field.value ).then( done, function () {} );
+			}
+		} );
+	}
+
+	var url = overlay.getAttribute( 'data-w87-status' );
+	var nonce = overlay.getAttribute( 'data-w87-nonce' );
+	var wait = overlay.querySelector( '[data-w87-wait]' );
+	if ( ! url || ! window.fetch ) {
+		return;
+	}
+	var tries = 0;
+	var timer = window.setInterval( function () {
+		tries++;
+		// Stop after about 30 minutes; the Sites list shows the state anyway.
+		if ( tries > 180 ) {
+			window.clearInterval( timer );
+			return;
+		}
+		window.fetch( url, { credentials: 'same-origin', headers: { 'X-WP-Nonce': nonce } } )
+			.then( function ( response ) {
+				return response.ok ? response.json() : null;
+			} )
+			.then( function ( data ) {
+				if ( data && data.state && 'waiting' !== data.state && 'off' !== data.state ) {
+					window.clearInterval( timer );
+					if ( wait ) {
+						wait.classList.add( 'is-done' );
+						wait.lastChild.textContent = wait.getAttribute( 'data-w87-done' ) || '';
+					}
+					// The key is gone from the page on reload, which is what we want.
+					window.setTimeout( function () {
+						window.location.assign( window.location.href.split( '#' )[ 0 ] );
+					}, 1200 );
+				}
+			} )
+			.catch( function () {} );
+	}, 10000 );
+
+	document.addEventListener( 'keydown', function ( event ) {
+		if ( 'Escape' === event.key ) {
+			var doneLink = overlay.querySelector( '.w87-ws-actions a' );
+			if ( doneLink ) {
+				window.location.assign( doneLink.href );
+			}
+		}
+	} );
+}() );

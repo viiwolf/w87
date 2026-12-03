@@ -262,3 +262,17 @@ Record the result for each product with versions, date and screenshots in `w87-p
 - [ ] Lumi 1.1 without W87 Core: existing [w87_lumi] galleries and the viewer work as before and the block is not offered.
 - [ ] Light, Dark and Auto read well; the screen fits laptop widths.
 
+## 18. Site Reporting 0.14.0 [Core]
+- [ ] Sites: a site without a key shows "Not connected" and a Connect button.
+- [ ] Connect shows the dialog with the key once; Copy copies it; the address bar never contains the key; reloading the page does not show it again.
+- [ ] On the site: W87 Core > Reporting, paste the hub address and key, turn Reporting on, Save. The flash says the report was sent and accepted; Status shows Connected and Next report shows a time.
+- [ ] The open Connect dialog notices the first report within about 10 seconds and closes by itself.
+- [ ] The site card shows "Reported X ago"; Details lists WordPress, PHP, W87 Core and plugin updates; the Updates and Health numbers come from the report.
+- [ ] Send report now twice within a minute: the second one says reports are limited to one a minute.
+- [ ] A wrong key, an http:// address (not local) and a wrong hub address are refused with a plain message.
+- [ ] Make a new key: the old key stops working at once and the card waits for a report again.
+- [ ] Disconnect on the hub clears the card's numbers; Disconnect on the site forgets the hub and key and stops the schedule.
+- [ ] A site that has not reported for two days shows "Last report X ago" in amber.
+- [ ] Core reporting to itself (hub address = its own address) works without a network request.
+- [ ] Light, Dark and Auto read well; the screens fit laptop widths.
+

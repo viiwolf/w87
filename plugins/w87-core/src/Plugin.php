@@ -93,6 +93,8 @@ final class Plugin {
 		$this->services['medi_gals']    = new Medi\Galleries( $this->services['medi_folders'] );
 		$this->services['medi_rest']    = new Medi\Rest( $this->services['medi_folders'], $this->services['medi_library'], $this->services['medi_lists'], $this->services['medi_gals'] );
 		$this->services['workspace']    = new Workspace();
+		$this->services['report_hub']   = new Reporting\Hub();
+		$this->services['reporter']     = new Reporting\Reporter( $this->stats(), $this->services['report_hub'] );
 
 		$this->settings()->hooks();
 		$this->permissions()->hooks();
@@ -106,6 +108,8 @@ final class Plugin {
 		$this->services['medi_gals']->hooks();
 		$this->services['medi_rest']->hooks();
 		$this->services['workspace']->hooks();
+		$this->services['report_hub']->hooks();
+		$this->services['reporter']->hooks();
 		add_action( 'init', array( $this, 'boot_integrations' ), 5 );
 
 		Shell::load();
@@ -169,6 +173,24 @@ final class Plugin {
 	 */
 	public function workspace() {
 		return $this->services['workspace'];
+	}
+
+	/**
+	 * Site Reporting, hub side.
+	 *
+	 * @return Reporting\Hub
+	 */
+	public function report_hub() {
+		return $this->services['report_hub'];
+	}
+
+	/**
+	 * Site Reporting, site side.
+	 *
+	 * @return Reporting\Reporter
+	 */
+	public function reporter() {
+		return $this->services['reporter'];
 	}
 
 	/**

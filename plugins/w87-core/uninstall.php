@@ -17,3 +17,5 @@ delete_option( 'w87_core_jobs' );
 delete_option( 'w87_core_migrations' );
 delete_transient( 'w87_core_jobs_lock' );
 wp_clear_scheduled_hook( 'w87_core_run_jobs' );
+delete_option( 'w87_core_reporting' );
+wp_clear_scheduled_hook( 'w87_core_send_report' );

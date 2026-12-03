@@ -4,7 +4,7 @@ Tags: admin, dashboard, command center
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.13.0
+Stable tag: 0.14.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,9 @@ Open `/wp-admin/index.php?w87_native=1`, tick "Use the classic WordPress Dashboa
 Users with `manage_options`. Users with `edit_posts` see the Client view. Others keep native WordPress.
 
 == Changelog ==
+
+= 0.14.0 =
+* Site Reporting: each site sends core its updates waiting, Site Health and versions twice a day, over HTTPS with its own key. The Sites screen shows real Updates and Health per site, when each site last reported, and a Connect dialog. New W87 Core > Reporting screen on every site.
 
 = 0.13.0 =
 * Lumi Galleries: a gallery is a Medi folder. Order by dragging, choose Grid or Masonry, columns, viewer and captions, preview in Lumi, and place it with the W87 Lumi Gallery block or [w87_lumi folder="..."] (W87 Lumi 1.1).

@@ -2,6 +2,26 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.14.0
+
+Site Reporting, built to the design note and mockups Vincent approved on 2 and 3 Dec 2026. Each site sends its own report to the hub (core.wolf1987.com), so the Sites screen shows real Updates and Health per site. Our own monitoring: no third-party service.
+
+### Added
+- **Hub side (Sites screen):** each site card shows its reporting state: Not connected, Waiting for the first report, Reported X ago, or Last report X ago in amber after two days. Details lists the site's WordPress, PHP and W87 Core versions and the plugins with updates. Connect makes a key for a site and shows it once in a dialog with Copy and the two steps; the dialog notices the first report and closes by itself. Make a new key replaces the old one at once; Disconnect forgets the key and the reported numbers.
+- The Updates and Health summary cards add up the sites that report ("from 2 of 6 sites").
+- **Site side:** new W87 Core > Reporting screen on every site (and a Reporting item in the Command Center sidebar): Reporting on, hub address, connection key, Status, Last report, Next report, Save, Send report now, Disconnect, and the lists of what is sent and never sent. Saving with Reporting on sends a report straight away; after that WordPress sends one twice a day.
+- REST: `POST /wp-json/w87/v1/report` (bearer key) and `GET /wp-json/w87/v1/sites/{id}/report` (manage_options).
+
+### Security
+- Keys are `w87k_` plus 48 random hex characters. The hub stores only a SHA-256 hash and cannot show a key again. A key never travels in a URL.
+- Reports go only over HTTPS (plain HTTP only to localhost, `*.localhost` and `*.test`), never follow redirects, and count as accepted only when the hub answers like a W87 hub.
+- The hub refuses a report whose address does not match the site record, more than one report a minute per site, and bodies over 16 KB. Every field is cleaned and capped; anything not on the list is dropped.
+- A site that is its own hub stores its report directly, with no request.
+
+### Notes
+- Stored on the hub as post meta on the site record (`ws_report_key_hash`, `ws_report`, `ws_reported_at`, `ws_report_key_at`, plus `ws_updates` and `ws_health`). Stored on the site in the option `w87_core_reporting` (not autoloaded). Uninstall removes the option and the schedule; deactivating stops the schedule.
+- Includes the gallery tile fix from the Lumi thread: logos and transparent images fit inside their tiles.
+
 ## 0.13.0
 
 Lumi galleries from Medi folders, built to the Galleries mockup Vincent approved on 2 Dec 2026. A gallery is a Medi folder: its photos and videos, with a small settings record saved on the folder. No second gallery store.

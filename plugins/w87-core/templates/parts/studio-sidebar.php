@@ -9,6 +9,7 @@
 
 use W87\Core\Admin\MediaGallery;
 use W87\Core\Admin\SettingsPage;
+use W87\Core\Admin\WorkspaceScreens;
 use W87\Core\Redirects;
 use W87\Core\UI;
 use W87\Core\Workspace;
@@ -85,6 +86,7 @@ $w87_core_tools = array(
 
 			<nav class="w87-cc-nav w87-cc-nav--end">
 				<?php if ( current_user_can( 'manage_options' ) ) : ?>
+					<a class="w87-cc-nav__item<?php echo 'reporting' === $w87_core_current ? ' is-current' : ''; ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=' . WorkspaceScreens::REPORTING ) ); ?>"<?php echo 'reporting' === $w87_core_current ? ' aria-current="page"' : ''; ?>><?php echo $w87_core_icon( 'send' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><span><?php esc_html_e( 'Reporting', 'w87-core' ); ?></span></a>
 					<a class="w87-cc-nav__item" href="<?php echo esc_url( admin_url( 'admin.php?page=' . SettingsPage::SLUG ) ); ?>"><?php echo $w87_core_icon( 'settings' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><span><?php esc_html_e( 'Settings', 'w87-core' ); ?></span></a>
 				<?php endif; ?>
 				<a class="w87-cc-nav__item" href="<?php echo esc_url( Redirects::native_dashboard_url() ); ?>"><?php echo $w87_core_icon( 'WordPress' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><span><?php esc_html_e( 'WordPress', 'w87-core' ); ?></span></a>
