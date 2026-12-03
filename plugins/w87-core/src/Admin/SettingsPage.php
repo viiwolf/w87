@@ -210,6 +210,9 @@ final class SettingsPage {
 			'noto' => array( 'page', admin_url( 'admin.php?page=' . Noto::SLUG ), __( 'Open', 'w87-core' ) ),
 			'tema' => array( 'layers', admin_url( 'admin.php?page=' . Tema::SLUG ), __( 'Open', 'w87-core' ) ),
 		);
+		if ( Tema::viza() ) {
+			$rows['viza'] = array( 'globe', Tema::builder_url(), __( 'Open', 'w87-core' ) );
+		}
 		foreach ( $rows as $slug => $row ) {
 			$p      = isset( $found[ $slug ] ) ? $found[ $slug ] : array();
 			$status = isset( $p['status'] ) ? (string) $p['status'] : '';
@@ -269,6 +272,7 @@ final class SettingsPage {
 				'shell'      => Shell::loaded() && function_exists( 'w87cc_get' ),
 				'products'   => 'products' === $tab ? $this->products() : array(),
 				'profile'    => $profile->get(),
+				'later'      => Tema::viza() ? 'Forj, Taso' : 'Viza, Forj, Taso',
 				'pending'    => get_transient( ProfileTools::PENDING . get_current_user_id() ),
 				'checkpoint' => $profile->checkpoint(),
 				'noto'       => admin_url( 'admin.php?page=' . Noto::SLUG ),

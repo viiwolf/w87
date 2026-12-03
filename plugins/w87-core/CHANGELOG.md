@@ -2,19 +2,46 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
-## 0.17.8
+## 0.18.4
 
-Includes Vincent's 0.17.7 (site contact email, Tema fixes) and W87 Tema 1.0.0.
+Vincent's 0.18.3 plus what 0.17.8 added (it was built alongside 0.18.x): the Settings screen and the website status labels.
 
 ### Added
 - **W87 Core > Settings**, built to Vincent's five Settings mockups: one screen with General, Admin Shell, Products, Backup and Help tabs.
   - General: start-screen switches, Light/Dark/Auto appearance, and **Use WordPress default appearance** (site-wide: the Admin Shell stays off for everyone while it is on, and the saved shell mode comes back when it is turned off; W87 screens keep their design).
   - Admin Shell: mode (On for everyone, Preview only, Off) and the four switches. The brand is managed in W87 Noto.
-  - Products: Lumi and Sona on/off switches (only when installed and active), links to Medi, Noto and Tema.
+  - Products: Lumi and Sona on/off switches (only when installed and active), links to Medi, Noto and Tema, and Viza when its plugin is active.
   - Backup: export, import with a check before applying, and restore the profile from before the last import.
   - Help: a direct link to the WordPress Dashboard and troubleshooting notes.
 - The old Site Profile and Admin Shell screens now open the matching tab, so old links keep working.
 - Projects > Details has two new fields: **W87 product** and **Website label**. On the front end, any status pill marked `data-w87-product="<product>"` inside a Custom HTML block shows the label of the project that tracks that product (newest change wins). Pills without a linked project keep the text written on the page, so nothing breaks without Core. Only labels from a fixed list can appear; no free text reaches the website.
+
+## 0.18.3
+
+### Fixed
+- Hide the duplicate W87 Ecosystem sidebar on Tema Builder, where Viza provides its own editor navigation. Other Tema screens retain the sidebar.
+
+## 0.18.2
+
+### Fixed
+- The W87 Ecosystem sidebar is back on every Command Center screen, with or without the W87 admin shell (undoes 0.18.1).
+- Dashboard W87 Ecosystem: adds **Tema** (Theme & Site Kits) and **Viza** (Visual Builder) with their versions and links, and **Noto** next to Medi as In Core. More Tools counted Medi and Noto as planned; they ship in Core (new product status `in-core`, "In Core"), so it now counts Forj and Taso. The strip fits any number of cards.
+- Tema tabs: one row however many tabs there are (eight with W87 Viza), instead of seven and one wrapped below.
+
+## 0.18.1
+
+### Changed
+- With the W87 admin shell on, the Command Center's W87 Ecosystem sidebar is not drawn on any Command Center screen (Dashboard, Sites, Projects, Tasks, Reporting, Noto, Tema). The shell's sidebar already has the W87 navigation; the screen uses the full width. With the shell off, nothing changes.
+
+## 0.18.0
+
+For W87 Viza 0.1.0.
+
+### Added
+- Tema > **Builder** tab, shown only when W87 Viza is active (`W87_VIZA_VERSION`). Core gives it its place in Tema; Viza mounts the builder through the `w87_tema_builder` action.
+- `Tema::viza()` and `Tema::builder_url( $post_id )`.
+- Site Kits: each applied page's link reads **Edit in Viza** and opens it in the Builder; the kit's **Edit in Viza** button opens its first page. Without Viza they stay as before.
+- Sidebar: **Viza** opens the Builder when Viza is active (no Planned badge).
 
 ## 0.17.7
 

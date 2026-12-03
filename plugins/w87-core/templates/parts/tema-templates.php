@@ -96,7 +96,7 @@ require __DIR__ . '/tema-stats.php';
 			<?php else : ?>
 				<span class="w87-noto-btn is-disabled" title="<?php esc_attr_e( 'WordPress edits templates of the active theme only.', 'w87-core' ); ?>"><?php echo $w87_core_icon( 'pen' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><?php esc_html_e( 'Edit after activating', 'w87-core' ); ?></span>
 			<?php endif; ?>
-			<span class="w87-noto-btn is-disabled" title="<?php esc_attr_e( 'W87 Viza is planned. Until then, templates are edited in the WordPress Site Editor.', 'w87-core' ); ?>"><?php esc_html_e( 'Edit in Viza', 'w87-core' ); ?> <small><?php esc_html_e( 'Planned', 'w87-core' ); ?></small></span>
+			<span class="w87-noto-btn is-disabled" title="<?php echo esc_attr( \W87\Core\Admin\Tema::viza() ? __( 'Viza edits pages for now. Templates come in a later Viza release; until then use the Site Editor.', 'w87-core' ) : __( 'W87 Viza is planned. Until then, templates are edited in the WordPress Site Editor.', 'w87-core' ) ); ?>"><?php esc_html_e( 'Edit in Viza', 'w87-core' ); ?> <small><?php esc_html_e( 'Planned', 'w87-core' ); ?></small></span>
 		</div>
 	</aside>
 </div>

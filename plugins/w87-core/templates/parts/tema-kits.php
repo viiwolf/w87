@@ -78,7 +78,11 @@ require __DIR__ . '/tema-stats.php';
 						?>
 																	><?php esc_html_e( 'Preview', 'w87-core' ); ?></button>
 						<?php if ( $w87_core_pid ) : ?>
-							<a class="w87-tema-link" href="<?php echo esc_url( (string) get_edit_post_link( $w87_core_pid ) ); ?>"><?php esc_html_e( 'Edit', 'w87-core' ); ?></a>
+							<?php if ( Tema::viza() ) : ?>
+								<a class="w87-tema-link" href="<?php echo esc_url( Tema::builder_url( $w87_core_pid ) ); ?>"><?php esc_html_e( 'Edit in Viza', 'w87-core' ); ?></a>
+							<?php else : ?>
+								<a class="w87-tema-link" href="<?php echo esc_url( (string) get_edit_post_link( $w87_core_pid ) ); ?>"><?php esc_html_e( 'Edit', 'w87-core' ); ?></a>
+							<?php endif; ?>
 						<?php endif; ?>
 					</li>
 				<?php endforeach; ?>
@@ -114,7 +118,14 @@ require __DIR__ . '/tema-stats.php';
 				<?php else : ?>
 					<p class="w87-tema-note is-good"><?php esc_html_e( 'This kit’s pages are live. Edit them like any page; undo from Overview > Restore points.', 'w87-core' ); ?></p>
 				<?php endif; ?>
-				<span class="w87-noto-btn is-disabled" title="<?php esc_attr_e( 'W87 Viza is planned. Until then, edit pages in the WordPress editor.', 'w87-core' ); ?>"><?php echo $w87_core_icon( 'pen' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><?php esc_html_e( 'Edit in Viza', 'w87-core' ); ?> <small><?php esc_html_e( 'Planned', 'w87-core' ); ?></small></span>
+				<?php $w87_core_first = $w87_core_ss['pages'] ? (int) reset( $w87_core_ss['pages'] ) : 0; ?>
+				<?php if ( Tema::viza() && $w87_core_first ) : ?>
+					<a class="w87-noto-btn" href="<?php echo esc_url( Tema::builder_url( $w87_core_first ) ); ?>"><?php echo $w87_core_icon( 'pen' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><?php esc_html_e( 'Edit in Viza', 'w87-core' ); ?></a>
+				<?php elseif ( Tema::viza() ) : ?>
+					<span class="w87-noto-btn is-disabled" title="<?php esc_attr_e( 'Apply the kit first, then edit its pages in Viza.', 'w87-core' ); ?>"><?php echo $w87_core_icon( 'pen' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><?php esc_html_e( 'Edit in Viza', 'w87-core' ); ?></span>
+				<?php else : ?>
+					<span class="w87-noto-btn is-disabled" title="<?php esc_attr_e( 'W87 Viza is planned. Until then, edit pages in the WordPress editor.', 'w87-core' ); ?>"><?php echo $w87_core_icon( 'pen' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><?php esc_html_e( 'Edit in Viza', 'w87-core' ); ?> <small><?php esc_html_e( 'Planned', 'w87-core' ); ?></small></span>
+				<?php endif; ?>
 			</div>
 
 			<div class="w87-tema-safe">

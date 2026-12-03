@@ -481,6 +481,11 @@ body.w87-cc-frame #wpbody-content > .w87-cc,
 	grid-template-columns: 248px minmax(0, 1fr);
 }
 
+/* Viza supplies its own editor workspace; avoid a second W87 sidebar in Tema Builder. */
+.w87-tema .w87-cc-shell--viza-builder {
+	grid-template-columns: minmax(0, 1fr);
+}
+
 /* Sidebar */
 .w87-cc-side {
 	position: relative;
@@ -3038,4 +3043,9 @@ body.w87-cc-frame #wpbody-content > .w87-cc,
 	.w87-ws-status {
 		grid-template-columns: minmax(0, 1fr);
 	}
+}
+
+/* W87 Ecosystem strip: every product fits, however many there are (0.18.2). */
+.w87-cc-eco__list {
+	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
 }

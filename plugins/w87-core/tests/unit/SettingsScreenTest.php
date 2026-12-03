@@ -56,6 +56,7 @@ class SettingsScreenTest extends W87_Core_TestCase {
 				'pending'    => false,
 				'checkpoint' => null,
 				'noto'       => 'https://example.test/wp-admin/admin.php?page=w87-core-noto',
+				'later'      => 'Viza, Forj, Taso',
 			),
 			$more
 		);

@@ -182,7 +182,7 @@ class TemaTest extends W87_Core_TestCase {
 	public function test_tabs() {
 		$this->assertSame( 'overview', Tema::tab( 'nope' ) );
 		$this->assertSame( 'sections', Tema::tab( 'sections' ) );
-		$this->assertSame( Tema::TABS, array_keys( Tema::tabs() ) );
+		$this->assertSame( array_values( array_diff( Tema::TABS, array( 'builder' ) ) ), array_keys( Tema::tabs() ), 'Builder shows only with W87 Viza active.' );
 		$this->assertSame( 'Sections', Tema::category( array( 'featured' ) ) );
 		$this->assertSame( 'Hero', Tema::category( array( 'featured', 'w87-tema-hero' ) ) );
 	}

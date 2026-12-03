@@ -42,7 +42,7 @@ defined( 'ABSPATH' ) || exit;
 		<article class="w87-set-product">
 			<header>
 				<span class="w87-set-product__icon"><?php echo $w87_core_icon( 'calendar' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?></span>
-				<h2><?php esc_html_e( 'Coming later', 'w87-core' ); ?><small>Viza, Forj, Taso</small></h2>
+				<h2><?php esc_html_e( 'Coming later', 'w87-core' ); ?><small><?php echo esc_html( $w87_core['later'] ); ?></small></h2>
 			</header>
 			<footer></footer>
 		</article>

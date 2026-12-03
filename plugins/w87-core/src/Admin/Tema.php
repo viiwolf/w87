@@ -29,7 +29,7 @@ final class Tema {
 
 	const SLUG   = 'w87-core-tema';
 	const ACTION = 'w87_tema';
-	const TABS   = array( 'overview', 'kits', 'templates', 'patterns', 'sections', 'parts', 'settings' );
+	const TABS   = array( 'overview', 'builder', 'kits', 'templates', 'patterns', 'sections', 'parts', 'settings' );
 
 	/**
 	 * Plugin.
@@ -74,7 +74,32 @@ final class Tema {
 	 * @return string
 	 */
 	public static function tab( $raw ) {
+		if ( 'builder' === $raw && ! self::viza() ) {
+			return 'overview';
+		}
 		return is_string( $raw ) && in_array( $raw, self::TABS, true ) ? $raw : 'overview';
+	}
+
+	/**
+	 * Whether the W87 Viza plugin is active. It brings the Builder tab.
+	 *
+	 * @return bool
+	 */
+	public static function viza() {
+		return defined( 'W87_VIZA_VERSION' );
+	}
+
+	/**
+	 * The Viza builder for one page, or '' without Viza.
+	 *
+	 * @param int $post_id Page ID.
+	 * @return string
+	 */
+	public static function builder_url( $post_id = 0 ) {
+		if ( ! self::viza() ) {
+			return '';
+		}
+		return self::url( 'builder', $post_id ? array( 'post' => (int) $post_id ) : array() );
 	}
 
 	/**
@@ -83,8 +108,9 @@ final class Tema {
 	 * @return array<string,array{0:string,1:string}>
 	 */
 	public static function tabs() {
-		return array(
+		$tabs = array(
 			'overview'  => array( 'grid', __( 'Overview', 'w87-core' ) ),
+			'builder'   => array( 'pen', __( 'Builder', 'w87-core' ) ),
 			'kits'      => array( 'layers', __( 'Site Kits', 'w87-core' ) ),
 			'templates' => array( 'calendar', __( 'Templates', 'w87-core' ) ),
 			'patterns'  => array( 'cards', __( 'Patterns', 'w87-core' ) ),
@@ -92,6 +118,10 @@ final class Tema {
 			'parts'     => array( 'monitor', __( 'Header & Footer', 'w87-core' ) ),
 			'settings'  => array( 'settings', __( 'Theme Settings', 'w87-core' ) ),
 		);
+		if ( ! self::viza() ) {
+			unset( $tabs['builder'] );
+		}
+		return $tabs;
 	}
 
 	/**
