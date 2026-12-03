@@ -45,56 +45,144 @@
 	text-align: center;
 }
 
-/* Selection: badge and toolbar */
+/* A selected section makes room for its Columns row above the content. */
+.w87v-editing .w87v-section.vz-sel { padding-top: calc(var(--w87v-pt, 80px) + 64px); transition: padding-top 0.15s ease; }
+
+/* Selection: box, badge, columns and toolbar (Viza mockup) */
 .w87vz-ui {
 	position: absolute;
 	z-index: 99990;
 	display: none;
-	height: 0;
 	pointer-events: none;
-	font: 500 14px/1 "Jost", system-ui, sans-serif;
+	font: 500 16px/1 "Jost", system-ui, sans-serif;
 }
 .w87vz-ui.is-on { display: block; }
+.w87vz-box {
+	position: absolute;
+	inset: 0;
+	border: 3px solid #d6409f;
+	border-radius: 4px;
+}
+/* A section's box sits just inside its edges, around the content. */
+.w87vz-ui.is-section .w87vz-box { inset: 24px 32px; }
+.w87vz-ui.is-column .w87vz-box { border-style: dashed; border-width: 2px; }
 .w87vz-badge {
 	position: absolute;
-	top: -14px;
+	top: -15px;
 	left: 16px;
-	padding: 7px 12px;
-	border-radius: 8px;
-	background: #e0218a;
+	padding: 7px 11px 6px;
+	border-radius: 5px;
+	background: #d6409f;
 	color: #fff;
+	font-weight: 600;
 	white-space: nowrap;
 }
-.w87vz-tools {
+.w87vz-ui.is-section .w87vz-badge { top: 9px; left: 51px; }
+.w87vz-cols {
 	position: absolute;
-	top: 14px;
-	right: 14px;
-	display: flex;
+	top: 76px;
+	left: 60px;
+	display: none;
 	align-items: center;
-	gap: 10px;
+	gap: 8px;
+	color: #2a3352;
 	pointer-events: auto;
 }
-.w87vz-ui:not(.is-section) .w87vz-tools { top: -22px; right: 8px; }
-.w87vz-tbar { display: flex; gap: 2px; padding: 5px; border-radius: 12px; background: #0f1738; box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.6); }
-.w87vz-tbar button,
-.w87vz-cols button,
-.w87vz-addcol {
-	min-width: 34px;
-	height: 34px;
-	padding: 0 8px;
-	border: 0;
-	border-radius: 8px;
-	background: none;
-	color: #fff;
+.w87vz-ui.is-section .w87vz-cols { display: flex; }
+.w87vz-cols span { margin-right: 2px; font-size: 16px; font-weight: 400; }
+.w87vz-cols button {
+	min-width: 37px;
+	height: 40px;
+	padding: 0 10px;
+	border: 1px solid #dcdde8;
+	border-radius: 7px;
+	background: #f2f2f8;
+	color: #2a3352;
 	font: inherit;
 	font-size: 16px;
 	cursor: pointer;
 }
-.w87vz-tbar button:hover { background: #1e2a63; }
-.w87vz-cols { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 12px; background: #fff; box-shadow: 0 8px 24px -10px rgba(9, 19, 47, 0.4); color: #2a3352; }
-.w87vz-cols button { min-width: 36px; border: 1px solid #d8d4e8; background: #f6f4fb; color: #2a3352; font-size: 15px; }
-.w87vz-cols button.is-on { border-color: #e0218a; color: #e0218a; background: #fff0f8; }
-.w87vz-addcol { background: #0f1738; font-size: 15px; padding: 0 14px; }
+.w87vz-cols button:hover { border-color: #d6409f; }
+.w87vz-cols button.is-on { border-color: #d6409f; background: #fdf1f8; color: #c90078; }
+.w87vz-tools {
+	position: absolute;
+	top: -64px;
+	right: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	pointer-events: auto;
+}
+.w87vz-ui.is-section .w87vz-tools { top: 37px; right: 47px; }
+.w87vz-tbar {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	gap: 2px;
+	padding: 6px 8px;
+	border-radius: 10px;
+	background: #141b3f;
+	box-shadow: 0 14px 30px -12px rgba(9, 19, 47, 0.7);
+}
+.w87vz-tbar button {
+	display: grid;
+	place-items: center;
+	width: 47px;
+	height: 42px;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: #fff;
+	cursor: pointer;
+}
+.w87vz-tbar button svg { width: 24px; height: 24px; }
+.w87vz-tbar button:hover { background: #26306a; }
+.w87vz-addcol {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: -8px 14px 0 0;
+	padding: 12px 14px 6px;
+	border: 0;
+	border-radius: 0 0 8px 8px;
+	background: #141b3f;
+	color: #fff;
+	font: inherit;
+	font-size: 16px;
+	font-weight: 400;
+	cursor: pointer;
+}
+.w87vz-addcol svg { width: 18px; height: 18px; }
+.w87vz-addcol:hover { background: #26306a; }
+.w87vz-menu {
+	position: absolute;
+	top: 58px;
+	right: 0;
+	z-index: 3;
+	display: flex;
+	flex-direction: column;
+	min-width: 200px;
+	padding: 6px;
+	border-radius: 10px;
+	background: #141b3f;
+	box-shadow: 0 20px 40px -14px rgba(9, 19, 47, 0.75);
+}
+.w87vz-menu[hidden] { display: none; }
+.w87vz-menu button {
+	padding: 11px 14px;
+	border: 0;
+	border-radius: 7px;
+	background: none;
+	color: #fff;
+	font: inherit;
+	font-size: 16px;
+	font-weight: 400;
+	text-align: left;
+	cursor: pointer;
+}
+.w87vz-menu button:hover { background: #26306a; }
+.w87vz-menu button.is-bad { color: #ff9fb2; }
 
 /* Starting a page */
 .w87vz-start { max-width: 900px; margin: 60px auto; padding: 40px; text-align: center; font-family: "Jost", system-ui, sans-serif; color: #2a3352; }

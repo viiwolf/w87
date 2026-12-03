@@ -17,6 +17,7 @@
 	var EL = D.elements;
 	var CONTAINERS = [ 'section', 'column' ];
 	var AUTOSAVE_MS = 2500;
+	var COMPACT = 1280; // Window width below which Viza uses Canvas First.
 
 	/* ------------------------------------------------------------------ */
 	/* State                                                              */
@@ -187,7 +188,11 @@
 		layout: 'M4 4h16v16H4z M4 9h16 M10 9v11',
 		plus: 'M12 5v14 M5 12h14',
 		image: 'M4 4h16v16H4z M4 16l5-5 4 4 3-3 4 4 M15 9h.01',
-		brush: 'M14 4l6 6-8 8H6v-6z M4 20l2-2',
+		brush: 'M18 3.5a2.1 2.1 0 0 1 3 3L13.5 14 10.5 11z M10.5 11c-2.2-.3-4 1.3-4.3 3.3-.2 1.6-1 2.7-2.7 3.2 3 1.8 7.3 1.4 8.8-1.2.6-1 .7-2 .7-2.6',
+		move: 'M12 3v18 M3 12h18 M9 6l3-3 3 3 M9 18l3 3 3-3 M6 9l-3 3 3 3 M18 9l3 3-3 3',
+		editsq: 'M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5 M18.4 2.6a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z',
+		copy: 'M9 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1z M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1',
+		more: 'M5 12h.01 M12 12h.01 M19 12h.01',
 		help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.5-2.5 2-2.5 3.5 M12 17h.01',
 		desktop: 'M3 4h18v12H3z M8 20h8 M12 16v4',
 		tablet: 'M6 3h12v18H6z M11 18h2',
@@ -211,7 +216,7 @@
 
 	function icon( name ) {
 		var d = UI[ name ] || UI.section;
-		return '<svg class="w87vz-i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+		return '<svg class="w87vz-i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + ( 'more' === name ? '3' : '1.7' ) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
 			d.split( ' M' ).map( function ( p, i ) {
 				return '<path d="' + ( i ? 'M' : '' ) + p + '"/>';
 			} ).join( '' ) + '</svg>';
@@ -317,6 +322,13 @@
 	}
 
 	function publish() {
+		if ( ! S.page ) {
+			return;
+		}
+		if ( S.page.live && ! S.page.hasDraft && ! S.dirty && ! S.saving ) {
+			toast( 'Everything is published. Visitors see this version.' );
+			return;
+		}
 		var msg = S.page.live
 			? 'Publish your changes? Visitors see them straight away. WordPress keeps the previous version under Revisions.'
 			: 'Publish this page? It becomes public straight away.';
@@ -383,7 +395,7 @@
 			text = 'Saved';
 		}
 		$s.attr( 'class', 'w87vz-state ' + cls ).attr( 'title', S.failed || ( S.page && S.page.live && S.page.hasDraft ? 'Your changes are saved. Visitors still see the published page until you Publish.' : '' ) ).find( 'span' ).text( text );
-		$app.find( '[data-vz-act="publish"]' ).prop( 'disabled', 'publishing' === mode || ! S.page || ( S.page.live && ! S.page.hasDraft && ! S.dirty ) );
+		$app.find( '[data-vz-act="publish"]' ).prop( 'disabled', 'publishing' === mode || ! S.page );
 	}
 
 	function toast( msg, bad ) {
@@ -412,7 +424,7 @@
 		api( 'GET', '/page/' + id + ( convert ? '?convert=1' : '' ) ).done( function ( p ) {
 			S.page = p;
 			S.tree = ( p.tree || [] ).map( normal );
-			$app.find( '.w87vz-crumb strong' ).text( p.title || '(no title)' );
+			$app.find( '.w87vz-title' ).text( p.title || '(no title)' );
 			$app.find( '.w87vz-pick select' ).val( String( id ) );
 			if ( window.history && window.history.replaceState ) {
 				window.history.replaceState( null, '', D.url + '&post=' + id );
@@ -542,7 +554,7 @@
 	function bindFrame() {
 		var $doc = $( fdoc );
 		$doc.find( 'head' ).append( '<style id="w87vz-live">' + frameCss() + '</style>' );
-		var $ui = $( '<div class="w87vz-ui"><div class="w87vz-badge"></div><div class="w87vz-tools"></div></div>' ).appendTo( fdoc.body );
+		var $ui = $( '<div class="w87vz-ui"><div class="w87vz-box"></div><div class="w87vz-badge"></div><div class="w87vz-cols"></div><div class="w87vz-tools"></div></div>' ).appendTo( fdoc.body );
 
 		$doc.on( 'mouseover', '[data-vz-id]', function ( e ) {
 			e.stopPropagation();
@@ -655,9 +667,7 @@
 	}
 
 	function frameCss() {
-		return '.vz-hover{outline:1px dashed rgba(34,211,238,.9);outline-offset:-1px}' +
-			'.vz-sel{outline:2px solid #e0218a !important;outline-offset:-2px}' +
-			'[data-vz-type="column"].vz-sel{outline-style:dashed !important}';
+		return '.vz-hover:not(.vz-sel){outline:1px dashed rgba(0,143,224,.85);outline-offset:-1px}';
 	}
 
 	/* Selection ---------------------------------------------------------- */
@@ -667,9 +677,8 @@
 			S.target = null;
 		}
 		S.sel = id;
-		S.panel = 'node';
-		if ( id && fromCanvas && ! S.inspector ) {
-			setInspector( true );
+		if ( 'node' !== S.panel && id ) {
+			S.panel = 'node';
 		}
 		showSelection();
 		inspector();
@@ -688,26 +697,30 @@
 			return;
 		}
 		nodeEl( S.sel ).addClass( 'vz-sel' );
-		var tag = ( EL[ f.node.type ] ? EL[ f.node.type ].label : f.node.type ) + ( 'section' === f.node.type && f.node.atts.name ? ' · ' + f.node.atts.name : '' );
+		var isSec = 'section' === f.node.type;
+		var tag = ( EL[ f.node.type ] ? EL[ f.node.type ].label : f.node.type ) + ( isSec && f.node.atts.name ? ' · ' + f.node.atts.name : '' );
 		$ui.find( '.w87vz-badge' ).text( tag );
-		var tools = '';
-		if ( 'section' === f.node.type ) {
+		var cols = '';
+		if ( isSec ) {
 			var n = rowColumns( f.node ).length;
-			tools += '<span class="w87vz-cols">Columns';
-			[ 1, 2, 3, 4 ].forEach( function ( k ) {
-				tools += '<button type="button" data-vz-tool="cols" data-vz-n="' + k + '" class="' + ( k === n ? 'is-on' : '' ) + '">' + k + '</button>';
+			cols = '<span>Columns</span>';
+			[ 2, 3, 4 ].forEach( function ( k ) {
+				cols += '<button type="button" data-vz-tool="cols" data-vz-n="' + k + '" class="' + ( k === n ? 'is-on' : '' ) + '" aria-pressed="' + ( k === n ) + '">' + k + '</button>';
 			} );
-			tools += '</span><button type="button" class="w87vz-addcol" data-vz-tool="addcol">+ Add column</button>';
 		}
-		tools += '<span class="w87vz-tbar">' +
-			'<button type="button" data-vz-tool="up" title="Move up">↑</button>' +
-			'<button type="button" data-vz-tool="down" title="Move down">↓</button>' +
-			( f.parent ? '<button type="button" data-vz-tool="parent" title="Select the ' + esc( label( f.parent ).toLowerCase() ) + '">⤴</button>' : '' ) +
-			'<button type="button" data-vz-tool="edit" title="Settings">✎</button>' +
-			'<button type="button" data-vz-tool="dup" title="Duplicate">⧉</button>' +
-			'<button type="button" data-vz-tool="del" title="Delete">✕</button></span>';
+		$ui.find( '.w87vz-cols' ).html( cols );
+		var tools = '<span class="w87vz-tbar">' +
+			'<button type="button" data-vz-tool="menu" data-vz-n="move" title="Move" aria-label="Move">' + icon( 'move' ) + '</button>' +
+			'<button type="button" data-vz-tool="edit" title="Settings" aria-label="Settings">' + icon( 'editsq' ) + '</button>' +
+			'<button type="button" data-vz-tool="dup" title="Duplicate" aria-label="Duplicate">' + icon( 'copy' ) + '</button>' +
+			'<button type="button" data-vz-tool="menu" data-vz-n="more" title="More" aria-label="More">' + icon( 'more' ) + '</button></span>' +
+			( isSec ? '<button type="button" class="w87vz-addcol" data-vz-tool="addcol">' + icon( 'plus' ) + 'Add column</button>' : '' ) +
+			'<div class="w87vz-menu" data-vz-menu="move" hidden><button type="button" data-vz-tool="up">Move up</button><button type="button" data-vz-tool="down">Move down</button></div>' +
+			'<div class="w87vz-menu" data-vz-menu="more" hidden>' +
+			( f.parent ? '<button type="button" data-vz-tool="parent">Select the ' + esc( ( 'section' === f.parent.type ? 'section' : 'column' ) ) + '</button>' : '' ) +
+			'<button type="button" data-vz-tool="dup">Duplicate</button><button type="button" class="is-bad" data-vz-tool="del">Delete</button></div>';
 		$ui.find( '.w87vz-tools' ).html( tools );
-		$ui.addClass( 'is-on' ).toggleClass( 'is-section', 'section' === f.node.type );
+		$ui.addClass( 'is-on' ).toggleClass( 'is-section', isSec ).toggleClass( 'is-column', 'column' === f.node.type );
 		placeUi();
 	}
 
@@ -724,9 +737,10 @@
 		var r = $el[ 0 ].getBoundingClientRect();
 		var win = fdoc.defaultView;
 		$ui.css( {
-			top: Math.max( 0, r.top + win.scrollY ) + 'px',
+			top: ( r.top + win.scrollY ) + 'px',
 			left: ( r.left + win.scrollX ) + 'px',
-			width: r.width + 'px'
+			width: r.width + 'px',
+			height: r.height + 'px'
 		} );
 	}
 
@@ -744,8 +758,17 @@
 		if ( ! f ) {
 			return;
 		}
+		if ( 'menu' === name ) {
+			var $m = $( fdoc.body ).find( '.w87vz-menu[data-vz-menu="' + n + '"]' );
+			var open = $m.prop( 'hidden' );
+			$( fdoc.body ).find( '.w87vz-menu' ).prop( 'hidden', true );
+			$m.prop( 'hidden', ! open );
+			return;
+		}
 		if ( 'edit' === name ) {
+			S.panel = 'node';
 			setInspector( true );
+			inspector();
 			return;
 		}
 		if ( 'parent' === name && f.parent ) {
@@ -949,22 +972,20 @@
 		}
 		var f = S.sel ? find( S.sel ) : null;
 		if ( ! f ) {
-			$p.html( '<header class="w87vz-insp__head"><h2>Inspector</h2><button type="button" class="w87vz-x" data-vz-act="inspector" aria-label="Close">×</button></header>' +
-				'<div class="w87vz-insp__body"><p class="w87vz-hint">Select an element on the page to edit it. Click text on the canvas to edit it in place.</p>' + storage( null ) + '</div>' );
+			$p.html( panelHead( 'Settings', '' ) +
+				'<div class="w87vz-scroll"><div class="w87vz-insp__body"><p class="w87vz-hint">Select an element on the page to edit it. Click text on the canvas to edit it in place.</p>' + storage( null ) + '</div></div>' );
 			return;
 		}
 		var node = f.node;
 		var el = EL[ node.type ];
 		var rc = 'section' === node.type ? rowColumns( node ).length : 0;
 		var detail = 'section' === node.type ? rc + ' column' + ( 1 === rc ? '' : 's' ) : ( 'column' === node.type ? node.children.length + ' element' + ( 1 === node.children.length ? '' : 's' ) : ( textOf( node ) ? '“' + textOf( node ) + '”' : el.label ) );
-		var html = '<header class="w87vz-insp__head"><h2>' + esc( label( node ) ) + '</h2><span class="w87vz-kind">' + esc( el.label ) + '</span>' +
-			'<button type="button" class="w87vz-x" data-vz-act="inspector" aria-label="Close">×</button></header>' +
-			'<nav class="w87vz-tabs" role="tablist">';
+		var html = panelHead( label( node ), el.label ) + '<nav class="w87vz-tabs" role="tablist">';
 		TABS.forEach( function ( t ) {
 			html += '<button type="button" role="tab" aria-selected="' + ( S.tab === t[ 0 ] ) + '" class="' + ( S.tab === t[ 0 ] ? 'is-on' : '' ) + '" data-vz-tab="' + t[ 0 ] + '">' + t[ 1 ] + '</button>';
 		} );
-		html += '</nav><div class="w87vz-insp__body" data-vz-for="' + esc( node.id ) + '">';
-		html += '<div class="w87vz-picked">' + icon( 'pen' ) + '<div><strong>Selected on page</strong><span>' + esc( 'section' === node.type || 'column' === node.type ? label( node ) + ' · ' + detail : detail ) + '</span></div></div>';
+		html += '</nav><div class="w87vz-scroll"><div class="w87vz-insp__body" data-vz-for="' + esc( node.id ) + '">';
+		html += '<div class="w87vz-picked">' + icon( 'editsq' ) + '<div><strong>Selected on page</strong><span>' + esc( 'section' === node.type || 'column' === node.type ? label( node ) + ' · ' + detail : detail ) + '</span></div></div>';
 		if ( 'content' === S.tab && 'section' === node.type ) {
 			html += sectionQuick( node );
 		}
@@ -973,13 +994,19 @@
 			html += columnContent( node );
 		}
 		html += '<p class="w87vz-hint">' + ( 'content' === S.tab ? 'Click text on the canvas to edit it in place.' : 'Settings stay grouped by purpose, with sensible defaults.' ) + '</p>';
-		html += storage( node ) + '</div>';
+		html += ( 'layout' === S.tab ? storage( node ) : '' ) + '</div></div>';
 		$p.html( html );
 		$p.find( 'details[data-vz-group]' ).each( function () {
 			if ( S.openGroups && S.openGroups[ $( this ).attr( 'data-vz-group' ) ] ) {
 				this.open = true;
 			}
 		} );
+	}
+
+	/** A panel's header: title, kind (cyan) and, in Canvas First, Collapse. */
+	function panelHead( title, kind ) {
+		return '<header class="w87vz-insp__head"><h2>' + esc( title ) + '</h2>' + ( kind ? '<span class="w87vz-kind">' + esc( kind ) + '</span>' : '' ) +
+			'<button type="button" class="w87vz-collapse" data-vz-act="inspector">Collapse</button></header>';
 	}
 
 	function storage( node ) {
@@ -1042,7 +1069,7 @@
 				return;
 			}
 			if ( 'section' === node.type && 'content' === tab && 'name' === f.key ) {
-				f = $.extend( {}, f, { label: 'Section label' } );
+				f = $.extend( {}, f, { label: 'Section label', opts: $.extend( {}, f.opts, { help: '' } ) } );
 			}
 			var g = f.group || '';
 			if ( ! groups[ g ] ) {
@@ -1238,7 +1265,7 @@
 		// Page panel.
 		$p.on( 'input', '[data-vz-page="title"]', function () {
 			S.page.title = $( this ).val();
-			$app.find( '.w87vz-crumb strong' ).text( S.page.title );
+			$app.find( '.w87vz-title' ).text( S.page.title );
 			changed();
 		} );
 		$p.on( 'click', '[data-vz-act]', function () {
@@ -1257,50 +1284,65 @@
 	function pagePanel() {
 		var p = S.page || {};
 		var statusText = { publish: 'Published', draft: 'Draft (not public)', pending: 'Pending review', 'private': 'Private', future: 'Scheduled' }[ p.status ] || p.status;
-		return '<header class="w87vz-insp__head"><h2>Page settings</h2><button type="button" class="w87vz-x" data-vz-act="inspector" aria-label="Close">×</button></header>' +
-			'<div class="w87vz-insp__body">' +
+		return panelHead( 'Page settings', 'Page' ) +
+			'<div class="w87vz-scroll"><div class="w87vz-insp__body">' +
 			'<label class="w87vz-field"><span>Title</span><input type="text" data-vz-page="title" value="' + esc( p.title ) + '"></label>' +
 			'<div class="w87vz-field"><span>Status</span><p class="w87vz-plain">' + esc( statusText ) + ( p.live && p.hasDraft ? ' · a saved draft is waiting to be published' : '' ) + '</p></div>' +
 			'<div class="w87vz-links">' + ( p.link ? '<a href="' + esc( p.link ) + '" target="_blank" rel="noopener">View page ↗</a>' : '' ) +
 			'<a href="' + esc( p.edit ) + '">Open in the WordPress editor</a><a href="' + esc( p.edit ) + '#revisions">Revisions</a></div>' +
 			( p.live && p.hasDraft ? '<button type="button" class="w87vz-btn is-danger" data-vz-act="discard">Discard draft</button><small class="w87vz-hint">Goes back to the published page.</small>' : '' ) +
-			storage( null ) + '</div>';
+			storage( null ) + '</div></div>';
 	}
 
 	function brandPanel() {
-		return '<header class="w87vz-insp__head"><h2>Brand</h2><button type="button" class="w87vz-x" data-vz-act="inspector" aria-label="Close">×</button></header>' +
-			'<div class="w87vz-insp__body"><p class="w87vz-hint">Viza uses your W87 Noto brand through W87 Tema. Change the brand there and every page follows.</p>' +
+		return panelHead( 'Brand', 'Noto' ) +
+			'<div class="w87vz-scroll"><div class="w87vz-insp__body"><p class="w87vz-hint">Viza uses your W87 Noto brand through W87 Tema. Change the brand there and every page follows.</p>' +
 			'<div class="w87vz-brand">' + D.palette.map( function ( p ) {
 				return '<span><i style="background:' + esc( p.hex ) + '"></i>' + esc( p.slug ) + '</span>';
-			} ).join( '' ) + '</div><a class="w87vz-btn" href="' + esc( D.brandUrl ) + '">Open Noto</a></div>';
+			} ).join( '' ) + '</div><a class="w87vz-btn is-small" href="' + esc( D.brandUrl ) + '">Open Noto</a></div></div>';
 	}
 
 	/* ------------------------------------------------------------------ */
 	/* Library and navigator                                              */
 	/* ------------------------------------------------------------------ */
 
+	// Library: the mockup's Essentials, in its order and words.
+	var ESSENTIALS = [
+		[ 'section', 'Section', 'Content area' ],
+		[ 'columns', 'Columns', 'Flexible layout' ],
+		[ 'heading', 'Heading', 'Text element' ],
+		[ 'image', 'Image', 'Photo or artwork' ],
+		[ 'button', 'Button', 'Call to action' ],
+		[ 'card', 'Card', 'Reusable content' ]
+	];
+	// "Existing blocks still supported": each adds the matching Viza part.
+	var EXISTING = [ [ 'Hero', 'layout', 'hero' ], [ 'Grid', 'layout', 'features' ], [ 'Card', 'el', 'card' ], [ 'Text', 'el', 'text' ], [ 'Video', 'el', 'video' ], [ 'Quote', 'el', 'quote' ], [ 'Forms', 'el', 'form' ] ];
+
 	function library() {
 		var q = ( $app.find( '.w87vz-search' ).val() || '' ).toLowerCase();
 		var $l = $app.find( '.w87vz-libbody' );
+		var $search = $app.find( '.w87vz-search' );
+		$search.prop( 'hidden', 'navigator' === S.libTab ).attr( 'placeholder', 'sections' === S.libTab ? 'Find a section...' : 'Find an element...' ).attr( 'aria-label', 'sections' === S.libTab ? 'Find a section' : 'Find an element' );
 		if ( 'navigator' === S.libTab ) {
-			$l.html( '<div class="w87vz-nav"></div>' );
+			$l.html( '<h3 class="w87vz-cap">Page structure</h3><div class="w87vz-nav"></div>' );
 			navigator();
 			return;
 		}
 		if ( 'sections' === S.libTab ) {
-			$l.html( '<h3 class="w87vz-cap">Ready-made sections</h3><div class="w87vz-tiles is-wide">' + D.layouts.filter( function ( l ) {
+			var ls = D.layouts.filter( function ( l ) {
 				return ! q || ( l.label + ' ' + l.desc ).toLowerCase().indexOf( q ) > -1;
-			} ).map( function ( l ) {
-				return '<button type="button" class="w87vz-tile" data-vz-layout="' + esc( l.slug ) + '">' + D.icons[ l.icon ] + '<strong>' + esc( l.label ) + '</strong><span>' + esc( l.desc ) + '</span></button>';
-			} ).join( '' ) + '</div><p class="w87vz-hint">Sections are added after the one you selected.</p>' );
+			} );
+			$l.html( '<h3 class="w87vz-cap">Ready-made sections</h3>' + ( ls.length ? '<div class="w87vz-tiles is-wide">' + ls.map( function ( l ) {
+				return '<button type="button" class="w87vz-tile" data-vz-layout="' + esc( l.slug ) + '"><strong>' + esc( l.label ) + '</strong><span>' + esc( l.desc ) + '</span></button>';
+			} ).join( '' ) + '</div><p class="w87vz-hint">Sections are added after the one you selected.</p>' : '<p class="w87vz-hint">Nothing matches "' + esc( q ) + '".</p>' ) );
 			return;
 		}
-		var essentials = [ [ 'section', 'Section', 'Content area' ], [ 'columns', 'Columns', 'Flexible layout' ] ];
+		var listed = ESSENTIALS.map( function ( e ) {
+			return e[ 0 ];
+		} );
 		var more = [];
 		Object.keys( EL ).forEach( function ( t ) {
-			if ( 'start' === EL[ t ].group ) {
-				essentials.push( [ t, EL[ t ].label, EL[ t ].desc ] );
-			} else if ( 'more' === EL[ t ].group ) {
+			if ( listed.indexOf( t ) < 0 && ( 'start' === EL[ t ].group || 'more' === EL[ t ].group ) ) {
 				more.push( [ t, EL[ t ].label, EL[ t ].desc ] );
 			}
 		} );
@@ -1311,10 +1353,15 @@
 			return ! q || ( it[ 1 ] + ' ' + it[ 2 ] ).toLowerCase().indexOf( q ) > -1;
 		};
 		var html = '';
-		var a = essentials.filter( match );
+		var a = ESSENTIALS.filter( match );
 		var b = more.filter( match );
 		if ( a.length ) {
 			html += '<h3 class="w87vz-cap">Essentials</h3><div class="w87vz-tiles">' + a.map( tile ).join( '' ) + '</div>';
+		}
+		if ( ! q ) {
+			html += '<h3 class="w87vz-cap">Existing blocks still supported</h3><p class="w87vz-dots">' + EXISTING.map( function ( x ) {
+				return '<button type="button" ' + ( 'layout' === x[ 1 ] ? 'data-vz-layout' : 'data-vz-el' ) + '="' + esc( x[ 2 ] ) + '">' + esc( x[ 0 ] ) + '</button>';
+			} ).join( '<i>·</i>' ) + '</p>';
 		}
 		if ( b.length ) {
 			html += '<h3 class="w87vz-cap">More elements</h3><div class="w87vz-tiles">' + b.map( tile ).join( '' ) + '</div>';
@@ -1322,8 +1369,45 @@
 		if ( ! a.length && ! b.length ) {
 			html += '<p class="w87vz-hint">Nothing matches "' + esc( q ) + '".</p>';
 		}
-		html += '<h3 class="w87vz-cap">Existing blocks still supported</h3><p class="w87vz-hint">Pages built with the W87 blocks (Hero, Grid, Card, Testimonial, Pricing, Team, Call to Action, Map) keep working in the WordPress editor.</p>';
 		$l.html( html );
+	}
+
+	/** One line of a section's parts: its columns, or the elements of its only column. */
+	function navKids( sec ) {
+		var els = function ( col ) {
+			return col.children.map( function ( n ) {
+				return [ n.id, EL[ n.type ] ? EL[ n.type ].label : n.type ];
+			} );
+		};
+		var parts = [];
+		if ( 1 === sec.children.length ) {
+			parts = els( sec.children[ 0 ] );
+		} else {
+			// Side-by-side columns are numbered; a full-width one (a heading above cards) shows what it holds.
+			var row = rowColumns( sec );
+			sec.children.forEach( function ( c ) {
+				var k = row.indexOf( c );
+				parts = parts.concat( k < 0 ? els( c ) : [ [ c.id, 'Column ' + ( k + 1 ) ] ] );
+			} );
+		}
+		if ( ! parts.length ) {
+			return '<div class="w87vz-nav__kids">Empty</div>';
+		}
+		return '<div class="w87vz-nav__kids">' + parts.map( function ( p ) {
+			return '<button type="button" data-vz-navkid="' + esc( p[ 0 ] ) + '" class="' + ( p[ 0 ] === S.sel ? 'is-on' : '' ) + '">' + esc( p[ 1 ] ) + '</button>';
+		} ).join( '<i>·</i>' ) + '</div>';
+	}
+
+	/** The theme's header or footer on the canvas, if the page shows one. */
+	function themePart( which ) {
+		if ( ! fdoc ) {
+			return null;
+		}
+		var $p = $( fdoc ).find( 'header.wp-block-template-part, .wp-site-blocks > header, body > header, #masthead' ).first();
+		if ( 'footer' === which ) {
+			$p = $( fdoc ).find( 'footer.wp-block-template-part, .wp-site-blocks > footer, body > footer, #colophon' ).last();
+		}
+		return $p.length && ! $p.closest( '[data-vz-root]' ).length ? $p[ 0 ] : null;
 	}
 
 	function navigator() {
@@ -1331,62 +1415,64 @@
 		if ( ! $n.length ) {
 			return;
 		}
-		if ( ! S.tree.length ) {
-			$n.html( '<p class="w87vz-hint">The page is empty. Add a section to begin.</p>' );
-			return;
-		}
-		var rows = function ( list, depth ) {
-			return '<ul class="w87vz-nav__list" data-vz-list="' + ( depth ? 'child' : 'root' ) + '">' + list.map( function ( node ) {
-				return '<li data-vz-nav="' + esc( node.id ) + '"><button type="button" class="w87vz-nav__row' + ( node.id === S.sel ? ' is-on' : '' ) + '" style="padding-left:' + ( 10 + depth * 14 ) + 'px">' +
-					icon( EL[ node.type ] ? EL[ node.type ].icon : 'section' ) + '<strong>' + esc( label( node ) ) + '</strong><em data-vz-navtext>' + esc( isContainer( node.type ) ? '' : textOf( node ) ) + '</em></button>' +
-					( node.children.length ? rows( node.children, depth + 1 ) : '' ) + '</li>';
-			} ).join( '' ) + '</ul>';
+		S.navClosed = S.navClosed || { header: true, footer: true };
+		var selSec = S.sel ? sectionOf( S.sel ) : null;
+		var theme = function ( key, name ) {
+			if ( ! themePart( key ) ) {
+				return '';
+			}
+			return '<li class="w87vz-nav__item is-theme' + ( S.navClosed[ key ] ? ' is-closed' : '' ) + '" data-vz-theme="' + key + '"><button type="button" class="w87vz-nav__row"><span class="w87vz-nav__caret">▼</span><strong>' + name + '</strong></button>' +
+				'<div class="w87vz-nav__kids">From the theme · change it in W87 Tema</div></li>';
 		};
-		$n.html( rows( S.tree, 0 ) + '<p class="w87vz-hint">Drag rows to reorder within their section or column.</p>' );
+		var html = '<ul class="w87vz-nav__list">' + theme( 'header', 'Header' );
+		html += S.tree.map( function ( sec ) {
+			var on = selSec && selSec.id === sec.id;
+			return '<li class="w87vz-nav__item is-section' + ( S.navClosed[ sec.id ] ? ' is-closed' : '' ) + '" data-vz-nav="' + esc( sec.id ) + '">' +
+				'<button type="button" class="w87vz-nav__row' + ( on ? ' is-on' : '' ) + '"><span class="w87vz-nav__caret" data-vz-caret>▼</span><strong>' + esc( label( sec ) ) + '</strong>' + ( on ? '<em>Selected</em>' : '' ) + '</button>' +
+				navKids( sec ) + '</li>';
+		} ).join( '' );
+		html += theme( 'footer', 'Footer' ) + '</ul>';
+		if ( ! S.tree.length ) {
+			html += '<p class="w87vz-hint">The page is empty. Add a section to begin.</p>';
+		} else {
+			html += '<p class="w87vz-hint">Drag sections to reorder them.</p>';
+		}
+		$n.html( html );
 		if ( $.fn.sortable ) {
 			$n.find( '.w87vz-nav__list' ).sortable( {
 				axis: 'y',
-				items: '> li',
+				items: '> li.is-section',
 				handle: '> .w87vz-nav__row',
 				tolerance: 'pointer',
 				update: function () {
-					var $list = $( this );
-					var ids = $list.children( 'li' ).map( function () {
+					var ids = $( this ).children( 'li.is-section' ).map( function () {
 						return $( this ).attr( 'data-vz-nav' );
 					} ).get();
-					var first = find( ids[ 0 ] );
-					if ( ! first ) {
-						return;
-					}
 					snapshot();
 					var byId = {};
-					first.list.forEach( function ( n ) {
-						byId[ n.id ] = n;
+					S.tree.forEach( function ( x ) {
+						byId[ x.id ] = x;
 					} );
-					var reordered = ids.map( function ( id ) {
+					S.tree = ids.map( function ( id ) {
 						return byId[ id ];
 					} ).filter( Boolean );
-					first.list.splice.apply( first.list, [ 0, first.list.length ].concat( reordered ) );
 					changed();
-					if ( first.parent ) {
-						renderAround( first.parent.id );
-					} else {
-						renderAll();
-					}
+					renderAll();
 				}
 			} );
 		}
 	}
 
 	function navigatorSelect() {
-		$app.find( '.w87vz-nav__row.is-on' ).removeClass( 'is-on' );
-		$app.find( '[data-vz-nav="' + S.sel + '"] > .w87vz-nav__row' ).addClass( 'is-on' );
+		if ( 'navigator' === S.libTab ) {
+			navigator();
+		}
 	}
 
-	function navigatorText( id ) {
-		var f = find( id );
-		if ( f ) {
-			$app.find( '[data-vz-nav="' + id + '"] > .w87vz-nav__row' ).find( 'strong' ).text( label( f.node ) ).end().find( '[data-vz-navtext]' ).text( isContainer( f.node.type ) ? '' : textOf( f.node ) );
+	function navigatorText() {
+		if ( 'navigator' === S.libTab ) {
+			clearTimeout( timers.nav );
+			timers.nav = setTimeout( navigator, 150 );
 		}
 	}
 
@@ -1416,24 +1502,51 @@
 
 	function setLibrary( on, keep ) {
 		S.library = on;
-		if ( false !== keep ) {
+		if ( false !== keep && ! S.compact ) {
 			remember( 'library', on );
 		}
 		$app.toggleClass( 'no-library', ! on );
-		$app.find( '[data-vz-act="library"]' ).toggleClass( 'is-on', on ).attr( 'aria-pressed', on );
+		$app.find( '.w87vz-toggle[data-vz-act="library"]' ).text( on ? 'Hide library' : 'Show library' ).toggleClass( 'is-show', ! on ).attr( 'aria-pressed', on );
 		$app.find( '.w87vz-rail [data-vz-rail="build"]' ).toggleClass( 'is-on', on );
-		$app.find( '.w87vz-stage-cap em' ).text( on ? 'select an element to edit' : 'tools collapse to give you room' );
+		if ( on && S.compact && S.inspector ) {
+			setInspector( false, false );
+		}
+		caption();
 		setTimeout( placeUi, 250 );
 	}
 
 	function setInspector( on, keep ) {
 		S.inspector = on;
-		if ( false !== keep ) {
+		if ( false !== keep && ! S.compact ) {
 			remember( 'inspector', on );
 		}
 		$app.toggleClass( 'no-inspector', ! on );
-		$app.find( '[data-vz-act="inspector"]' ).toggleClass( 'is-on', on ).attr( 'aria-pressed', on );
+		$app.find( '.w87vz-toggle[data-vz-act="inspector"]' ).text( on ? 'Hide settings' : 'Show settings' ).toggleClass( 'is-show', ! on ).attr( 'aria-pressed', on );
+		if ( on && S.compact && S.library ) {
+			setLibrary( false, false );
+		}
+		caption();
 		setTimeout( placeUi, 250 );
+	}
+
+	function caption() {
+		$app.find( '.w87vz-stage-cap em' ).text( S.library && ! S.compact ? 'select an element to edit' : 'tools collapse to give you room' );
+	}
+
+	/** Canvas First on smaller windows: panels float over the canvas and start closed. */
+	function setCompact( on ) {
+		if ( on === S.compact ) {
+			return;
+		}
+		S.compact = on;
+		$app.toggleClass( 'is-compact', on );
+		if ( on ) {
+			setLibrary( false, false );
+			setInspector( false, false );
+		} else {
+			setLibrary( remembered( 'library', true ), false );
+			setInspector( remembered( 'inspector', false ), false );
+		}
 	}
 
 	/* ------------------------------------------------------------------ */
@@ -1481,12 +1594,16 @@
 				}
 				break;
 			case 'inspector':
-				if ( 'node' !== S.panel ) {
+				if ( S.inspector ) {
+					setInspector( false );
+					if ( 'node' !== S.panel ) {
+						S.panel = 'node';
+						inspector();
+					}
+				} else {
 					S.panel = 'node';
 					setInspector( true );
 					inspector();
-				} else {
-					setInspector( ! S.inspector );
 				}
 				break;
 			case 'page':
@@ -1571,7 +1688,7 @@
 		return '<div class="w87vz-app">' +
 			'<header class="w87vz-top">' +
 			'<a class="w87vz-brandmark" href="' + esc( D.exit ) + '" title="Back to W87 Tema"><span class="w87vz-logo">W87</span><span class="w87vz-name"><strong>VIZA</strong><small>VISUAL BUILDER</small></span></a>' +
-			'<div class="w87vz-crumb"><a href="' + esc( D.pagesUrl ) + '">Pages</a> / <strong></strong></div>' +
+			'<div class="w87vz-crumb"><a href="' + esc( D.pagesUrl ) + '">Pages</a> / <button type="button" class="w87vz-title" data-vz-act="page" title="Page settings"></button></div>' +
 			'<div class="w87vz-state is-ok" role="status"><span>Saved</span></div>' +
 			'<div class="w87vz-top__acts">' +
 			'<button type="button" class="w87vz-ico" data-vz-act="undo" title="Undo (Ctrl+Z)" disabled>' + icon( 'undo' ) + '</button>' +
@@ -1583,32 +1700,31 @@
 			'<button type="button" class="is-on" data-vz-rail="build" title="Page tools">' + icon( 'layout' ) + '</button>' +
 			'<button type="button" data-vz-rail="add" title="Ready-made sections">' + icon( 'plus' ) + '</button>' +
 			'<button type="button" data-vz-rail="media" title="Add an image from the media library">' + icon( 'image' ) + '</button>' +
-			'<button type="button" data-vz-rail="brand" title="Brand">' + icon( 'brush' ) + '</button>' +
+			'<button type="button" data-vz-rail="brand" title="Brand (W87 Noto)">' + icon( 'brush' ) + '</button>' +
 			'<button type="button" class="is-end" data-vz-act="help" title="Help and shortcuts">' + icon( 'help' ) + '</button>' +
 			'</nav>' +
 			'<div class="w87vz-bar">' +
 			'<label class="w87vz-pick"><span>Editing</span><select>' + pageOptions() + '</select></label>' +
-			'<button type="button" class="w87vz-link" data-vz-act="page">Page settings</button>' +
+			'<button type="button" class="w87vz-link" data-vz-act="page" data-vz-only="wide">Page settings</button>' +
 			'<div class="w87vz-devices" role="group" aria-label="Device">' +
 			'<button type="button" class="is-on" data-vz-device="desktop" title="Desktop">' + icon( 'desktop' ) + '</button>' +
 			'<button type="button" data-vz-device="tablet" title="Tablet">' + icon( 'tablet' ) + '</button>' +
 			'<button type="button" data-vz-device="mobile" title="Mobile">' + icon( 'mobile' ) + '</button></div>' +
-			'<button type="button" class="w87vz-btn is-ghost is-on" data-vz-act="library" aria-pressed="true">Library</button>' +
-			'<button type="button" class="w87vz-btn is-ghost is-on" data-vz-act="inspector" aria-pressed="true">Inspector</button>' +
+			'<button type="button" class="w87vz-toggle" data-vz-act="library" data-vz-only="wide" title="⌘/Ctrl \\">Hide library</button>' +
+			'<button type="button" class="w87vz-toggle is-show" data-vz-act="inspector" title="⌘/Ctrl I">Show settings</button>' +
 			'</div>' +
-			'<aside class="w87vz-library"><button type="button" class="w87vz-strip" data-vz-act="library" title="Show Page tools (⌘/Ctrl \\)" aria-label="Show Page tools">›</button><header class="w87vz-lib__head"><h2>Page tools</h2><kbd>⌘ K</kbd></header>' +
-			'<nav class="w87vz-libtabs" role="tablist"><button type="button" class="is-on" data-vz-libtab="elements">Elements</button><button type="button" data-vz-libtab="sections">Sections</button><button type="button" data-vz-libtab="navigator">Navigator</button></nav>' +
-			'<input type="search" class="w87vz-search" placeholder="Find an element…" aria-label="Find an element">' +
-			'<div class="w87vz-libbody"></div></aside>' +
+			'<aside class="w87vz-library" aria-label="Page tools"><header class="w87vz-lib__head"><h2>Page tools</h2><kbd title="Find an element">⌘ K</kbd><button type="button" class="w87vz-collapse" data-vz-act="library">Collapse</button></header>' +
+			'<div class="w87vz-scroll"><nav class="w87vz-libtabs" role="tablist"><button type="button" class="is-on" data-vz-libtab="elements">Elements</button><button type="button" data-vz-libtab="sections">Sections</button><button type="button" data-vz-libtab="navigator">Navigator</button></nav>' +
+			'<input type="search" class="w87vz-search" placeholder="Find an element..." aria-label="Find an element">' +
+			'<div class="w87vz-libbody"></div></div></aside>' +
 			'<main class="w87vz-stage"><div class="w87vz-stage-cap"><span>Page canvas</span> · <em>select an element to edit</em><button type="button" class="w87vz-zoom" title="Zoom">100%</button></div>' +
 			'<p class="w87vz-stage-note" hidden></p>' +
 			'<div class="w87vz-viewport"><div class="w87vz-device is-desktop"><iframe class="w87vz-frame" title="Page canvas"></iframe></div></div>' +
 			'<div class="w87vz-loading"><span></span>Opening the page…</div></main>' +
-			'<button type="button" class="w87vz-strip is-right" data-vz-act="inspector" title="Show the Inspector (⌘/Ctrl I)" aria-label="Show the Inspector">‹</button>' +
-			'<aside class="w87vz-inspector"></aside>' +
+			'<aside class="w87vz-inspector" aria-label="Settings"></aside>' +
 			'<div class="w87vz-help" role="dialog" aria-label="Shortcuts"><h3>Shortcuts</h3><dl>' +
 			'<dt>⌘/Ctrl K</dt><dd>Find an element</dd><dt>⌘/Ctrl Z</dt><dd>Undo</dd><dt>⌘/Ctrl ⇧ Z</dt><dd>Redo</dd><dt>⌘/Ctrl S</dt><dd>Save now</dd>' +
-			'<dt>⌘/Ctrl \\</dt><dd>Show or hide Page tools</dd><dt>⌘/Ctrl I</dt><dd>Show or hide the Inspector</dd><dt>⌘/Ctrl D</dt><dd>Duplicate</dd><dt>Delete</dt><dd>Delete the selection</dd><dt>Esc</dt><dd>Select the parent</dd></dl>' +
+			'<dt>⌘/Ctrl \\</dt><dd>Show or hide the library</dd><dt>⌘/Ctrl I</dt><dd>Show or hide settings</dd><dt>⌘/Ctrl D</dt><dd>Duplicate</dd><dt>Delete</dt><dd>Delete the selection</dd><dt>Esc</dt><dd>Select the parent</dd></dl>' +
 			'<p>Viza saves a draft as you work. Visitors see changes only after Publish.</p><button type="button" class="w87vz-btn" data-vz-act="help">Close</button></div>' +
 			'</div>';
 	}
@@ -1626,17 +1742,36 @@
 			insertElement( $( this ).attr( 'data-vz-el' ) );
 		} ).on( 'click', '[data-vz-layout]', function () {
 			insertLayout( $( this ).attr( 'data-vz-layout' ) );
-		} ).on( 'click', '[data-vz-nav]', function ( e ) {
-			e.stopPropagation();
-			select( $( this ).attr( 'data-vz-nav' ) );
+		} ).on( 'click', '[data-vz-nav] > .w87vz-nav__row', function ( e ) {
+			var id = $( this ).parent().attr( 'data-vz-nav' );
+			if ( $( e.target ).closest( '[data-vz-caret]' ).length ) {
+				S.navClosed[ id ] = ! S.navClosed[ id ];
+				$( this ).parent().toggleClass( 'is-closed', S.navClosed[ id ] );
+				return;
+			}
+			select( id );
+			scrollTo( id );
+		} ).on( 'click', '[data-vz-navkid]', function () {
+			select( $( this ).attr( 'data-vz-navkid' ) );
 			scrollTo( S.sel );
+		} ).on( 'click', '[data-vz-theme] > .w87vz-nav__row', function () {
+			var key = $( this ).parent().attr( 'data-vz-theme' );
+			S.navClosed[ key ] = ! S.navClosed[ key ];
+			$( this ).parent().toggleClass( 'is-closed', S.navClosed[ key ] );
+			var el = themePart( key );
+			if ( el && el.scrollIntoView ) {
+				el.scrollIntoView( { behavior: 'smooth', block: 'header' === key ? 'start' : 'end' } );
+			}
 		} );
 		$app.find( '.w87vz-search' ).on( 'input', library );
 		$app.find( '.w87vz-rail' ).on( 'click', '[data-vz-rail]', function () {
 			var r = $( this ).attr( 'data-vz-rail' );
 			if ( 'build' === r ) {
-				setLibrary( ! S.library || 'elements' !== S.libTab ? true : false );
-				showLibrary( 'elements' );
+				if ( S.library ) {
+					setLibrary( false );
+				} else {
+					showLibrary( S.libTab );
+				}
 			} else if ( 'add' === r ) {
 				showLibrary( 'sections' );
 			} else if ( 'media' === r ) {
@@ -1681,19 +1816,14 @@
 			}
 		} );
 
-		// Panels as you left them; on narrow windows they start closed.
-		var w = window.innerWidth;
-		setLibrary( w >= 1200 && remembered( 'library', true ), false );
-		setInspector( w >= 900 && remembered( 'inspector', true ), false );
+		// Roomy Studio on wide windows (panels as you left them), Canvas First
+		// below 1280px (panels tucked away until opened).
+		S.compact = null;
+		setCompact( window.innerWidth < COMPACT );
 		$( window ).on( 'resize', function () {
 			clearTimeout( timers.resize );
 			timers.resize = setTimeout( function () {
-				if ( window.innerWidth < 1200 && S.library ) {
-					setLibrary( false, false );
-				}
-				if ( window.innerWidth < 900 && S.inspector ) {
-					setInspector( false, false );
-				}
+				setCompact( window.innerWidth < COMPACT );
 			}, 200 );
 		} );
 
