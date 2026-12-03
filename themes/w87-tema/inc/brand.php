@@ -1,0 +1,109 @@
+<?php
+/**
+ * Noto bridge: the active W87 Noto brand colours and logo, read through W87
+ * Core. Tema stores no brand settings of its own (one source of truth).
+ *
+ * @package W87Tema
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Brand colours and logo for the theme.
+ */
+final class W87_Tema_Brand {
+
+	/**
+	 * Theme palette slug => Site Profile colour name (the Noto roles).
+	 */
+	const MAP = array(
+		'primary'   => 'magenta',
+		'secondary' => 'cyan',
+		'accent'    => 'pink',
+		'deep'      => 'navy',
+		'light'     => 'light',
+		'highlight' => 'highlight',
+	);
+
+	/**
+	 * Colours from Noto, by palette slug. Empty when W87 Core is not active.
+	 * The w87_tema_brand_colors filter lets the Tema preview show unsaved
+	 * colours for one request without saving anything.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function colors() {
+		$out = array();
+		if ( function_exists( 'w87_core' ) && class_exists( '\W87\Core\Tokens' ) ) {
+			$branding = (array) w87_core()->profile()->value( 'branding', array() );
+			$tokens   = \W87\Core\Tokens::resolve( $branding );
+			foreach ( self::MAP as $slug => $name ) {
+				if ( ! empty( $tokens['colors'][ $name ] ) ) {
+					$out[ $slug ] = $tokens['colors'][ $name ];
+				}
+			}
+		}
+		return (array) apply_filters( 'w87_tema_brand_colors', $out );
+	}
+
+	/**
+	 * Valid #rrggbb or #rgb, else ''. Pure.
+	 *
+	 * @param mixed $hex Value.
+	 * @return string
+	 */
+	public static function hex( $hex ) {
+		$hex = is_string( $hex ) ? trim( $hex ) : '';
+		return preg_match( '/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $hex ) ? strtolower( $hex ) : '';
+	}
+
+	/**
+	 * CSS that overrides the theme.json presets with the brand colours. Pure
+	 * apart from reading the colours.
+	 *
+	 * @param array|null $colors Colours by slug (null reads Noto).
+	 * @return string
+	 */
+	public static function css( $colors = null ) {
+		$colors = null === $colors ? self::colors() : $colors;
+		$rules  = array();
+		foreach ( self::MAP as $slug => $name ) {
+			$hex = isset( $colors[ $slug ] ) ? self::hex( $colors[ $slug ] ) : '';
+			if ( '' !== $hex ) {
+				$rules[] = '--wp--preset--color--' . $slug . ':' . $hex;
+			}
+		}
+		if ( isset( $colors['primary'] ) && '' !== self::hex( $colors['primary'] ) ) {
+			$p       = self::hex( $colors['primary'] );
+			$rules[] = '--wp--preset--gradient--button:linear-gradient(180deg,color-mix(in srgb,' . $p . ' 88%,#fff) 0%,color-mix(in srgb,' . $p . ' 82%,#000) 100%)';
+		}
+		return $rules ? 'body{' . implode( ';', $rules ) . '}' : '';
+	}
+
+	/**
+	 * Noto's logo for a slot of the active brand, as an attachment ID (0 if none).
+	 *
+	 * @param string $slot primary, dark, mark, favicon or banner.
+	 * @return int
+	 */
+	public static function logo( $slot = 'mark' ) {
+		$noto = get_option( 'w87_noto' );
+		if ( ! is_array( $noto ) || empty( $noto['active'] ) || empty( $noto['brands'][ $noto['active'] ]['logos'] ) ) {
+			return 0;
+		}
+		$logos = $noto['brands'][ $noto['active'] ]['logos'];
+		return isset( $logos[ $slot ] ) ? absint( $logos[ $slot ] ) : 0;
+	}
+}
+
+// The Site Logo block uses the Noto mark when no logo was set in WordPress.
+add_filter(
+	'theme_mod_custom_logo',
+	static function ( $value ) {
+		if ( $value ) {
+			return $value;
+		}
+		$id = W87_Tema_Brand::logo( 'mark' );
+		return $id ? $id : W87_Tema_Brand::logo( 'primary' );
+	}
+);
