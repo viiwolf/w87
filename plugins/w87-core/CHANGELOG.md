@@ -5,7 +5,7 @@ All notable changes to W87 Core. Versions follow semantic versioning.
 ## 0.17.5
 
 ### Fixed
-- Use Kit on a kit card only opened the kit's details, and the Apply button sat far down the page, so it looked like nothing happened. Use Kit now applies the kit after a quick confirm: pages are added as drafts, images go to Medi, and you land back on that kit. Applying does not need W87 Tema to be active.
+- Tema > Site Kits: **Use Kit** on a kit card only opened the kit's details, so nothing was created unless you also found Apply Site Kit further down. It now applies the kit after a quick confirm: pages as drafts, images in Medi, a restore point. You land back on that kit, which then shows Manage and Publish. Works on Overview and Site Kits, with Tema active or not.
 
 ## 0.17.4
 
