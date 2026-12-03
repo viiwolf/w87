@@ -1,0 +1,117 @@
+{
+	"name": "Hospitality",
+	"industry": "Hospitality",
+	"tagline": "Hotels, resorts & venues",
+	"description": "A warm website for a boutique hotel, resort or venue: rooms and suites, dining, events and weddings, and an easy way to ask about dates.",
+	"cover": "hotel-hero.webp",
+	"colors": {
+		"primary": "#b8865b",
+		"secondary": "#6b3fa0",
+		"accent": "#e0569b",
+		"deep": "#151026",
+		"light": "#f7f2ea",
+		"highlight": "#e7c27d"
+	},
+	"features": [
+		"5 ready pages: Home, Rooms, Dining, Events, Contact",
+		"12 royalty-free images made for this kit",
+		"Uses your Noto brand colours and logo",
+		"Native WordPress blocks, editable anywhere",
+		"Header and footer from Tema"
+	],
+	"pages": [
+		{
+			"title": "Home",
+			"slug": "home",
+			"file": "home.html",
+			"template": "page-canvas",
+			"front": true
+		},
+		{
+			"title": "Rooms",
+			"slug": "rooms",
+			"file": "rooms.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Dining",
+			"slug": "dining",
+			"file": "dining.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Events",
+			"slug": "events",
+			"file": "events.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Contact",
+			"slug": "contact",
+			"file": "contact.html",
+			"template": "page-canvas"
+		}
+	],
+	"images": [
+		{
+			"file": "hotel-calm.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "hotel-cocktail.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "hotel-contact-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "hotel-dining-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "hotel-dish.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "hotel-event.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "hotel-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "hotel-pool.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "hotel-room-1.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "hotel-room-2.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "hotel-room-3.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "hotel-rooms-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		}
+	]
+}

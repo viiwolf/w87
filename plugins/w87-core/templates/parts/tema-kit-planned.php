@@ -16,6 +16,16 @@ $w87_core_next  = array(
 	array( __( 'Music & Entertainment', 'w87-core' ), __( 'Artists, studios & events', 'w87-core' ) ),
 	array( __( 'Photography & Visual Arts', 'w87-core' ), __( 'Portfolios & galleries', 'w87-core' ) ),
 );
+// Kits that ship with the installed theme are not "coming next" any more.
+$w87_core_have = isset( $w87_core['kits'] ) ? array_column( $w87_core['kits'], 'name' ) : array();
+$w87_core_next = array_values(
+	array_filter(
+		$w87_core_next,
+		static function ( $n ) use ( $w87_core_have ) {
+			return ! in_array( $n[0], $w87_core_have, true );
+		}
+	)
+);
 $w87_core_limit = isset( $w87_core_next_limit ) ? (int) $w87_core_next_limit : count( $w87_core_next );
 foreach ( array_slice( $w87_core_next, 0, $w87_core_limit ) as $w87_core_n ) :
 	?>

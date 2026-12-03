@@ -175,3 +175,23 @@ body:not(.tema-plain-badges) .tema-badge { display: inline-block; padding: 4px 1
 	.tema-wordmark { font-size: 20px; }
 	.tema-header .tema-tagline { display: none; }
 }
+
+/* Photo band: a full-width photo with centred text, used for calls to action. */
+.tema-hero--band.wp-block-cover { min-height: 420px; text-align: center; }
+.tema-hero--band .wp-block-cover__background { background: radial-gradient(70% 90% at 50% 50%, rgba(7, 13, 34, 0.78), rgba(7, 13, 34, 0.45)) !important; }
+.tema-hero--band h2 { color: #fff; }
+.tema-hero--band p { color: rgba(255, 255, 255, 0.88); }
+
+/* Photo cards: the picture fills the top of the card (no device frame). */
+.tema-card--photo .tema-shot, .tema-card--square .tema-shot { padding: 0; background: none; }
+.tema-card--photo .tema-shot img, .tema-card--square .tema-shot img { aspect-ratio: 4 / 3; object-position: center; border: 0; border-radius: 0; box-shadow: none; }
+.tema-card--square .tema-shot img { aspect-ratio: 1 / 1; }
+
+/* Menu: dishes with prices aligned to the right. */
+.tema-menu { gap: 40px !important; }
+.tema-menu h3 { padding-bottom: 10px; border-bottom: 2px solid var(--tema-primary); }
+.tema-menu__item { margin: 18px 0 0; }
+.tema-menu__item p { margin: 0; }
+.tema-menu__item strong { font-weight: 700; }
+.tema-menu__price { float: right; font-family: var(--wp--preset--font-family--alata); color: var(--tema-primary); }
+.tema-menu__desc { color: rgba(9, 19, 47, 0.68); font-size: 15px; }

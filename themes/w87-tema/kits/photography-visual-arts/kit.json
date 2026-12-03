@@ -1,0 +1,117 @@
+{
+	"name": "Photography & Visual Arts",
+	"industry": "Photography",
+	"tagline": "Portfolios & galleries",
+	"description": "A website for photographers, videographers, artists and galleries: a portfolio that lets the work lead, services and prints, your story and bookings.",
+	"cover": "photo-hero.webp",
+	"colors": {
+		"primary": "#c2185b",
+		"secondary": "#2a6fdb",
+		"accent": "#f06fa6",
+		"deep": "#0d0f1c",
+		"light": "#f5f4f2",
+		"highlight": "#e8c26a"
+	},
+	"features": [
+		"5 ready pages: Home, Portfolio, Services, About, Contact",
+		"12 royalty-free images made for this kit",
+		"Uses your Noto brand colours and logo",
+		"Native WordPress blocks, editable anywhere",
+		"Header and footer from Tema"
+	],
+	"pages": [
+		{
+			"title": "Home",
+			"slug": "home",
+			"file": "home.html",
+			"template": "page-canvas",
+			"front": true
+		},
+		{
+			"title": "Portfolio",
+			"slug": "portfolio",
+			"file": "portfolio.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Services",
+			"slug": "services",
+			"file": "services.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "About",
+			"slug": "about",
+			"file": "about.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Contact",
+			"slug": "contact",
+			"file": "contact.html",
+			"template": "page-canvas"
+		}
+	],
+	"images": [
+		{
+			"file": "photo-about-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "photo-calm.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "photo-contact-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "photo-gallery-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "photo-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "photo-paint.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "photo-portfolio-1.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "photo-portfolio-2.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "photo-portfolio-3.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "photo-portfolio-4.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "photo-prints.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "photo-studio.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		}
+	]
+}

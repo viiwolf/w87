@@ -1,0 +1,117 @@
+{
+	"name": "E-commerce",
+	"industry": "Retail",
+	"tagline": "Modern online store",
+	"description": "A modern store front for fashion, accessories, lifestyle or gifts: a bold home page, a collection page, delivery and returns, your story and contact. Product pages come from your shop plugin.",
+	"cover": "shop-hero.webp",
+	"colors": {
+		"primary": "#e0157f",
+		"secondary": "#1f7ae0",
+		"accent": "#ff6fb5",
+		"deep": "#0b1024",
+		"light": "#f4f3f8",
+		"highlight": "#ffc857"
+	},
+	"features": [
+		"5 ready pages: Home, Shop, Delivery & Returns, About, Contact",
+		"12 royalty-free images made for this kit",
+		"Uses your Noto brand colours and logo",
+		"Native WordPress blocks, editable anywhere",
+		"Header and footer from Tema"
+	],
+	"pages": [
+		{
+			"title": "Home",
+			"slug": "home",
+			"file": "home.html",
+			"template": "page-canvas",
+			"front": true
+		},
+		{
+			"title": "Shop",
+			"slug": "shop",
+			"file": "shop.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Delivery & Returns",
+			"slug": "delivery",
+			"file": "delivery.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "About",
+			"slug": "about",
+			"file": "about.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Contact",
+			"slug": "contact",
+			"file": "contact.html",
+			"template": "page-canvas"
+		}
+	],
+	"images": [
+		{
+			"file": "shop-about-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "shop-collection-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "shop-contact-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "shop-delivery.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "shop-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "shop-lifestyle.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "shop-product-bag.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "shop-product-candle.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "shop-product-headphones.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "shop-product-shoe.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "shop-product-sunglasses.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "shop-product-watch.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		}
+	]
+}

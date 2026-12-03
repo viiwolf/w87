@@ -1,0 +1,117 @@
+{
+	"name": "Transportation & Tourism",
+	"industry": "Travel",
+	"tagline": "Tours, transfers & travel",
+	"description": "A website for tour operators, safari companies, transfer services and travel agencies: tours, airport and private transfers, your story and enquiries.",
+	"cover": "tour-hero.webp",
+	"colors": {
+		"primary": "#e8562a",
+		"secondary": "#3b2f8f",
+		"accent": "#e84393",
+		"deep": "#0e1330",
+		"light": "#f6f1ea",
+		"highlight": "#ffc04d"
+	},
+	"features": [
+		"5 ready pages: Home, Tours, Transfers, About, Contact",
+		"12 royalty-free images made for this kit",
+		"Uses your Noto brand colours and logo",
+		"Native WordPress blocks, editable anywhere",
+		"Header and footer from Tema"
+	],
+	"pages": [
+		{
+			"title": "Home",
+			"slug": "home",
+			"file": "home.html",
+			"template": "page-canvas",
+			"front": true
+		},
+		{
+			"title": "Tours",
+			"slug": "tours",
+			"file": "tours.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Transfers",
+			"slug": "transfers",
+			"file": "transfers.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "About",
+			"slug": "about",
+			"file": "about.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Contact",
+			"slug": "contact",
+			"file": "contact.html",
+			"template": "page-canvas"
+		}
+	],
+	"images": [
+		{
+			"file": "tour-about-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "tour-calm.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "tour-camp.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "tour-city.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "tour-coast.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "tour-contact-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "tour-desert.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "tour-fleet.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "tour-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "tour-tours-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "tour-transfer.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "tour-wildlife.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		}
+	]
+}

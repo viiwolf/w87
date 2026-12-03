@@ -37,7 +37,7 @@ require __DIR__ . '/tema-stats.php';
 			<header><h2><?php echo $w87_core_icon( 'layers' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><?php esc_html_e( 'Site Kits', 'w87-core' ); ?> <small><?php esc_html_e( 'A complete, professional website to start from.', 'w87-core' ); ?></small></h2><a class="w87-noto-more" href="<?php echo esc_url( Tema::url( 'kits' ) ); ?>"><?php esc_html_e( 'View all kits', 'w87-core' ); ?> →</a></header>
 			<div class="w87-tema-kits is-row">
 				<?php
-				foreach ( $w87_core['kits'] as $w87_core_kit ) {
+				foreach ( array_slice( $w87_core['kits'], 0, 4 ) as $w87_core_kit ) {
 					$w87_core_state = $w87_core['states'][ $w87_core_kit['slug'] ];
 					require __DIR__ . '/tema-kit-card.php';
 				}

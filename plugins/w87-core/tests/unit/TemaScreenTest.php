@@ -148,7 +148,9 @@ class TemaScreenTest extends W87_Core_TestCase {
 			$this->assertSame( substr_count( $html, '<form' ), substr_count( $html, '</form>' ), $tab . ': balanced forms' );
 			if ( in_array( $tab, array( 'overview', 'kits' ), true ) ) {
 				$this->assertStringContainsString( 'Creative Agency', $html, $tab );
-				$this->assertStringContainsString( 'Coming next', $html, $tab );
+			}
+			if ( 'kits' === $tab ) {
+				$this->assertStringContainsString( 'Restaurant', $html, 'Every kit in the theme is listed.' );
 			}
 		}
 		$this->assertStringContainsString( 'Activate W87 Tema?', $html, 'Settings shows the activate dialog when Tema is not active.' );

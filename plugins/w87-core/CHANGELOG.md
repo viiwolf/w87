@@ -2,6 +2,18 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.17.2
+
+All eight W87 Tema site kits (theme 1.0.0-rc3).
+
+### Added
+- Seven new kits, each with five pages and twelve owned images: Wellness, E-commerce, Hospitality, Restaurant, Transportation & Tourism, Music & Entertainment, and Photography & Visual Arts.
+- Theme: photo and square cards, a photo call-to-action band and a restaurant menu section.
+- `tools/tema-kits.py` builds the kits from the image folders; every page passes block validation.
+
+### Changed
+- Overview shows the first four kits; Site Kits lists all of them. "Coming next" only lists kits the installed theme does not have.
+
 ## 0.17.1
 
 Fixes from the first check on core.wolf1987.com (W87 Tema 1.0.0-rc2).
