@@ -1,6 +1,33 @@
 # Changelog
 
+## 0.18.3
+
+### Fixed
+- Hide the duplicate W87 Ecosystem sidebar on Tema Builder, where Viza provides its own editor navigation. Other Tema screens retain the sidebar.
+
 All notable changes to W87 Core. Versions follow semantic versioning.
+
+## 0.18.2
+
+### Fixed
+- The W87 Ecosystem sidebar is back on every Command Center screen, with or without the W87 admin shell (undoes 0.18.1).
+- Dashboard W87 Ecosystem: adds **Tema** (Theme & Site Kits) and **Viza** (Visual Builder) with their versions and links, and **Noto** next to Medi as In Core. More Tools counted Medi and Noto as planned; they ship in Core (new product status `in-core`, "In Core"), so it now counts Forj and Taso. The strip fits any number of cards.
+- Tema tabs: one row however many tabs there are (eight with W87 Viza), instead of seven and one wrapped below.
+
+## 0.18.1
+
+### Changed
+- With the W87 admin shell on, the Command Center's W87 Ecosystem sidebar is not drawn on any Command Center screen (Dashboard, Sites, Projects, Tasks, Reporting, Noto, Tema). The shell's sidebar already has the W87 navigation; the screen uses the full width. With the shell off, nothing changes.
+
+## 0.18.0
+
+For W87 Viza 0.1.0.
+
+### Added
+- Tema > **Builder** tab, shown only when W87 Viza is active (`W87_VIZA_VERSION`). Core gives it its place in Tema; Viza mounts the builder through the `w87_tema_builder` action.
+- `Tema::viza()` and `Tema::builder_url( $post_id )`.
+- Site Kits: each applied page's link reads **Edit in Viza** and opens it in the Builder; the kit's **Edit in Viza** button opens its first page. Without Viza they stay as before.
+- Sidebar: **Viza** opens the Builder when Viza is active (no Planned badge).
 
 ## 0.17.7
 

@@ -245,6 +245,8 @@ final class CommandCenter {
 			array( 'box', __( 'Core', 'w87-core' ), __( 'Platform', 'w87-core' ), 'v' . W87_CORE_VERSION, 'good', admin_url( 'admin.php?page=' . SettingsPage::SLUG ) ),
 		);
 		foreach ( array(
+			'tema'      => array( 'layers', __( 'Tema', 'w87-core' ), __( 'Theme & Site Kits', 'w87-core' ), Tema::url() ),
+			'viza'      => array( 'globe', __( 'Viza', 'w87-core' ), __( 'Visual Builder', 'w87-core' ), Tema::viza() ? Tema::builder_url() : '#w87-cc-details' ),
 			'lumi'      => array( 'camera', __( 'Lumi', 'w87-core' ), __( 'Gallery & Lightbox', 'w87-core' ), $medi ),
 			'sona'      => array( 'wave', __( 'Sona', 'w87-core' ), __( 'Audio & Media', 'w87-core' ), admin_url( 'admin.php?page=' . MediaGallery::SONA_SLUG ) ),
 			'converter' => array( 'refresh', __( 'Convert', 'w87-core' ), __( 'WebP + More', 'w87-core' ), add_query_arg( 'tab', 'convert', $medi ) ),
@@ -254,6 +256,8 @@ final class CommandCenter {
 			$version = isset( $product['version'] ) ? (string) $product['version'] : '';
 			if ( 'active' === $status && '' !== $version ) {
 				$badge = array( 'v' . $version, 'good' );
+			} elseif ( \W87\Core\Products::PLANNED === $status ) {
+				$badge = array( __( 'Planned', 'w87-core' ), 'muted' );
 			} elseif ( 'converter' === $key ) {
 				$badge = array( __( 'In Medi', 'w87-core' ), 'info' );
 			} else {
@@ -262,6 +266,7 @@ final class CommandCenter {
 			$eco[] = array( $def[0], $def[1], $def[2], $badge[0], $badge[1], $def[3] );
 			if ( 'sona' === $key ) {
 				$eco[] = array( 'image', __( 'Medi', 'w87-core' ), __( 'Media Hub', 'w87-core' ), __( 'In Core', 'w87-core' ), 'info', add_query_arg( 'tab', 'library', $medi ) );
+				$eco[] = array( 'pen', __( 'Noto', 'w87-core' ), __( 'Brand & Logos', 'w87-core' ), __( 'In Core', 'w87-core' ), 'info', admin_url( 'admin.php?page=' . Noto::SLUG ) );
 			}
 		}
 		$planned = 0;

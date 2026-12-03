@@ -39,6 +39,7 @@ $w87_core_pv = static function ( array $req, $title ) {
 
 $w87_core_heroes = array(
 	'overview'  => array( __( 'Theme & Site Kit System', 'w87-core' ), __( 'The official W87 theme for professional websites.', 'w87-core' ) ),
+	'builder'   => array( __( 'Theme Builder', 'w87-core' ), __( 'Build pages visually with W87 blocks. Powered by W87 Viza.', 'w87-core' ) ),
 	'kits'      => array( __( 'Site Kits', 'w87-core' ), __( 'Professional website kits built for real businesses.', 'w87-core' ) ),
 	'templates' => array( __( 'Template Library', 'w87-core' ), __( 'Page templates for every part of your site.', 'w87-core' ) ),
 	'patterns'  => array( __( 'Patterns Library', 'w87-core' ), __( 'Reusable, professional sections for any page.', 'w87-core' ) ),
@@ -60,8 +61,10 @@ $w87_core_msgs   = array(
 $w87_core_error  = 'error' === $w87_core['notice'] ? (string) get_transient( 'w87_tema_err_' . get_current_user_id() ) : '';
 ?>
 <div class="w87-core-app w87-cc w87-ws w87-noto w87-tema" data-w87-core="<?php echo esc_attr( W87_CORE_VERSION ); ?>" data-w87-view="tema">
-	<div class="w87-cc-shell">
-		<?php require __DIR__ . '/parts/studio-sidebar.php'; ?>
+	<div class="w87-cc-shell<?php echo 'builder' === $w87_core_tab ? ' w87-cc-shell--viza-builder' : ''; ?>">
+		<?php if ( 'builder' !== $w87_core_tab ) : ?>
+			<?php require __DIR__ . '/parts/studio-sidebar.php'; ?>
+		<?php endif; ?>
 
 		<main class="w87-cc-main">
 			<?php require __DIR__ . '/parts/studio-top.php'; ?>

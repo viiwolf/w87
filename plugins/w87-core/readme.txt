@@ -4,7 +4,7 @@ Tags: admin, dashboard, command center
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.17.7
+Stable tag: 0.18.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,20 @@ Open `/wp-admin/index.php?w87_native=1`, tick "Use the classic WordPress Dashboa
 Users with `manage_options`. Users with `edit_posts` see the Client view. Others keep native WordPress.
 
 == Changelog ==
+
+= 0.18.3 =
+* Hide the duplicate W87 Ecosystem sidebar on Tema Builder; Viza provides its own editor navigation. Other Tema screens retain the sidebar.
+
+= 0.18.2 =
+* The W87 Ecosystem sidebar is back on every Command Center screen (undoes 0.18.1).
+* Dashboard W87 Ecosystem: Tema and Viza with their versions, Noto alongside Medi as "In Core", and More Tools counts only what is really planned (Forj and Taso).
+* Tema's tabs stay on one row with the Builder tab added.
+
+= 0.18.1 =
+* One sidebar: with the W87 admin shell on, Command Center screens no longer draw their own W87 Ecosystem sidebar, so the page gets the full width.
+
+= 0.18.0 =
+* Ready for W87 Viza: with the Viza plugin active, Tema gets a Builder tab, kit pages and the Pages list get "Edit in Viza", and Viza in the sidebar opens the Builder instead of showing Planned.
 
 = 0.17.7 =
 * Tema > Theme Settings has a Site contact email. W87 Tema 1.0.0 shows it in the footer and contact sections, and every kit you apply uses it instead of the sample address.

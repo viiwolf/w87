@@ -65,7 +65,9 @@ $w87_core_eco = array(
 		),
 	),
 	array( 'layers', __( 'Tema', 'w87-core' ), \W87\Core\Admin\Tema::url(), current_user_can( 'manage_options' ), 'tema', false, $w87_core_tema_subs ),
-	array( 'globe', __( 'Viza', 'w87-core' ), $w87_core_planned, true, 'viza', true, array() ),
+	\W87\Core\Admin\Tema::viza()
+		? array( 'globe', __( 'Viza', 'w87-core' ), \W87\Core\Admin\Tema::builder_url(), current_user_can( 'manage_options' ), 'viza', false, array() )
+		: array( 'globe', __( 'Viza', 'w87-core' ), $w87_core_planned, true, 'viza', true, array() ),
 	array( 'zap', __( 'Forj', 'w87-core' ), $w87_core_planned, true, 'forj', true, array() ),
 	array( 'calendar', __( 'Taso', 'w87-core' ), $w87_core_planned, true, 'taso', true, array() ),
 	array( 'image', __( 'Medi', 'w87-core' ), add_query_arg( 'tab', 'library', $w87_core_d['medi'] ), $w87_core_media, 'medi', false, array() ),
