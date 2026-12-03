@@ -901,7 +901,7 @@ final class MediaGallery {
 					size_format( wp_max_upload_size() )
 				)
 			) . '</li>';
-			echo '<li>' . esc_html__( 'Light, Dark or Auto appearance and the brand colours come from W87 Core > Site Profile, and move to W87 Noto when it ships.', 'w87-core' ) . '</li>';
+			echo '<li>' . esc_html__( 'Light, Dark or Auto appearance is set in W87 Core > Settings; brand colours come from W87 Noto.', 'w87-core' ) . '</li>';
 			echo '<li>' . esc_html__( 'Layout, thumbnail size, items per page and open panels are remembered in this browser.', 'w87-core' ) . '</li>';
 			echo '</ul>';
 			if ( current_user_can( 'manage_options' ) ) {
@@ -914,7 +914,7 @@ final class MediaGallery {
 			$coming = array(
 				'playlists' => array( __( 'Playlists', 'w87-core' ), __( 'Group tracks into ordered playlists you can place on any page with one block or shortcode. Until then, WordPress\'s own Audio Playlist block works with the tracks in this library.', 'w87-core' ) ),
 				'podcasts'  => array( __( 'Podcasts', 'w87-core' ), __( 'Shows, episodes and a podcast feed for Apple Podcasts and Spotify, built on the tracks in this library.', 'w87-core' ) ),
-				'player'    => array( __( 'Player', 'w87-core' ), __( 'A W87 audio player for your pages that shows the track poster, title and artist, styled from your Site Profile brand.', 'w87-core' ) ),
+				'player'    => array( __( 'Player', 'w87-core' ), __( 'A W87 audio player for your pages that shows the track poster, title and artist, styled from your W87 Noto brand.', 'w87-core' ) ),
 				'metadata'  => array( __( 'Metadata (SEO)', 'w87-core' ), __( 'A site-wide view of tracks missing an artist, album, description or poster. Today each track\'s checks are in the SEO tab of its details panel in the Library.', 'w87-core' ) ),
 			);
 			$c      = isset( $coming[ $tab ] ) ? $coming[ $tab ] : array( '', '' );

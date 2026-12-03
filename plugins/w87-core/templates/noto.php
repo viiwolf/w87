@@ -386,7 +386,7 @@ $w87_core_soon = static function ( $title, $text ) {
 							</li>
 						<?php endforeach; ?>
 					</ul>
-					<p class="w87-noto-note"><?php esc_html_e( 'To move every W87 setting to another site, use W87 Core > Site Profile > Export.', 'w87-core' ); ?></p>
+					<p class="w87-noto-note"><?php esc_html_e( 'To move every W87 setting to another site, use W87 Core > Settings > Backup > Export.', 'w87-core' ); ?></p>
 				</section>
 
 			<?php else : ?>

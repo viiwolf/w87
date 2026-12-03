@@ -4,7 +4,16 @@ All notable changes to W87 Core. Versions follow semantic versioning.
 
 ## 0.17.8
 
+Includes Vincent's 0.17.7 (site contact email, Tema fixes) and W87 Tema 1.0.0.
+
 ### Added
+- **W87 Core > Settings**, built to Vincent's five Settings mockups: one screen with General, Admin Shell, Products, Backup and Help tabs.
+  - General: start-screen switches, Light/Dark/Auto appearance, and **Use WordPress default appearance** (per person: plain WordPress screens without the Admin Shell; W87 screens keep their design).
+  - Admin Shell: mode (On for everyone, Preview only, Off) and the four switches. The brand is managed in W87 Noto.
+  - Products: Lumi and Sona on/off switches (only when installed and active), links to Medi, Noto and Tema.
+  - Backup: export, import with a check before applying, and restore the profile from before the last import.
+  - Help: a direct link to the WordPress Dashboard and troubleshooting notes.
+- The old Site Profile and Admin Shell screens now open the matching tab, so old links keep working.
 - Projects > Details has two new fields: **W87 product** and **Website label**. On the front end, any status pill marked `data-w87-product="<product>"` inside a Custom HTML block shows the label of the project that tracks that product (newest change wins). Pills without a linked project keep the text written on the page, so nothing breaks without Core. Only labels from a fixed list can appear; no free text reaches the website.
 
 ## 0.17.7
