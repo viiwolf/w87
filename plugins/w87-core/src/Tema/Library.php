@@ -169,14 +169,14 @@ class Library {
 	 * Patterns split into sections and global sections. Pure.
 	 *
 	 * @param array $patterns From patterns().
-	 * @param bool  $global   True for global sections.
+	 * @param bool  $want     True for global sections.
 	 * @return array
 	 */
-	public static function filter_global( array $patterns, $global ) {
+	public static function filter_global( array $patterns, $want ) {
 		return array_filter(
 			$patterns,
-			static function ( $p ) use ( $global ) {
-				return in_array( self::GLOBAL_CATEGORY, $p['categories'], true ) === $global;
+			static function ( $p ) use ( $want ) {
+				return in_array( self::GLOBAL_CATEGORY, $p['categories'], true ) === $want;
 			}
 		);
 	}

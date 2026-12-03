@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$w87_core_next  = array(
+$w87_core_next = array(
 	array( __( 'Wellness', 'w87-core' ), __( 'Spa, health & healing', 'w87-core' ) ),
 	array( __( 'E-commerce', 'w87-core' ), __( 'Modern online store', 'w87-core' ) ),
 	array( __( 'Hospitality', 'w87-core' ), __( 'Hotels, resorts & venues', 'w87-core' ) ),
@@ -17,8 +17,8 @@ $w87_core_next  = array(
 	array( __( 'Photography & Visual Arts', 'w87-core' ), __( 'Portfolios & galleries', 'w87-core' ) ),
 );
 // Kits that ship with the installed theme are not "coming next" any more.
-$w87_core_have = isset( $w87_core['kits'] ) ? array_column( $w87_core['kits'], 'name' ) : array();
-$w87_core_next = array_values(
+$w87_core_have  = isset( $w87_core['kits'] ) ? array_column( $w87_core['kits'], 'name' ) : array();
+$w87_core_next  = array_values(
 	array_filter(
 		$w87_core_next,
 		static function ( $n ) use ( $w87_core_have ) {

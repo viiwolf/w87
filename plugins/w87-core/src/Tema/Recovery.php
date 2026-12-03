@@ -55,15 +55,15 @@ class Recovery {
 	/**
 	 * The restore point for an outside activation, or null. Pure.
 	 *
-	 * @param string $new      New stylesheet.
+	 * @param string $to       New stylesheet.
 	 * @param string $old      Old stylesheet.
 	 * @param string $template Old template.
 	 * @param string $name     Old theme name.
 	 * @param bool   $ours     Whether activate() is switching.
 	 * @return array|null
 	 */
-	public static function outside_point( $new, $old, $template, $name, $ours ) {
-		if ( $ours || ! in_array( $new, array( Library::THEME, Library::CHILD ), true ) || '' === $old || in_array( $old, array( Library::THEME, Library::CHILD ), true ) ) {
+	public static function outside_point( $to, $old, $template, $name, $ours ) {
+		if ( $ours || ! in_array( $to, array( Library::THEME, Library::CHILD ), true ) || '' === $old || in_array( $old, array( Library::THEME, Library::CHILD ), true ) ) {
 			return null;
 		}
 		return array(
@@ -116,24 +116,24 @@ class Recovery {
 	/**
 	 * Add a point to the front of the list and keep the newest KEEP. Pure.
 	 *
-	 * @param array $list  Points.
-	 * @param array $point New point.
+	 * @param array $points Points.
+	 * @param array $point  New point.
 	 * @return array
 	 */
-	public static function push( array $list, array $point ) {
-		array_unshift( $list, $point );
-		return array_slice( $list, 0, self::KEEP );
+	public static function push( array $points, array $point ) {
+		array_unshift( $points, $point );
+		return array_slice( $points, 0, self::KEEP );
 	}
 
 	/**
 	 * Find a point by ID. Pure.
 	 *
-	 * @param array  $list Points.
-	 * @param string $id   ID.
+	 * @param array  $points Points.
+	 * @param string $id     ID.
 	 * @return int Index, or -1.
 	 */
-	public static function find( array $list, $id ) {
-		foreach ( $list as $i => $p ) {
+	public static function find( array $points, $id ) {
+		foreach ( $points as $i => $p ) {
 			if ( isset( $p['id'] ) && $p['id'] === $id ) {
 				return (int) $i;
 			}
