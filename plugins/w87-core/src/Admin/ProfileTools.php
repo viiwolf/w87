@@ -9,6 +9,7 @@ namespace W87\Core\Admin;
 
 use W87\Core\Plugin;
 use W87\Core\Profile\Schema;
+use W87\Core\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -142,8 +143,8 @@ final class ProfileTools {
 	}
 
 	/**
-	 * Save the shared appearance (light, dark or auto) in the profile, and this
-	 * person's choice of plain WordPress screens.
+	 * Save the shared appearance (light, dark or auto) in the profile, and the
+	 * site-wide WordPress default appearance switch.
 	 *
 	 * @return void
 	 */
@@ -161,12 +162,10 @@ final class ProfileTools {
 		$branding['appearance'] = $value;
 		$data['branding']       = $branding;
 		$profile->save( $data );
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked in guard().
-		if ( ! empty( $_POST['w87_plain'] ) ) {
-			update_user_meta( get_current_user_id(), SettingsPage::PLAIN_META, '1' );
-		} else {
-			delete_user_meta( get_current_user_id(), SettingsPage::PLAIN_META );
-		}
+		$core               = get_option( Settings::OPTION, array() );
+		$core               = is_array( $core ) ? $core : array();
+		$core['wp_default'] = ! empty( $_POST['w87_wp_default'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked in guard().
+		update_option( Settings::OPTION, Settings::sanitize( $core ) );
 		wp_safe_redirect( SettingsPage::url( 'general', array( 'w87_notice' => 'appearance' ) ) );
 		exit;
 	}

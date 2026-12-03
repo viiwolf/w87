@@ -47,7 +47,6 @@ class SettingsScreenTest extends W87_Core_TestCase {
 				'option'     => 'w87_core_settings',
 				'group'      => 'w87_core_settings_group',
 				'look'       => 'dark',
-				'plain'      => false,
 				'shell'      => true,
 				'products'   => array(
 					array( 'slug' => 'lumi', 'name' => 'W87 Lumi', 'icon' => 'spark', 'link' => 'https://example.test/lumi', 'button' => 'Settings', 'switch' => true, 'status' => '' ),
@@ -91,7 +90,7 @@ class SettingsScreenTest extends W87_Core_TestCase {
 		$this->assertStringContainsString( 'w87_core_settings[redirect_dashboard]" checked', $html );
 		$this->assertStringContainsString( 'w87_core_profile_appearance', $html );
 		$this->assertStringContainsString( 'value="dark"  checked', $html );
-		$this->assertStringContainsString( 'name="w87_plain"', $html );
+		$this->assertStringContainsString( 'name="w87_wp_default"', $html );
 		$this->assertStringContainsString( 'Edit branding in Noto', $html );
 	}
 
@@ -100,6 +99,8 @@ class SettingsScreenTest extends W87_Core_TestCase {
 		$this->assertStringContainsString( 'value="w87cc_settings"', $html );
 		$this->assertStringContainsString( 'w87cc_settings[mode]', $html );
 		$this->assertStringContainsString( 'Managed in W87 Noto', $html );
+		$plain = $this->render( $this->data( 'shell', array( 'settings' => array( 'wp_default' => true ) ) ) );
+		$this->assertStringContainsString( 'WordPress default appearance', $plain );
 		$off = $this->render( $this->data( 'shell', array( 'shell' => false ) ) );
 		$this->assertStringNotContainsString( 'w87cc_settings[mode]', $off );
 	}

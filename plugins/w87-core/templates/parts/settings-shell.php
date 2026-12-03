@@ -15,6 +15,9 @@ defined( 'ABSPATH' ) || exit;
 		<?php if ( ! $w87_core['shell'] ) : ?>
 			<p class="w87-set-note"><?php esc_html_e( 'The standalone Wolf1987 Command Center plugin is active, so the admin shell built into W87 Core stays off. Deactivate the standalone plugin to manage the shell here; its settings carry over.', 'w87-core' ); ?></p>
 		<?php else : ?>
+			<?php if ( ! empty( $w87_core['settings']['wp_default'] ) ) : ?>
+				<p class="w87-ws-flash is-bad"><?php esc_html_e( 'The site uses the WordPress default appearance (General > Appearance), so the shell stays off whatever is chosen here.', 'w87-core' ); ?></p>
+			<?php endif; ?>
 			<?php $w87_core_mode = (string) w87cc_get( 'mode' ); ?>
 			<form method="post" action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>">
 				<?php settings_fields( 'w87cc_settings' ); ?>

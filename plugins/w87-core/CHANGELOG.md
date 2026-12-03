@@ -8,7 +8,7 @@ Includes Vincent's 0.17.7 (site contact email, Tema fixes) and W87 Tema 1.0.0.
 
 ### Added
 - **W87 Core > Settings**, built to Vincent's five Settings mockups: one screen with General, Admin Shell, Products, Backup and Help tabs.
-  - General: start-screen switches, Light/Dark/Auto appearance, and **Use WordPress default appearance** (per person: plain WordPress screens without the Admin Shell; W87 screens keep their design).
+  - General: start-screen switches, Light/Dark/Auto appearance, and **Use WordPress default appearance** (site-wide: the Admin Shell stays off for everyone while it is on, and the saved shell mode comes back when it is turned off; W87 screens keep their design).
   - Admin Shell: mode (On for everyone, Preview only, Off) and the four switches. The brand is managed in W87 Noto.
   - Products: Lumi and Sona on/off switches (only when installed and active), links to Medi, Noto and Tema.
   - Backup: export, import with a check before applying, and restore the profile from before the last import.

@@ -47,11 +47,6 @@ final class SettingsPage {
 	);
 
 	/**
-	 * User meta: this person prefers plain WordPress screens (no Admin Shell).
-	 */
-	const PLAIN_META = 'w87_core_plain_wp';
-
-	/**
 	 * Plugin.
 	 *
 	 * @var Plugin
@@ -77,27 +72,28 @@ final class SettingsPage {
 		add_action( 'admin_init', array( $this, 'legacy_redirect' ), 1 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
 		add_action( 'admin_post_' . self::ACTION, array( $this, 'handle' ) );
-		add_filter( 'w87cc_enabled', array( __CLASS__, 'shell_for_user' ) );
+		add_filter( 'w87cc_enabled', array( __CLASS__, 'shell_filter' ) );
 	}
 
 	/**
-	 * Whether a user chose plain WordPress screens.
+	 * Whether the site uses the WordPress default appearance.
 	 *
-	 * @param int $user_id User ID.
 	 * @return bool
 	 */
-	public static function prefers_plain( $user_id ) {
-		return $user_id && '1' === (string) get_user_meta( (int) $user_id, self::PLAIN_META, true );
+	public static function wp_default() {
+		$opt = get_option( Settings::OPTION, array() );
+		return is_array( $opt ) && ! empty( $opt['wp_default'] );
 	}
 
 	/**
-	 * Keep the Admin Shell off for people who chose plain WordPress.
+	 * Keep the Admin Shell off everywhere while the site uses the WordPress
+	 * default appearance. The saved shell mode is kept for when it is turned off.
 	 *
 	 * @param bool $on Shell on.
 	 * @return bool
 	 */
-	public static function shell_for_user( $on ) {
-		return $on && ! self::prefers_plain( get_current_user_id() );
+	public static function shell_filter( $on ) {
+		return $on && ! self::wp_default();
 	}
 
 	/**
@@ -276,7 +272,6 @@ final class SettingsPage {
 				'pending'    => get_transient( ProfileTools::PENDING . get_current_user_id() ),
 				'checkpoint' => $profile->checkpoint(),
 				'noto'       => admin_url( 'admin.php?page=' . Noto::SLUG ),
-				'plain'      => self::prefers_plain( $user->ID ),
 			)
 		);
 	}

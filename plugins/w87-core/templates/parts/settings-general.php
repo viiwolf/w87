@@ -68,7 +68,7 @@ $w87_core_opt = $w87_core['option'];
 				<?php endforeach; ?>
 			</fieldset>
 			<div class="w87-set-rows">
-				<?php $w87_core_switch( 'w87_plain', __( 'Use WordPress default appearance', 'w87-core' ), $w87_core['plain'], __( 'Just for you: plain WordPress screens without the Admin Shell. W87 screens keep their design.', 'w87-core' ) ); ?>
+				<?php $w87_core_switch( 'w87_wp_default', __( 'Use WordPress default appearance', 'w87-core' ), ! empty( $w87_core['settings']['wp_default'] ), __( 'For everyone: plain WordPress screens, with the Admin Shell off. W87 screens keep their design.', 'w87-core' ) ); ?>
 			</div>
 			<div class="w87-set-foot">
 				<?php $w87_core_link( $w87_core['noto'], __( 'Edit branding in Noto', 'w87-core' ) ); ?>

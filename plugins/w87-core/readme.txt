@@ -46,7 +46,7 @@ Users with `manage_options`. Users with `edit_posts` see the Client view. Others
 
 = 0.17.8 =
 * New W87 Core > Settings screen with General, Admin Shell, Products, Backup and Help tabs. The old Site Profile and Admin Shell screens open the matching tab.
-* Use WordPress default appearance: each person can choose plain WordPress screens without the Admin Shell.
+* Use WordPress default appearance: one switch gives the whole site plain WordPress screens (Admin Shell off) without losing the shell settings.
 * Projects can be linked to a W87 product and given a website label (Planned, In development, In testing, Experimental, Live on this site, In use on our sites, Released). Status pills on the website marked with that product follow the project, so the site updates as the work moves.
 
 = 0.17.7 =

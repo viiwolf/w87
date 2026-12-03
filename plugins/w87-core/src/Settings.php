@@ -19,6 +19,7 @@ final class Settings {
 
 	/**
 	 * Default values. Every redirect is off until a person turns it on.
+	 * wp_default: plain WordPress for everyone (the Admin Shell stays off).
 	 *
 	 * @return array<string,mixed>
 	 */
@@ -26,6 +27,7 @@ final class Settings {
 		return array(
 			'redirect_dashboard' => false,
 			'redirect_login'     => false,
+			'wp_default'         => false,
 		);
 	}
 
@@ -91,6 +93,14 @@ final class Settings {
 		$clean = self::defaults();
 		foreach ( array( 'redirect_dashboard', 'redirect_login' ) as $key ) {
 			$clean[ $key ] = ! empty( $input[ $key ] );
+		}
+		// Saved from the Appearance card, not this form: keep the stored value
+		// unless the input carries it.
+		if ( array_key_exists( 'wp_default', $input ) ) {
+			$clean['wp_default'] = ! empty( $input['wp_default'] );
+		} else {
+			$stored              = get_option( self::OPTION, array() );
+			$clean['wp_default'] = is_array( $stored ) && ! empty( $stored['wp_default'] );
 		}
 		return $clean;
 	}
