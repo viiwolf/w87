@@ -43,6 +43,15 @@ class ShellTest extends W87_Core_TestCase {
 		$this->assertArrayNotHasKey( 'landing', w87cc_defaults() );
 	}
 
+	public function test_sanitize_keeps_fields_not_on_the_form() {
+		Functions\when( 'get_option' )->justReturn( array( 'brand_name' => 'WOLF 1987', 'promo_title' => 'Portfolio' ) );
+		$out = w87cc_sanitize( array( 'mode' => 'on', 'hide_toolbar' => '1' ) );
+		$this->assertSame( 'WOLF 1987', $out['brand_name'] );
+		$this->assertSame( 'Portfolio', $out['promo_title'] );
+		$this->assertSame( 1, $out['hide_toolbar'] );
+		$this->assertSame( 0, $out['seo_column'] );
+	}
+
 	public function test_menu_rules() {
 		$this->assertTrue( w87cc_rule_match( 'w87-lumi', '~^w87-' ) );
 		$this->assertTrue( w87cc_rule_match( 'w87-core', 'w87-core' ) );
@@ -169,6 +178,7 @@ class ShellTest extends W87_Core_TestCase {
 	}
 
 	public function test_inbox_on_by_default() {
+		Functions\when( 'get_option' )->justReturn( array() );
 		$this->assertSame( 1, w87cc_defaults()['notice_inbox'] );
 		$this->assertSame( 0, w87cc_sanitize( array() )['notice_inbox'] );
 	}

@@ -4,6 +4,7 @@
  *
  *   [w87_sona]                          Track list of the default playlist.
  *   [w87_sona ids="12,15" layout="list" title="Latest releases"]
+ *   [w87_sona folder="studio-sessions"]  A W87 Medi playlist (needs W87 Core).
  *   [w87_sona_button ids="12" label="Listen now"]
  *
  * Avada (or any builder) buttons can also use plain links:
@@ -29,6 +30,23 @@ final class W87_Sona_Shortcode {
 		return array_filter( array_map( 'absint', preg_split( '/[\s,]+/', $raw ) ) );
 	}
 
+	/**
+	 * Tracks for a shortcode: a Medi folder, listed IDs, or the default playlist.
+	 *
+	 * @param array $atts Shortcode attributes.
+	 * @return array[]
+	 */
+	private static function tracks( $atts ) {
+		if ( isset( $atts['folder'] ) && '' !== trim( (string) $atts['folder'] ) ) {
+			$folder = trim( (string) $atts['folder'] );
+			return W87_Sona_Tracks::folder( ctype_digit( $folder ) ? absint( $folder ) : sanitize_title( $folder ) );
+		}
+		if ( '' === trim( (string) $atts['ids'] ) ) {
+			return W87_Sona_Tracks::site();
+		}
+		return W87_Sona_Tracks::get( self::ids( $atts['ids'] ) );
+	}
+
 	private static function ready() {
 		if ( ! W87_Sona_Frontend::should_run() ) {
 			return false;
@@ -44,13 +62,14 @@ final class W87_Sona_Shortcode {
 		$atts   = shortcode_atts(
 			array(
 				'ids'    => '',
+				'folder' => '',
 				'layout' => 'grid',
 				'title'  => '',
 			),
 			$atts,
 			'w87_sona'
 		);
-		$tracks = W87_Sona_Tracks::get( self::ids( $atts['ids'] ) );
+		$tracks = self::tracks( $atts );
 		if ( ! $tracks || ! self::ready() ) {
 			return '';
 		}
@@ -94,13 +113,14 @@ final class W87_Sona_Shortcode {
 	public static function render_button( $atts ) {
 		$atts   = shortcode_atts(
 			array(
-				'ids'   => '',
-				'label' => __( 'Listen now', 'w87-sona' ),
+				'ids'    => '',
+				'folder' => '',
+				'label'  => __( 'Listen now', 'w87-sona' ),
 			),
 			$atts,
 			'w87_sona_button'
 		);
-		$tracks = W87_Sona_Tracks::get( self::ids( $atts['ids'] ) );
+		$tracks = self::tracks( $atts );
 		if ( ! $tracks || ! self::ready() ) {
 			return '';
 		}

@@ -27,7 +27,7 @@ final class MediaGallery {
 	const LIB_SLUG  = 'w87-core-library'; // 0.9.0 only; now redirects.
 	const SONA_SLUG = 'w87-core-sona';
 	const HUB_TABS  = array( 'library', 'convert', 'settings' );
-	const TABS      = array( 'gallery', 'videos', 'favicon' );
+	const TABS      = array( 'gallery', 'videos', 'galleries', 'favicon' );
 	const SONA_TABS = array( 'library', 'playlists', 'podcasts', 'player', 'metadata' );
 
 	/**
@@ -74,7 +74,7 @@ final class MediaGallery {
 		add_submenu_page( self::SLUG, __( 'W87 Sona Audio Library', 'w87-core' ), __( 'W87 Sona', 'w87-core' ), 'upload_files', self::SONA_SLUG, array( $this, 'render' ) );
 		add_submenu_page( self::SLUG, __( 'Media Library', 'w87-core' ), __( 'Media Library', 'w87-core' ), 'upload_files', 'upload.php' );
 		if ( self::converter_active() ) {
-			add_submenu_page( self::SLUG, __( 'Convert (WebP+M)', 'w87-core' ), __( 'Convert (WebP+M)', 'w87-core' ), 'upload_files', 'upload.php?page=w87-converter' );
+			add_submenu_page( self::SLUG, __( 'Convert (WebP+M)', 'w87-core' ), __( 'Convert (WebP+M)', 'w87-core' ), 'upload_files', self::convert_slug() );
 		}
 	}
 
@@ -100,7 +100,7 @@ final class MediaGallery {
 		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
 		$tab  = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
 		// phpcs:enable
-		$to = self::legacy_target( $page, $tab, self::converter_active() );
+		$to = self::legacy_target( $page, $tab, self::converter_active(), MediConvert::ready() );
 		if ( null !== $to ) {
 			wp_safe_redirect( 'converter' === $to[0] ? admin_url( 'upload.php?page=w87-converter' ) : self::url( $to[1], $to[0] ) );
 			exit;
@@ -113,16 +113,20 @@ final class MediaGallery {
 	 * @param string $page      Page slug.
 	 * @param string $tab       Tab.
 	 * @param bool   $converter Is the converter active.
+	 * @param bool   $drawn     Does Medi draw the converter's screen itself.
 	 * @return array{0:string,1:string}|null Product (or 'converter') and tab.
 	 */
-	public static function legacy_target( $page, $tab, $converter ) {
+	public static function legacy_target( $page, $tab, $converter, $drawn = false ) {
+		if ( 'w87-converter' === $page ) {
+			return $converter && $drawn ? array( 'medi', 'convert' ) : null;
+		}
 		if ( self::LIB_SLUG === $page ) {
 			return array( 'medi', self::tab( $tab, 'medi' ) );
 		}
 		if ( ! in_array( $page, array( self::SLUG, self::SONA_SLUG ), true ) ) {
 			return null;
 		}
-		if ( 'convert' === $tab && $converter ) {
+		if ( 'convert' === $tab && $converter && ! $drawn ) {
 			return array( 'converter', '' );
 		}
 		if ( self::SONA_SLUG === $page && in_array( $tab, array( 'settings', 'convert' ), true ) ) {
@@ -177,7 +181,11 @@ final class MediaGallery {
 			return 'upload.php?page=w87-converter';
 		}
 		if ( 'medi' === self::current_product() ) {
-			return 'library' === self::current_tab( 'medi' ) ? 'upload.php' : '';
+			$tab = self::current_tab( 'medi' );
+			if ( 'convert' === $tab && self::medi_converts() ) {
+				return self::convert_slug();
+			}
+			return 'library' === $tab ? 'upload.php' : '';
 		}
 		return $submenu_file;
 	}
@@ -200,6 +208,25 @@ final class MediaGallery {
 	private static function on_converter() {
 		global $pagenow;
 		return 'upload.php' === $pagenow && 'w87-converter' === self::get_page() && self::converter_active();
+	}
+
+	/**
+	 * Does Medi show the converter on its own Convert tab?
+	 *
+	 * @return bool
+	 */
+	private static function medi_converts() {
+		return self::converter_active() && MediConvert::ready();
+	}
+
+	/**
+	 * Menu slug of Convert: the Medi tab, or the converter's own page when
+	 * an older converter is installed that Medi cannot draw.
+	 *
+	 * @return string
+	 */
+	private static function convert_slug() {
+		return self::medi_converts() ? 'admin.php?page=' . self::SLUG . '&tab=convert' : 'upload.php?page=w87-converter';
 	}
 
 	/**
@@ -231,9 +258,10 @@ final class MediaGallery {
 				'slug'   => self::SLUG,
 				'accept' => 'image/*,video/*',
 				'tabs'   => array(
-					'gallery' => array( __( 'Gallery', 'w87-core' ), 'media', 'visual' ),
-					'videos'  => array( __( 'Videos', 'w87-core' ), 'video', 'video' ),
-					'favicon' => array( __( 'Favicon', 'w87-core' ), 'brush', '' ),
+					'gallery'   => array( __( 'Gallery', 'w87-core' ), 'media', 'visual' ),
+					'videos'    => array( __( 'Videos', 'w87-core' ), 'video', 'video' ),
+					'galleries' => array( __( 'Galleries', 'w87-core' ), 'grid', '' ),
+					'favicon'   => array( __( 'Favicon', 'w87-core' ), 'brush', '' ),
 				),
 			),
 			'sona' => array(
@@ -307,7 +335,7 @@ final class MediaGallery {
 			'lumi'     => array( __( 'Lumi', 'w87-core' ), __( 'Photos & Video', 'w87-core' ), 'camera', self::url( '', 'lumi' ) ),
 			'sona'     => array( __( 'Sona', 'w87-core' ), __( 'Audio & Podcasts', 'w87-core' ), 'wave', self::url( '', 'sona' ) ),
 			'library'  => array( __( 'Library', 'w87-core' ), __( 'All Media', 'w87-core' ), 'folder', self::url( '', 'medi' ) ),
-			'convert'  => array( __( 'Convert', 'w87-core' ), __( 'WebP + More', 'w87-core' ), 'convert', self::converter_active() ? admin_url( 'upload.php?page=w87-converter' ) : self::url( 'convert', 'medi' ) ),
+			'convert'  => array( __( 'Convert', 'w87-core' ), __( 'WebP + More', 'w87-core' ), 'convert', self::converter_active() && ! MediConvert::ready() ? admin_url( 'upload.php?page=w87-converter' ) : self::url( 'convert', 'medi' ) ),
 			'settings' => array( __( 'Settings', 'w87-core' ), __( 'Medi Options', 'w87-core' ), 'settings', self::url( 'settings', 'medi' ) ),
 		);
 	}
@@ -368,6 +396,37 @@ final class MediaGallery {
 		wp_enqueue_script( 'w87-core-medi', $url . 'js/medi.js', array( 'wp-api-fetch' ), W87_CORE_VERSION, true );
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
+		if ( 'medi' === $product && 'convert' === $tab && self::medi_converts() ) {
+			MediConvert::enqueue();
+		}
+		if ( 'sona' === $product && 'playlists' === $tab ) {
+			wp_enqueue_script( 'w87-core-playlists', $url . 'js/playlists.js', array( 'wp-api-fetch' ), W87_CORE_VERSION, true );
+			wp_localize_script(
+				'w87-core-playlists',
+				'w87Playlists',
+				array(
+					'library' => self::url( 'library', 'sona' ),
+					'i18n'    => self::playlist_strings(),
+				)
+			);
+		}
+		if ( 'lumi' === $product && 'galleries' === $tab ) {
+			/**
+			 * Lets W87 Lumi load its viewer here, for "Preview in Lumi".
+			 */
+			do_action( 'w87_lumi_admin_viewer' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Shared W87 hook that W87 Lumi listens to.
+			wp_enqueue_script( 'w87-core-galleries', $url . 'js/galleries.js', array( 'wp-api-fetch' ), W87_CORE_VERSION, true );
+			wp_localize_script(
+				'w87-core-galleries',
+				'w87Galleries',
+				array(
+					'library' => self::url( 'gallery', 'lumi' ),
+					'i18n'    => self::gallery_strings(),
+				)
+			);
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$folder = isset( $_GET['folder'] ) ? (int) $_GET['folder'] : 0;
 		wp_localize_script(
 			'w87-core-medi',
 			'w87Medi',
@@ -377,8 +436,138 @@ final class MediaGallery {
 				'perPage'   => Library::PER_PAGE,
 				'maxUpload' => wp_max_upload_size(),
 				'search'    => $search,
+				'folder'    => max( 0, $folder ),
 				'i18n'      => self::strings(),
 			)
+		);
+	}
+
+	/**
+	 * Interface strings for galleries.js.
+	 *
+	 * @return array<string,string>
+	 */
+	private static function gallery_strings() {
+		return array(
+			'empty'       => __( 'No galleries yet. Put photos or videos in a Medi folder and it appears here as a gallery.', 'w87-core' ),
+			'noItems'     => __( 'This folder has no photos or videos yet.', 'w87-core' ),
+			/* translators: %d: number of items */
+			'items'       => __( '%d items', 'w87-core' ),
+			'oneItem'     => __( '1 item', 'w87-core' ),
+			/* translators: %s: date */
+			'updated'     => __( 'Updated %s', 'w87-core' ),
+			'folder'      => __( 'Medi folder', 'w87-core' ),
+			'preview'     => __( 'Preview in Lumi', 'w87-core' ),
+			'noLumi'      => __( 'W87 Lumi is not active, so galleries cannot show on your pages yet. Your galleries and their order are kept.', 'w87-core' ),
+			'addMedia'    => __( 'Add media', 'w87-core' ),
+			'moveUp'      => __( 'Move earlier', 'w87-core' ),
+			'moveDown'    => __( 'Move later', 'w87-core' ),
+			'toTop'       => __( 'Move to first', 'w87-core' ),
+			'toBottom'    => __( 'Move to last', 'w87-core' ),
+			'edit'        => __( 'Edit in Library', 'w87-core' ),
+			'remove'      => __( 'Remove from gallery', 'w87-core' ),
+			'removed'     => __( 'Removed from this gallery. The file stays in your Media Library.', 'w87-core' ),
+			'more'        => __( 'More actions', 'w87-core' ),
+			'drag'        => __( 'Drag to reorder, or focus and press Alt with an arrow key.', 'w87-core' ),
+			'orderNote'   => __( 'Drag to reorder. The order is saved on the folder, so every page that shows this gallery stays in sync.', 'w87-core' ),
+			'sortedNote'  => __( 'Sorted automatically. Choose Manual to set your own order.', 'w87-core' ),
+			'settings'    => __( 'Gallery settings', 'w87-core' ),
+			'layout'      => __( 'Layout', 'w87-core' ),
+			'grid'        => __( 'Grid', 'w87-core' ),
+			'masonry'     => __( 'Masonry', 'w87-core' ),
+			'columns'     => __( 'Columns', 'w87-core' ),
+			'order'       => __( 'Order', 'w87-core' ),
+			'manual'      => __( 'Manual (drag to reorder)', 'w87-core' ),
+			'newest'      => __( 'Newest first', 'w87-core' ),
+			'oldest'      => __( 'Oldest first', 'w87-core' ),
+			'byTitle'     => __( 'By title', 'w87-core' ),
+			'viewer'      => __( 'Viewer', 'w87-core' ),
+			'siteDefault' => __( 'Site default', 'w87-core' ),
+			'studio'      => __( 'Studio', 'w87-core' ),
+			'minimal'     => __( 'Minimal', 'w87-core' ),
+			'captions'    => __( 'Show captions', 'w87-core' ),
+			'subfolders'  => __( 'Include subfolders', 'w87-core' ),
+			'place'       => __( 'Place it on a page', 'w87-core' ),
+			'blockHint'   => __( 'Block: W87 Lumi Gallery, then pick this folder. Or paste this shortcode:', 'w87-core' ),
+			'copy'        => __( 'Copy shortcode', 'w87-core' ),
+			'copied'      => __( 'Copied.', 'w87-core' ),
+			'sourceTitle' => __( 'One source of truth.', 'w87-core' ),
+			'source'      => __( 'Images, titles, alt text and captions come from Medi. Edit a photo once and every gallery shows the change.', 'w87-core' ),
+			'save'        => __( 'Save changes', 'w87-core' ),
+			'saved'       => __( 'Gallery saved.', 'w87-core' ),
+			'unsaved'     => __( 'You have unsaved changes.', 'w87-core' ),
+			'openLibrary' => __( 'Open in Library', 'w87-core' ),
+			'newFolder'   => __( 'New gallery folder', 'w87-core' ),
+			'folderName'  => __( 'Folder name', 'w87-core' ),
+			'create'      => __( 'Create', 'w87-core' ),
+			'cancel'      => __( 'Cancel', 'w87-core' ),
+			'created'     => __( 'Folder created. Add photos or videos to it in the Library and it shows here.', 'w87-core' ),
+			'error'       => __( 'Something went wrong. Please try again.', 'w87-core' ),
+		);
+	}
+
+	/**
+	 * Interface strings for playlists.js.
+	 *
+	 * @return array<string,string>
+	 */
+	private static function playlist_strings() {
+		return array(
+			'loading'     => __( 'Loading playlists…', 'w87-core' ),
+			'empty'       => __( 'No playlists yet. Put audio files in a Medi folder and it appears here as a playlist.', 'w87-core' ),
+			'noTracks'    => __( 'This folder has no audio files yet.', 'w87-core' ),
+			/* translators: %d: number of tracks */
+			'tracks'      => __( '%d tracks', 'w87-core' ),
+			'oneTrack'    => __( '1 track', 'w87-core' ),
+			/* translators: %s: date */
+			'updated'     => __( 'Updated %s', 'w87-core' ),
+			'folder'      => __( 'Medi folder', 'w87-core' ),
+			'play'        => __( 'Play', 'w87-core' ),
+			'pause'       => __( 'Pause', 'w87-core' ),
+			'shuffle'     => __( 'Shuffle', 'w87-core' ),
+			'addTracks'   => __( 'Add tracks', 'w87-core' ),
+			'title'       => __( 'Title', 'w87-core' ),
+			'length'      => __( 'Length', 'w87-core' ),
+			'moveUp'      => __( 'Move up', 'w87-core' ),
+			'moveDown'    => __( 'Move down', 'w87-core' ),
+			'toTop'       => __( 'Move to top', 'w87-core' ),
+			'toBottom'    => __( 'Move to bottom', 'w87-core' ),
+			'edit'        => __( 'Edit in Library', 'w87-core' ),
+			'remove'      => __( 'Remove from playlist', 'w87-core' ),
+			'removed'     => __( 'Removed from this playlist. The file stays in your Media Library.', 'w87-core' ),
+			'more'        => __( 'More actions', 'w87-core' ),
+			'drag'        => __( 'Drag to reorder, or focus and press Alt with the up or down arrow.', 'w87-core' ),
+			'orderNote'   => __( 'Drag to reorder. The order is saved on the folder, so every player that uses it stays in sync.', 'w87-core' ),
+			'sortedNote'  => __( 'Sorted automatically. Choose Manual to set your own order.', 'w87-core' ),
+			'settings'    => __( 'Playlist settings', 'w87-core' ),
+			'order'       => __( 'Track order', 'w87-core' ),
+			'manual'      => __( 'Manual (drag to reorder)', 'w87-core' ),
+			'newest'      => __( 'Newest first', 'w87-core' ),
+			'oldest'      => __( 'Oldest first', 'w87-core' ),
+			'byTitle'     => __( 'By title', 'w87-core' ),
+			'site'        => __( 'Use as site player playlist', 'w87-core' ),
+			'siteAdmin'   => __( 'Only an administrator can change the site player playlist.', 'w87-core' ),
+			'autoplay'    => __( 'Autoplay next track', 'w87-core' ),
+			'subfolders'  => __( 'Include subfolders', 'w87-core' ),
+			'place'       => __( 'Place it on a page', 'w87-core' ),
+			'blockHint'   => __( 'Block: W87 Sona Playlist, then pick this folder. Or paste this shortcode:', 'w87-core' ),
+			'copy'        => __( 'Copy shortcode', 'w87-core' ),
+			'copied'      => __( 'Copied.', 'w87-core' ),
+			'sourceTitle' => __( 'One source of truth.', 'w87-core' ),
+			'source'      => __( 'Tracks, titles and artwork come from Medi. Edit a track once and every playlist and player shows the change.', 'w87-core' ),
+			'save'        => __( 'Save changes', 'w87-core' ),
+			'saved'       => __( 'Playlist saved.', 'w87-core' ),
+			'unsaved'     => __( 'You have unsaved changes.', 'w87-core' ),
+			'openLibrary' => __( 'Open in Library', 'w87-core' ),
+			'newFolder'   => __( 'New playlist folder', 'w87-core' ),
+			'folderName'  => __( 'Folder name', 'w87-core' ),
+			'create'      => __( 'Create', 'w87-core' ),
+			'cancel'      => __( 'Cancel', 'w87-core' ),
+			'created'     => __( 'Folder created. Add audio files to it in the Library and it shows here.', 'w87-core' ),
+			'intro'       => __( 'Each playlist is a Medi folder. Add a folder in the Library and it appears here.', 'w87-core' ),
+			'noSona'      => __( 'W87 Sona is not active, so playlists cannot play on your pages yet. Your playlists and their order are kept.', 'w87-core' ),
+			'error'       => __( 'Something went wrong. Please try again.', 'w87-core' ),
+			'preview'     => __( 'Preview in this page only. Visitors hear playlists through the W87 Sona player.', 'w87-core' ),
 		);
 	}
 
@@ -492,6 +681,15 @@ final class MediaGallery {
 		echo '<hr class="wp-header-end">';
 		if ( $def['tabs'][ $tab ][2] ) {
 			$this->render_browser( $product, $tab );
+		} elseif ( 'lumi' === $product && 'galleries' === $tab ) {
+			$this->render_titlebar( $product, $tab, false );
+			$this->render_galleries();
+		} elseif ( 'sona' === $product && 'playlists' === $tab ) {
+			$this->render_titlebar( $product, $tab, false );
+			$this->render_playlists();
+		} elseif ( 'medi' === $product && 'convert' === $tab && self::medi_converts() ) {
+			$this->render_titlebar( $product, $tab, false );
+			MediConvert::render();
 		} else {
 			$this->render_titlebar( $product, $tab, false );
 			$this->render_panel( $product, $tab );
@@ -551,13 +749,14 @@ final class MediaGallery {
 		$titles = array(
 			'medi' => array(
 				'library'  => array( __( 'Media Library', 'w87-core' ), __( 'Manage, organize and present all your media in one place.', 'w87-core' ) ),
-				'convert'  => array( __( 'Convert', 'w87-core' ), __( 'WebP for images and MP4 for videos, with originals kept as backups.', 'w87-core' ) ),
+				'convert'  => array( __( 'Convert', 'w87-core' ), __( 'Lighter images and videos for faster pages. Originals stay exactly as they are unless you choose to replace them.', 'w87-core' ) ),
 				'settings' => array( __( 'Settings', 'w87-core' ), __( 'How Medi, Lumi and Sona work on this site.', 'w87-core' ) ),
 			),
 			'lumi' => array(
-				'gallery' => array( __( 'Lumi Gallery', 'w87-core' ), __( 'Your photos and videos, ready for galleries and the lightbox.', 'w87-core' ) ),
-				'videos'  => array( __( 'Lumi Videos', 'w87-core' ), __( 'Every video in your library.', 'w87-core' ) ),
-				'favicon' => array( __( 'Favicon', 'w87-core' ), __( 'The small icon browsers show for this site.', 'w87-core' ) ),
+				'gallery'   => array( __( 'Lumi Gallery', 'w87-core' ), __( 'Your photos and videos, ready for galleries and the lightbox.', 'w87-core' ) ),
+				'videos'    => array( __( 'Lumi Videos', 'w87-core' ), __( 'Every video in your library.', 'w87-core' ) ),
+				'galleries' => array( __( 'Galleries', 'w87-core' ), __( 'Turn any Medi folder of photos and videos into a gallery for your pages.', 'w87-core' ) ),
+				'favicon'   => array( __( 'Favicon', 'w87-core' ), __( 'The small icon browsers show for this site.', 'w87-core' ) ),
 			),
 			'sona' => array(
 				'library' => array( __( 'Audio Library', 'w87-core' ), __( 'Manage your music, podcasts and audio media.', 'w87-core' ) ),
@@ -589,6 +788,11 @@ final class MediaGallery {
 						?>
 					</nav>
 				<?php endif; ?>
+				<?php
+				if ( 'medi' === $product && 'convert' === $tab && self::medi_converts() ) {
+					MediConvert::render_tools();
+				}
+				?>
 				<?php if ( $browse ) : ?>
 					<label class="w87-btn w87-btn--primary w87-medi__upload"><?php echo UI::icon( 'plus' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><span><?php esc_html_e( 'Upload', 'w87-core' ); ?></span><input type="file" multiple<?php echo $def['accept'] ? ' accept="' . esc_attr( $def['accept'] ) . '"' : ''; ?> data-medi-upload class="screen-reader-text"></label>
 				<?php endif; ?>
@@ -671,8 +875,8 @@ final class MediaGallery {
 	private function render_panel( $product, $tab ) {
 		echo '<section class="w87-card w87-medi__panel">';
 		if ( 'convert' === $tab ) {
-			echo '<h2 class="w87-card__title">' . esc_html__( 'Convert to WebP and MP4', 'w87-core' ) . '</h2>';
-			echo '<p>' . esc_html__( 'The W87 WebP&M Converter turns images into WebP and videos into MP4, keeps the originals as backups and updates the links on your pages.', 'w87-core' ) . '</p>';
+			echo '<h2 class="w87-card__title">' . esc_html__( 'Convert to WebP, phone MP4 and WebM', 'w87-core' ) . '</h2>';
+			echo '<p>' . esc_html__( 'The W87 WebP&M Converter adds a WebP copy of every JPEG and PNG and makes a phone MP4 and a WebM of every video. Originals stay as they are unless you choose to replace them.', 'w87-core' ) . '</p>';
 			echo '<p class="w87-note">' . esc_html__( 'The converter is not active on this site. It ships inside W87 Sona and as the standalone W87 WebP&M Converter plugin.', 'w87-core' ) . '</p>';
 		} elseif ( 'favicon' === $tab ) {
 			$icon = get_site_icon_url( 96 );
@@ -697,7 +901,7 @@ final class MediaGallery {
 					size_format( wp_max_upload_size() )
 				)
 			) . '</li>';
-			echo '<li>' . esc_html__( 'Light, Dark or Auto appearance and the brand colours come from W87 Core > Site Profile, and move to W87 Noto when it ships.', 'w87-core' ) . '</li>';
+			echo '<li>' . esc_html__( 'Light, Dark or Auto appearance is set in W87 Core > Settings; brand colours come from W87 Noto.', 'w87-core' ) . '</li>';
 			echo '<li>' . esc_html__( 'Layout, thumbnail size, items per page and open panels are remembered in this browser.', 'w87-core' ) . '</li>';
 			echo '</ul>';
 			if ( current_user_can( 'manage_options' ) ) {
@@ -710,7 +914,7 @@ final class MediaGallery {
 			$coming = array(
 				'playlists' => array( __( 'Playlists', 'w87-core' ), __( 'Group tracks into ordered playlists you can place on any page with one block or shortcode. Until then, WordPress\'s own Audio Playlist block works with the tracks in this library.', 'w87-core' ) ),
 				'podcasts'  => array( __( 'Podcasts', 'w87-core' ), __( 'Shows, episodes and a podcast feed for Apple Podcasts and Spotify, built on the tracks in this library.', 'w87-core' ) ),
-				'player'    => array( __( 'Player', 'w87-core' ), __( 'A W87 audio player for your pages that shows the track poster, title and artist, styled from your Site Profile brand.', 'w87-core' ) ),
+				'player'    => array( __( 'Player', 'w87-core' ), __( 'A W87 audio player for your pages that shows the track poster, title and artist, styled from your W87 Noto brand.', 'w87-core' ) ),
 				'metadata'  => array( __( 'Metadata (SEO)', 'w87-core' ), __( 'A site-wide view of tracks missing an artist, album, description or poster. Today each track\'s checks are in the SEO tab of its details panel in the Library.', 'w87-core' ) ),
 			);
 			$c      = isset( $coming[ $tab ] ) ? $coming[ $tab ] : array( '', '' );
@@ -723,5 +927,47 @@ final class MediaGallery {
 			echo '<a class="w87-btn w87-btn--ghost" href="' . esc_url( self::url( '', $product ) ) . '">' . esc_html__( 'Back to the Library', 'w87-core' ) . '</a></p>';
 		}
 		echo '</section>';
+	}
+
+	/**
+	 * Sona Playlists: playlist folders, the open playlist and its settings.
+	 * Filled by playlists.js.
+	 *
+	 * @return void
+	 */
+	private function render_playlists() {
+		?>
+		<div class="w87-medi__body w87-pl" data-w87-playlists<?php echo defined( 'W87_SONA_VERSION' ) ? '' : ' data-no-sona'; ?>>
+			<aside class="w87-card w87-pl__lists" aria-label="<?php esc_attr_e( 'Playlists', 'w87-core' ); ?>">
+				<h3 class="w87-pl__h"><?php esc_html_e( 'Playlists', 'w87-core' ); ?></h3>
+				<p class="w87-pl__hint"><?php esc_html_e( 'Each playlist is a Medi folder. Add a folder in the Library and it appears here.', 'w87-core' ); ?></p>
+				<ul class="w87-pl__items" data-pl-lists><li class="w87-pl__wait"><?php esc_html_e( 'Loading playlists…', 'w87-core' ); ?></li></ul>
+				<div data-pl-new></div>
+			</aside>
+			<section class="w87-card w87-pl__main" data-pl-main aria-live="polite"></section>
+			<aside class="w87-card w87-pl__side" data-pl-side aria-label="<?php esc_attr_e( 'Playlist settings', 'w87-core' ); ?>"></aside>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Lumi Galleries: gallery folders, the open gallery and its settings.
+	 * Filled by galleries.js.
+	 *
+	 * @return void
+	 */
+	private function render_galleries() {
+		?>
+		<div class="w87-medi__body w87-pl w87-gl" data-w87-galleries<?php echo defined( 'W87_LUMI_VERSION' ) ? '' : ' data-no-lumi'; ?>>
+			<aside class="w87-card w87-pl__lists" aria-label="<?php esc_attr_e( 'Galleries', 'w87-core' ); ?>">
+				<h3 class="w87-pl__h"><?php esc_html_e( 'Galleries', 'w87-core' ); ?></h3>
+				<p class="w87-pl__hint"><?php esc_html_e( 'Each gallery is a Medi folder. Photos and videos in it show here, ready for the Lumi viewer.', 'w87-core' ); ?></p>
+				<ul class="w87-pl__items" data-gl-lists><li class="w87-pl__wait"><?php esc_html_e( 'Loading galleries…', 'w87-core' ); ?></li></ul>
+				<div data-gl-new></div>
+			</aside>
+			<section class="w87-card w87-pl__main" data-gl-main aria-live="polite"></section>
+			<aside class="w87-card w87-pl__side" data-gl-side aria-label="<?php esc_attr_e( 'Gallery settings', 'w87-core' ); ?>"></aside>
+		</div>
+		<?php
 	}
 }

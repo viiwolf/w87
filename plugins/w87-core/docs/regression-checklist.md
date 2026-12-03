@@ -64,6 +64,26 @@ One token stylesheet (`w87-core-tokens`) serves every W87 screen. There are no p
 - [ ] **[Preview]** The Command Center fills the page with its own sidebar. There is no empty band on the left and no second header. (This was a bug in 0.4.0 and is fixed in 0.4.1.)
 - [ ] At phone width (390px) there is no sideways scrolling.
 
+## 5b. Studio dashboard (new in 0.10.0) [Off]
+
+- [ ] W87 Core > Command Center shows the mockup layout: sidebar, welcome header, wolf hero, five stat cards, five tiles, Project Overview, Quick Actions, Task Board, W87 Ecosystem.
+- [ ] Connected Sites, Active Projects and Open Tasks match Sites / Projects / Tasks lists (published and private only, drafts excluded).
+- [ ] Plugin Updates matches Dashboard > Updates; System Health matches Tools > Site Health (or reads "Not checked yet").
+- [ ] Ticking a task's box moves it to Done and the counts update; ticking a Done task moves it back to To Do.
+- [ ] "Add Task" under a column opens a new task with that column preselected (sites where Core provides the records).
+- [ ] Site Profile appearance Light, Dark and Auto all render; phone width stacks without sideways scrolling.
+- [ ] Client preview still shows the Client layout.
+
+## 5c. Sites, Projects and Tasks (new in 0.11.0) [Off]
+
+- [ ] W87 Core > Sites, Projects and Tasks open inside the Command Center frame; the WordPress menu is hidden on wide screens and the current item is highlighted.
+- [ ] Sites: counts match the records; status chips filter; search narrows the cards; Visit and WP Admin open the site in a new tab; Edit opens the record.
+- [ ] Projects: overdue pill and Deadlines match the due dates; Open board shows only that project's tasks.
+- [ ] Tasks: Mine matches your login, display name or first name; Overdue skips Done; Site and Project filters apply on change.
+- [ ] Tasks: clicking a card fills Task details; Save changes keeps the task selected after reload; a bad date shows a message; the checkbox still moves a task to Done.
+- [ ] List view shows the same tasks as the board.
+- [ ] Light, Dark and Auto; 1280 to 1500 px laptop widths keep the header on one line.
+
 ## 6. Admin shell switches and isolation
 - [ ] **[Off]** After the upgrade, wp-admin looks exactly as before.
 - [ ] **[Off]** Opening any admin page with `?w87cc=preview` changes nothing, and no preview cookie is stored.
@@ -212,3 +232,71 @@ Record the result for each product with versions, date and screenshots in `w87-p
 - [ ] Light, Dark and Auto all read well (Site Profile appearance).
 - [ ] On the Medi Library and Medi Settings the sidebar keeps W87 Medi open; Library lights Media Library.
 - [ ] W87 Core > Site Profile > Appearance: Light, Dark and Auto save and apply on the next page load.
+
+## 16. Sona Playlists 0.12.0 [Core + Sona 0.2]
+- [ ] W87 Medi > Sona > Playlists lists every folder that holds audio, with track count and total length; empty folders do not show.
+- [ ] Opening a playlist shows its tracks; Play and Shuffle preview in the page; the playing track is marked.
+- [ ] Manual order: drag a track, or focus it and press Alt + up or down; the ⋯ menu moves to top, up, down, bottom. Save changes keeps the order after reload.
+- [ ] A file uploaded to the folder later appears at the end of a manual playlist.
+- [ ] Newest, Oldest and By title sort automatically and turn dragging off.
+- [ ] Remove from playlist takes the file out of the folder only; it stays in the Media Library.
+- [ ] Include subfolders adds tracks from folders below.
+- [ ] Use as site player playlist (admin only): the docked Sona player plays that folder in that order; Sona > Player shows a note naming it. Switching it off brings back Sona's own default playlist.
+- [ ] Autoplay next track off: the player stops after each track of that playlist.
+- [ ] Block "W87 Sona Playlist": pick a folder, choose List or Grid, optional heading; the page shows the tracks and plays them in Sona.
+- [ ] `[w87_sona folder="slug"]` and `[w87_sona_button folder="slug"]` work; the slug shown on the Playlists screen is the one to use.
+- [ ] Deleting a folder that is the site playlist returns the player to Sona's own list.
+- [ ] Sona 0.2 without W87 Core: the player, default playlist and shortcodes work as before and the block is not offered.
+- [ ] Light, Dark and Auto read well; the screen fits laptop widths (1280 to 1500 px).
+
+## 17. Lumi Galleries 0.13.0 [Core + Lumi 1.1]
+- [ ] W87 Medi > Lumi shows a Galleries tab; it lists every folder with photos or videos, with counts; empty folders do not show.
+- [ ] Opening a gallery shows its tiles with number, type badge and video duration.
+- [ ] Manual order: drag a tile, or focus it and press Alt + arrow keys; the ⋯ menu moves first, earlier, later, last. Save changes keeps the order after reload.
+- [ ] A file added to the folder later appears at the end of a manual gallery.
+- [ ] Grid and Masonry, and 2 to 6 columns, change the tiles at once and on the page after saving.
+- [ ] Preview in Lumi opens the viewer at the first item; clicking a tile opens at that item; the chosen viewer mode is used.
+- [ ] Remove from gallery takes the file out of the folder only.
+- [ ] Block "W87 Lumi Gallery": pick a folder; the page shows the gallery with its saved layout, columns, order, captions and viewer mode.
+- [ ] `[w87_lumi folder="slug"]` works; attributes such as `columns="2"` or `layout="masonry"` override the saved settings.
+- [ ] Lumi 1.1 without W87 Core: existing [w87_lumi] galleries and the viewer work as before and the block is not offered.
+- [ ] Light, Dark and Auto read well; the screen fits laptop widths.
+
+## 18. Site Reporting 0.14.0 [Core]
+- [ ] Sites: a site without a key shows "Not connected" and a Connect button.
+- [ ] Connect shows the dialog with the key once; Copy copies it; the address bar never contains the key; reloading the page does not show it again.
+- [ ] On the site: W87 Core > Reporting, paste the hub address and key, turn Reporting on, Save. The flash says the report was sent and accepted; Status shows Connected and Next report shows a time.
+- [ ] The open Connect dialog notices the first report within about 10 seconds and closes by itself.
+- [ ] The site card shows "Reported X ago"; Details lists WordPress, PHP, W87 Core and plugin updates; the Updates and Health numbers come from the report.
+- [ ] Send report now twice within a minute: the second one says reports are limited to one a minute.
+- [ ] A wrong key, an http:// address (not local) and a wrong hub address are refused with a plain message.
+- [ ] Make a new key: the old key stops working at once and the card waits for a report again.
+- [ ] Disconnect on the hub clears the card's numbers; Disconnect on the site forgets the hub and key and stops the schedule.
+- [ ] A site that has not reported for two days shows "Last report X ago" in amber.
+- [ ] Core reporting to itself (hub address = its own address) works without a network request.
+- [ ] Light, Dark and Auto read well; the screens fit laptop widths.
+
+## 19. Medi Convert 0.15.0 [Core + converter or Sona]
+- [ ] W87 Medi > Convert (sidebar item and section strip) opens the Convert tab in the Medi design; the old Media > W87 WebP&M Converter address opens the same tab.
+- [ ] The meter shows the converter's real numbers; Convert library starts, the numbers and bar move, Pause stops; the latest images list fills as it runs.
+- [ ] Show failures lists failed images with the converter's reason.
+- [ ] Settings: change quality, new uploads, resized sizes, delivery and images per step, Save; the page comes back with "Settings saved." and the values kept.
+- [ ] Test delivery answers in the Server check card.
+- [ ] Videos: Convert, Convert again, Remove copies and Convert all videos come back to the Videos card; the automatic toggle saves on change; a large upload shows progress, Cancel works, Done reloads.
+- [ ] Replace originals, Restore originals and Delete backed-up originals ask first and run (staging only).
+- [ ] Retry kept and failed images and Remove all WebP copies ask first and run.
+- [ ] An editor (no manage_options) sees a plain note, not the controls.
+- [ ] The standalone converter without W87 Core keeps its own page and works as before.
+- [ ] Light, Dark and Auto read well; the screen fits laptop widths.
+
+## 20. W87 Noto and Ecosystem sidebar 0.16.0 [Core]
+- [ ] The sidebar shows W87 Ecosystem: Core, Tema, Viza, Forj, Taso (Planned), Medi, Lumi, Sona, Noto. Core opens on Dashboard, Sites, Projects, Tasks and Reporting with the right sub-item highlighted; Noto opens on every Noto tab.
+- [ ] W87 Core > Noto opens the Brand tab; the hero, tab tiles and cards match the mockup in Light and Dark.
+- [ ] A fresh site shows one brand named after the site with the W87 palette and no logos; nothing on other screens changes colour.
+- [ ] Colors: change Primary, Save; the Command Center buttons and highlights use the new colour. Reset returns the W87 palette.
+- [ ] Assets: choose each logo from the Media Library, Save; the banner shows on the Brand tab; Remove clears a slot. Logos are not cropped or recoloured.
+- [ ] Add brand, Make active (colours switch), Duplicate, Delete (asks first; the active brand cannot be deleted).
+- [ ] Export downloads a brand kit JSON with no keys or customer data.
+- [ ] Settings: Appearance saves; the favicon option sets the Site Icon only when ticked.
+- [ ] Templates, Themes and Components show the "arrives with W87 Tema" notes, no sample items.
+- [ ] An editor (no manage_options) cannot open Noto.

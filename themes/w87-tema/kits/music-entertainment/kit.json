@@ -1,0 +1,117 @@
+{
+	"name": "Music & Entertainment",
+	"industry": "Music",
+	"tagline": "Artists, studios & events",
+	"description": "A website for artists, bands, DJs, studios and promoters: music, shows and events, studio services, your story and bookings.",
+	"cover": "music-hero.webp",
+	"colors": {
+		"primary": "#d4148a",
+		"secondary": "#00a3ff",
+		"accent": "#8b5cf6",
+		"deep": "#07071a",
+		"light": "#f1f0fa",
+		"highlight": "#ffd23f"
+	},
+	"features": [
+		"5 ready pages: Home, Music, Events, Studio, Contact",
+		"12 royalty-free images made for this kit",
+		"Uses your Noto brand colours and logo",
+		"Native WordPress blocks, editable anywhere",
+		"Its own header button and footer, set when you publish"
+	],
+	"pages": [
+		{
+			"title": "Home",
+			"slug": "home",
+			"file": "home.html",
+			"template": "page-canvas",
+			"front": true
+		},
+		{
+			"title": "Music",
+			"slug": "music",
+			"file": "music.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Events",
+			"slug": "events",
+			"file": "events.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Studio",
+			"slug": "studio",
+			"file": "studio.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Contact",
+			"slug": "contact",
+			"file": "contact.html",
+			"template": "page-canvas"
+		}
+	],
+	"images": [
+		{
+			"file": "music-about-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "music-calm.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "music-contact-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "music-crowd.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "music-dj.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "music-guitar.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "music-headphones.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "music-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "music-keys.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "music-studio-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "music-venue.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "music-vinyl.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		}
+	]
+}

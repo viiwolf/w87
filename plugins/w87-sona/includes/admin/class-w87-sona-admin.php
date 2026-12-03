@@ -403,7 +403,20 @@ final class W87_Sona_Admin {
 
 	private static function tab_player() {
 		$tracks = W87_Sona_Tracks::get( W87_Sona_Settings::get( 'playlist' ) );
+		$medi   = W87_Sona_Tracks::site_source();
 		?>
+		<?php if ( $medi ) : ?>
+			<div class="notice notice-info inline"><p>
+				<?php
+				printf(
+					/* translators: %s: playlist name */
+					esc_html__( 'The player plays the W87 Medi playlist "%s". Change it in W87 Medi > Sona > Playlists. The list below is used again if that playlist is switched off.', 'w87-sona' ),
+					esc_html( isset( $medi['name'] ) ? $medi['name'] : '' )
+				);
+				?>
+				<a href="<?php echo esc_url( admin_url( 'admin.php?page=w87-core-sona&tab=playlists' ) ); ?>"><?php esc_html_e( 'Open Playlists', 'w87-sona' ); ?></a>
+			</p></div>
+		<?php endif; ?>
 		<div class="w87-grid-admin">
 			<?php self::card_open( __( 'Default playlist', 'w87-sona' ), __( 'What the docked player plays. Drag to reorder. Title, artist, album and cover art come from each audio file.', 'w87-sona' ), 'playlist-audio' ); ?>
 				<input type="hidden" name="<?php echo esc_attr( self::name( 'playlist' ) ); ?>" value="">

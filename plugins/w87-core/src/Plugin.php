@@ -89,7 +89,15 @@ final class Plugin {
 		$this->services['jobs']         = new Jobs();
 		$this->services['medi_folders'] = new Medi\Folders();
 		$this->services['medi_library'] = new Medi\Library();
-		$this->services['medi_rest']    = new Medi\Rest( $this->services['medi_folders'], $this->services['medi_library'] );
+		$this->services['medi_lists']   = new Medi\Playlists( $this->services['medi_folders'] );
+		$this->services['medi_gals']    = new Medi\Galleries( $this->services['medi_folders'] );
+		$this->services['medi_rest']    = new Medi\Rest( $this->services['medi_folders'], $this->services['medi_library'], $this->services['medi_lists'], $this->services['medi_gals'] );
+		$this->services['workspace']    = new Workspace();
+		$this->services['public_stat']  = new PublicStatus();
+		$this->services['report_hub']   = new Reporting\Hub();
+		$this->services['reporter']     = new Reporting\Reporter( $this->stats(), $this->services['report_hub'] );
+		$this->services['noto_brands']  = new Noto\Brands( $this->profile() );
+		$this->services['tema_preview'] = new Tema\Preview();
 
 		$this->settings()->hooks();
 		$this->permissions()->hooks();
@@ -98,8 +106,16 @@ final class Plugin {
 		$this->services['rest']->hooks();
 		$this->services['tokens']->hooks();
 		$this->services['jobs']->hooks();
+		$this->services['public_stat']->hooks();
 		$this->services['medi_folders']->hooks();
+		$this->services['medi_lists']->hooks();
+		$this->services['medi_gals']->hooks();
 		$this->services['medi_rest']->hooks();
+		$this->services['workspace']->hooks();
+		$this->services['report_hub']->hooks();
+		$this->services['reporter']->hooks();
+		$this->services['tema_preview']->hooks();
+		Tema\Recovery::hooks();
 		add_action( 'init', array( $this, 'boot_integrations' ), 5 );
 
 		Shell::load();
@@ -107,16 +123,22 @@ final class Plugin {
 		if ( is_admin() ) {
 			$this->services['assets']         = new Assets();
 			$this->services['command_center'] = new Admin\CommandCenter( $this );
+			$this->services['workspace_ui']   = new Admin\WorkspaceScreens( $this );
 			$this->services['settings_page']  = new Admin\SettingsPage( $this );
 			$this->services['profile']        = new Admin\Profile( $this );
 			$this->services['profile_tools']  = new Admin\ProfileTools( $this );
 			$this->services['media_gallery']  = new Admin\MediaGallery( $this );
+			$this->services['noto']           = new Admin\Noto( $this, $this->services['noto_brands'] );
+			$this->services['tema']           = new Admin\Tema( $this, $this->services['noto_brands'] );
 			$this->services['assets']->hooks();
 			$this->services['command_center']->hooks();
+			$this->services['workspace_ui']->hooks();
 			$this->services['settings_page']->hooks();
 			$this->services['profile']->hooks();
 			$this->services['profile_tools']->hooks();
 			$this->services['media_gallery']->hooks();
+			$this->services['noto']->hooks();
+			$this->services['tema']->hooks();
 		}
 
 		/**
@@ -152,6 +174,33 @@ final class Plugin {
 	 */
 	public function products() {
 		return $this->services['products'];
+	}
+
+	/**
+	 * Studio workspace: sites, projects and tasks.
+	 *
+	 * @return Workspace
+	 */
+	public function workspace() {
+		return $this->services['workspace'];
+	}
+
+	/**
+	 * Site Reporting, hub side.
+	 *
+	 * @return Reporting\Hub
+	 */
+	public function report_hub() {
+		return $this->services['report_hub'];
+	}
+
+	/**
+	 * Site Reporting, site side.
+	 *
+	 * @return Reporting\Reporter
+	 */
+	public function reporter() {
+		return $this->services['reporter'];
 	}
 
 	/**

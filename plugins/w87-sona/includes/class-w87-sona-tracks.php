@@ -72,6 +72,63 @@ final class W87_Sona_Tracks {
 	}
 
 	/**
+	 * Tracks of a W87 Medi playlist (a Medi folder), by folder ID or slug.
+	 * Needs W87 Core; without it there are no folder playlists and this
+	 * returns an empty list.
+	 *
+	 * @param int|string $folder Folder ID or slug.
+	 * @return array[]
+	 */
+	public static function folder( $folder ) {
+		$folder = is_string( $folder ) ? trim( $folder ) : $folder;
+		if ( '' === $folder || 0 === $folder ) {
+			return array();
+		}
+		return self::from_playlist( apply_filters( 'w87_medi_playlist', null, $folder ) );
+	}
+
+	/**
+	 * Tracks for the site player: the Medi playlist chosen in W87 Medi, or
+	 * Sona's own default playlist when none is chosen (or Core is not active).
+	 *
+	 * @return array[]
+	 */
+	public static function site() {
+		$medi = self::site_source();
+		return $medi ? self::from_playlist( $medi ) : self::get( W87_Sona_Settings::get( 'playlist' ) );
+	}
+
+	/**
+	 * The Medi playlist the site player uses, or null.
+	 *
+	 * @return array{ids:int[],autoplay:bool,name:string}|null
+	 */
+	public static function site_source() {
+		$medi = apply_filters( 'w87_sona_site_playlist', null );
+		return is_array( $medi ) && isset( $medi['ids'] ) ? $medi : null;
+	}
+
+	/**
+	 * Track data from a playlist record (ids + autoplay). When autoplay is
+	 * off, each track carries "stop" so the player stops after it.
+	 *
+	 * @param mixed $list Record from a filter.
+	 * @return array[]
+	 */
+	public static function from_playlist( $list ) {
+		if ( ! is_array( $list ) || empty( $list['ids'] ) ) {
+			return array();
+		}
+		$tracks = self::get( (array) $list['ids'] );
+		if ( isset( $list['autoplay'] ) && ! $list['autoplay'] ) {
+			foreach ( $tracks as $i => $track ) {
+				$tracks[ $i ]['stop'] = true;
+			}
+		}
+		return $tracks;
+	}
+
+	/**
 	 * Seconds as m:ss or h:mm:ss.
 	 */
 	public static function fmt( $sec ) {

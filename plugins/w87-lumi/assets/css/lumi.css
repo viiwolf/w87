@@ -507,10 +507,20 @@ html.lumi-is-open #wpadminbar { display: none; }
 .lumi-grid.lumi-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .lumi-grid.lumi-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 @media (max-width: 600px) { .lumi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+.lumi-grid.lumi-masonry { display: block; column-count: 3; column-gap: 12px; }
+.lumi-grid.lumi-masonry.lumi-cols-1 { column-count: 1; }
+.lumi-grid.lumi-masonry.lumi-cols-2 { column-count: 2; }
+.lumi-grid.lumi-masonry.lumi-cols-4 { column-count: 4; }
+.lumi-grid.lumi-masonry.lumi-cols-5 { column-count: 5; }
+.lumi-grid.lumi-masonry.lumi-cols-6 { column-count: 6; }
+@media (max-width: 600px) { .lumi-grid.lumi-masonry { column-count: 2 !important; } }
 .lumi-grid-item { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 10px; background: #12101f; }
 .lumi-grid-item img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
 .lumi-grid-item:hover img, .lumi-grid-item:focus-visible img { transform: scale(1.04); }
 .lumi-grid-item:focus-visible { outline: 3px solid #ff2e9a; outline-offset: 3px; }
+.lumi-masonry .lumi-grid-item { aspect-ratio: auto; margin: 0 0 12px; break-inside: avoid; }
+.lumi-masonry .lumi-grid-item img { height: auto; }
+.lumi-masonry .lumi-grid-placeholder { position: static; display: block; aspect-ratio: 4 / 3; }
 .lumi-grid-placeholder { position: absolute; inset: 0; background: linear-gradient(135deg, #1b1430, #0e0c18); }
 .lumi-grid-play {
 	position: absolute;

@@ -30,7 +30,7 @@ final class Schema {
 	 *
 	 * @var string[]
 	 */
-	const COLORS = array( 'navy', 'magenta', 'cyan', 'pink' );
+	const COLORS = array( 'navy', 'magenta', 'cyan', 'pink', 'light', 'highlight' );
 
 	/**
 	 * Default profile.
@@ -42,6 +42,7 @@ final class Schema {
 			'schema'       => self::VERSION,
 			'site'         => array(
 				'label' => '',
+				'email' => '',
 			),
 			'modules'      => array_fill_keys( self::MODULES, false ),
 			'client'       => array(
@@ -80,6 +81,13 @@ final class Schema {
 
 		if ( isset( $input['site']['label'] ) ) {
 			$out['site']['label'] = self::text( $input['site']['label'], 80 );
+		}
+
+		if ( isset( $input['site']['email'] ) && '' !== $input['site']['email'] ) {
+			$out['site']['email'] = self::email( $input['site']['email'] );
+			if ( '' === $out['site']['email'] ) {
+				$warnings[] = 'The contact email is not a valid email address and was ignored.';
+			}
 		}
 
 		if ( isset( $input['modules'] ) && is_array( $input['modules'] ) ) {
@@ -150,6 +158,17 @@ final class Schema {
 		}
 
 		return array( $out, $warnings );
+	}
+
+	/**
+	 * A plain email address, or ''. Pure.
+	 *
+	 * @param mixed $value Value.
+	 * @return string
+	 */
+	public static function email( $value ) {
+		$value = is_scalar( $value ) ? strtolower( trim( (string) $value ) ) : '';
+		return strlen( $value ) <= 120 && false !== filter_var( $value, FILTER_VALIDATE_EMAIL ) ? $value : '';
 	}
 
 	/**

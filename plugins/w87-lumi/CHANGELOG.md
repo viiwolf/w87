@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 — 2026-12-02
+
+### Added
+- Galleries from W87 Medi folders, built to the Galleries mockup approved on 2 Dec 2026 (needs W87 Core 0.13 or later): `[w87_lumi folder="slug"]` and the "W87 Lumi Gallery" block. Order, layout, columns, viewer mode and captions come from the gallery's settings in W87 Medi > Lumi > Galleries; shortcode attributes win when given.
+- Masonry layout (`layout="masonry"`), with images at their natural shape.
+- The `w87_lumi_admin_viewer` action loads the viewer in the admin for "Preview in Lumi".
+
+### Unchanged
+- Without W87 Core, Lumi works exactly as 1.0.3 and the block is not registered.
+
 ## 1.0.3 — 2026-12-02
 
 ### Changed

@@ -76,6 +76,10 @@ final class CommandCenter {
 		if ( $screen && false !== strpos( (string) $screen->id, 'w87-core' ) ) {
 			$classes .= ' w87-core-screen';
 		}
+		// Screens drawn in the Command Center frame, with its own sidebar.
+		if ( $screen && ( 'toplevel_page_' . Redirects::PAGE_SLUG === $screen->id || WorkspaceScreens::is_screen( $screen->id ) ) ) {
+			$classes .= ' w87-cc-frame';
+		}
 		return $classes;
 	}
 
@@ -193,7 +197,127 @@ final class CommandCenter {
 			'environment' => wp_get_environment_type(),
 			'base_url'    => Redirects::command_center_url(),
 		);
+		if ( Permissions::STUDIO === $view ) {
+			$data['dash']  = $this->dashboard( $user );
+			$data['frame'] = $data['dash'];
+			self::template( 'command-center-studio', $data );
+			return;
+		}
 		self::template( 'command-center', $data );
+	}
+
+	/**
+	 * WordPress's own Site Health score, worked out the way the Site Health
+	 * screen does it, from the result WordPress saved after its last check.
+	 *
+	 * @param array{good:int,recommended:int,critical:int}|null $result Saved result.
+	 * @return int|null Null when WordPress has not run the check yet.
+	 */
+	public static function health_score( $result ) {
+		if ( ! is_array( $result ) ) {
+			return null;
+		}
+		$total  = (int) $result['good'] + (int) $result['recommended'] + (int) $result['critical'] * 1.5;
+		$failed = (int) $result['recommended'] * 0.5 + (int) $result['critical'] * 1.5;
+		if ( $total <= 0 ) {
+			return null;
+		}
+		return max( 0, (int) ( 100 - ceil( $failed / $total * 100 ) ) );
+	}
+
+	/**
+	 * Everything the Studio dashboard shows. Counted from this site only.
+	 *
+	 * @param \WP_User $user User.
+	 * @return array<string,mixed>
+	 */
+	private function dashboard( $user ) {
+		$workspace = $this->plugin->workspace();
+		$stats     = $this->plugin->stats();
+		$updates   = $stats->updates();
+		$products  = $this->plugin->products()->detect();
+		$frame     = self::frame( $this->plugin, $user );
+
+		$plugin_updates = null === $updates['plugins'] ? null : (int) $updates['plugins'];
+
+		$medi = $frame['medi'];
+		$eco  = array(
+			array( 'box', __( 'Core', 'w87-core' ), __( 'Platform', 'w87-core' ), 'v' . W87_CORE_VERSION, 'good', admin_url( 'admin.php?page=' . SettingsPage::SLUG ) ),
+		);
+		foreach ( array(
+			'tema'      => array( 'layers', __( 'Tema', 'w87-core' ), __( 'Theme & Site Kits', 'w87-core' ), Tema::url() ),
+			'viza'      => array( 'globe', __( 'Viza', 'w87-core' ), __( 'Visual Builder', 'w87-core' ), Tema::viza() ? Tema::builder_url() : '#w87-cc-details' ),
+			'lumi'      => array( 'camera', __( 'Lumi', 'w87-core' ), __( 'Gallery & Lightbox', 'w87-core' ), $medi ),
+			'sona'      => array( 'wave', __( 'Sona', 'w87-core' ), __( 'Audio & Media', 'w87-core' ), admin_url( 'admin.php?page=' . MediaGallery::SONA_SLUG ) ),
+			'converter' => array( 'refresh', __( 'Convert', 'w87-core' ), __( 'WebP + More', 'w87-core' ), add_query_arg( 'tab', 'convert', $medi ) ),
+		) as $key => $def ) {
+			$product = isset( $products[ $key ] ) ? $products[ $key ] : array();
+			$status  = isset( $product['status'] ) ? (string) $product['status'] : '';
+			$version = isset( $product['version'] ) ? (string) $product['version'] : '';
+			if ( 'active' === $status && '' !== $version ) {
+				$badge = array( 'v' . $version, 'good' );
+			} elseif ( \W87\Core\Products::PLANNED === $status ) {
+				$badge = array( __( 'Planned', 'w87-core' ), 'muted' );
+			} elseif ( 'converter' === $key ) {
+				$badge = array( __( 'In Medi', 'w87-core' ), 'info' );
+			} else {
+				$badge = array( \W87\Core\Products::status_label( $status ), 'muted' );
+			}
+			$eco[] = array( $def[0], $def[1], $def[2], $badge[0], $badge[1], $def[3] );
+			if ( 'sona' === $key ) {
+				$eco[] = array( 'image', __( 'Medi', 'w87-core' ), __( 'Media Hub', 'w87-core' ), __( 'In Core', 'w87-core' ), 'info', add_query_arg( 'tab', 'library', $medi ) );
+				$eco[] = array( 'pen', __( 'Noto', 'w87-core' ), __( 'Brand & Logos', 'w87-core' ), __( 'In Core', 'w87-core' ), 'info', admin_url( 'admin.php?page=' . Noto::SLUG ) );
+			}
+		}
+		$planned = 0;
+		foreach ( $products as $product ) {
+			if ( isset( $product['status'] ) && 'planned' === $product['status'] ) {
+				++$planned;
+			}
+		}
+
+		return array_merge(
+			$frame,
+			array(
+				'summary'    => $workspace->summary(),
+				'board'      => $workspace->board(),
+				'plugin_upd' => $plugin_updates,
+				'eco'        => $eco,
+				'planned'    => $planned,
+				'hero'       => W87_CORE_URL . 'assets/img/command-center-hero.webp',
+			)
+		);
+	}
+
+	/**
+	 * What the shared Studio sidebar and header need, on every Studio screen.
+	 *
+	 * @param Plugin   $plugin Plugin.
+	 * @param \WP_User $user   User.
+	 * @return array<string,mixed>
+	 */
+	public static function frame( Plugin $plugin, $user ) {
+		$stats   = $plugin->stats();
+		$updates = $stats->updates();
+		$label   = (string) $plugin->profile()->value( 'site.label', '' );
+		$first   = trim( (string) get_user_meta( $user->ID, 'first_name', true ) );
+		$all     = null;
+		if ( null !== $updates['plugins'] || null !== $updates['themes'] || null !== $updates['core'] ) {
+			$all = (int) $updates['plugins'] + (int) $updates['themes'] + (int) $updates['core'];
+		}
+		return array(
+			'first_name'  => '' !== $first ? $first : (string) $user->display_name,
+			'site_name'   => '' !== $label ? $label : (string) get_bloginfo( 'name' ),
+			'all_upd'     => $all,
+			'health'      => self::health_score( $stats->site_health() ),
+			'medi'        => admin_url( 'admin.php?page=' . MediaGallery::SLUG ),
+			'available'   => $plugin->workspace()->available(),
+			'can_records' => current_user_can( 'manage_options' ),
+			'rest'        => array(
+				'url'   => esc_url_raw( rest_url( \W87\Core\Rest::NS . '/tasks/' ) ),
+				'nonce' => wp_create_nonce( 'wp_rest' ),
+			),
+		);
 	}
 
 	/**

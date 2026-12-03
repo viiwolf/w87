@@ -4,7 +4,7 @@ Tags: lightbox, gallery, video, avada, woocommerce
 Requires at least: 5.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,6 +30,11 @@ Full documentation: README.md and docs/SETTINGS.md inside the plugin folder.
 3. On Avada sites, enable Integrations > Avada > Replace the Avada lightbox.
 
 == Changelog ==
+= 1.1.0 =
+* Galleries from W87 Medi folders (needs W87 Core 0.13 or later): `[w87_lumi folder="slug"]` and the new "W87 Lumi Gallery" block. Order, layout, columns, viewer and captions come from the gallery's settings in W87 Medi > Lumi > Galleries.
+* New Masonry layout: `layout="masonry"` on [w87_lumi].
+* "Preview in Lumi" on the Galleries screen opens this viewer.
+* Without W87 Core nothing changes, and the block is not offered.
 
 = 1.0.3 =
 * With W87 Core 0.7 or later active, Lumi's settings move under W87 Medi > Lumi Settings instead of a second top-level menu. Without Core nothing changes.

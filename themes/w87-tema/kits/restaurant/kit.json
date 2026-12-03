@@ -1,0 +1,117 @@
+{
+	"name": "Restaurant",
+	"industry": "Food & drink",
+	"tagline": "Restaurants, cafés & bars",
+	"description": "A website built around the menu and the table: an inviting home page, a menu with clear prices, the bar, private dining and reservations.",
+	"cover": "resto-hero.webp",
+	"colors": {
+		"primary": "#a3195b",
+		"secondary": "#c97b2a",
+		"accent": "#e2559b",
+		"deep": "#160c1a",
+		"light": "#f8f1ec",
+		"highlight": "#e9b949"
+	},
+	"features": [
+		"5 ready pages: Home, Menu, About, Private Dining, Reservations",
+		"12 royalty-free images made for this kit",
+		"Uses your Noto brand colours and logo",
+		"Native WordPress blocks, editable anywhere",
+		"Its own header button and footer, set when you publish"
+	],
+	"pages": [
+		{
+			"title": "Home",
+			"slug": "home",
+			"file": "home.html",
+			"template": "page-canvas",
+			"front": true
+		},
+		{
+			"title": "Menu",
+			"slug": "menu",
+			"file": "menu.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "About",
+			"slug": "about",
+			"file": "about.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Private Dining",
+			"slug": "private-dining",
+			"file": "private-dining.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Reservations",
+			"slug": "reservations",
+			"file": "reservations.html",
+			"template": "page-canvas"
+		}
+	],
+	"images": [
+		{
+			"file": "resto-about-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "resto-bar.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "resto-contact-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "resto-dessert.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "resto-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "resto-main.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "resto-menu-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "resto-pasta.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "resto-private.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "resto-starter.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "resto-terrace.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "resto-wine.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		}
+	]
+}

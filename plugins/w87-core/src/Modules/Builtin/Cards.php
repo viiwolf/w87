@@ -151,6 +151,7 @@ final class Cards {
 			Products::INACTIVE     => 'warn',
 			Products::NEEDS_UPDATE => 'warn',
 			Products::PLANNED      => 'planned',
+			Products::IN_CORE      => 'info',
 		);
 		return isset( $map[ $status ] ) ? $map[ $status ] : 'muted';
 	}

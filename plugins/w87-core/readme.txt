@@ -4,7 +4,7 @@ Tags: admin, dashboard, command center
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.9.1
+Stable tag: 0.18.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,74 @@ Open `/wp-admin/index.php?w87_native=1`, tick "Use the classic WordPress Dashboa
 Users with `manage_options`. Users with `edit_posts` see the Client view. Others keep native WordPress.
 
 == Changelog ==
+
+= 0.18.5 =
+* Includes everything in 0.18.4, plus the 0.17.8 changes below that 0.18.x was built without.
+* New W87 Core > Settings screen with General, Admin Shell, Products, Backup and Help tabs. The old Site Profile and Admin Shell screens open the matching tab.
+* Use WordPress default appearance: one switch gives the whole site plain WordPress screens (Admin Shell off) without losing the shell settings.
+* Projects can be linked to a W87 product and given a website label (Planned, In development, In testing, Experimental, Live on this site, In use on our sites, Released). Status pills on the website marked with that product follow the project, so the site updates as the work moves.
+
+= 0.18.4 =
+* The W87 Ecosystem sidebar is gone from every Command Center screen. The main sidebar on the left keeps all the W87 navigation, and each screen gets the full width.
+
+= 0.18.3 =
+* Hide the duplicate W87 Ecosystem sidebar on Tema Builder; Viza provides its own editor navigation. Other Tema screens retain the sidebar.
+
+= 0.18.2 =
+* The W87 Ecosystem sidebar is back on every Command Center screen (undoes 0.18.1).
+* Dashboard W87 Ecosystem: Tema and Viza with their versions, Noto alongside Medi as "In Core", and More Tools counts only what is really planned (Forj and Taso).
+* Tema's tabs stay on one row with the Builder tab added.
+
+= 0.18.1 =
+* One sidebar: with the W87 admin shell on, Command Center screens no longer draw their own W87 Ecosystem sidebar, so the page gets the full width.
+
+= 0.18.0 =
+* Ready for W87 Viza: with the Viza plugin active, Tema gets a Builder tab, kit pages and the Pages list get "Edit in Viza", and Viza in the sidebar opens the Builder instead of showing Planned.
+
+= 0.17.7 =
+* Tema > Theme Settings has a Site contact email. W87 Tema 1.0.0 shows it in the footer and contact sections, and every kit you apply uses it instead of the sample address.
+
+= 0.17.6 =
+* Undoing a kit now undoes everything it changed: its publish and the header and footer it set (unless you picked another header or footer since).
+* A kit card shows Publish once its pages are drafts, and opens straight at the publish box.
+* Published kit pages keep tidy addresses: when a page such as "home" already exists, the kit's page becomes "restaurant-home", not "home-2".
+* The sidebar's View Portfolio card links to https://wolf1987.com/portfolio/ by default.
+
+= 0.17.5 =
+* Use Kit on a kit card now applies the kit (after a quick confirm): its pages are added as drafts and its images go to Medi. You land on that kit, ready to check and publish.
+
+= 0.17.4 =
+* Every kit brings its own header button and footer, shown in the preview and set when you publish the kit (with restore points). No more white strip between header, page and footer.
+
+= 0.17.3 =
+* Supports the new W87 Tema Child theme for a site's own CSS and code. When it is installed, Tema's Activate button uses it.
+
+= 0.17.2 =
+* All eight W87 Tema site kits: Creative Agency, Wellness, E-commerce, Hospitality, Restaurant, Transportation & Tourism, Music & Entertainment, and Photography & Visual Arts.
+
+= 0.17.1 =
+* Activating W87 Tema from Appearance > Themes now also saves a restore point. Tema screens fit next to both sidebars, and the preview covers the screen.
+
+= 0.17.0 =
+* W87 Tema: Overview, Site Kits, Templates, Patterns, Global Sections, Header & Footer and Theme Settings, built to Vincent's Tema mockups, with one Universal Preview (desktop, tablet, mobile; Noto or original design) that never changes the live site.
+* Tema is only activated from its Activate button. Every live change (activation, kits, settings, header and footer) saves a restore point you can undo from Overview.
+* First site kit: Creative Agency, applied as draft pages with its images in a Medi folder.
+
+= 0.16.0 =
+* W87 Noto: brands, palette, typography, logos and brand kits in one place, built to Vincent's Noto mockup. The active brand colours every W87 screen through the Site Profile. Templates, theme presets and more style kits show honest "arrives with W87 Tema" notes.
+* New W87 Ecosystem sidebar on every Command Center screen: Core (with Dashboard, Sites, Projects, Tasks, Reporting and more), Tema, Viza, Forj and Taso marked Planned, Medi, Lumi, Sona and Noto.
+
+= 0.15.0 =
+* Medi Convert: the WebP&M converter now opens on the W87 Medi Convert tab in the Medi design: savings and progress, latest images, videos (phone MP4 + WebM, large uploads), Replace originals, settings, server check and start over. Same engine and settings as before; the old converter address opens the tab.
+
+= 0.14.0 =
+* Site Reporting: each site sends core its updates waiting, Site Health and versions twice a day, over HTTPS with its own key. The Sites screen shows real Updates and Health per site, when each site last reported, and a Connect dialog. New W87 Core > Reporting screen on every site.
+
+= 0.13.0 =
+* Lumi Galleries: a gallery is a Medi folder. Order by dragging, choose Grid or Masonry, columns, viewer and captions, preview in Lumi, and place it with the W87 Lumi Gallery block or [w87_lumi folder="..."] (W87 Lumi 1.1).
+
+= 0.12.0 =
+* Sona Playlists: a playlist is a Medi folder. Order tracks by dragging, choose the site player playlist, autoplay and subfolders, and place a playlist with the W87 Sona Playlist block or [w87_sona folder="..."] (W87 Sona 0.2).
 
 = 0.9.1 =
 * Appearance switch (Light, Dark, Auto) on the Site Profile screen. The Medi Library and Settings live on the W87 Medi page so the sidebar stays highlighted. Denser layout on laptop screens.

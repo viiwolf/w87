@@ -24,6 +24,7 @@ final class Products {
 	const MISSING      = 'not-installed';
 	const PLANNED      = 'planned';
 	const NEEDS_UPDATE = 'needs-update';
+	const IN_CORE      = 'in-core';
 
 	/**
 	 * Cached detection result for this request.
@@ -116,8 +117,8 @@ final class Products {
 			'converter' => self::def( 'W87 WebP&M Converter', __( 'Image conversion, moving into Medi', 'w87-core' ), 'plugin', array( 'w87-converter/w87-converter.php', self::LEGACY_CONVERTER ) ),
 			'tema'      => self::def( 'W87 Tema', __( 'Block theme and kits', 'w87-core' ), 'theme', array( 'w87-tema', 'w87-theme', 'w87' ), true ),
 			'viza'      => self::def( 'W87 Viza', __( 'Visual builder on the block editor', 'w87-core' ), 'plugin', array( 'w87-viza/w87-viza.php', 'w87-visual-builder/w87-visual-builder.php' ), true ),
-			'medi'      => self::def( 'W87 Medi', __( 'Media library, folders and usage', 'w87-core' ), 'module', array(), true ),
-			'noto'      => self::def( 'W87 Noto', __( 'Logos, favicon and brand settings', 'w87-core' ), 'module', array(), true ),
+			'medi'      => array_merge( self::def( 'W87 Medi', __( 'Media library, folders and usage', 'w87-core' ), 'module', array() ), array( 'core' => true ) ),
+			'noto'      => array_merge( self::def( 'W87 Noto', __( 'Logos, favicon and brand settings', 'w87-core' ), 'module', array() ), array( 'core' => true ) ),
 			'taso'      => self::def( 'W87 Taso', __( 'Booking, scheduling and reservations', 'w87-core' ), 'plugin', array( 'w87-taso/w87-taso.php' ), true ),
 			'forj'      => self::def( 'W87 Forj', __( 'Site packages and deployment', 'w87-core' ), 'module', array(), true ),
 		);
@@ -191,7 +192,9 @@ final class Products {
 					}
 				}
 			}
-			if ( null === $found ) {
+			if ( null === $found && ! empty( $def['core'] ) ) {
+				$status = self::IN_CORE;
+			} elseif ( null === $found ) {
 				$status = ! empty( $def['planned'] ) ? self::PLANNED : self::MISSING;
 			} elseif ( ! empty( $def['min_version'] ) && version_compare( (string) $found['version'], (string) $def['min_version'], '<' ) ) {
 				$status = self::NEEDS_UPDATE;
@@ -224,6 +227,7 @@ final class Products {
 			self::MISSING      => __( 'Not installed', 'w87-core' ),
 			self::PLANNED      => __( 'Planned', 'w87-core' ),
 			self::NEEDS_UPDATE => __( 'Needs update', 'w87-core' ),
+			self::IN_CORE      => __( 'In Core', 'w87-core' ),
 		);
 		return isset( $labels[ $status ] ) ? $labels[ $status ] : $status;
 	}

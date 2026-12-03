@@ -2,6 +2,253 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.18.5
+
+Vincent's 0.18.4 plus what 0.17.8 added (0.18.x was built without it): the Settings screen and the website status labels.
+
+### Added
+- **W87 Core > Settings**, built to Vincent's five Settings mockups: one screen with General, Admin Shell, Products, Backup and Help tabs.
+  - General: start-screen switches, Light/Dark/Auto appearance, and **Use WordPress default appearance** (site-wide: the Admin Shell stays off for everyone while it is on, and the saved shell mode comes back when it is turned off; W87 screens keep their design).
+  - Admin Shell: mode (On for everyone, Preview only, Off) and the four switches. The brand is managed in W87 Noto.
+  - Products: Lumi and Sona on/off switches (only when installed and active), links to Medi, Noto and Tema, and Viza when its plugin is active.
+  - Backup: export, import with a check before applying, and restore the profile from before the last import.
+  - Help: a direct link to the WordPress Dashboard and troubleshooting notes.
+- The old Site Profile and Admin Shell screens now open the matching tab, so old links keep working.
+- Projects > Details has two new fields: **W87 product** and **Website label**. On the front end, any status pill marked `data-w87-product="<product>"` inside a Custom HTML block shows the label of the project that tracks that product (newest change wins). Pills without a linked project keep the text written on the page, so nothing breaks without Core. Only labels from a fixed list can appear; no free text reaches the website.
+
+## 0.18.4
+
+### Changed
+- The W87 Ecosystem sidebar (`templates/parts/studio-sidebar.php`) is no longer drawn on any Command Center screen: Dashboard, Sites, Projects, Tasks, Reporting, Noto and Tema. The main WordPress sidebar on the left keeps the W87 navigation. A site can bring it back with `add_filter( 'w87_core_ecosystem_sidebar', '__return_true' )`.
+
+## 0.18.3
+
+### Fixed
+- Hide the duplicate W87 Ecosystem sidebar on Tema Builder, where Viza provides its own editor navigation. Other Tema screens retain the sidebar.
+
+## 0.18.2
+
+### Fixed
+- The W87 Ecosystem sidebar is back on every Command Center screen, with or without the W87 admin shell (undoes 0.18.1).
+- Dashboard W87 Ecosystem: adds **Tema** (Theme & Site Kits) and **Viza** (Visual Builder) with their versions and links, and **Noto** next to Medi as In Core. More Tools counted Medi and Noto as planned; they ship in Core (new product status `in-core`, "In Core"), so it now counts Forj and Taso. The strip fits any number of cards.
+- Tema tabs: one row however many tabs there are (eight with W87 Viza), instead of seven and one wrapped below.
+
+## 0.18.1
+
+### Changed
+- With the W87 admin shell on, the Command Center's W87 Ecosystem sidebar is not drawn on any Command Center screen (Dashboard, Sites, Projects, Tasks, Reporting, Noto, Tema). The shell's sidebar already has the W87 navigation; the screen uses the full width. With the shell off, nothing changes.
+
+## 0.18.0
+
+For W87 Viza 0.1.0.
+
+### Added
+- Tema > **Builder** tab, shown only when W87 Viza is active (`W87_VIZA_VERSION`). Core gives it its place in Tema; Viza mounts the builder through the `w87_tema_builder` action.
+- `Tema::viza()` and `Tema::builder_url( $post_id )`.
+- Site Kits: each applied page's link reads **Edit in Viza** and opens it in the Builder; the kit's **Edit in Viza** button opens its first page. Without Viza they stay as before.
+- Sidebar: **Viza** opens the Builder when Viza is active (no Planned badge).
+
+## 0.17.7
+
+For W87 Tema 1.0.0.
+
+### Added
+- Site Profile: `site.email`, the site's contact email (checked; '' when unset). Set it in Tema > Theme Settings > Site contact; it saves with any button on that form.
+- Tema kits: applying a kit, previewing it and publishing its header and footer put the contact email in place of the kits' sample `hello@example.com`. Without an email the sample stays, ready to replace.
+
+## 0.17.6
+
+### Fixed
+- Tema: undoing a kit (or its publish) now also undoes the restore points that came with it, newest first: the publish and the kit's header and footer. A header or footer you chose after the kit is left alone. Works for restore points saved by earlier versions too.
+- Tema: publishing a kit no longer gives a page a "-2" address when the site already has a page with that address; the kit's name goes in front instead ("restaurant-home").
+
+### Changed
+- Tema: a kit applied as drafts shows **Publish** on its card, which opens the kit with the publish box in view.
+- Shell: the sidebar card's View Portfolio link defaults to https://wolf1987.com/portfolio/ (a value saved in Settings still wins).
+
+## 0.17.5
+
+### Fixed
+- Tema > Site Kits: **Use Kit** on a kit card only opened the kit's details, so nothing was created unless you also found Apply Site Kit further down. It now applies the kit after a quick confirm: pages as drafts, images in Medi, a restore point. You land back on that kit, which then shows Manage and Publish. Works on Overview and Site Kits, with Tema active or not.
+
+## 0.17.4
+
+Kits bring their own header and footer (W87 Tema 1.0.0-rc4).
+
+### Added
+- Each industry kit has its own header button (for example "Book a table" or "Book a treatment") and its own footer links and tagline. The preview shows them, and publishing the kit makes them the site's header and footer, each with a restore point. Header & Footer shows "From the … kit".
+
+### Fixed
+- Theme: no white strip between the header, the page and the footer.
+
+## 0.17.3
+
+W87 Tema Child 1.0.0.
+
+### Added
+- **W87 Tema Child** theme (`themes/w87-tema-child`): the place for a site's own CSS and PHP, which W87 Tema updates never touch.
+- When the child is installed, Tema runs through it: Activate switches to the child (with a restore point), previews and header/footer assignments use it, and Overview shows "+ child theme".
+- Activating the child from Appearance > Themes also keeps a restore point.
+
+## 0.17.2
+
+All eight W87 Tema site kits (theme 1.0.0-rc3).
+
+### Added
+- Seven new kits, each with five pages and twelve owned images: Wellness, E-commerce, Hospitality, Restaurant, Transportation & Tourism, Music & Entertainment, and Photography & Visual Arts.
+- Theme: photo and square cards, a photo call-to-action band and a restaurant menu section.
+- `tools/tema-kits.py` builds the kits from the image folders; every page passes block validation.
+
+### Changed
+- Overview shows the first four kits; Site Kits lists all of them. "Coming next" only lists kits the installed theme does not have.
+
+## 0.17.1
+
+Fixes from the first check on core.wolf1987.com (W87 Tema 1.0.0-rc2).
+
+### Fixed
+- Activating W87 Tema from Appearance > Themes now saves a restore point too, so it can be undone from Tema > Overview.
+- Tema screens fit the space next to the WordPress menu and the W87 sidebar (kit cards, the three steps and the search box no longer squeeze).
+- The Universal Preview covers the screen fully.
+- Theme: pages built on the W87 canvas template (such as W87 Home) keep their own header and full width under Tema, using the new "Tema blank" template; the header fits on phones.
+
+## 0.17.0
+
+W87 Tema screens, built to Vincent's six Tema mockups (3 Dec 2026), with one Universal Preview and restore points for every live change. Ships with the W87 Tema theme 1.0.0-rc1 (internal acceptance build).
+
+### Added
+- **W87 Tema** (W87 Core > Tema): Overview, Site Kits, Templates, Patterns, Global Sections, Header & Footer and Theme Settings, all counted from the real theme and site (no sample numbers).
+- **Universal Preview**: one dialog for kits, templates, patterns, sections, headers, footers and settings, on desktop, tablet and mobile, in Noto branding or the original design. Previews switch the theme for that single signed request only, are noindex and never change the live site.
+- **Explicit activation**: Tema is only activated by the Activate button in Theme Settings. The previous theme and front page settings are saved as a restore point.
+- **Restore points** (Overview): theme activation, kit apply and publish, settings publish and header/footer changes can each be undone. The newest 20 are kept.
+- **Site Kits**: Creative Agency kit (5 pages, 12 owned images). Applying a kit creates draft pages and puts its images in the Medi folder "Tema kit: Creative Agency"; publishing is a separate step, with an optional front page switch.
+- **Theme Settings**: layout, container width, section spacing, corner radius, component and brand switches. Save Draft keeps visitors on the published settings; Publish goes live with a restore point; Discard drops the draft.
+- **Header & Footer**: main, transparent and centred headers, columns and minimal footers, staged as native template parts and edited in the Site Editor.
+- **Global Sections**: turn a pattern into a synced pattern, see where it is used, and edit it once.
+- Native WordPress blocks, patterns and templates are kept throughout. Viza editing is shown as Planned; editing uses the Site Editor until then.
+
+## 0.16.0
+
+W87 Noto, built to Vincent's Noto mockup (3 Dec 2026), and the W87 Ecosystem sidebar.
+
+### Added
+- **W87 Noto** (W87 Core > Noto): Brand, Colors, Typography, Assets, Components, Templates, Themes, Export and Settings.
+  - Brand: active brand switcher with its banner or logo, palette, Jost typography, brand asset counts from the brand's Medi folder, style kits, quick actions (new brand, import assets, export kit, duplicate) and a system overview, plus Manage Brands (add, make active, delete).
+  - Colors: five roles (Primary, Secondary, Accent, Deep, Light) with a picker, hex field and the readable text colour and WCAG contrast ratio for each.
+  - Assets: brand name, Medi folder and five logo slots (primary, on dark, mark, favicon, banner) picked from the Media Library and used exactly as uploaded.
+  - Export: a brand kit JSON per brand (name, colours, typeface, logo addresses; no secrets or customer data).
+  - Settings: Light/Dark/Auto for W87 screens, and the brand favicon as the WordPress Site Icon (opt-in).
+  - Templates, theme presets and more style kits show honest empty states: they arrive with W87 Tema.
+- **Light** colour token (`--w87-light`, #F3F0FA), the light-mode page colour.
+
+### Changed
+- One source of truth: the active brand's colours live in the Site Profile (`branding.colors`); Noto keeps the brand list, logos and folders in `w87_noto`. Lumi and Sona read the colours through W87 Core.
+- **Sidebar:** the Command Center sidebar is now the W87 Ecosystem list from the mockup. Core opens to Dashboard, Sites, Projects, Tasks, Clients, Site Health, Reporting, Tools and Settings; Tema, Viza, Forj and Taso are marked Planned; Noto opens to Brands, Style Kits, Assets, Templates and Settings.
+
+## 0.15.0
+
+Medi Convert, built to the mockup Vincent approved on 3 Dec 2026. The W87 WebP&M Converter now lives on the W87 Medi Convert tab, in the Medi design.
+
+### Added
+- **Convert tab:** savings and progress meter (images, converted, left to do, kept, failed), Convert library / Pause in the title bar, the latest images with their before and after sizes, and the failures with the converter's reason.
+- **Videos card:** phone MP4 + WebM copies per video with Convert, Convert again and Remove copies, Convert all videos, the automatic toggle and the large video upload (up to 4 GB, sent in pieces).
+- **Replace originals** (marked optional, with the backup warning), **Settings** (quality slider, new uploads, resized sizes, delivery, images per step), **Server check** with Test delivery, and **Start over**.
+
+### Changed
+- One engine, one set of settings: the tab reads the converter's own numbers, saves through its registered `w87c_settings` option and runs its own AJAX actions and `admin.js`. Nothing is converted or stored twice, and the converter still works on its own without W87 Core.
+- The sidebar's Convert (WebP+M) item and the Medi section strip open the tab. The old `upload.php?page=w87-converter` address redirects there. An older converter that Medi cannot draw keeps its own page.
+- Wording: Medi now says a phone MP4 and a WebM are made for videos (it said MP4 only).
+
+## 0.14.0
+
+Site Reporting, built to the design note and mockups Vincent approved on 2 and 3 Dec 2026. Each site sends its own report to the hub (core.wolf1987.com), so the Sites screen shows real Updates and Health per site. Our own monitoring: no third-party service.
+
+### Added
+- **Hub side (Sites screen):** each site card shows its reporting state: Not connected, Waiting for the first report, Reported X ago, or Last report X ago in amber after two days. Details lists the site's WordPress, PHP and W87 Core versions and the plugins with updates. Connect makes a key for a site and shows it once in a dialog with Copy and the two steps; the dialog notices the first report and closes by itself. Make a new key replaces the old one at once; Disconnect forgets the key and the reported numbers.
+- The Updates and Health summary cards add up the sites that report ("from 2 of 6 sites").
+- **Site side:** new W87 Core > Reporting screen on every site (and a Reporting item in the Command Center sidebar): Reporting on, hub address, connection key, Status, Last report, Next report, Save, Send report now, Disconnect, and the lists of what is sent and never sent. Saving with Reporting on sends a report straight away; after that WordPress sends one twice a day.
+- REST: `POST /wp-json/w87/v1/report` (bearer key) and `GET /wp-json/w87/v1/sites/{id}/report` (manage_options).
+
+### Security
+- Keys are `w87k_` plus 48 random hex characters. The hub stores only a SHA-256 hash and cannot show a key again. A key never travels in a URL.
+- Reports go only over HTTPS (plain HTTP only to localhost, `*.localhost` and `*.test`), never follow redirects, and count as accepted only when the hub answers like a W87 hub.
+- The hub refuses a report whose address does not match the site record, more than one report a minute per site, and bodies over 16 KB. Every field is cleaned and capped; anything not on the list is dropped.
+- A site that is its own hub stores its report directly, with no request.
+
+### Notes
+- Stored on the hub as post meta on the site record (`ws_report_key_hash`, `ws_report`, `ws_reported_at`, `ws_report_key_at`, plus `ws_updates` and `ws_health`). Stored on the site in the option `w87_core_reporting` (not autoloaded). Uninstall removes the option and the schedule; deactivating stops the schedule.
+- Includes the gallery tile fix from the Lumi thread: logos and transparent images fit inside their tiles.
+
+## 0.13.0
+
+Lumi galleries from Medi folders, built to the Galleries mockup Vincent approved on 2 Dec 2026. A gallery is a Medi folder: its photos and videos, with a small settings record saved on the folder. No second gallery store.
+
+### Added
+- **W87 Medi > Lumi > Galleries** (new Lumi tab): every folder that holds photos or videos, the open gallery as tiles (number, type, duration on videos), and Gallery settings: layout (Grid or Masonry), columns (2 to 6), order (manual, newest, oldest, by title), viewer (site default, Studio, Minimal), show captions, include subfolders, the block and shortcode, Save changes and Open in Library.
+- Manual order by drag and drop, by Alt + arrow keys on a focused tile, or from each tile's ⋯ menu. The menu also opens the file in the Library and removes it from the gallery (the file stays in the Media Library).
+- Preview in Lumi: opens the gallery in the W87 Lumi viewer, in the chosen mode (needs W87 Lumi 1.1).
+- REST: `GET /wp-json/w87/v1/medi/galleries`, `GET` and `POST /wp-json/w87/v1/medi/galleries/{id}` (upload_files).
+- Filter for W87 Lumi 1.1: `w87_medi_gallery` (a gallery by folder ID or slug). Action `w87_lumi_admin_viewer` on the Galleries screen.
+
+### Notes
+- Settings are stored as term meta `w87_gallery` on the folder. Galleries hold up to 300 items.
+
+## 0.12.0
+
+Sona playlists from Medi folders, built to the Playlists mockup Vincent approved on 2 Dec 2026. A playlist is a Medi folder, so there is no second playlist store: tracks, titles and artwork come from the Media Library, and the only extra data is a small settings record saved on the folder.
+
+### Added
+- **W87 Medi > Sona > Playlists:** every folder that holds audio, the open playlist (cover, track count, total length, Play, Shuffle, Add tracks) with its tracks, and Playlist settings: track order (manual, newest, oldest, by title), use as site player playlist (administrators only), autoplay next track, include subfolders, the block and shortcode to place it, Save changes and Open in Library.
+- Manual order by drag and drop, by Alt + up or down arrow on a focused track, or from each track's ⋯ menu (move to top, up, down, bottom). The menu also opens the track in the Library and removes it from the playlist (the file stays in the Media Library).
+- Play and Shuffle preview the playlist in the admin page only.
+- New playlist folder from the Playlists column.
+- REST: `GET /wp-json/w87/v1/medi/playlists`, `GET` and `POST /wp-json/w87/v1/medi/playlists/{id}` (upload_files; the site player choice needs manage_options).
+- Filters for W87 Sona 0.2: `w87_medi_playlist` (a playlist by folder ID or slug) and `w87_sona_site_playlist` (the site player's playlist). A deleted folder stops being the site playlist.
+- Library links accept `&folder=ID` to open a folder.
+
+### Notes
+- Settings are stored as term meta `w87_playlist` on the folder; the site player choice is the option `w87_medi_site_playlist`.
+- Playlists hold up to 300 tracks.
+
+## 0.11.0
+
+Sites, Projects and Tasks screens, built to the mockups Vincent approved on 2 Dec 2026. They sit inside the Command Center frame (same sidebar and header) and read and write the same `ws_site`, `ws_project` and `ws_task` records, so there is still one data model.
+
+### Added
+- **Sites** (W87 Core > Sites): summary cards, status filter chips, search, and a card per site with its address, status, open tasks, linked projects, Visit, WP Admin and Edit. Updates and health show only when the site record holds them; otherwise "—" with a note.
+- **Projects:** summary cards (active, on track, overdue, completed), status chips, search, project cards with status, days overdue, site, progress bar, due date, linked task counts per column, Open board and Edit, plus a Deadlines panel of open projects and unfinished tasks with due dates.
+- **Tasks:** All / Mine / Overdue chips, Site and Project filters, Board and List views, search, due date and checklist on cards, and a Task details panel that edits title, column, due date, site, project, assignee and notes in place. Filters work without JavaScript.
+- `POST /wp-json/w87/v1/tasks/{id}` now also accepts `title`, `site`, `project`, `assignee`, `due` and `notes`; site and project must be records of the right type.
+- Icons: pen, x, warn.
+
+### Changed
+- Sidebar links, stat cards and tiles for Sites, Projects and Tasks open the new screens. Each screen links to the plain WordPress list for bulk edits.
+- The shared sidebar and header are template parts, used by the dashboard and the new screens.
+- Screens in the Command Center frame get the `w87-cc-frame` body class.
+
+## 0.10.1
+
+### Fixed
+- Command Center on laptop widths (about 1280 to 1500 px, as seen on core.wolf1987.com): the header tools, the Task Board head and the column titles stay on one line.
+
+## 0.10.0
+
+The Command Center's Studio view rebuilt to Vincent's Command Center mockup (2 Dec 2026). Every number is counted from the site itself; trend arrows from the mockup are left out because there is no history to compare against yet. The Client view is unchanged.
+
+### Added
+- **Studio dashboard:** sidebar (Dashboard, Sites, Projects, Tasks, Media Library, Clients, Site Health, W87 Tools, Settings, version card with health state), welcome header with search, client preview, updates bell and account, a hero with Vincent's neon wolf skyline art (unaltered), five stat cards (Connected Sites, Active Projects, Open Tasks, Plugin Updates, System Health), five workspace tiles, Project Overview donut, Quick Actions, a four-column Task Board and the W87 Ecosystem strip. Light, Dark and Auto follow Site Profile.
+- **Sites, projects and tasks (`Workspace`):** reads the existing `ws_site`, `ws_project` and `ws_task` records with their field names unchanged (one data model with wolf1987.com). Where no other plugin registers these types, Core registers them (administrators only, not public) with a Details box for status, progress, site, project, assignee and due date. Drafts are not counted.
+- **Task Board checkbox:** marks a task Done, or moves it back to To Do, through `POST /wp-json/w87/v1/tasks/{id}` (needs Studio access and permission to edit that task).
+- **System Health** uses WordPress's own Site Health result and the same scoring as the Site Health screen; it shows "Not checked yet" until WordPress has run the check.
+- Icons: globe, tasks, puzzle, pulse, bell, headset, refresh, wrench, box, kanban, arrow, folder-plus, calendar, image, zap, upload, monitor.
+
+### Changed
+- Modules, diagnostics and activity from earlier versions sit in a folded section under the ecosystem strip.
+- The Command Center no longer inherits the admin shell's 26 px left padding.
+
+### Fixed
+- `UI::icon()` ignores letter case, so the WordPress icon shows again (coding standards had rewritten its name).
+
 ## 0.9.1
 
 ### Added

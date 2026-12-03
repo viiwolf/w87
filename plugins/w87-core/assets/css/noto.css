@@ -1,0 +1,987 @@
+/**
+ * W87 Noto: Branding & Design System screen (Core 0.16.0).
+ * Built to Vincent's Noto mockup. Uses the shared Command Center surfaces
+ * (--w87-cc-*), so Light, Dark and Auto follow the Site Profile setting.
+ */
+
+/* Hero */
+.w87-noto-hero {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 26px;
+	min-height: 190px;
+	margin: 0 0 18px;
+	padding: 26px 32px;
+	overflow: hidden;
+	border-radius: 20px;
+	background:
+		linear-gradient(90deg, rgba(9, 19, 47, 0.92) 0%, rgba(9, 19, 47, 0.6) 45%, rgba(9, 19, 47, 0.1) 80%),
+		url("../img/skyline-night.svg") right bottom / auto 100% no-repeat,
+		linear-gradient(135deg, #120a3a 0%, #2a1460 55%, #4a2d78 100%);
+	box-shadow: var(--w87-cc-glow-m);
+	color: #fff;
+}
+
+.w87-noto-hero__icon {
+	display: grid;
+	flex: 0 0 auto;
+	place-items: center;
+	width: 104px;
+	height: 104px;
+	border-radius: 24px;
+	box-shadow: 0 0 0 2px rgba(248, 77, 179, 0.85), 0 0 26px rgba(248, 77, 179, 0.55), inset 0 0 22px rgba(46, 200, 255, 0.35);
+	color: #fff;
+}
+
+.w87-noto-hero__icon svg {
+	width: 58px;
+	height: 58px;
+}
+
+.w87-noto-hero__text {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.w87-core-app .w87-noto-hero h1 {
+	margin: 0;
+	color: #fff;
+	font-size: clamp(36px, 4vw, 60px);
+	font-style: italic;
+	font-weight: 800;
+	line-height: 1;
+	text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+
+.w87-core-app .w87-noto-hero h1 span {
+	background: linear-gradient(90deg, #f84db3 0%, #c90078 45%, #2ec8ff 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.w87-core-app .w87-noto-hero__sub {
+	margin: 6px 0 0;
+	color: #fff;
+	font-size: clamp(18px, 1.8vw, 26px);
+	font-weight: 500;
+}
+
+.w87-core-app .w87-noto-hero__list {
+	margin: 10px 0 0;
+	color: #e8e9f7;
+	font-size: 15px;
+}
+
+.w87-noto-hero__list i {
+	margin: 0 6px;
+	color: #f84db3;
+	font-style: normal;
+}
+
+.w87-core-app .w87-noto-hero__tag {
+	flex: 0 0 auto;
+	align-self: flex-start;
+	margin: 0;
+	padding-bottom: 8px;
+	background: linear-gradient(90deg, rgba(248, 77, 179, 0), #f84db3) left bottom / 100% 3px no-repeat;
+	color: #fff;
+	font-size: 17px;
+	font-style: italic;
+	font-weight: 700;
+	letter-spacing: 0.24em;
+	line-height: 1.5;
+	text-align: right;
+	text-transform: uppercase;
+}
+
+/* Tab tiles */
+.w87-noto-tabs {
+	display: grid;
+	grid-template-columns: repeat(8, minmax(0, 1fr));
+	gap: 12px;
+	margin: 0 0 18px;
+}
+
+.w87-core-app .w87-noto-tab {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 78px;
+	padding: 10px 6px;
+	border-radius: 16px;
+	background: var(--w87-cc-panel);
+	box-shadow: var(--w87-cc-glow-c);
+	color: var(--w87-cc-head);
+	font-size: 15px;
+	font-weight: 600;
+	text-decoration: none;
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.w87-noto-tab svg {
+	width: 28px;
+	height: 28px;
+}
+
+.w87-core-app .w87-noto-tab:hover {
+	transform: translateY(-2px);
+	box-shadow: var(--w87-cc-glow-m);
+	color: var(--w87-cc-head);
+}
+
+.w87-core-app .w87-noto-tab.is-current {
+	background: var(--w87-grad);
+	box-shadow: 0 0 0 2px #f84db3, 0 0 24px rgba(248, 77, 179, 0.55);
+	color: #fff;
+}
+
+.w87-core-app .w87-noto-tab:focus-visible,
+.w87-core-app .w87-noto-btn:focus-visible,
+.w87-core-app .w87-noto-tile:focus-visible,
+.w87-core-app .w87-noto-more:focus-visible,
+.w87-core-app .w87-noto-link:focus-visible {
+	outline: none;
+	box-shadow: var(--w87-focus);
+}
+
+/* Cards */
+.w87-noto-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 18px;
+	margin: 0 0 18px;
+}
+
+.w87-noto-card {
+	min-width: 0;
+	margin: 0 0 18px;
+	padding: 18px 20px 20px;
+	border-radius: 18px;
+	background: var(--w87-cc-panel);
+	box-shadow: var(--w87-cc-glow-c);
+	color: var(--w87-cc-text);
+}
+
+.w87-noto-grid .w87-noto-card {
+	margin: 0;
+}
+
+.w87-noto-card > header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 0 0 14px;
+}
+
+.w87-core-app .w87-noto-card h2 {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	color: var(--w87-cc-head);
+	font-size: 20px;
+	font-weight: 600;
+}
+
+.w87-noto-card h2 svg {
+	width: 24px;
+	height: 24px;
+	color: #f84db3;
+}
+
+.w87-core-app .w87-noto-more {
+	color: var(--w87-cc-head);
+	font-size: 14px;
+	font-weight: 500;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.w87-core-app .w87-noto-more:hover {
+	color: #f84db3;
+}
+
+.w87-core-app .w87-noto-note {
+	margin: 12px 0 0;
+	color: var(--w87-cc-muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.w87-noto-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin-top: 14px;
+}
+
+.w87-noto-row > * {
+	flex: 1 1 auto;
+}
+
+.w87-noto-card > form.w87-noto-row {
+	margin-top: 10px;
+}
+
+/* Buttons, chips, selects */
+.w87-core-app .w87-noto-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 40px;
+	padding: 0 18px;
+	border: 0;
+	border-radius: 12px;
+	background: transparent;
+	box-shadow: inset 0 0 0 1px var(--w87-cc-line-cyan);
+	color: var(--w87-cc-head);
+	font-family: var(--w87-font);
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.w87-noto-btn svg {
+	width: 18px;
+	height: 18px;
+}
+
+.w87-core-app .w87-noto-btn:hover {
+	box-shadow: inset 0 0 0 1px #f84db3;
+	color: var(--w87-cc-head);
+}
+
+.w87-core-app .w87-noto-btn.is-primary {
+	background: var(--w87-grad);
+	box-shadow: 0 0 16px rgba(248, 77, 179, 0.4);
+	color: #fff;
+}
+
+.w87-core-app .w87-noto-btn.is-primary:hover {
+	filter: brightness(1.08);
+	color: #fff;
+}
+
+.w87-core-app .w87-noto-btn.is-sm {
+	min-height: 32px;
+	padding: 0 12px;
+	border-radius: 10px;
+	font-size: 13px;
+}
+
+.w87-core-app .w87-noto-btn.is-danger {
+	box-shadow: inset 0 0 0 1px var(--w87-bad-line);
+	color: var(--w87-bad);
+}
+
+.w87-core-app .w87-noto-link {
+	padding: 4px 6px;
+	border: 0;
+	background: none;
+	color: var(--w87-bad);
+	font-family: var(--w87-font);
+	font-size: 13px;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.w87-core-app .w87-noto-chip {
+	display: inline-block;
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: var(--w87-soft);
+	color: var(--w87-cc-muted);
+	font-size: 12px;
+	font-style: normal;
+	font-weight: 600;
+}
+
+.w87-core-app .w87-noto-chip.is-good {
+	background: var(--w87-good-bg);
+	color: var(--w87-good);
+}
+
+.w87-core-app .w87-noto-select,
+.w87-core-app .w87-noto-fields select,
+.w87-core-app .w87-noto-fields input[type="text"],
+.w87-core-app .w87-noto-new input,
+.w87-core-app .w87-noto-hex {
+	min-height: 36px;
+	padding: 0 12px;
+	border: 0;
+	border-radius: 10px;
+	background: var(--w87-cc-panel-2);
+	box-shadow: inset 0 0 0 1px var(--w87-cc-line-cyan);
+	color: var(--w87-cc-head);
+	font-family: var(--w87-font);
+	font-size: 14px;
+}
+
+.w87-core-app .w87-noto-select {
+	max-width: 200px;
+}
+
+.w87-noto-switch {
+	display: flex;
+	gap: 8px;
+	margin: 0;
+}
+
+/* Active brand banner */
+.w87-noto-banner {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 140px;
+	padding: 16px;
+	border-radius: 14px;
+	background:
+		url("../img/skyline-night.svg") center bottom / 100% auto no-repeat,
+		linear-gradient(180deg, #120a3a 0%, #2a1460 100%);
+	box-shadow: inset 0 0 0 1px rgba(46, 200, 255, 0.35);
+	color: #fff;
+	text-align: center;
+}
+
+.w87-noto-banner img {
+	display: block;
+	max-width: 100%;
+	max-height: 120px;
+	object-fit: contain;
+}
+
+.w87-noto-banner strong {
+	font-size: 30px;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+}
+
+.w87-noto-banner small {
+	color: #d9ddf0;
+	font-size: 13px;
+}
+
+/* Palette */
+.w87-noto-swatches {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.w87-noto-swatches li {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+	margin: 0;
+	text-align: center;
+}
+
+.w87-noto-swatches span {
+	display: block;
+	width: 100%;
+	aspect-ratio: 1 / 1.1;
+	margin-bottom: 8px;
+	border-radius: 12px;
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25), 0 0 0 1px var(--w87-cc-line-cyan);
+}
+
+.w87-noto-swatches b {
+	color: var(--w87-cc-head);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.w87-noto-swatches small {
+	color: var(--w87-cc-muted);
+	font-size: 12px;
+}
+
+/* Typography */
+.w87-noto-fonts {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.w87-noto-fonts li {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin: 0;
+	padding: 10px 0;
+	border-bottom: 1px solid var(--w87-cc-line-cyan);
+}
+
+.w87-noto-fonts li:last-child {
+	border-bottom: 0;
+}
+
+.w87-noto-fonts .aa {
+	color: var(--w87-cc-head);
+	font-size: 34px;
+	font-weight: 600;
+	line-height: 1;
+}
+
+.w87-noto-fonts .aa.is-light {
+	font-weight: 300;
+}
+
+.w87-noto-fonts div {
+	flex: 1;
+	min-width: 0;
+}
+
+.w87-noto-fonts b {
+	display: block;
+	color: var(--w87-cc-head);
+	font-size: 20px;
+	font-weight: 600;
+}
+
+.w87-noto-fonts small {
+	color: var(--w87-cc-muted);
+	font-size: 12px;
+}
+
+.w87-noto-fonts em {
+	padding: 3px 10px;
+	border-radius: 999px;
+	box-shadow: inset 0 0 0 1px var(--w87-cc-line-cyan);
+	color: var(--w87-cc-text);
+	font-size: 12px;
+	font-style: normal;
+}
+
+/* Tiles: assets, quick actions, stats */
+.w87-noto-tiles {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 10px;
+}
+
+.w87-noto-tiles.is-actions,
+.w87-noto-tiles.is-stats {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.w87-noto-tiles form {
+	display: flex;
+	margin: 0;
+}
+
+.w87-core-app .w87-noto-tile {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	min-height: 92px;
+	padding: 10px 4px;
+	border: 0;
+	border-radius: 14px;
+	background: var(--w87-cc-panel-2);
+	box-shadow: var(--w87-cc-glow-c);
+	color: var(--w87-cc-head);
+	font-family: var(--w87-font);
+	font-size: 13px;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+div.w87-noto-tile {
+	cursor: default;
+}
+
+.w87-noto-tile svg {
+	width: 28px;
+	height: 28px;
+	color: #f84db3;
+}
+
+.w87-noto-tiles.is-actions .w87-noto-tile svg {
+	color: #2ec8ff;
+}
+
+.w87-noto-tile b {
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.1;
+}
+
+.w87-noto-tile span {
+	color: var(--w87-cc-text);
+}
+
+.w87-noto-tile b.is-word {
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.w87-core-app a.w87-noto-tile:hover,
+.w87-core-app button.w87-noto-tile:hover {
+	box-shadow: var(--w87-cc-glow-m);
+	color: var(--w87-cc-head);
+}
+
+/* Style kits */
+.w87-noto-kits {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+}
+
+.w87-noto-kit {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	min-height: 104px;
+	padding: 12px;
+	border-radius: 14px;
+	background: var(--w87-cc-panel-2);
+	box-shadow: var(--w87-cc-glow-c);
+	text-align: center;
+}
+
+.w87-noto-kit.is-on {
+	box-shadow: var(--w87-cc-glow-m);
+}
+
+.w87-noto-kit.is-soon {
+	background: transparent;
+	box-shadow: inset 0 0 0 1px var(--w87-cc-line-cyan);
+	opacity: 0.85;
+	border: 1px dashed transparent;
+}
+
+.w87-noto-kit svg {
+	width: 30px;
+	height: 30px;
+	color: #2ec8ff;
+}
+
+.w87-noto-kit b {
+	color: var(--w87-cc-head);
+	font-size: 15px;
+}
+
+.w87-noto-kit small {
+	color: var(--w87-cc-muted);
+	font-size: 12px;
+}
+
+/* Honest empty states */
+.w87-noto-empty {
+	padding: 22px 18px;
+	border-radius: 14px;
+	box-shadow: inset 0 0 0 1px var(--w87-cc-line-cyan);
+	text-align: center;
+}
+
+.w87-noto-kits + .w87-noto-empty {
+	margin-top: 12px;
+}
+
+.w87-noto-empty strong {
+	display: block;
+	color: var(--w87-cc-head);
+	font-size: 15px;
+}
+
+.w87-core-app .w87-noto-empty p {
+	margin: 6px auto 0;
+	max-width: 46ch;
+	color: var(--w87-cc-muted);
+	font-size: 13px;
+}
+
+/* Brand list */
+.w87-noto-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.w87-noto-list li {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0;
+	padding: 10px 0;
+	border-bottom: 1px solid var(--w87-cc-line-cyan);
+}
+
+.w87-noto-list li > b {
+	flex: 1;
+	min-width: 0;
+	color: var(--w87-cc-head);
+	font-size: 15px;
+}
+
+.w87-noto-list form {
+	margin: 0;
+}
+
+.w87-noto-dots {
+	display: flex;
+}
+
+.w87-noto-dots i {
+	width: 20px;
+	height: 20px;
+	margin-left: -5px;
+	border-radius: 50%;
+	box-shadow: 0 0 0 2px var(--w87-cc-panel-2);
+}
+
+.w87-noto-dots i:first-child {
+	margin-left: 0;
+}
+
+.w87-noto-new {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin-top: 16px;
+}
+
+.w87-noto-new label {
+	color: var(--w87-cc-head);
+	font-weight: 600;
+}
+
+.w87-core-app .w87-noto-new input {
+	flex: 1 1 220px;
+	min-height: 40px;
+}
+
+/* Colors tab */
+.w87-noto-colors {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 14px;
+	margin-top: 14px;
+}
+
+.w87-noto-color {
+	display: flex;
+	gap: 12px;
+	padding: 12px;
+	border-radius: 14px;
+	background: var(--w87-cc-panel-2);
+	box-shadow: var(--w87-cc-glow-c);
+}
+
+.w87-noto-color__sw {
+	position: relative;
+	flex: 0 0 64px;
+	height: 64px;
+	border-radius: 12px;
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+	cursor: pointer;
+}
+
+.w87-noto-color__sw input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.w87-noto-color > div {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.w87-noto-color b {
+	color: var(--w87-cc-head);
+}
+
+.w87-core-app .w87-noto-hex {
+	width: 110px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	text-transform: uppercase;
+}
+
+.w87-noto-color small {
+	font-size: 12px;
+	color: var(--w87-cc-muted);
+}
+
+.w87-noto-color small.is-aa {
+	color: var(--w87-good);
+}
+
+.w87-noto-color small.is-large {
+	color: var(--w87-warn);
+}
+
+.w87-noto-color small.is-fail {
+	color: var(--w87-bad);
+}
+
+.w87-noto-grad {
+	height: 18px;
+	margin-top: 18px;
+	border-radius: 999px;
+}
+
+/* Typography tab */
+.w87-noto-specimen p {
+	margin: 0 0 10px;
+	color: var(--w87-cc-head);
+}
+
+.w87-noto-specimen .is-display {
+	font-size: 72px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.w87-noto-specimen .is-h {
+	font-size: 28px;
+	font-weight: 600;
+}
+
+.w87-noto-specimen .is-body {
+	color: var(--w87-cc-text);
+	font-size: 16px;
+}
+
+.w87-noto-weights {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 18px;
+	margin: 14px 0 0;
+	padding: 0;
+	color: var(--w87-cc-head);
+	font-size: 20px;
+	list-style: none;
+}
+
+/* Assets tab */
+.w87-noto-fields {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 14px;
+	margin-top: 14px;
+}
+
+.w87-noto-fields label {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.w87-noto-fields label > span {
+	color: var(--w87-cc-head);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.w87-noto-fields .w87-noto-row {
+	grid-column: 1 / -1;
+}
+
+.w87-noto-fields .w87-noto-row > * {
+	flex: 0 0 auto;
+}
+
+.w87-core-app .w87-noto-check {
+	flex-direction: row;
+	align-items: flex-start;
+	grid-column: 1 / -1;
+	gap: 10px;
+}
+
+.w87-noto-check > span {
+	color: var(--w87-cc-text);
+	font-size: 14px;
+	font-weight: 400;
+}
+
+.w87-noto-check small {
+	display: block;
+	color: var(--w87-cc-muted);
+}
+
+.w87-noto-logos {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+	gap: 14px;
+	margin-top: 18px;
+}
+
+.w87-noto-logo {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 12px;
+	border-radius: 14px;
+	background: var(--w87-cc-panel-2);
+	box-shadow: var(--w87-cc-glow-c);
+}
+
+.w87-noto-logo .w87-noto-row {
+	margin-top: 6px;
+}
+
+.w87-noto-logo .w87-noto-row > * {
+	flex: 0 0 auto;
+}
+
+.w87-noto-logo b {
+	color: var(--w87-cc-head);
+}
+
+.w87-noto-logo small {
+	color: var(--w87-cc-muted);
+	font-size: 12px;
+}
+
+.w87-noto-file {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Logo previews: a checkerboard for light logos, navy for the dark-background slot. */
+.w87-noto-logo__pv {
+	display: grid;
+	place-items: center;
+	height: 110px;
+	margin-bottom: 6px;
+	border-radius: 10px;
+	background: repeating-conic-gradient(rgba(127, 127, 160, 0.16) 0 25%, transparent 0 50%) 0 0 / 16px 16px;
+	box-shadow: inset 0 0 0 1px var(--w87-cc-line-cyan);
+}
+
+.w87-noto-logo__pv.is-dark,
+.w87-noto-logo__pv.is-banner {
+	background: #09132f;
+}
+
+.w87-noto-logo__pv img {
+	max-width: 90%;
+	max-height: 90px;
+	object-fit: contain;
+}
+
+/* Components tab */
+.w87-noto-comp {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 14px;
+}
+
+.w87-noto-switchdemo {
+	position: relative;
+	width: 46px;
+	height: 26px;
+	border-radius: 999px;
+	background: var(--w87-grad);
+}
+
+.w87-noto-switchdemo i {
+	position: absolute;
+	top: 3px;
+	right: 3px;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: #fff;
+}
+
+.w87-noto-brands {
+	scroll-margin-top: 40px;
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+	.w87-noto-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 1100px) {
+	.w87-noto-tabs {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 782px) {
+	.w87-noto-hero {
+		flex-wrap: wrap;
+		padding: 20px;
+	}
+
+	.w87-noto-hero__icon {
+		width: 72px;
+		height: 72px;
+	}
+
+	.w87-noto-hero__tag {
+		display: none;
+	}
+
+	.w87-noto-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.w87-noto-tiles,
+	.w87-noto-swatches {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.w87-noto-tiles.is-actions,
+	.w87-noto-tiles.is-stats {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.w87-core-app .w87-noto-tab {
+		transition: none;
+	}
+}
+
+/* Form buttons keep their natural width; the Active Brand pair stretches as in the mockup. */
+.w87-noto-card > form .w87-noto-row > *,
+.w87-noto-card > form.w87-noto-row > * {
+	flex: 0 0 auto;
+}
+
+.w87-noto-fonts .aa.is-num {
+	font-family: var(--w87-font-num);
+	font-weight: 400;
+}
+
+.w87-noto-tile b,
+.w87-noto-swatches b {
+	font-family: var(--w87-font-num);
+	font-weight: 400;
+}
