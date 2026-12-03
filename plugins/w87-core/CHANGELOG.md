@@ -2,6 +2,11 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.17.5
+
+### Fixed
+- Use Kit on a kit card only opened the kit's details, and the Apply button sat far down the page, so it looked like nothing happened. Use Kit now applies the kit after a quick confirm: pages are added as drafts, images go to Medi, and you land back on that kit. Applying does not need W87 Tema to be active.
+
 ## 0.17.4
 
 Kits bring their own header and footer (W87 Tema 1.0.0-rc4).

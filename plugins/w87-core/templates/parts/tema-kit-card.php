@@ -45,7 +45,18 @@ $w87_core_sel   = isset( $w87_core_selected ) && $w87_core_selected === $w87_cor
 			);
 			?>
 			><?php echo $w87_core_icon( 'eye' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><?php esc_html_e( 'Live Preview', 'w87-core' ); ?></button>
-			<a class="w87-noto-btn is-sm is-primary" href="<?php echo esc_url( Tema::url( 'kits', array( 'kit' => $w87_core_kit['slug'] ) ) ); ?>"><?php echo esc_html( 'new' === $w87_core_state['state'] ? __( 'Use Kit', 'w87-core' ) : __( 'Manage', 'w87-core' ) ); ?></a>
+			<?php if ( 'new' === $w87_core_state['state'] ) : ?>
+				<?php
+				/* translators: %s: kit name. */
+				$w87_core_ask = sprintf( __( 'Use the %s kit? Its pages are added as drafts and its images go to Medi. Nothing becomes public until you publish, and you can undo it from Overview.', 'w87-core' ), $w87_core_kit['name'] );
+				?>
+				<form method="post" action="<?php echo esc_url( $w87_core_post ); ?>" class="w87-tema-kit__use" onsubmit="return window.confirm(this.dataset.ask);" data-ask="<?php echo esc_attr( $w87_core_ask ); ?>">
+					<?php $w87_core_form( 'kit_apply', $w87_core_kit['slug'], 'kits' ); ?>
+					<button type="submit" class="w87-noto-btn is-sm is-primary"><?php esc_html_e( 'Use Kit', 'w87-core' ); ?></button>
+				</form>
+			<?php else : ?>
+				<a class="w87-noto-btn is-sm is-primary" href="<?php echo esc_url( Tema::url( 'kits', array( 'kit' => $w87_core_kit['slug'] ) ) ); ?>"><?php esc_html_e( 'Manage', 'w87-core' ); ?></a>
+			<?php endif; ?>
 		</div>
 	</div>
 </article>

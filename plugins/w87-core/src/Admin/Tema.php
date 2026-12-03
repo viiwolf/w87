@@ -360,7 +360,12 @@ final class Tema {
 			wp_safe_redirect( $go );
 			exit;
 		}
-		wp_safe_redirect( self::url( $back, array( 'w87_msg' => $msg ) ) );
+		$args = array( 'w87_msg' => $msg );
+		// After a kit action, come back to that kit so its next step is in view.
+		if ( 'kits' === $back && in_array( $do, array( 'kit_apply', 'kit_publish' ), true ) && '' !== $id ) {
+			$args['kit'] = sanitize_key( $id );
+		}
+		wp_safe_redirect( self::url( $back, $args ) );
 		exit;
 	}
 }
