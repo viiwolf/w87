@@ -16,6 +16,12 @@ use W87\Core\Workspace;
 
 defined( 'ABSPATH' ) || exit;
 
+// The W87 Ecosystem sidebar is retired (0.18.4): the main WordPress sidebar on
+// the left holds the W87 navigation. Screens use the full width.
+if ( ! apply_filters( 'w87_core_ecosystem_sidebar', false ) ) {
+	return;
+}
+
 $w87_core_d       = $w87_core['frame'];
 $w87_core_current = isset( $w87_core['current'] ) ? $w87_core['current'] : 'dashboard';
 $w87_core_records = $w87_core_d['can_records'] && $w87_core_d['available'];

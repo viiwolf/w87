@@ -3049,3 +3049,8 @@ body.w87-cc-frame #wpbody-content > .w87-cc,
 .w87-cc-eco__list {
 	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
 }
+
+/* One sidebar (0.18.4): the W87 Ecosystem sidebar is not drawn; the main sidebar on the left holds the navigation. */
+.w87-cc-shell:not(:has(> .w87-cc-side)) {
+	grid-template-columns: minmax(0, 1fr);
+}

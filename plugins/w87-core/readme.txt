@@ -4,7 +4,7 @@ Tags: admin, dashboard, command center
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.18.4
+Stable tag: 0.18.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,11 +44,14 @@ Users with `manage_options`. Users with `edit_posts` see the Client view. Others
 
 == Changelog ==
 
-= 0.18.4 =
-* Includes everything in 0.18.3, plus the 0.17.8 changes below that 0.18.x was built without.
+= 0.18.5 =
+* Includes everything in 0.18.4, plus the 0.17.8 changes below that 0.18.x was built without.
 * New W87 Core > Settings screen with General, Admin Shell, Products, Backup and Help tabs. The old Site Profile and Admin Shell screens open the matching tab.
 * Use WordPress default appearance: one switch gives the whole site plain WordPress screens (Admin Shell off) without losing the shell settings.
 * Projects can be linked to a W87 product and given a website label (Planned, In development, In testing, Experimental, Live on this site, In use on our sites, Released). Status pills on the website marked with that product follow the project, so the site updates as the work moves.
+
+= 0.18.4 =
+* The W87 Ecosystem sidebar is gone from every Command Center screen. The main sidebar on the left keeps all the W87 navigation, and each screen gets the full width.
 
 = 0.18.3 =
 * Hide the duplicate W87 Ecosystem sidebar on Tema Builder; Viza provides its own editor navigation. Other Tema screens retain the sidebar.

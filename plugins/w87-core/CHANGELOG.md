@@ -2,9 +2,9 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
-## 0.18.4
+## 0.18.5
 
-Vincent's 0.18.3 plus what 0.17.8 added (it was built alongside 0.18.x): the Settings screen and the website status labels.
+Vincent's 0.18.4 plus what 0.17.8 added (0.18.x was built without it): the Settings screen and the website status labels.
 
 ### Added
 - **W87 Core > Settings**, built to Vincent's five Settings mockups: one screen with General, Admin Shell, Products, Backup and Help tabs.
@@ -15,6 +15,11 @@ Vincent's 0.18.3 plus what 0.17.8 added (it was built alongside 0.18.x): the Set
   - Help: a direct link to the WordPress Dashboard and troubleshooting notes.
 - The old Site Profile and Admin Shell screens now open the matching tab, so old links keep working.
 - Projects > Details has two new fields: **W87 product** and **Website label**. On the front end, any status pill marked `data-w87-product="<product>"` inside a Custom HTML block shows the label of the project that tracks that product (newest change wins). Pills without a linked project keep the text written on the page, so nothing breaks without Core. Only labels from a fixed list can appear; no free text reaches the website.
+
+## 0.18.4
+
+### Changed
+- The W87 Ecosystem sidebar (`templates/parts/studio-sidebar.php`) is no longer drawn on any Command Center screen: Dashboard, Sites, Projects, Tasks, Reporting, Noto and Tema. The main WordPress sidebar on the left keeps the W87 navigation. A site can bring it back with `add_filter( 'w87_core_ecosystem_sidebar', '__return_true' )`.
 
 ## 0.18.3
 
