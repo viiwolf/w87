@@ -96,6 +96,7 @@ final class Plugin {
 		$this->services['report_hub']   = new Reporting\Hub();
 		$this->services['reporter']     = new Reporting\Reporter( $this->stats(), $this->services['report_hub'] );
 		$this->services['noto_brands']  = new Noto\Brands( $this->profile() );
+		$this->services['tema_preview'] = new Tema\Preview();
 
 		$this->settings()->hooks();
 		$this->permissions()->hooks();
@@ -111,6 +112,7 @@ final class Plugin {
 		$this->services['workspace']->hooks();
 		$this->services['report_hub']->hooks();
 		$this->services['reporter']->hooks();
+		$this->services['tema_preview']->hooks();
 		add_action( 'init', array( $this, 'boot_integrations' ), 5 );
 
 		Shell::load();
@@ -124,6 +126,7 @@ final class Plugin {
 			$this->services['profile_tools']  = new Admin\ProfileTools( $this );
 			$this->services['media_gallery']  = new Admin\MediaGallery( $this );
 			$this->services['noto']           = new Admin\Noto( $this, $this->services['noto_brands'] );
+			$this->services['tema']           = new Admin\Tema( $this, $this->services['noto_brands'] );
 			$this->services['assets']->hooks();
 			$this->services['command_center']->hooks();
 			$this->services['workspace_ui']->hooks();
@@ -132,6 +135,7 @@ final class Plugin {
 			$this->services['profile_tools']->hooks();
 			$this->services['media_gallery']->hooks();
 			$this->services['noto']->hooks();
+			$this->services['tema']->hooks();
 		}
 
 		/**

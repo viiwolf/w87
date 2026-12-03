@@ -1,0 +1,231 @@
+<?php
+/**
+ * W87 Tema recovery: every change Tema makes to the live site (activate the
+ * theme, apply a kit, publish settings, assign a header or footer) is written
+ * here first as a restore point, so it can be undone from Tema > Overview.
+ *
+ * @package W87Core
+ */
+
+namespace W87\Core\Tema;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Restore points.
+ */
+class Recovery {
+
+	const OPTION = 'w87_tema_history';
+	const KEEP   = 20;
+	const TYPES  = array( 'theme', 'kit', 'settings', 'part' );
+
+	/**
+	 * Every restore point, newest first.
+	 *
+	 * @return array[]
+	 */
+	public static function all() {
+		$list = get_option( self::OPTION, array() );
+		return is_array( $list ) ? array_values( array_filter( $list, 'is_array' ) ) : array();
+	}
+
+	/**
+	 * Add a restore point. Pure apart from the option write.
+	 *
+	 * @param string $type  theme, kit, settings or part.
+	 * @param string $label What happened, in plain words.
+	 * @param array  $undo  What undo needs.
+	 * @return string Restore point ID.
+	 */
+	public static function record( $type, $label, array $undo ) {
+		$id   = substr( md5( uniqid( (string) wp_rand(), true ) ), 0, 12 );
+		$list = self::push(
+			self::all(),
+			array(
+				'id'    => $id,
+				'type'  => in_array( $type, self::TYPES, true ) ? $type : 'theme',
+				'label' => (string) $label,
+				'time'  => time(),
+				'user'  => get_current_user_id(),
+				'undo'  => $undo,
+				'done'  => false,
+			)
+		);
+		update_option( self::OPTION, $list, false );
+		return $id;
+	}
+
+	/**
+	 * Add a point to the front of the list and keep the newest KEEP. Pure.
+	 *
+	 * @param array $list  Points.
+	 * @param array $point New point.
+	 * @return array
+	 */
+	public static function push( array $list, array $point ) {
+		array_unshift( $list, $point );
+		return array_slice( $list, 0, self::KEEP );
+	}
+
+	/**
+	 * Find a point by ID. Pure.
+	 *
+	 * @param array  $list Points.
+	 * @param string $id   ID.
+	 * @return int Index, or -1.
+	 */
+	public static function find( array $list, $id ) {
+		foreach ( $list as $i => $p ) {
+			if ( isset( $p['id'] ) && $p['id'] === $id ) {
+				return (int) $i;
+			}
+		}
+		return -1;
+	}
+
+	/**
+	 * The newest point of a type that has not been undone.
+	 *
+	 * @param string $type Type.
+	 * @return array|null
+	 */
+	public static function latest( $type ) {
+		foreach ( self::all() as $p ) {
+			if ( $type === $p['type'] && empty( $p['done'] ) ) {
+				return $p;
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * Undo one restore point.
+	 *
+	 * @param string $id Restore point ID.
+	 * @return true|\WP_Error
+	 */
+	public static function undo( $id ) {
+		$list = self::all();
+		$i    = self::find( $list, (string) $id );
+		if ( $i < 0 || ! empty( $list[ $i ]['done'] ) ) {
+			return new \WP_Error( 'w87_tema_undo', __( 'That restore point was already used or no longer exists.', 'w87-core' ) );
+		}
+		$p   = $list[ $i ];
+		$u   = is_array( $p['undo'] ) ? $p['undo'] : array();
+		$res = true;
+		switch ( $p['type'] ) {
+			case 'theme':
+				$res = self::undo_theme( $u );
+				break;
+			case 'kit':
+				$res = Kits::undo( $u );
+				break;
+			case 'settings':
+				$res = Settings::undo_publish() ? true : new \WP_Error( 'w87_tema_undo', __( 'There is no earlier settings version to go back to.', 'w87-core' ) );
+				break;
+			case 'part':
+				$res = Sections::undo_assign( $u );
+				break;
+		}
+		if ( is_wp_error( $res ) ) {
+			return $res;
+		}
+		$list                 = self::all();
+		$i                    = self::find( $list, (string) $id );
+		$list[ $i ]['done']   = true;
+		$list[ $i ]['undone'] = time();
+		update_option( self::OPTION, $list, false );
+		return true;
+	}
+
+	/**
+	 * Front page options that a theme switch or kit can change. Pure list.
+	 *
+	 * @return string[]
+	 */
+	public static function front_options() {
+		return array( 'show_on_front', 'page_on_front', 'page_for_posts' );
+	}
+
+	/**
+	 * Current front page options.
+	 *
+	 * @return array<string,mixed>
+	 */
+	public static function front_snapshot() {
+		$out = array();
+		foreach ( self::front_options() as $name ) {
+			$out[ $name ] = get_option( $name );
+		}
+		return $out;
+	}
+
+	/**
+	 * Put front page options back.
+	 *
+	 * @param array $snap From front_snapshot().
+	 * @return void
+	 */
+	public static function front_restore( array $snap ) {
+		foreach ( self::front_options() as $name ) {
+			if ( array_key_exists( $name, $snap ) ) {
+				update_option( $name, $snap[ $name ] );
+			}
+		}
+	}
+
+	/**
+	 * Activate W87 Tema, explicitly and only from the Activate button. The
+	 * theme that was active is kept as a restore point. WordPress keeps each
+	 * theme's own customizer settings, so switching back restores them too.
+	 *
+	 * @return true|\WP_Error
+	 */
+	public static function activate() {
+		$theme = wp_get_theme( Library::THEME );
+		if ( ! $theme->exists() ) {
+			return new \WP_Error( 'w87_tema_missing', __( 'W87 Tema is not installed. Upload the W87 Tema theme under Appearance > Themes first.', 'w87-core' ) );
+		}
+		if ( Library::THEME === get_stylesheet() ) {
+			return new \WP_Error( 'w87_tema_active', __( 'W87 Tema is already the active theme.', 'w87-core' ) );
+		}
+		$errors = $theme->errors();
+		if ( is_wp_error( $errors ) ) {
+			return $errors;
+		}
+		$prev = wp_get_theme();
+		self::record(
+			'theme',
+			/* translators: %s: previous theme name. */
+			sprintf( __( 'Activated W87 Tema (was %s)', 'w87-core' ), $prev->get( 'Name' ) ),
+			array(
+				'stylesheet' => get_stylesheet(),
+				'template'   => get_template(),
+				'name'       => (string) $prev->get( 'Name' ),
+				'front'      => self::front_snapshot(),
+			)
+		);
+		switch_theme( Library::THEME );
+		return true;
+	}
+
+	/**
+	 * Switch back to the theme that was active before.
+	 *
+	 * @param array $u Undo data.
+	 * @return true|\WP_Error
+	 */
+	private static function undo_theme( array $u ) {
+		$sheet = isset( $u['stylesheet'] ) ? (string) $u['stylesheet'] : '';
+		$theme = wp_get_theme( $sheet );
+		if ( '' === $sheet || ! $theme->exists() ) {
+			return new \WP_Error( 'w87_tema_undo', __( 'The previous theme is no longer installed, so W87 Tema cannot switch back to it.', 'w87-core' ) );
+		}
+		switch_theme( $sheet );
+		if ( isset( $u['front'] ) && is_array( $u['front'] ) ) {
+			self::front_restore( $u['front'] );
+		}
+		return true;
+	}
+}

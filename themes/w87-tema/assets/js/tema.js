@@ -4,6 +4,12 @@
  */
 ( function () {
 	'use strict';
+	var bar = document.querySelector( '.tema-header--overlay' );
+	if ( bar ) {
+		var onScroll = function () { bar.classList.toggle( 'is-scrolled', window.scrollY > 40 ); };
+		window.addEventListener( 'scroll', onScroll, { passive: true } );
+		onScroll();
+	}
 	var items = document.querySelectorAll( '.tema-reveal' );
 	if ( ! items.length ) {
 		return;

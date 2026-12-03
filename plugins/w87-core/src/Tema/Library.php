@@ -68,6 +68,7 @@ class Library {
 				'description' => 'Description',
 				'keywords'    => 'Keywords',
 				'inserter'    => 'Inserter',
+				'blocktypes'  => 'Block Types',
 			)
 		);
 		return self::clean_header( $h, $file );
@@ -95,6 +96,7 @@ class Library {
 			'categories'  => $list( isset( $h['categories'] ) ? $h['categories'] : '' ),
 			'description' => isset( $h['description'] ) ? trim( (string) $h['description'] ) : '',
 			'keywords'    => $list( isset( $h['keywords'] ) ? $h['keywords'] : '' ),
+			'blocktypes'  => $list( isset( $h['blocktypes'] ) ? $h['blocktypes'] : '' ),
 			'inserter'    => ! in_array( strtolower( trim( isset( $h['inserter'] ) ? (string) $h['inserter'] : '' ) ), array( 'no', 'false' ), true ),
 			'file'        => $file,
 		);
@@ -137,7 +139,7 @@ class Library {
 		return array_filter(
 			$patterns,
 			static function ( $p ) use ( $global ) {
-				return $global === in_array( self::GLOBAL_CATEGORY, $p['categories'], true );
+				return in_array( self::GLOBAL_CATEGORY, $p['categories'], true ) === $global;
 			}
 		);
 	}
@@ -215,7 +217,7 @@ class Library {
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local theme file.
 			$kit = self::clean_kit( json_decode( (string) file_get_contents( $file ), true ), basename( dirname( $file ) ) );
 			if ( $kit ) {
-				$kit['dir']           = trailingslashit( dirname( $file ) );
+				$kit['dir']          = trailingslashit( dirname( $file ) );
 				$out[ $kit['slug'] ] = $kit;
 			}
 		}
@@ -277,6 +279,12 @@ class Library {
 				$features[] = $f;
 			}
 		}
+		$colors = array();
+		foreach ( isset( $raw['colors'] ) && is_array( $raw['colors'] ) ? $raw['colors'] : array() as $role => $hex ) {
+			if ( is_string( $role ) && preg_match( '/^[a-z]+$/', $role ) && is_string( $hex ) && preg_match( '/^#[0-9a-f]{6}$/i', $hex ) ) {
+				$colors[ $role ] = strtolower( $hex );
+			}
+		}
 		return array(
 			'slug'        => (string) $slug,
 			'name'        => $text( $raw['name'], 60 ),
@@ -287,27 +295,67 @@ class Library {
 			'features'    => $features,
 			'pages'       => $pages,
 			'images'      => $images,
+			'colors'      => $colors,
 		);
 	}
 
 	/**
 	 * Block markup of one kit page: its own file, or its patterns in order.
 	 *
-	 * @param array $kit  Kit from kits().
-	 * @param array $page Page from the kit.
+	 * Kit page files use three placeholders, filled in here:
+	 * {{img:file.webp}} a kit image, {{page:slug}} a link to another kit page
+	 * and {{tema}} the theme folder URL.
+	 *
+	 * @param array         $kit    Kit from kits().
+	 * @param array         $page   Page from the kit.
+	 * @param callable|null $link   slug => URL for {{page:slug}}; default /slug/.
+	 * @param callable|null $image  file => URL for {{img:file}}; default the theme copy.
 	 * @return string
 	 */
-	public static function kit_page_content( array $kit, array $page ) {
+	public static function kit_page_content( array $kit, array $page, $link = null, $image = null ) {
+		$html = '';
 		if ( '' !== $page['file'] && is_readable( $kit['dir'] . 'pages/' . $page['file'] ) ) {
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local theme file.
 			$html = (string) file_get_contents( $kit['dir'] . 'pages/' . $page['file'] );
-			return str_replace( '{{tema}}', untrailingslashit( self::url( '' ) ), $html );
+		} else {
+			foreach ( $page['patterns'] as $slug ) {
+				$html .= self::pattern_content( $slug ) . "\n\n";
+			}
 		}
-		$out = '';
-		foreach ( $page['patterns'] as $slug ) {
-			$out .= self::pattern_content( $slug ) . "\n\n";
-		}
-		return $out;
+		$link  = is_callable( $link ) ? $link : static function ( $slug ) {
+			return home_url( '/' . $slug . '/' );
+		};
+		$image = is_callable( $image ) ? $image : static function ( $file ) use ( $kit ) {
+			return self::url( 'kits/' . $kit['slug'] . '/images/' . $file );
+		};
+		return self::fill( $html, $link, $image, untrailingslashit( self::url( '' ) ) );
+	}
+
+	/**
+	 * Replace kit placeholders. Pure.
+	 *
+	 * @param string   $html  Markup.
+	 * @param callable $link  slug => URL.
+	 * @param callable $image file => URL.
+	 * @param string   $tema  Theme URL.
+	 * @return string
+	 */
+	public static function fill( $html, callable $link, callable $image, $tema ) {
+		$html = str_replace( '{{tema}}', $tema, (string) $html );
+		$html = preg_replace_callback(
+			'/\{\{page:([a-z0-9-]*)\}\}/',
+			static function ( $m ) use ( $link ) {
+				return esc_url( call_user_func( $link, $m[1] ) );
+			},
+			$html
+		);
+		return (string) preg_replace_callback(
+			'/\{\{img:([a-z0-9._-]+)\}\}/i',
+			static function ( $m ) use ( $image ) {
+				return esc_url( call_user_func( $image, $m[1] ) );
+			},
+			$html
+		);
 	}
 
 	/**

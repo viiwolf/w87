@@ -4,7 +4,7 @@ Tags: admin, dashboard, command center
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.16.0
+Stable tag: 0.17.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,11 @@ Open `/wp-admin/index.php?w87_native=1`, tick "Use the classic WordPress Dashboa
 Users with `manage_options`. Users with `edit_posts` see the Client view. Others keep native WordPress.
 
 == Changelog ==
+
+= 0.17.0 =
+* W87 Tema: Overview, Site Kits, Templates, Patterns, Global Sections, Header & Footer and Theme Settings, built to Vincent's Tema mockups, with one Universal Preview (desktop, tablet, mobile; Noto or original design) that never changes the live site.
+* Tema is only activated from its Activate button. Every live change (activation, kits, settings, header and footer) saves a restore point you can undo from Overview.
+* First site kit: Creative Agency, applied as draft pages with its images in a Medi folder.
 
 = 0.16.0 =
 * W87 Noto: brands, palette, typography, logos and brand kits in one place, built to Vincent's Noto mockup. The active brand colours every W87 screen through the Site Profile. Templates, theme presets and more style kits show honest "arrives with W87 Tema" notes.

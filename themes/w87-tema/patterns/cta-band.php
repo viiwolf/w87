@@ -12,7 +12,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:group {"align":"full","className":"tema-band","style":{"spacing":{"padding":{"top":"72px","bottom":"72px"}}},"gradient":"dawn","textColor":"white","layout":{"type":"constrained","contentSize":"1600px"}} -->
+<!-- wp:group {"align":"full","className":"tema-band","style":{"spacing":{"padding":{"top":"72px","bottom":"72px"}}},"gradient":"dawn","textColor":"white","layout":{"type":"constrained","contentSize":"var(--tema-container, 1600px)"}} -->
 <div class="wp-block-group alignfull tema-band has-white-color has-text-color has-dawn-gradient-background has-background" style="padding-top:72px;padding-bottom:72px"><!-- wp:group {"className":"tema-cta","layout":{"type":"constrained"}} -->
 <div class="wp-block-group tema-cta"><!-- wp:heading {"textAlign":"center"} -->
 <h2 class="wp-block-heading has-text-align-center"><?php echo esc_html_x( 'Ready to build something exceptional?', 'Pattern content', 'w87-tema' ); ?></h2>

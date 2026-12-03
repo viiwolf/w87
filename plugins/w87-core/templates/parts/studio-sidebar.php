@@ -30,13 +30,18 @@ $w87_core_icon    = static function ( $name ) {
 // The open product shows its own pages underneath. Products that are not
 // built yet say so instead of pretending to work.
 $w87_core_core_pages = array( 'dashboard', 'sites', 'projects', 'tasks', 'reporting' );
-$w87_core_open       = in_array( $w87_core_current, $w87_core_core_pages, true ) ? 'core' : ( 0 === strpos( $w87_core_current, 'noto' ) ? 'noto' : '' );
-$w87_core_noto_tab   = isset( $w87_core['noto_tab'] ) ? $w87_core['noto_tab'] : '';
-$w87_core_noto_url   = static function ( $tab ) {
+$w87_core_open       = in_array( $w87_core_current, $w87_core_core_pages, true ) ? 'core' : ( 0 === strpos( $w87_core_current, 'noto' ) ? 'noto' : ( 'tema' === $w87_core_current ? 'tema' : '' ) );
+$w87_core_tema_tab   = isset( $w87_core['tema_tab'] ) ? $w87_core['tema_tab'] : '';
+$w87_core_tema_subs  = array();
+foreach ( \W87\Core\Admin\Tema::tabs() as $w87_core_tk => $w87_core_tv ) {
+	$w87_core_tema_subs[] = array( $w87_core_tv[1], \W87\Core\Admin\Tema::url( $w87_core_tk ), true, $w87_core_tk === $w87_core_tema_tab );
+}
+$w87_core_noto_tab = isset( $w87_core['noto_tab'] ) ? $w87_core['noto_tab'] : '';
+$w87_core_noto_url = static function ( $tab ) {
 	return admin_url( 'admin.php?page=' . \W87\Core\Admin\Noto::SLUG . ( 'brand' === $tab ? '' : '&tab=' . $tab ) );
 };
-$w87_core_planned    = admin_url( 'admin.php?page=' . Redirects::PAGE_SLUG ) . '#w87-module-products';
-$w87_core_media      = current_user_can( 'upload_files' );
+$w87_core_planned  = admin_url( 'admin.php?page=' . Redirects::PAGE_SLUG ) . '#w87-module-products';
+$w87_core_media    = current_user_can( 'upload_files' );
 
 // [icon, label, url, can, key, planned, sub-pages [label, url, can, current]].
 $w87_core_eco = array(
@@ -59,7 +64,7 @@ $w87_core_eco = array(
 			array( __( 'Settings', 'w87-core' ), admin_url( 'admin.php?page=' . SettingsPage::SLUG ), current_user_can( 'manage_options' ), false ),
 		),
 	),
-	array( 'cards', __( 'Tema', 'w87-core' ), $w87_core_planned, true, 'tema', true, array() ),
+	array( 'layers', __( 'Tema', 'w87-core' ), \W87\Core\Admin\Tema::url(), current_user_can( 'manage_options' ), 'tema', false, $w87_core_tema_subs ),
 	array( 'globe', __( 'Viza', 'w87-core' ), $w87_core_planned, true, 'viza', true, array() ),
 	array( 'zap', __( 'Forj', 'w87-core' ), $w87_core_planned, true, 'forj', true, array() ),
 	array( 'calendar', __( 'Taso', 'w87-core' ), $w87_core_planned, true, 'taso', true, array() ),

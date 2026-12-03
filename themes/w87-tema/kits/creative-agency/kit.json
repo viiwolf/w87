@@ -1,0 +1,117 @@
+{
+	"name": "Creative Agency",
+	"industry": "Creative",
+	"tagline": "Studios, agencies and freelancers",
+	"description": "A complete website for a design studio or creative agency, built from the Wolf 1987 design: cinematic photo heroes, services with clear pricing, a portfolio, a step-by-step process and a contact page.",
+	"cover": "agency-hero-studio.webp",
+	"features": [
+		"5 ready pages: Home, Services, Portfolio, About, Contact",
+		"12 royalty-free images made for this kit",
+		"Uses your Noto brand colours and logo",
+		"Native WordPress blocks, editable anywhere",
+		"Header and footer from Tema"
+	],
+	"colors": {
+		"primary": "#c90078",
+		"secondary": "#008fe0",
+		"accent": "#f84db3",
+		"deep": "#09132f",
+		"light": "#f3f0fa",
+		"highlight": "#ffc857"
+	},
+	"pages": [
+		{
+			"title": "Home",
+			"slug": "home",
+			"file": "home.html",
+			"front": true,
+			"template": "page-canvas"
+		},
+		{
+			"title": "Services",
+			"slug": "services",
+			"file": "services.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Portfolio",
+			"slug": "portfolio",
+			"file": "portfolio.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "About",
+			"slug": "about",
+			"file": "about.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Contact",
+			"slug": "contact",
+			"file": "contact.html",
+			"template": "page-canvas"
+		}
+	],
+	"images": [
+		{
+			"file": "agency-about-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "agency-branding.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "agency-contact-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "agency-hero-studio.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "agency-insights.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "agency-portfolio-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "agency-process.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "agency-project-1.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "agency-project-2.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "agency-project-3.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "agency-project-4.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		},
+		{
+			"file": "agency-services-hero.webp",
+			"source": "AI-generated for Wolf 1987 (owned)",
+			"licence": "Wolf 1987, licensed with W87 Tema"
+		}
+	]
+}

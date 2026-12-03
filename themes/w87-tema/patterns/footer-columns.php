@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:group {"tagName":"footer","className":"tema-footer","backgroundColor":"night","textColor":"white","layout":{"type":"constrained","contentSize":"1600px"}} -->
+<!-- wp:group {"tagName":"footer","className":"tema-footer","backgroundColor":"night","textColor":"white","layout":{"type":"constrained","contentSize":"var(--tema-container, 1600px)"}} -->
 <footer class="wp-block-group tema-footer has-white-color has-text-color has-night-background-color has-background"><!-- wp:columns {"style":{"spacing":{"padding":{"top":"60px","bottom":"40px"}}}} -->
 <div class="wp-block-columns"><!-- wp:column {"width":"28%"} -->
 <div class="wp-block-column" style="flex-basis:28%"><!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap"}} -->

@@ -12,7 +12,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:group {"layout":{"type":"constrained","contentSize":"1600px"}} -->
+<!-- wp:group {"layout":{"type":"constrained","contentSize":"var(--tema-container, 1600px)"}} -->
 <div class="wp-block-group"><!-- wp:columns {"className":"tema-overlap"} -->
 <div class="wp-block-columns tema-overlap"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:group {"className":"tema-panel","layout":{"type":"default"}} -->

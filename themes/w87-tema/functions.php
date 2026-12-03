@@ -15,6 +15,7 @@ defined( 'ABSPATH' ) || exit;
 define( 'W87_TEMA_VERSION', wp_get_theme( get_template() )->get( 'Version' ) );
 
 require_once __DIR__ . '/inc/brand.php';
+require_once __DIR__ . '/inc/settings.php';
 
 add_action(
 	'after_setup_theme',
@@ -40,7 +41,7 @@ add_action(
 	static function () {
 		$uri = get_template_directory_uri();
 		wp_enqueue_style( 'w87-tema', $uri . '/assets/css/tema.css', array(), W87_TEMA_VERSION );
-		wp_add_inline_style( 'w87-tema', W87_Tema_Brand::css() );
+		wp_add_inline_style( 'w87-tema', W87_Tema_Brand::css() . W87_Tema_Settings::css( W87_Tema_Settings::get() ) );
 		wp_enqueue_script( 'w87-tema', $uri . '/assets/js/tema.js', array(), W87_TEMA_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
 );
@@ -50,7 +51,7 @@ add_action(
 	'enqueue_block_assets',
 	static function () {
 		if ( is_admin() ) {
-			wp_add_inline_style( 'wp-block-library', W87_Tema_Brand::css() );
+			wp_add_inline_style( 'wp-block-library', W87_Tema_Brand::css() . W87_Tema_Settings::css( W87_Tema_Settings::get() ) );
 		}
 	}
 );

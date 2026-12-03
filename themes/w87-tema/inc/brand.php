@@ -33,7 +33,11 @@ final class W87_Tema_Brand {
 	 * @return array<string,string>
 	 */
 	public static function colors() {
-		$out = array();
+		$out      = array();
+		$settings = class_exists( 'W87_Tema_Settings' ) ? W87_Tema_Settings::get() : array();
+		if ( isset( $settings['brand']['colors'] ) && ! $settings['brand']['colors'] ) {
+			return (array) apply_filters( 'w87_tema_brand_colors', array() );
+		}
 		if ( function_exists( 'w87_core' ) && class_exists( '\W87\Core\Tokens' ) ) {
 			$branding = (array) w87_core()->profile()->value( 'branding', array() );
 			$tokens   = \W87\Core\Tokens::resolve( $branding );
@@ -101,6 +105,10 @@ add_filter(
 	'theme_mod_custom_logo',
 	static function ( $value ) {
 		if ( $value ) {
+			return $value;
+		}
+		$settings = class_exists( 'W87_Tema_Settings' ) ? W87_Tema_Settings::get() : array();
+		if ( isset( $settings['brand']['logo'] ) && ! $settings['brand']['logo'] ) {
 			return $value;
 		}
 		$id = W87_Tema_Brand::logo( 'mark' );

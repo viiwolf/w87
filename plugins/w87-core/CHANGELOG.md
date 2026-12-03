@@ -2,6 +2,21 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.17.0
+
+W87 Tema screens, built to Vincent's six Tema mockups (3 Dec 2026), with one Universal Preview and restore points for every live change. Ships with the W87 Tema theme 1.0.0-rc1 (internal acceptance build).
+
+### Added
+- **W87 Tema** (W87 Core > Tema): Overview, Site Kits, Templates, Patterns, Global Sections, Header & Footer and Theme Settings, all counted from the real theme and site (no sample numbers).
+- **Universal Preview**: one dialog for kits, templates, patterns, sections, headers, footers and settings, on desktop, tablet and mobile, in Noto branding or the original design. Previews switch the theme for that single signed request only, are noindex and never change the live site.
+- **Explicit activation**: Tema is only activated by the Activate button in Theme Settings. The previous theme and front page settings are saved as a restore point.
+- **Restore points** (Overview): theme activation, kit apply and publish, settings publish and header/footer changes can each be undone. The newest 20 are kept.
+- **Site Kits**: Creative Agency kit (5 pages, 12 owned images). Applying a kit creates draft pages and puts its images in the Medi folder "Tema kit: Creative Agency"; publishing is a separate step, with an optional front page switch.
+- **Theme Settings**: layout, container width, section spacing, corner radius, component and brand switches. Save Draft keeps visitors on the published settings; Publish goes live with a restore point; Discard drops the draft.
+- **Header & Footer**: main, transparent and centred headers, columns and minimal footers, staged as native template parts and edited in the Site Editor.
+- **Global Sections**: turn a pattern into a synced pattern, see where it is used, and edit it once.
+- Native WordPress blocks, patterns and templates are kept throughout. Viza editing is shown as Planned; editing uses the Site Editor until then.
+
 ## 0.16.0
 
 W87 Noto, built to Vincent's Noto mockup (3 Dec 2026), and the W87 Ecosystem sidebar.

@@ -149,3 +149,21 @@ body { overflow-x: hidden; }
 .tema-icon--send { --tema-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.5 2.5 2.5 10l7 3 3 7z'/%3E%3Cpath d='m21.5 2.5-12 10.5'/%3E%3C/svg%3E"); }
 .tema-icon--search { --tema-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E"); }
 .tema-icon[class*='tema-icon--'] { background: currentColor; -webkit-mask: var(--tema-i) center / contain no-repeat; mask: var(--tema-i) center / contain no-repeat; }
+
+/* Theme Settings switches (Tema > Theme Settings). */
+.tema-plain-buttons .wp-block-button__link { background: var(--wp--preset--color--primary) !important; box-shadow: none !important; }
+.tema-plain-buttons .wp-block-button__link:hover { transform: none; }
+.tema-plain-cards .tema-card, .tema-plain-cards .tema-panel { box-shadow: none; border: 1px solid var(--tema-lav); }
+.tema-plain-cards .tema-card:hover { transform: none; box-shadow: none; }
+body:not(.tema-plain-forms) :where(.wp-site-blocks) :is(input[type="text"], input[type="email"], input[type="search"], input[type="tel"], textarea, select) { padding: 12px 14px; border: 1px solid #cfc8e6; border-radius: 8px; font: inherit; }
+body:not(.tema-plain-forms) :where(.wp-site-blocks) :is(input, textarea, select):focus { outline: 2px solid var(--tema-secondary); outline-offset: 1px; }
+body:not(.tema-plain-badges) .tema-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--tema-primary) 12%, transparent); color: var(--tema-primary); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.tema-system-fonts { --wp--preset--font-family--jost: system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+/* Header and footer presets */
+.tema-header--overlay { position: fixed; left: 0; right: 0; background: transparent; border-bottom-color: transparent; color: #fff; transition: background 0.3s, color 0.3s; }
+.tema-header--overlay .wp-block-navigation, .tema-header--overlay .tema-wordmark a, .tema-header--overlay .tema-tagline { color: #fff; }
+.tema-header--overlay.is-scrolled { background: color-mix(in srgb, var(--wp--preset--color--night) 88%, transparent); }
+.tema-header--center { position: sticky; }
+.tema-wordmark--small { font-size: 20px; }
+.tema-footer--minimal .wp-block-navigation a, .tema-foot-copy { color: rgba(255, 255, 255, 0.7); font-size: 14px; margin: 0; }

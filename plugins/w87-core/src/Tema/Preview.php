@@ -34,6 +34,13 @@ class Preview {
 	private $active = null;
 
 	/**
+	 * The running preview, for the canvas template.
+	 *
+	 * @var Preview|null
+	 */
+	public static $current = null;
+
+	/**
 	 * Register hooks. Runs before the theme loads, so the switch applies to
 	 * the whole request.
 	 *
@@ -144,7 +151,7 @@ class Preview {
 			return null;
 		}
 		$data = get_transient( self::PREFIX . $token );
-		if ( ! is_array( $data ) || empty( $data['user'] ) || (int) $data['user'] !== get_current_user_id() || ! current_user_can( 'manage_options' ) ) {
+		if ( ! is_array( $data ) || empty( $data['user'] ) || get_current_user_id() !== (int) $data['user'] || ! current_user_can( 'manage_options' ) ) {
 			return null;
 		}
 		return $data + array( 'token' => $token );
@@ -165,8 +172,14 @@ class Preview {
 		if ( ! $data ) {
 			return;
 		}
-		$this->active = $data;
-		$theme        = static function () {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only page switch inside a valid preview.
+		$page = isset( $_GET['w87_tema_page'] ) ? sanitize_title( wp_unslash( $_GET['w87_tema_page'] ) ) : '';
+		if ( '' !== $page ) {
+			$data['page'] = $page;
+		}
+		$this->active  = $data;
+		self::$current = $this;
+		$theme         = static function () {
 			return Library::THEME;
 		};
 		add_filter( 'pre_option_stylesheet', $theme );
@@ -179,7 +192,28 @@ class Preview {
 		add_filter( 'w87_tema_brand_colors', array( $this, 'colors' ), 20 );
 		add_filter( 'w87_tema_settings', array( $this, 'settings' ), 20 );
 		add_filter( 'template_include', array( $this, 'template' ), 99 );
+		if ( 'template' === $data['type'] ) {
+			$slug = $data['id'];
+			foreach ( self::hierarchy_types() as $type ) {
+				add_filter(
+					$type . '_template_hierarchy',
+					static function ( $templates ) use ( $slug ) {
+						return array_merge( array( $slug ), (array) $templates );
+					}
+				);
+			}
+		}
 		add_action( 'wp_footer', array( $this, 'keep_links' ), 99 );
+	}
+
+	/**
+	 * Template hierarchy filter types, so a template preview always uses the
+	 * chosen template whatever page it opens on. Pure.
+	 *
+	 * @return string[]
+	 */
+	public static function hierarchy_types() {
+		return array( 'index', '404', 'archive', 'author', 'category', 'tag', 'taxonomy', 'date', 'home', 'frontpage', 'privacypolicy', 'page', 'paged', 'search', 'single', 'singular', 'attachment' );
 	}
 
 	/**
@@ -199,6 +233,11 @@ class Preview {
 	 */
 	public function colors( $colors ) {
 		if ( 'original' === $this->active['look'] ) {
+			// The item's own design: a kit's colours, else Tema's built-in palette.
+			if ( 'kit' === $this->active['type'] ) {
+				$kits = Library::kits();
+				return isset( $kits[ $this->active['id'] ] ) ? $kits[ $this->active['id'] ]['colors'] : array();
+			}
 			return array();
 		}
 		return $this->active['colors'] ? array_merge( (array) $colors, $this->active['colors'] ) : $colors;
@@ -235,22 +274,36 @@ class Preview {
 	public function canvas() {
 		$a = $this->active;
 		if ( 'part' === $a['type'] ) {
+			// A header or footer in context: the part with a sample section.
+			$sample = Library::pattern_content( 'header' === $a['id'] ? 'w87-tema/hero-page' : 'w87-tema/cta-band' );
 			return array(
 				'header'  => 'header' === $a['id'],
 				'footer'  => 'footer' === $a['id'],
-				'content' => '',
+				'content' => $sample,
 			);
 		}
 		if ( 'pattern' === $a['type'] ) {
-			$global = false;
-			$all    = Library::patterns();
-			if ( isset( $all[ $a['id'] ] ) ) {
-				$global = in_array( Library::GLOBAL_CATEGORY, $all[ $a['id'] ]['categories'], true );
+			$all  = Library::patterns();
+			$p    = isset( $all[ $a['id'] ] ) ? $all[ $a['id'] ] : null;
+			$html = Library::pattern_content( $a['id'] );
+			if ( $p && in_array( 'core/template-part/header', $p['blocktypes'], true ) ) {
+				return array(
+					'header'  => false,
+					'footer'  => false,
+					'content' => $html . "\n\n" . Library::pattern_content( 'w87-tema/hero-page' ),
+				);
+			}
+			if ( $p && in_array( 'core/template-part/footer', $p['blocktypes'], true ) ) {
+				return array(
+					'header'  => false,
+					'footer'  => false,
+					'content' => Library::pattern_content( 'w87-tema/cta-band' ) . "\n\n" . $html,
+				);
 			}
 			return array(
-				'header'  => ! $global,
-				'footer'  => ! $global,
-				'content' => Library::pattern_content( $a['id'] ),
+				'header'  => true,
+				'footer'  => true,
+				'content' => $html,
 			);
 		}
 		$kits = Library::kits();
@@ -268,10 +321,22 @@ class Preview {
 				$page = $p;
 			}
 		}
+		$token = $a['token'];
+		$link  = static function ( $slug ) use ( $token ) {
+			return add_query_arg(
+				array(
+					self::QUERY     => $token,
+					'w87_tema_page' => '' === $slug ? 'home' : $slug,
+				),
+				home_url( '/' )
+			);
+		};
 		return array(
 			'header'  => true,
 			'footer'  => true,
-			'content' => Library::kit_page_content( $kit, $page ),
+			'kit'     => $kit,
+			'page'    => $page['slug'],
+			'content' => Library::kit_page_content( $kit, $page, $link ),
 		);
 	}
 
