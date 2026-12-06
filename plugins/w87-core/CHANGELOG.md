@@ -2,6 +2,16 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.21.0
+
+### Added
+- **Design system effects 2026.12.06.1**, moved into Core from the "W87 Header + Styles" block on wolf1987.com:
+  - New tokens: `--w87-action-gradient` (one gradient for every primary action), `--w87-wordmark-gradient` (the signature wordmark) and `--w87-orbit-glow`.
+  - **Neon Orbit:** `.w87-card` shows a turning gradient ring on hover and when something inside it has keyboard focus. It stays still when the system asks for reduced motion, and browsers without mask compositing simply show no ring.
+
+### Changed
+- Primary buttons (`.w87-btn--primary`) use the action gradient instead of the magenta-to-pink gradient. Switches, steppers and other accents keep `--w87-grad`.
+
 ## 0.20.0
 
 ### Added

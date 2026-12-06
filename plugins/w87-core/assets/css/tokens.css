@@ -78,6 +78,11 @@ body.w87cc {
 	--w87-shadow: 0 12px 32px rgba(31, 20, 77, 0.07);
 	--w87-glow: 0 0 0 1px rgba(248, 77, 179, 0.45), 0 0 18px rgba(248, 77, 179, 0.35);
 	--w87-grad: linear-gradient(135deg, #c90078 0%, #f84db3 100%);
+	/* Design system effects 2026.12.06.1: one gradient for every primary action, the signature
+	   wordmark gradient, and the Neon Orbit ring that cards show on hover and keyboard focus. */
+	--w87-action-gradient: linear-gradient(110deg, #b90070, #005fba);
+	--w87-wordmark-gradient: linear-gradient(100deg, #c90078 0%, #f84db3 25%, #7751aa 50%, #008fe0 80%, #00d9ff 100%);
+	--w87-orbit-glow: 0 0 16px #f84db32b, 0 0 26px #008fe026;
 	/* Product accents: one palette, a recognisable lead colour per product. */
 	--w87-grad-lumi: linear-gradient(135deg, #c90078 0%, #f84db3 100%);
 	--w87-grad-sona: linear-gradient(135deg, #c90078 0%, #7751aa 55%, #008fe0 100%);

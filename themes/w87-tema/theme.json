@@ -23,6 +23,8 @@
 			],
 			"gradients": [
 				{ "slug": "button", "name": "Button", "gradient": "linear-gradient(180deg, #d4148a 0%, #a8005f 100%)" },
+				{ "slug": "action", "name": "Action", "gradient": "linear-gradient(110deg, #b90070 0%, #005fba 100%)" },
+				{ "slug": "wordmark", "name": "Wordmark", "gradient": "linear-gradient(100deg, #c90078 0%, #f84db3 25%, #7751aa 50%, #008fe0 80%, #00d9ff 100%)" },
 				{ "slug": "dawn", "name": "Dawn band", "gradient": "linear-gradient(100deg, #1a1240 0%, #4a2a7e 45%, #a0277f 80%, #e0559b 100%)" },
 				{ "slug": "night-glow", "name": "Night glow", "gradient": "radial-gradient(120% 90% at 78% 38%, #3a1a5e 0%, #170f3a 38%, #070d22 70%)" },
 				{ "slug": "lavender-fade", "name": "Lavender fade", "gradient": "linear-gradient(180deg, #f9f8fc 0%, #e9e5f5 100%)" }
@@ -93,7 +95,7 @@
 				":hover": { "color": { "text": "var(--wp--preset--color--accent)" } }
 			},
 			"button": {
-				"color": { "gradient": "var(--wp--preset--gradient--button)", "text": "#ffffff" },
+				"color": { "gradient": "var(--wp--preset--gradient--action)", "text": "#ffffff" },
 				"border": { "radius": "8px" },
 				"spacing": { "padding": { "top": "15px", "bottom": "15px", "left": "26px", "right": "26px" } },
 				"typography": { "fontSize": "15px", "fontWeight": "600", "textTransform": "uppercase", "letterSpacing": "0.04em" },

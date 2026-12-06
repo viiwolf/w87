@@ -4,7 +4,7 @@ Tags: admin, dashboard, command center
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.20.0
+Stable tag: 0.21.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,9 @@ Open `/wp-admin/index.php?w87_native=1`, tick "Use the classic WordPress Dashboa
 Users with `manage_options`. Users with `edit_posts` see the Client view. Others keep native WordPress.
 
 == Changelog ==
+
+= 0.21.0 =
+* Design system effects 2026.12.06.1: primary buttons use the one action gradient, cards show the Neon Orbit ring on hover and keyboard focus (still when the system asks for reduced motion), and the wordmark gradient is a shared token.
 
 = 0.20.0 =
 * Forj site tools (whole-site packages, backups with undo, connected sites, site release review) are now part of Core, merged from the W87 Forj plugin. Deactivate that plugin after updating.

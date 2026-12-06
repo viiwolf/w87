@@ -198,3 +198,31 @@ body:not(.tema-plain-badges) .tema-badge { display: inline-block; padding: 4px 1
 
 /* Header, page and footer meet edge to edge: no page-level gap between them. */
 .wp-site-blocks > * + * { margin-block-start: 0; }
+
+/*
+ * Design system effects 2026.12.06.1 (moved here from the W87 Header + Styles block on wolf1987.com):
+ * the signature wordmark gradient, one action gradient for buttons, and the Neon Orbit ring on
+ * cards and panels. Both gradients follow the W87 Noto brand colours (inc/brand.php).
+ */
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+	.tema-wordmark a, .tema-wordmark:not(:has(a)) { background-image: var(--wp--preset--gradient--wordmark); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+}
+.wp-block-button.is-style-outline > .wp-block-button__link:hover,
+.wp-block-button.is-style-outline > .wp-block-button__link:focus-visible { background: var(--wp--preset--gradient--action); border-color: transparent; color: #fff; }
+
+@property --tema-orbit-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes temaNeonOrbit { to { --tema-orbit-angle: 360deg; } }
+.tema-card, .tema-panel { position: relative; }
+@supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+	.tema-card::before, .tema-panel::before { content: ""; position: absolute; inset: 0; z-index: 5; padding: 2px; border-radius: inherit; pointer-events: none; opacity: 0; background: conic-gradient(from var(--tema-orbit-angle), #f84db3 0deg, #f84db344 55deg, #8359ff 100deg, #008fe0 170deg, #63eaff 200deg, #008fe044 255deg, #f84db3 360deg); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; transition: opacity 0.25s ease; }
+	@media (hover: hover) {
+		.tema-card:hover::before, .tema-panel:hover::before { opacity: 1; animation: temaNeonOrbit 3s linear infinite; }
+		.tema-card:hover { box-shadow: 0 34px 60px -30px rgba(119, 81, 170, 0.55), 0 0 16px #f84db32b, 0 0 26px #008fe026; }
+		.tema-panel:hover { box-shadow: var(--tema-shadow-panel), 0 0 16px #f84db32b, 0 0 26px #008fe026; }
+	}
+	.tema-card:focus-within::before, .tema-panel:focus-within::before { opacity: 1; animation: temaNeonOrbit 3s linear infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.tema-card::before, .tema-panel::before { animation: none !important; transition: none; }
+	.tema-card, .tema-card:hover, .wp-block-button__link, .wp-block-button__link:hover { transition: none; transform: none; }
+}

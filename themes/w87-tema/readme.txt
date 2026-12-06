@@ -4,6 +4,13 @@ The W87 block theme: industry site kits, patterns, templates and global sections
 
 == Changelog ==
 
+= 1.0.2 =
+* Design system effects 2026.12.06.1, moved into the theme from the W87 Header + Styles block on wolf1987.com:
+* Buttons use the new Action gradient (magenta to blue), and outline buttons fill with it on hover and keyboard focus.
+* The site name in headers and footers uses the signature Wordmark gradient.
+* Cards and panels show the Neon Orbit ring on hover and keyboard focus. It stays still, and cards stop lifting, when the system asks for reduced motion.
+* Both gradients follow the W87 Noto brand colours, like the button gradient already did.
+
 = 1.0.1 =
 * Kit acceptance testing fixes. The site name in the headers and footers of seven kits (all but Creative Agency) was still a page heading, so their pages had three main headings; it is now plain text, so each kit page has one.
 * Kit heroes have more room above the small heading, so long headlines (Wellness, Hospitality, Restaurant) no longer sit tight under the site header.

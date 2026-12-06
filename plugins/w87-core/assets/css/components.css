@@ -52,6 +52,65 @@
 	min-width: 0;
 }
 
+/* Neon Orbit (2026.12.06.1): a turning gradient ring on hover and keyboard focus. */
+@property --w87-card-orbit-angle {
+	syntax: "<angle>";
+	inherits: false;
+	initial-value: 0deg;
+}
+
+@keyframes w87CardNeonOrbit {
+	to {
+		--w87-card-orbit-angle: 360deg;
+	}
+}
+
+.w87-core-app .w87-card {
+	position: relative;
+}
+
+@supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+	.w87-core-app .w87-card::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 5;
+		padding: 2px;
+		border-radius: inherit;
+		/* Set here, not as a token: the angle animates on this element. */
+		background: conic-gradient(from var(--w87-card-orbit-angle), #f84db3 0deg, #f84db344 55deg, #8359ff 100deg, #008fe0 170deg, #63eaff 200deg, #008fe044 255deg, #f84db3 360deg);
+		opacity: 0;
+		pointer-events: none;
+		-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+		-webkit-mask-composite: xor;
+		mask-composite: exclude;
+		transition: opacity 0.25s ease;
+	}
+
+	@media (hover: hover) {
+		.w87-core-app .w87-card:hover::before {
+			opacity: 1;
+			animation: w87CardNeonOrbit 3s linear infinite;
+		}
+
+		.w87-core-app .w87-card:hover {
+			box-shadow: var(--w87-orbit-glow);
+		}
+	}
+
+	.w87-core-app .w87-card:focus-within::before {
+		opacity: 1;
+		animation: w87CardNeonOrbit 3s linear infinite;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.w87-core-app .w87-card::before {
+			animation: none !important;
+			transition: none;
+		}
+	}
+}
+
 .w87-card__title {
 	font-size: 17px !important;
 	font-weight: 600;
@@ -78,7 +137,7 @@
 }
 
 .w87-core-app .w87-btn--primary {
-	background: var(--w87-grad);
+	background: var(--w87-action-gradient, var(--w87-grad));
 	color: #fff;
 	box-shadow: 0 6px 18px rgba(201, 0, 120, 0.35);
 }

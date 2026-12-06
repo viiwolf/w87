@@ -80,6 +80,13 @@ final class W87_Tema_Brand {
 		if ( isset( $colors['primary'] ) && '' !== self::hex( $colors['primary'] ) ) {
 			$p       = self::hex( $colors['primary'] );
 			$rules[] = '--wp--preset--gradient--button:linear-gradient(180deg,color-mix(in srgb,' . $p . ' 88%,#fff) 0%,color-mix(in srgb,' . $p . ' 82%,#000) 100%)';
+			// Effects 2026.12.06.1: the action and wordmark gradients follow the brand too.
+			$s       = isset( $colors['secondary'] ) ? self::hex( $colors['secondary'] ) : '';
+			$a       = isset( $colors['accent'] ) ? self::hex( $colors['accent'] ) : '';
+			$s       = '' !== $s ? $s : $p;
+			$a       = '' !== $a ? $a : $p;
+			$rules[] = '--wp--preset--gradient--action:linear-gradient(110deg,color-mix(in srgb,' . $p . ' 92%,#000) 0%,color-mix(in srgb,' . $s . ' 80%,#000) 100%)';
+			$rules[] = '--wp--preset--gradient--wordmark:linear-gradient(100deg,' . $p . ' 0%,' . $a . ' 35%,' . $s . ' 100%)';
 		}
 		return $rules ? 'body{' . implode( ';', $rules ) . '}' : '';
 	}
