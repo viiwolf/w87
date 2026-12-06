@@ -1,5 +1,22 @@
 # W87 repository changelog
 
+## W87 Kit 0.1.0 and Lumi 1.1.3 (6 Dec 2026)
+
+- New `packages/w87-kit`: the shared code from the approved architecture, named W87 Kit so it is never confused with W87 Core.
+  - Settings store, admin screen building blocks, page search, and the W87 Admin Design System stylesheet and script.
+  - Extracted from Lumi 1.1.2.
+- Each product carries its own copy:
+  - `tools/kit.sh` writes it, renaming the namespace to `W87\<Product>\Kit` and setting the text domain to the product's.
+  - No product depends on another plugin, and two products can carry different Kit versions on one site.
+  - `tools/kit-products.txt` lists the products; today that is Lumi.
+- W87 Lumi 1.1.3: built on its Kit copy.
+  - All 30 settings-screen screenshots are pixel-identical to 1.1.2: 5 tabs; Lumi alone, with Core light and with Core dark; 1440 and 782 px.
+  - Admin behaviour (19 checks, alone and with Core), the front-end viewer (25), phone (11) and WooCommerce (3) suites pass as on 1.1.2.
+  - Migration and lifecycle results are identical.
+- CI: `composer kit-check`, `composer cs-kit` and `composer test-kit` (10 unit tests).
+- Next: Sona moves onto Kit; then the converter.
+- No change to W87 Core, Sona, the converter, Viza or the themes. Not released to any live site.
+
 ## W87 Viza 0.3.0, built to the mockup (3 Dec 2026)
 
 - W87 Viza 0.3.0: the builder screen rebuilt to Vincent's nine Viza mockups (top bar, page bar, rail, Page tools, Navigator, Settings, canvas toolbar). Roomy Studio on wide windows, Canvas First below 1280px. Follows Core's Light/Dark/Auto. Same [w87_*] storage and REST routes as 0.2.2; no data changes. See plugins/w87-viza/readme.txt.

@@ -14,8 +14,11 @@ jobs:
           tools: composer
       - run: composer install --no-interaction --no-progress
       - run: composer lint
+      - run: composer kit-check
       - run: composer cs
+      - run: composer cs-kit
       - run: composer test
+      - run: composer test-kit
       - run: composer build
       - uses: actions/upload-artifact@v4
         if: matrix.php == '8.3'

@@ -3,7 +3,8 @@
  * Settings: schema, defaults, sanitisation and access.
  *
  * Every setting belongs to one admin tab. Saving a tab only touches that tab's
- * keys, so unticked checkboxes on other tabs are never lost.
+ * keys, so unticked checkboxes on other tabs are never lost. The saving and
+ * cleaning come from W87 Kit (kit/); this class keeps Lumi's schema and API.
  *
  * @package W87_Lumi
  */
@@ -14,8 +15,8 @@ final class W87_Lumi_Settings {
 
 	const OPTION = 'w87_lumi_settings';
 
-	/** @var array|null Request cache. */
-	private static $cache = null;
+	/** @var \W87\Lumi\Kit\Settings|null */
+	private static $store = null;
 
 	/**
 	 * Schema: key => [ tab, type, default, extra ].
@@ -71,12 +72,28 @@ final class W87_Lumi_Settings {
 		);
 	}
 
-	public static function defaults() {
-		$d = array();
-		foreach ( self::schema() as $key => $def ) {
-			$d[ $key ] = $def[2];
+	/**
+	 * The W87 Kit settings store behind this class.
+	 *
+	 * @return \W87\Lumi\Kit\Settings
+	 */
+	public static function store() {
+		if ( null === self::$store ) {
+			self::$store = new \W87\Lumi\Kit\Settings(
+				self::OPTION,
+				self::schema(),
+				array( __CLASS__, 'tabs' ),
+				array(
+					'cleaners'       => array( 'text' => array( __CLASS__, 'clean_text' ) ),
+					'after_sanitize' => array( __CLASS__, 'after_sanitize' ),
+				)
+			);
 		}
-		return $d;
+		return self::$store;
+	}
+
+	public static function defaults() {
+		return self::store()->defaults();
 	}
 
 	public static function tabs() {
@@ -90,20 +107,15 @@ final class W87_Lumi_Settings {
 	}
 
 	public static function all() {
-		if ( null === self::$cache ) {
-			$saved       = get_option( self::OPTION, array() );
-			self::$cache = wp_parse_args( is_array( $saved ) ? $saved : array(), self::defaults() );
-		}
-		return self::$cache;
+		return self::store()->all();
 	}
 
 	public static function get( $key ) {
-		$all = self::all();
-		return array_key_exists( $key, $all ) ? $all[ $key ] : null;
+		return self::store()->get( $key );
 	}
 
 	public static function flush() {
-		self::$cache = null;
+		self::store()->flush();
 	}
 
 	/**
@@ -113,73 +125,28 @@ final class W87_Lumi_Settings {
 	 * @return array
 	 */
 	public static function sanitize( $input ) {
-		$input   = is_array( $input ) ? wp_unslash( $input ) : array();
-		$current = get_option( self::OPTION, array() );
-		$current = wp_parse_args( is_array( $current ) ? $current : array(), self::defaults() );
-
-		// Programmatic full updates (migration, reset) pass '_all'.
-		$tab = isset( $input['_tab'] ) ? sanitize_key( $input['_tab'] ) : '';
-		if ( ! empty( $input['_reset'] ) && isset( self::tabs()[ $tab ] ) ) {
-			foreach ( self::schema() as $key => $def ) {
-				if ( $def[0] === $tab ) {
-					$current[ $key ] = $def[2];
-				}
-			}
-			self::flush();
-			return $current;
-		}
-
-		// No tab marker (or '_all'): a full programmatic update. Keys that are not
-		// supplied keep their current value instead of being treated as unticked.
-		$full = ( '' === $tab || '_all' === $tab );
-
-		foreach ( self::schema() as $key => $def ) {
-			if ( $full ) {
-				if ( ! array_key_exists( $key, $input ) ) {
-					continue;
-				}
-			} elseif ( $def[0] !== $tab ) {
-				continue;
-			}
-			$current[ $key ] = self::clean( $key, $def, $input );
-		}
-
-		// A page can only follow one rule: Minimal wins if listed twice.
-		$current['studio_pages'] = array_values( array_diff( $current['studio_pages'], $current['minimal_pages'] ) );
-
-		self::flush();
-		return $current;
+		return self::store()->sanitize( $input );
 	}
 
-	private static function clean( $key, $def, $input ) {
-		$type  = $def[1];
-		$value = array_key_exists( $key, $input ) ? $input[ $key ] : null;
+	/**
+	 * Text settings hold CSS selectors.
+	 *
+	 * @param mixed $value Raw value.
+	 * @return string
+	 */
+	public static function clean_text( $value ) {
+		return self::clean_selectors( is_string( $value ) ? $value : '' );
+	}
 
-		switch ( $type ) {
-			case 'bool':
-				return empty( $value ) ? 0 : 1;
-
-			case 'int':
-				$range = isset( $def[3] ) ? $def[3] : array( PHP_INT_MIN, PHP_INT_MAX );
-				$v     = null === $value || '' === $value ? $def[2] : (int) $value;
-				return max( $range[0], min( $range[1], $v ) );
-
-			case 'enum':
-				return in_array( $value, $def[3], true ) ? $value : $def[2];
-
-			case 'color':
-				$c = is_string( $value ) ? sanitize_hex_color( $value ) : '';
-				return $c ? $c : $def[2];
-
-			case 'ids':
-				$ids = is_array( $value ) ? $value : ( is_string( $value ) && '' !== $value ? explode( ',', $value ) : array() );
-				$ids = array_values( array_unique( array_filter( array_map( 'absint', $ids ) ) ) );
-				return array_slice( $ids, 0, 500 );
-
-			case 'text':
-				return self::clean_selectors( is_string( $value ) ? $value : '' );
-		}
-		return $def[2];
+	/**
+	 * A page can only follow one rule: Minimal wins if listed twice.
+	 *
+	 * @param array $values Merged values.
+	 * @return array
+	 */
+	public static function after_sanitize( array $values ) {
+		$values['studio_pages'] = array_values( array_diff( (array) $values['studio_pages'], (array) $values['minimal_pages'] ) );
+		return $values;
 	}
 
 	/**
@@ -211,12 +178,6 @@ final class W87_Lumi_Settings {
 	 * Replace all settings (used by migration). Values are sanitised.
 	 */
 	public static function replace_all( array $values ) {
-		$values         = array_merge( self::defaults(), $values );
-		$values['_tab'] = '_all';
-		delete_option( self::OPTION );
-		$clean = self::sanitize( $values );
-		update_option( self::OPTION, $clean );
-		self::flush();
-		return $clean;
+		return self::store()->replace_all( $values );
 	}
 }
