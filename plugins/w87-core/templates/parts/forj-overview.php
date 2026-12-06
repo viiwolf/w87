@@ -133,16 +133,29 @@ $w87_core_later  = __( 'Coming later', 'w87-core' );
 			<span><b><?php esc_html_e( 'This site', 'w87-core' ); ?></b><small><?php echo esc_html( wp_parse_url( home_url(), PHP_URL_HOST ) ); ?> · <?php esc_html_e( 'upload a package', 'w87-core' ); ?></small></span>
 			<?php echo $w87_core_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		</a>
-		<div class="w87-forj-dest is-later">
-			<?php echo $w87_core_icon( 'monitor' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			<span><b><?php esc_html_e( 'A connected site', 'w87-core' ); ?></b><small><?php esc_html_e( 'Send over the Core site link. For now: download, then upload there.', 'w87-core' ); ?></small></span>
-			<em><?php echo esc_html( $w87_core_later ); ?></em>
-		</div>
-		<div class="w87-forj-dest is-later">
-			<?php echo $w87_core_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			<span><b><?php esc_html_e( 'Site migration', 'w87-core' ); ?></b><small><?php esc_html_e( 'Move an existing WordPress site', 'w87-core' ); ?></small></span>
-			<em><?php echo esc_html( $w87_core_later ); ?></em>
-		</div>
+		<?php if ( Forj::site_tabs() ) : ?>
+			<a class="w87-forj-dest is-on" href="<?php echo esc_url( Forj::url( 'site-sites' ) ); ?>">
+				<?php echo $w87_core_icon( 'monitor' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<span><b><?php esc_html_e( 'A connected site', 'w87-core' ); ?></b><small><?php esc_html_e( 'Connect a destination with its Forj key', 'w87-core' ); ?></small></span>
+				<?php echo $w87_core_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			</a>
+			<a class="w87-forj-dest is-on" href="<?php echo esc_url( Forj::url( 'site' ) ); ?>">
+				<?php echo $w87_core_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<span><b><?php esc_html_e( 'Site migration', 'w87-core' ); ?></b><small><?php esc_html_e( 'Package a whole site, check it, review changes, restore with undo', 'w87-core' ); ?></small></span>
+				<?php echo $w87_core_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			</a>
+		<?php else : ?>
+			<div class="w87-forj-dest is-later">
+				<?php echo $w87_core_icon( 'monitor' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<span><b><?php esc_html_e( 'A connected site', 'w87-core' ); ?></b><small><?php esc_html_e( 'Send over the Core site link. For now: download, then upload there.', 'w87-core' ); ?></small></span>
+				<em><?php echo esc_html( $w87_core_later ); ?></em>
+			</div>
+			<div class="w87-forj-dest is-later">
+				<?php echo $w87_core_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<span><b><?php esc_html_e( 'Site migration', 'w87-core' ); ?></b><small><?php esc_html_e( 'Move an existing WordPress site', 'w87-core' ); ?></small></span>
+				<em><?php echo esc_html( $w87_core_later ); ?></em>
+			</div>
+		<?php endif; ?>
 		<a class="w87-noto-btn is-primary w87-forj-wide" href="<?php echo esc_url( Forj::url( 'deploy' ) ); ?>"><?php echo $w87_core_icon( 'eye' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Review next step', 'w87-core' ); ?></a>
 		<p class="w87-tema-note w87-forj-center"><?php esc_html_e( 'Restore point and preflight review before every deploy.', 'w87-core' ); ?></p>
 	</section>
@@ -153,10 +166,11 @@ $w87_core_later  = __( 'Coming later', 'w87-core' );
 		<header><h2><?php echo $w87_core_icon( 'wrench' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Forj tools', 'w87-core' ); ?></h2><small class="w87-tema-note"><?php esc_html_e( 'One workflow · shared history', 'w87-core' ); ?></small></header>
 		<div class="w87-forj-tools">
 			<?php
+			$w87_core_site  = (bool) Forj::site_tabs();
 			$w87_core_tools = array(
-				array( 'copy', __( 'Site cloner', 'w87-core' ), '' ),
-				array( 'refresh', __( 'Migration', 'w87-core' ), '' ),
-				array( 'download', __( 'Backups', 'w87-core' ), '' ),
+				array( 'copy', __( 'Site cloner', 'w87-core' ), $w87_core_site ? Forj::url( 'site-packages' ) : '' ),
+				array( 'refresh', __( 'Migration', 'w87-core' ), $w87_core_site ? Forj::url( 'site' ) : '' ),
+				array( 'download', __( 'Backups', 'w87-core' ), $w87_core_site ? Forj::url( 'site-backups' ) : '' ),
 				array( 'undo', __( 'Restore', 'w87-core' ), Forj::url( 'history' ) ),
 				array( 'globe', __( 'Environments', 'w87-core' ), Workspace::list_url( Workspace::SITE ) ),
 			);
