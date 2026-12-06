@@ -1,0 +1,196 @@
+/*
+ * W87 Forj screens, built to Vincent's Forj mockups (3 Dec 2026).
+ * Uses the shared Core tokens and Command Center variables only, so Light,
+ * Dark and Auto come for free.
+ */
+
+.w87-forj-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; margin: 4px 0 18px; }
+.w87-core-app .w87-forj-head h1 { margin: 0 0 6px; color: var(--w87-cc-head); font-size: 34px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+.w87-core-app .w87-forj-head p { max-width: 62ch; margin: 0; color: var(--w87-cc-muted); font-size: 15px; }
+.w87-forj-head__acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.w87-forj-tabs { margin-bottom: 18px; }
+
+/* Build > Package > Configure > Deploy > Deliver. */
+.w87-forj-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin: 0 0 18px; padding: 0; list-style: none; }
+.w87-forj-steps li { position: relative; margin: 0; }
+.w87-forj-steps li + li::before { content: "›"; position: absolute; top: 50%; left: -11px; color: #2ec8ff; font-size: 20px; transform: translateY(-55%); }
+.w87-core-app .w87-forj-steps a { display: flex; align-items: center; gap: 12px; height: 100%; padding: 14px; border-radius: 14px; background: var(--w87-cc-panel-2); box-shadow: var(--w87-cc-glow-c); color: var(--w87-cc-head); text-decoration: none; }
+.w87-core-app .w87-forj-steps .is-focus a { box-shadow: var(--w87-cc-glow-m); }
+.w87-forj-steps__icon { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(248, 77, 179, 0.14); color: #f84db3; }
+.w87-forj-steps__icon svg { width: 20px; height: 20px; }
+.w87-forj-steps b { display: block; font-size: 15px; }
+.w87-forj-steps small { color: var(--w87-cc-muted); font-size: 12px; }
+
+/* Stat cards. */
+.w87-forj-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0 0 18px; }
+.w87-forj-stat { position: relative; padding: 16px 18px; border-radius: 16px; background: var(--w87-cc-panel); box-shadow: var(--w87-cc-glow-c); }
+.w87-forj-stat small { color: var(--w87-cc-muted); font-size: 13px; }
+.w87-forj-stat > svg { position: absolute; top: 14px; right: 16px; width: 20px; height: 20px; color: #2ec8ff; }
+.w87-core-app .w87-forj-stat b { display: block; margin: 6px 0 2px; color: var(--w87-cc-head); font-family: var(--w87-font-num); font-size: 32px; font-weight: 400; line-height: 1.1; }
+.w87-forj-stat span { color: var(--w87-cc-muted); font-size: 12.5px; }
+
+/* Column layouts. */
+.w87-forj-cols { display: grid; grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.15fr) minmax(240px, 0.9fr); gap: 18px; align-items: start; margin: 0 0 18px; }
+.w87-forj-cols.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.w87-forj-cols.is-build,
+.w87-forj-cols.is-review { grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); }
+.w87-forj-cols > .w87-noto-card,
+.w87-forj-cols > div > .w87-noto-card:last-child { margin: 0; }
+.w87-forj-cols > div > .w87-noto-card { margin: 0 0 18px; }
+.w87-core-app .w87-forj .w87-noto-card > header small { margin-left: auto; }
+
+/* Project queue. */
+.w87-forj-seg { display: flex; gap: 6px; margin: 0 0 12px; }
+.w87-core-app .w87-forj-seg a { padding: 6px 12px; border-radius: 10px; color: var(--w87-cc-muted); font-size: 14px; text-decoration: none; }
+.w87-core-app .w87-forj-seg a.is-on { background: rgba(201, 0, 120, 0.25); box-shadow: inset 0 -2px 0 #f84db3; color: var(--w87-cc-head); font-weight: 600; }
+.w87-core-app .w87-forj-project { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; margin: 0 0 10px; padding: 12px 14px; border-radius: 14px; background: var(--w87-cc-panel-2); box-shadow: inset 0 0 0 1px var(--w87-cc-line-cyan); color: var(--w87-cc-text); text-decoration: none; }
+.w87-forj-project b { grid-column: 1 / -1; overflow: hidden; color: var(--w87-cc-head); text-overflow: ellipsis; white-space: nowrap; }
+.w87-forj-project small { grid-column: 1 / -1; color: var(--w87-cc-muted); font-size: 12.5px; }
+.w87-forj-bar { align-self: center; height: 6px; overflow: hidden; border-radius: 99px; background: rgba(127, 135, 180, 0.25); }
+.w87-forj-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #c90078, #2ec8ff); }
+.w87-forj-project em { color: var(--w87-cc-head); font-family: var(--w87-font-num); font-size: 13px; font-style: normal; }
+
+/* Package builder. */
+.w87-forj-builder__body { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center; margin: 6px 0 10px; }
+.w87-forj-pack { display: grid; place-items: center; aspect-ratio: 3 / 4; border-radius: 16px; background: linear-gradient(145deg, #1a1450, #0b1a4a); box-shadow: var(--w87-cc-glow-c); }
+.w87-forj-pack span { padding: 10px 12px; border-radius: 10px; background: rgba(9, 19, 47, 0.8); box-shadow: var(--w87-cc-glow-m); color: #fff; font-family: var(--w87-font-num); font-size: 26px; font-style: italic; transform: rotate(-8deg); }
+.w87-forj-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.w87-forj-acts form { margin: 0; }
+.w87-core-app .w87-forj-wide { justify-content: center; width: 100%; margin-top: 14px; }
+.w87-forj-center { text-align: center; }
+
+/* Move or deploy destinations. */
+.w87-forj-dest { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; padding: 12px 14px; border-radius: 14px; background: var(--w87-cc-panel-2); box-shadow: inset 0 0 0 1px var(--w87-cc-line-cyan); color: var(--w87-cc-text); text-decoration: none; }
+.w87-core-app a.w87-forj-dest { color: var(--w87-cc-text); }
+.w87-forj-dest.is-on { box-shadow: var(--w87-cc-glow-m); }
+.w87-forj-dest > svg { flex: none; width: 20px; height: 20px; color: #2ec8ff; }
+.w87-forj-dest.is-on > svg:last-child { color: var(--w87-cc-good); }
+.w87-forj-dest span { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.w87-forj-dest b { color: var(--w87-cc-head); }
+.w87-forj-dest small { color: var(--w87-cc-muted); font-size: 12.5px; }
+.w87-forj-dest em,
+.w87-forj-tool em { padding: 1px 8px; border-radius: 99px; background: var(--w87-planned-bg); color: var(--w87-planned); font-size: 11px; font-style: normal; font-weight: 600; white-space: nowrap; }
+.w87-forj-dest.is-later { opacity: 0.8; }
+
+/* Tools, activity, system. */
+.w87-forj-tools { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.w87-forj-tool { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 6px; border-radius: 14px; background: var(--w87-cc-panel-2); box-shadow: inset 0 0 0 1px var(--w87-cc-line-cyan); color: var(--w87-cc-head); font-size: 13px; text-align: center; text-decoration: none; }
+.w87-core-app a.w87-forj-tool { color: var(--w87-cc-head); }
+.w87-forj-tool > svg { width: 22px; height: 22px; color: #f84db3; }
+.w87-forj-tool.is-later { opacity: 0.75; }
+.w87-forj-activity { margin: 0; padding: 0; list-style: none; }
+.w87-forj-activity li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid rgba(46, 200, 255, 0.15); font-size: 13.5px; }
+.w87-forj-activity li:first-child { border-top: 0; }
+.w87-forj-activity svg { flex: none; width: 18px; height: 18px; color: var(--w87-cc-good); }
+.w87-forj-activity li.is-warn svg { color: var(--w87-warn); }
+.w87-forj-activity span { flex: 1; color: var(--w87-cc-text); }
+.w87-forj-activity time { color: var(--w87-cc-muted); font-size: 12px; white-space: nowrap; }
+.w87-forj-sys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.w87-forj-sys div { display: flex; flex-direction: column; align-items: center; padding: 16px; border-radius: 14px; background: var(--w87-cc-panel-2); box-shadow: inset 0 0 0 1px var(--w87-cc-line-cyan); }
+.w87-forj-sys svg { align-self: flex-start; width: 18px; height: 18px; color: #f84db3; }
+.w87-core-app .w87-forj-sys b { color: var(--w87-cc-head); font-family: var(--w87-font-num); font-size: 28px; font-weight: 400; }
+.w87-forj-sys small { color: var(--w87-cc-muted); font-size: 12px; }
+
+/* Build form. */
+.w87-forj-sec { display: flex; align-items: center; gap: 14px; margin: 0 0 10px; padding: 12px 14px; border-radius: 14px; background: var(--w87-cc-panel-2); box-shadow: inset 0 0 0 1px var(--w87-cc-line-cyan); cursor: pointer; }
+.w87-forj-sec.is-off { cursor: default; opacity: 0.6; }
+.w87-forj-sec__icon { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(248, 77, 179, 0.14); color: #f84db3; }
+.w87-forj-sec__icon svg { width: 20px; height: 20px; }
+.w87-forj-sec__text { display: flex; flex: 1; flex-direction: column; }
+.w87-forj-sec__text b { color: var(--w87-cc-head); }
+.w87-forj-sec__text small { color: var(--w87-cc-muted); font-size: 13px; }
+.w87-core-app input.w87-forj-switch { position: relative; flex: none; width: 46px; height: 26px; margin: 0; border: 0; border-radius: 99px; background: rgba(127, 135, 180, 0.35); box-shadow: none; appearance: none; cursor: pointer; transition: background 0.2s; }
+.w87-core-app input.w87-forj-switch::before { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; margin: 0; border-radius: 50%; background: #fff; transition: transform 0.2s; }
+.w87-core-app input.w87-forj-switch:checked { background: var(--w87-grad); }
+.w87-core-app input.w87-forj-switch:checked::before { transform: translateX(20px); }
+.w87-core-app input.w87-forj-switch:focus-visible { box-shadow: var(--w87-focus); }
+.w87-forj-pages { margin: 4px 0 12px; padding: 12px 14px; border: 0; border-radius: 14px; background: var(--w87-cc-panel-2); box-shadow: inset 0 0 0 1px var(--w87-cc-line-cyan); }
+.w87-forj-pages legend { float: left; width: 100%; margin: 0 0 8px; color: var(--w87-cc-head); font-weight: 600; }
+.w87-forj-chip { display: inline-flex; align-items: center; gap: 6px; margin: 0 6px 6px 0; padding: 4px 12px 4px 8px; border-radius: 99px; background: rgba(0, 143, 224, 0.12); color: var(--w87-cc-text); font-size: 13px; cursor: pointer; }
+.w87-forj-chip:has(input:checked) { background: rgba(201, 0, 120, 0.28); color: var(--w87-cc-head); }
+.w87-forj-field { display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px; color: var(--w87-cc-head); font-weight: 600; }
+.w87-core-app .w87-forj-field input { padding: 10px 12px; border: 0; border-radius: 10px; background: var(--w87-cc-panel-2); box-shadow: inset 0 0 0 1px var(--w87-cc-line-cyan); color: var(--w87-cc-head); font: inherit; font-weight: 400; }
+
+/* Tables. */
+.w87-forj-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.w87-forj-table th { padding: 6px 10px; color: var(--w87-cc-muted); font-size: 12.5px; font-weight: 500; text-align: left; }
+.w87-forj-table td { padding: 10px; border-top: 1px solid rgba(46, 200, 255, 0.15); color: var(--w87-cc-text); vertical-align: top; }
+.w87-forj-table b { color: var(--w87-cc-head); }
+.w87-forj-row-acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.w87-forj-row-acts form { margin: 0; }
+
+/* Release review. */
+.w87-forj-stepper { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 18px; padding: 0; overflow: hidden; border-radius: 16px; background: var(--w87-cc-panel); box-shadow: var(--w87-cc-glow-c); list-style: none; }
+.w87-forj-stepper li { display: flex; align-items: center; gap: 12px; margin: 0; padding: 14px 16px; border-left: 1px solid rgba(46, 200, 255, 0.2); }
+.w87-forj-stepper li:first-child { border-left: 0; }
+.w87-forj-stepper li.is-current { background: linear-gradient(90deg, rgba(201, 0, 120, 0.3), rgba(201, 0, 120, 0.05)); }
+.w87-forj-stepper i { display: grid; flex: none; place-items: center; width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--w87-cc-line-cyan); color: var(--w87-cc-head); font-family: var(--w87-font-num); font-style: normal; }
+.w87-forj-stepper .is-current i { background: var(--w87-grad); box-shadow: none; color: #fff; }
+.w87-forj-stepper .is-done i { background: var(--w87-cc-good); box-shadow: none; color: #062018; }
+.w87-forj-stepper b { display: block; color: var(--w87-cc-head); font-size: 14.5px; }
+.w87-forj-stepper small { color: var(--w87-cc-muted); font-size: 12px; }
+.w87-forj-route { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; }
+.w87-forj-end { display: flex; flex-direction: column; gap: 3px; padding: 16px; border-radius: 14px; background: var(--w87-cc-panel-2); box-shadow: inset 0 0 0 1px var(--w87-cc-line-cyan); }
+.w87-forj-end > svg { width: 22px; height: 22px; margin-bottom: 6px; color: #2ec8ff; }
+.w87-forj-end small { color: var(--w87-cc-muted); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; }
+.w87-forj-end b { color: var(--w87-cc-head); font-size: 17px; }
+.w87-forj-end span { color: var(--w87-cc-muted); font-size: 13px; }
+.w87-forj-end em { color: #2ec8ff; font-size: 12.5px; font-style: normal; }
+.w87-forj-route__arrow svg { width: 20px; height: 20px; color: #2ec8ff; }
+.w87-forj-safe { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--w87-good-bg); box-shadow: inset 0 0 0 1px var(--w87-cc-good); color: var(--w87-cc-text); font-size: 13.5px; }
+.w87-forj-safe svg { flex: none; width: 18px; height: 18px; color: var(--w87-cc-good); }
+.w87-forj-list { margin: 0; padding: 0; list-style: none; }
+.w87-forj-list > li { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; padding: 11px 14px; border-radius: 12px; background: var(--w87-cc-panel-2); box-shadow: inset 0 0 0 1px var(--w87-cc-line-cyan); }
+.w87-forj-list > li > svg { flex: none; width: 18px; height: 18px; }
+.w87-forj-list > li.is-good > svg { color: var(--w87-cc-good); }
+.w87-forj-list > li.is-warn > svg { color: var(--w87-warn); }
+.w87-forj-list > li.is-bad > svg { color: var(--w87-bad); }
+.w87-forj-list > li > span { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.w87-forj-list b { color: var(--w87-cc-head); font-size: 14px; }
+.w87-forj-list small { color: var(--w87-cc-muted); font-size: 12.5px; }
+.w87-forj-list em { color: var(--w87-cc-muted); font-size: 12px; font-style: normal; white-space: nowrap; }
+.w87-forj-list > li.is-sub { display: block; padding: 8px 14px; }
+.w87-forj-list summary { color: var(--w87-cc-text); font-size: 13px; cursor: pointer; }
+.w87-forj-dots { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.w87-forj-dots i { width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25); }
+.w87-forj-approve { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.w87-forj-approve > div { display: flex; flex-direction: column; gap: 4px; }
+.w87-forj-approve b { color: var(--w87-cc-head); font-size: 16px; }
+.w87-forj-approve small { color: var(--w87-cc-muted); font-size: 13px; }
+.w87-forj-check { margin-top: 6px; color: var(--w87-cc-text); font-size: 13.5px; }
+.w87-forj-drop { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 18px; border: 2px dashed var(--w87-cc-line-cyan); border-radius: 14px; }
+.w87-forj-drop > svg { width: 30px; height: 30px; color: #2ec8ff; }
+.w87-forj-drop input[type="file"] { flex: 1; min-width: 0; color: var(--w87-cc-text); }
+.w87-forj-pick { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; padding: 10px 14px; border-radius: 12px; background: var(--w87-cc-panel-2); box-shadow: inset 0 0 0 1px var(--w87-cc-line-cyan); }
+.w87-forj-pick span { display: flex; flex: 1; flex-direction: column; }
+.w87-forj-pick b { color: var(--w87-cc-head); }
+.w87-forj-pick small { color: var(--w87-cc-muted); font-size: 12.5px; }
+
+@media (max-width: 1280px) {
+	.w87-forj-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.w87-forj-cols > .w87-forj-move { grid-column: 1 / -1; }
+	.w87-forj-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 960px) {
+	.w87-forj-steps,
+	.w87-forj-stats,
+	.w87-forj-stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.w87-forj-steps li + li::before { display: none; }
+	.w87-forj-cols,
+	.w87-forj-cols.is-two,
+	.w87-forj-cols.is-build,
+	.w87-forj-cols.is-review { grid-template-columns: minmax(0, 1fr); }
+	.w87-forj-route { grid-template-columns: minmax(0, 1fr); }
+	.w87-forj-route__arrow { justify-self: center; transform: rotate(90deg); }
+}
+
+@media (max-width: 600px) {
+	.w87-forj-steps,
+	.w87-forj-stats,
+	.w87-forj-stepper,
+	.w87-forj-sys { grid-template-columns: minmax(0, 1fr); }
+	.w87-forj-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.w87-forj-builder__body { grid-template-columns: 1fr; }
+	.w87-forj-pack { display: none; }
+}

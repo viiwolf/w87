@@ -3,7 +3,7 @@
  * Plugin Name:       W87 Core
  * Plugin URI:        https://wolf1987.com
  * Description:       The Wolf 1987 Command Center and shared services for W87 products: site profile, integrations, design tokens, background jobs and product detection. Works with any theme.
- * Version:           0.18.6
+ * Version:           0.19.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Wolf 1987
@@ -22,7 +22,7 @@ if ( defined( 'W87_CORE_VERSION' ) ) {
 	return;
 }
 
-define( 'W87_CORE_VERSION', '0.18.6' );
+define( 'W87_CORE_VERSION', '0.19.0' );
 define( 'W87_CORE_FILE', __FILE__ );
 define( 'W87_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'W87_CORE_URL', plugin_dir_url( __FILE__ ) );
