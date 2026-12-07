@@ -78,6 +78,24 @@ final class Forj {
 			'build'    => array( 'box', __( 'Build package', 'w87-core' ) ),
 			'deploy'   => array( 'send', __( 'Release review', 'w87-core' ) ),
 			'history'  => array( 'undo', __( 'History', 'w87-core' ) ),
+		) + self::site_tabs();
+	}
+
+	/**
+	 * Forj site tools (whole-site packages, backups, connected sites), which
+	 * live on their own screens. Empty when they are not loaded.
+	 *
+	 * @return array<string,array{0:string,1:string}>
+	 */
+	public static function site_tabs() {
+		if ( ! defined( 'W87_CORE_FORJ_SITE' ) ) {
+			return array();
+		}
+		return array(
+			'site'          => array( 'rocket', __( 'Site release', 'w87-core' ) ),
+			'site-packages' => array( 'layers', __( 'Site packages', 'w87-core' ) ),
+			'site-backups'  => array( 'shield', __( 'Backups', 'w87-core' ) ),
+			'site-sites'    => array( 'globe', __( 'Connected sites', 'w87-core' ) ),
 		);
 	}
 
@@ -89,6 +107,9 @@ final class Forj {
 	 * @return string
 	 */
 	public static function url( $tab = 'overview', array $args = array() ) {
+		if ( 0 === strpos( $tab, 'site' ) ) {
+			return add_query_arg( array_merge( array( 'page' => 'w87-core-forj-' . $tab ), $args ), admin_url( 'admin.php' ) );
+		}
 		$args = array_merge( array( 'page' => self::SLUG ), 'overview' === $tab ? array() : array( 'tab' => $tab ), $args );
 		return add_query_arg( $args, admin_url( 'admin.php' ) );
 	}

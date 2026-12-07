@@ -2,6 +2,21 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.20.0
+
+### Added
+- **Forj site tools, merged from the W87 Forj plugin 0.1.0.** W87 Core > Forj gains four tabs next to Overview, Build package, Release review and History:
+  - **Site release:** the step-by-step review for moving a whole site: package, destination, five preflight checks, the content changes, then approve.
+  - **Site packages:** whole-site snapshots (database, themes, plugins, media) made in small steps so big sites do not time out, with a checked manifest.
+  - **Backups:** restore a package here. The old database is kept until you choose "Keep it and clean up", so a restore can be undone.
+  - **Connected sites:** connect a destination with its signed Forj key, and test the link.
+- Overview: "A connected site", "Site migration", and the Site cloner, Migration and Backups tools now open these screens. Before, they said "Coming later".
+
+### Changed
+- If the separate W87 Forj plugin is still active, Core leaves the site tools to it and shows a notice asking for it to be deactivated. Packages, backups, keys and connected sites carry over, because the stored data and the `w87-forj/v1` link are the same.
+- The site tools use their own form action, `w87_forj_site`. Before, both Forj screens answered `w87_forj`, so a form on one could also run the other's handler.
+- Site packages and restores leave out W87 Core itself, as they already left out the Forj plugin, so a restore never replaces the code that is running it. Install the same W87 Core on the destination first.
+
 ## 0.19.0
 
 ### Added

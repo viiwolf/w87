@@ -4,7 +4,7 @@ Tags: lightbox, gallery, video, avada, woocommerce
 Requires at least: 5.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,6 +30,9 @@ Full documentation: README.md and docs/SETTINGS.md inside the plugin folder.
 3. On Avada sites, enable Integrations > Avada > Replace the Avada lightbox.
 
 == Changelog ==
+= 1.1.3 =
+* Internal: the settings framework and the admin design system now come from W87 Kit 0.1.0, bundled inside Lumi (kit/). No change to what you see or how settings save.
+
 = 1.1.2 =
 * Dark appearance: section headings in the code examples are readable.
 

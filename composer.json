@@ -1,6 +1,6 @@
 {
   "name": "wolf1987/w87",
-  "description": "W87 platform source: W87 Core, W87 Lumi, W87 WebP&M Converter.",
+  "description": "W87 platform source: W87 Core, W87 Kit, W87 Lumi, W87 WebP&M Converter, W87 Sona, W87 Viza and the W87 Tema themes.",
   "license": "GPL-2.0-or-later",
   "type": "project",
   "require-dev": {
@@ -23,6 +23,8 @@
     "test": "W87_CORE_VENDOR=vendor phpunit -c plugins/w87-core/phpunit.xml.dist",
     "cs": "phpcs --standard=plugins/w87-core/phpcs.xml.dist plugins/w87-core",
     "build": "tools/build.sh",
-    "compat": "phpcs --standard=PHPCompatibilityWP --runtime-set testVersion 7.4- --extensions=php plugins"
+    "compat": "phpcs --standard=PHPCompatibilityWP --runtime-set testVersion 7.4- --extensions=php plugins",
+    "test-taso": "W87_TASO_VENDOR=vendor phpunit -c plugins/w87-taso/phpunit.xml.dist",
+    "cs-taso": "phpcs --standard=plugins/w87-taso/phpcs.xml.dist plugins/w87-taso"
   }
 }

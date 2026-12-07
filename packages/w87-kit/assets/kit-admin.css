@@ -1,0 +1,269 @@
+/*!
+ * W87 Kit 0.1.0: W87 Admin Design System.
+ * Scoped to .w87-kit. Follows W87 Core's Light / Dark / Auto appearance
+ * (the w87-appearance-* body class) when Core is active; light otherwise.
+ * Source of record: packages/w87-kit. Product copies are made by tools/kit.sh.
+ */
+.w87-kit {
+	--w87-magenta: #ff2e9a;
+	--w87-cyan: #22d3ee;
+	--w87-grad: linear-gradient(90deg, #ff2e9a 0%, #a855f7 50%, #22d3ee 100%);
+	--w87-ink: #14121f;
+	--w87-muted: #5b5870;
+	--w87-line: #e6e3ef;
+	--w87-card: #fff;
+	--w87-surface: #fff;
+	--w87-soft: #fcfbfe;
+	--w87-soft-2: #f3f1f8;
+	--w87-row: #f1eff6;
+	--w87-field: #cfcbdc;
+	--w87-hover: #fff0f7;
+	--w87-hover-ink: #b0105f;
+	--w87-info-bg: #eef6ff;
+	--w87-info-line: #cfe3fb;
+	--w87-info-ink: #1d6fd6;
+	--w87-good-bg: #e7f8ef;
+	--w87-good: #137a43;
+	--w87-off-bg: #f1f0f4;
+	--w87-switch-off: rgba(167, 176, 214, 0.45);
+	max-width: 1180px;
+	margin-right: 20px;
+	color: var(--w87-ink);
+}
+.w87-kit *, .w87-kit *::before, .w87-kit *::after { box-sizing: border-box; }
+
+/* Hero */
+.w87-kit .w87-hero {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 22px;
+	margin: 18px 0 0;
+	padding: 22px 28px;
+	border-radius: 16px 16px 0 0;
+	background: radial-gradient(120% 140% at 0% 0%, #2a1240 0%, #12101d 55%, #0a0b14 100%);
+	color: #fff;
+	overflow: hidden;
+}
+.w87-kit .w87-hero::after {
+	content: "";
+	position: absolute;
+	left: 0; right: 0; bottom: 0;
+	height: 3px;
+	background: var(--w87-grad);
+}
+.w87-kit .w87-hero-logo { width: 150px; height: auto; flex: 0 0 auto; }
+.w87-kit .w87-hero-text h1 {
+	margin: 0;
+	padding: 0;
+	font-size: 34px;
+	line-height: 1.05;
+	font-weight: 700;
+	letter-spacing: .02em;
+	color: #fff;
+}
+.w87-kit .w87-hero-text p { margin: 6px 0 0; color: rgba(255,255,255,.72); font-size: 14px; }
+.w87-kit .w87-version {
+	margin-left: auto;
+	padding: 5px 12px;
+	border: 1px solid rgba(255,255,255,.22);
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	color: rgba(255,255,255,.86);
+	background: rgba(255,255,255,.06);
+}
+
+.w87-kit .wp-header-end { margin: 0; border: 0; height: 0; }
+.w87-kit > .notice { margin: 14px 0 4px; }
+
+/* Tabs */
+.w87-kit .w87-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding: 0 18px;
+	background: var(--w87-surface);
+	border: 1px solid var(--w87-line);
+	border-top: 0;
+	border-radius: 0 0 16px 16px;
+	margin-bottom: 22px;
+}
+.w87-kit .w87-tab {
+	position: relative;
+	padding: 15px 14px 13px;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--w87-muted);
+	text-decoration: none;
+	border-bottom: 3px solid transparent;
+}
+.w87-kit .w87-tab:hover { color: var(--w87-ink); }
+.w87-kit .w87-tab.is-active { color: var(--w87-ink); font-weight: 600; border-bottom-color: var(--w87-magenta); }
+.w87-kit .w87-tab:focus { box-shadow: none; outline: 2px solid var(--w87-magenta); outline-offset: -2px; border-radius: 6px; }
+
+/* Layout */
+.w87-kit .w87-grid-admin { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; align-items: start; }
+@media (max-width: 960px) { .w87-kit .w87-grid-admin { grid-template-columns: 1fr; } }
+
+/* Cards */
+.w87-kit .w87-card { background: var(--w87-card); border: 1px solid var(--w87-line); border-radius: 14px; overflow: hidden; }
+.w87-kit .w87-card-head { display: flex; gap: 12px; align-items: flex-start; padding: 18px 22px 14px; border-bottom: 1px solid var(--w87-line); }
+.w87-kit .w87-card-head .dashicons { color: var(--w87-magenta); font-size: 22px; width: 22px; height: 22px; margin-top: 2px; }
+.w87-kit .w87-card-head h2 { margin: 0; font-size: 16px; font-weight: 650; color: var(--w87-ink); }
+.w87-kit .w87-card-head p { margin: 3px 0 0; color: var(--w87-muted); font-size: 13px; }
+.w87-kit .w87-card-body { padding: 6px 22px 18px; }
+
+/* Rows + switches */
+.w87-kit .w87-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 13px 0; border-bottom: 1px solid var(--w87-row); }
+.w87-kit .w87-row:last-child { border-bottom: 0; }
+.w87-kit .w87-row-label { font-weight: 600; font-size: 14px; color: var(--w87-ink); cursor: pointer; }
+.w87-kit .w87-row-desc { margin: 3px 0 0; color: var(--w87-muted); font-size: 12.5px; line-height: 1.45; }
+.w87-kit .w87-switch { position: relative; flex: 0 0 auto; width: 56px; height: 30px; }
+.w87-kit .w87-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 2; }
+.w87-kit .w87-switch-track { position: absolute; inset: 0; border-radius: 999px; background: var(--w87-switch-off); transition: background .2s, box-shadow .2s; }
+.w87-kit .w87-switch-track::after { content: ""; position: absolute; top: 4px; left: 4px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
+.w87-kit .w87-switch input:checked + .w87-switch-track { background: #2ec8ff; box-shadow: 0 0 12px rgba(46, 200, 255, 0.45); }
+.w87-kit .w87-switch input:checked + .w87-switch-track::after { transform: translateX(26px); }
+.w87-kit .w87-switch input:focus-visible + .w87-switch-track { outline: 2px solid #2ec8ff; outline-offset: 2px; }
+.w87-kit .w87-switch input:disabled + .w87-switch-track { opacity: .45; }
+
+.w87-kit .w87-number input, .w87-kit input[type="number"] { width: 72px; }
+.w87-kit .w87-range { display: inline-flex; align-items: center; gap: 10px; }
+.w87-kit .w87-range input { accent-color: var(--w87-magenta); width: 180px; }
+.w87-kit .w87-range output { min-width: 42px; font-weight: 600; }
+.w87-kit input[type="color"] { width: 46px; height: 32px; padding: 2px; border-radius: 8px; border: 1px solid var(--w87-line); }
+
+/* Choice cards (products add their own swatches) */
+.w87-kit .w87-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; padding: 14px 0 8px; }
+.w87-kit .w87-choice { position: relative; display: block; cursor: pointer; }
+.w87-kit .w87-choice input { position: absolute; opacity: 0; }
+.w87-kit .w87-choice-card { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 14px; border: 1.5px solid var(--w87-line); border-radius: 12px; transition: border-color .15s, box-shadow .15s; }
+.w87-kit .w87-choice-card strong { font-size: 14px; }
+.w87-kit .w87-choice-card em { font-style: normal; color: var(--w87-muted); font-size: 12.5px; line-height: 1.4; }
+.w87-kit .w87-choice input:checked + .w87-choice-card { border-color: var(--w87-magenta); box-shadow: 0 0 0 3px rgba(255,46,154,.14); }
+.w87-kit .w87-choice input:focus-visible + .w87-choice-card { outline: 2px solid var(--w87-magenta); outline-offset: 2px; }
+
+/* Page pickers */
+.w87-kit .w87-pickers { display: grid; gap: 18px; padding-top: 12px; }
+.w87-kit .w87-picker { padding: 14px; border: 1px solid var(--w87-line); border-radius: 12px; background: var(--w87-soft); }
+.w87-kit .w87-picker-title { margin: 0 0 10px; font-weight: 600; font-size: 14px; }
+.w87-kit .w87-pill { display: inline-block; padding: 3px 10px; border-radius: 999px; border: 1.5px solid var(--w87-magenta); color: var(--w87-magenta); font-size: 12.5px; }
+.w87-kit .w87-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; padding: 0; list-style: none; min-height: 4px; }
+.w87-kit .w87-chip { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 5px 6px 5px 10px; background: var(--w87-surface); border: 1px solid var(--w87-line); border-radius: 8px; font-size: 13px; }
+.w87-kit .w87-chip .dashicons { font-size: 16px; width: 16px; height: 16px; color: var(--w87-muted); }
+.w87-kit .w87-chip-remove { border: 0; background: none; color: var(--w87-muted); font-size: 18px; line-height: 1; cursor: pointer; padding: 0 4px; border-radius: 4px; }
+.w87-kit .w87-chip-remove:hover, .w87-kit .w87-chip-remove:focus-visible { color: #d1105a; background: #ffe7f2; outline: none; }
+.w87-kit .w87-chip.is-new { animation: w87-chip-in .4s ease; }
+@keyframes w87-chip-in { from { background: #ffe7f2; } to { background: var(--w87-surface); } }
+.w87-kit .w87-search { position: relative; }
+.w87-kit .w87-search .dashicons { position: absolute; left: 10px; top: 9px; color: var(--w87-muted); }
+.w87-kit .w87-search-input { width: 100%; padding: 6px 10px 6px 34px; min-height: 38px; border-radius: 8px; border: 1px solid var(--w87-field); }
+.w87-kit .w87-search-input:focus { border-color: var(--w87-magenta); box-shadow: 0 0 0 1px var(--w87-magenta); }
+.w87-kit .w87-results { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); max-height: 260px; overflow: auto; margin: 0; padding: 4px; list-style: none; background: var(--w87-surface); border: 1px solid var(--w87-line); border-radius: 10px; box-shadow: 0 12px 30px rgba(20,18,31,.14); }
+.w87-kit .w87-results li { margin: 0; padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.w87-kit .w87-results li[aria-selected="true"], .w87-kit .w87-results li:hover { background: var(--w87-hover); color: var(--w87-hover-ink); }
+.w87-kit .w87-results li.is-empty { cursor: default; color: var(--w87-muted); background: none; }
+.w87-kit .w87-results li .w87-added { float: right; color: var(--w87-muted); font-size: 12px; }
+
+/* Info + status */
+.w87-kit .w87-info { grid-column: 1 / -1; display: flex; gap: 10px; padding: 14px 18px; border-radius: 12px; background: var(--w87-info-bg); border: 1px solid var(--w87-info-line); }
+.w87-kit .w87-info .dashicons { color: var(--w87-info-ink); margin-top: 1px; }
+.w87-kit .w87-info p { margin: 0; font-size: 13px; line-height: 1.55; }
+.w87-kit .w87-status { display: inline-block; margin: 12px 0 4px; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+.w87-kit .w87-status.is-on { background: var(--w87-good-bg); color: var(--w87-good); }
+.w87-kit .w87-status.is-off { background: var(--w87-off-bg); color: var(--w87-muted); }
+
+/* Fields + docs */
+.w87-kit .w87-field { padding: 12px 0; }
+.w87-kit .w87-field label { display: block; font-weight: 600; margin-bottom: 6px; }
+.w87-kit .w87-field textarea { width: 100%; font-family: Menlo, Consolas, monospace; font-size: 12.5px; border-radius: 8px; }
+.w87-kit .w87-docs h3 { font-size: 13px; margin: 16px 0 6px; }
+.w87-kit .w87-docs pre { margin: 0; padding: 12px 14px; background: #14121f; color: #e9e6f5; border-radius: 10px; overflow: auto; font-size: 12px; line-height: 1.55; white-space: pre; }
+
+/* Preview */
+.w87-kit .w87-hint { color: var(--w87-muted); font-size: 12.5px; margin: 10px 0 0; }
+
+/* Actions */
+.w87-kit .w87-actions { display: flex; align-items: center; gap: 12px; margin-top: 22px; padding: 16px 0 6px; border-top: 1px solid var(--w87-line); }
+.w87-kit .w87-save.button-primary { padding: 6px 22px; min-height: 40px; border-radius: 10px; border: 0; background: var(--w87-magenta); font-weight: 600; font-size: 14px; }
+.w87-kit .w87-save.button-primary:hover, .w87-kit .w87-save.button-primary:focus { background: #e01f86; }
+.w87-kit .w87-reset { min-height: 40px; border-radius: 10px; }
+.w87-kit .w87-foot { margin-left: auto; color: var(--w87-muted); font-size: 12px; }
+
+@media (max-width: 782px) {
+	.w87-kit { margin-right: 10px; }
+	.w87-kit .w87-hero { flex-wrap: wrap; padding: 18px; }
+	.w87-kit .w87-hero-logo { width: 110px; }
+	.w87-kit .w87-version { margin-left: 0; }
+	.w87-kit .w87-row { align-items: flex-start; }
+	.w87-kit .w87-foot { display: none; }
+}
+
+/* ------------------------------------------------------------------
+ * W87 appearance. With W87 Core active, this screen follows the
+ * Light / Dark / Auto choice in W87 Core > Settings (Core adds the
+ * w87-appearance-* body class). Without Core it stays light.
+ * ---------------------------------------------------------------- */
+body.w87-appearance-dark { background: #0b1024; }
+body.w87-appearance-dark #wpfooter { color: #a7b0d6; }
+body.w87-appearance-dark .w87-kit {
+	color-scheme: dark;
+	--w87-ink: #f2f3fb;
+	--w87-muted: #a7b0d6;
+	--w87-line: #26305a;
+	--w87-card: #121a38;
+	--w87-surface: #121a38;
+	--w87-soft: #172042;
+	--w87-soft-2: #1a2246;
+	--w87-row: #1e2750;
+	--w87-field: #323d6b;
+	--w87-hover: #2a1838;
+	--w87-hover-ink: #ff8cc8;
+	--w87-info-bg: #0d2a44;
+	--w87-info-line: #1d4f7a;
+	--w87-info-ink: #9fd3f7;
+	--w87-good-bg: #0f3328;
+	--w87-good: #4fd6a0;
+	--w87-off-bg: #1e2750;
+	--w87-switch-off: rgba(167, 176, 214, 0.35);
+}
+body.w87-appearance-dark .w87-kit :is(input[type="text"], input[type="number"], input[type="url"], input[type="search"], input[type="email"], select, textarea) { background: var(--w87-soft); color: var(--w87-ink); border-color: var(--w87-field); }
+body.w87-appearance-dark .w87-kit .button:not(.button-primary) { background: var(--w87-soft-2); color: var(--w87-ink); border-color: var(--w87-field); }
+body.w87-appearance-dark .w87-kit .description { color: var(--w87-muted); }
+@media (prefers-color-scheme: dark) {
+	body.w87-appearance-auto { background: #0b1024; }
+	body.w87-appearance-auto #wpfooter { color: #a7b0d6; }
+	body.w87-appearance-auto .w87-kit {
+		color-scheme: dark;
+		--w87-ink: #f2f3fb;
+		--w87-muted: #a7b0d6;
+		--w87-line: #26305a;
+		--w87-card: #121a38;
+		--w87-surface: #121a38;
+		--w87-soft: #172042;
+		--w87-soft-2: #1a2246;
+		--w87-row: #1e2750;
+		--w87-field: #323d6b;
+		--w87-hover: #2a1838;
+		--w87-hover-ink: #ff8cc8;
+		--w87-info-bg: #0d2a44;
+		--w87-info-line: #1d4f7a;
+		--w87-info-ink: #9fd3f7;
+		--w87-good-bg: #0f3328;
+		--w87-good: #4fd6a0;
+		--w87-off-bg: #1e2750;
+		--w87-switch-off: rgba(167, 176, 214, 0.35);
+	}
+	body.w87-appearance-auto .w87-kit :is(input[type="text"], input[type="number"], input[type="url"], input[type="search"], input[type="email"], select, textarea) { background: var(--w87-soft); color: var(--w87-ink); border-color: var(--w87-field); }
+	body.w87-appearance-auto .w87-kit .button:not(.button-primary) { background: var(--w87-soft-2); color: var(--w87-ink); border-color: var(--w87-field); }
+	body.w87-appearance-auto .w87-kit .description { color: var(--w87-muted); }
+}
+body.w87-appearance-dark .w87-kit .w87-chip-remove:hover { background: #2a1838; color: #ff8cc8; }
+@media (prefers-color-scheme: dark) {
+	body.w87-appearance-auto .w87-kit .w87-chip-remove:hover { background: #2a1838; color: #ff8cc8; }
+}
+body.w87-appearance-dark .w87-kit :is(h2, h3, h4) { color: var(--w87-ink); }
+@media (prefers-color-scheme: dark) {
+	body.w87-appearance-auto .w87-kit :is(h2, h3, h4) { color: var(--w87-ink); }
+}
