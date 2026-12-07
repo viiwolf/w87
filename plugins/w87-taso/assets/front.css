@@ -1,0 +1,91 @@
+/* W87 Taso booking form. Uses the theme's colours (W87 Tema and Noto) when there. */
+.w87-taso {
+	--t-accent: var(--wp--preset--color--primary, #c90078);
+	--t-deep: var(--wp--preset--color--deep, #09132f);
+	--t-line: rgba(9, 19, 47, 0.14);
+	--t-soft: var(--wp--preset--color--lavender, #f0edf8);
+	max-width: 760px;
+	margin: 0 auto;
+	color: var(--t-deep);
+	font-size: 16px;
+	line-height: 1.5;
+	transition: opacity 0.2s ease;
+}
+.w87-taso.is-busy { opacity: 0.55; pointer-events: none; }
+.w87-taso h2 { margin: 6px 0 16px; font-size: clamp(22px, 3vw, 28px); line-height: 1.2; }
+.w87-taso button { font: inherit; cursor: pointer; }
+.w87-taso__steps { display: flex; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; counter-reset: s; }
+.w87-taso__steps li { flex: 1; padding-top: 8px; border-top: 3px solid var(--t-line); color: #7a7f99; font-size: 13px; font-weight: 600; }
+.w87-taso__steps li.is-done,
+.w87-taso__steps li.is-on { border-color: var(--t-accent); color: var(--t-deep); }
+.w87-taso__cat { margin: 22px 0 10px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t-accent); }
+.w87-taso__services { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.w87-taso__service { display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid var(--t-line); border-radius: 14px; background: #fff; color: inherit; text-align: left; transition: border-color 0.15s ease, transform 0.15s ease; }
+.w87-taso__service:hover { border-color: var(--t-accent); transform: translateY(-2px); }
+.w87-taso__service img { width: calc(100% + 32px); height: 120px; margin: -16px -16px 8px; border-radius: 14px 14px 0 0; object-fit: cover; }
+.w87-taso__service strong { font-size: 17px; }
+.w87-taso__service span { color: var(--t-accent); font-weight: 600; font-size: 14px; }
+.w87-taso__service small { color: #5b6080; }
+.w87-taso__back { margin: 0 0 4px; padding: 0; border: 0; background: none; color: var(--t-accent); font-weight: 600; }
+.w87-taso__cal { max-width: 420px; }
+.w87-taso__calhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.w87-taso__calhead button { width: 40px; height: 40px; border: 1px solid var(--t-line); border-radius: 10px; background: #fff; color: inherit; font-size: 20px; }
+.w87-taso__calhead button:disabled { opacity: 0.3; cursor: default; }
+.w87-taso__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+.w87-taso__grid em { color: #7a7f99; font-size: 12px; font-style: normal; font-weight: 600; }
+.w87-taso__day { aspect-ratio: 1; border: 1px solid var(--t-line); border-radius: 10px; background: #fff; color: inherit; font-weight: 600; }
+.w87-taso__day:disabled { border-color: transparent; background: none; color: #b8bbcc; font-weight: 400; cursor: default; }
+.w87-taso__day:not(:disabled):hover,
+.w87-taso__day.is-on { border-color: var(--t-accent); background: var(--t-accent); color: #fff; }
+.w87-taso__times { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.w87-taso__time { padding: 12px 8px; border: 1px solid var(--t-line); border-radius: 10px; background: #fff; color: inherit; font-weight: 600; }
+.w87-taso__time:hover { border-color: var(--t-accent); background: var(--t-accent); color: #fff; }
+.w87-taso__summary { display: flex; flex-direction: column; margin: 8px 0 18px; padding: 14px 16px; border-radius: 12px; background: var(--t-soft); }
+.w87-taso__summary span { color: #5b6080; }
+.w87-taso__form { display: grid; gap: 14px; max-width: 520px; }
+.w87-taso__form label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+.w87-taso__form small { color: #7a7f99; font-weight: 400; }
+.w87-taso__form input,
+.w87-taso__form textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--t-line); border-radius: 10px; background: #fff; color: inherit; font: inherit; font-weight: 400; }
+.w87-taso__form input:focus,
+.w87-taso__form textarea:focus { border-color: var(--t-accent); outline: 2px solid color-mix(in srgb, var(--t-accent) 25%, transparent); }
+.w87-taso__hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.w87-taso__btn { padding: 15px 26px; border: 0; border-radius: 999px; background: var(--wp--preset--gradient--button, linear-gradient(180deg, #d4148a 0%, #a8005f 100%)); color: #fff; font-weight: 700; }
+.w87-taso__btn:disabled { opacity: 0.6; }
+.w87-taso__btn.is-quiet { border: 1px solid var(--t-line); background: #fff; color: #a8005f; }
+.w87-taso__error { margin: 0; padding: 10px 14px; border-radius: 10px; background: #fde8ef; color: #8a0f3d; }
+.w87-taso__note { color: #5b6080; font-size: 14px; }
+.w87-taso__done { padding: 26px; border-radius: 16px; background: var(--t-soft); text-align: center; }
+
+/* The client's booking page */
+.w87-taso-page { margin: 0; padding: 48px 20px; background: #f6f4fb; font-family: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif; }
+.w87-taso--manage { max-width: 520px; padding: 32px; border-radius: 18px; background: #fff; box-shadow: 0 30px 60px -40px rgba(9, 19, 47, 0.5); }
+.w87-taso--manage h1 { margin: 0 0 6px; font-size: 28px; }
+.w87-taso__brand { margin: 0 0 18px; color: var(--t-accent); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px; }
+.w87-taso__when { font-size: 18px; }
+.w87-taso__status { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #e6f7ef; color: #0d6b43; font-weight: 600; }
+.w87-taso__status.is-pending { background: #fff4d6; color: #7a5600; }
+.w87-taso__status.is-cancelled,
+.w87-taso__status.is-no_show { background: #fde8ef; color: #8a0f3d; }
+.w87-taso__policy { color: #5b6080; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .w87-taso__service { transition: none; } }
+
+/* 0.2: practitioners, classes, in-page cancel */
+.w87-taso__staff { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.w87-taso__person { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 14px; border: 1px solid var(--t-line); border-radius: 14px; background: #fff; color: inherit; text-align: center; transition: border-color 0.15s ease, transform 0.15s ease; }
+.w87-taso__person:hover { border-color: var(--t-accent); transform: translateY(-2px); }
+.w87-taso__person strong { font-size: 16px; }
+.w87-taso__person small { color: #5b6080; line-height: 1.35; }
+.w87-taso__face { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; display: grid; place-items: center; background: var(--c, var(--t-accent)); color: #fff; font-weight: 700; font-size: 20px; }
+.w87-taso__face.is-any { background: var(--t-soft); color: var(--t-accent); }
+.w87-taso__sessions { display: grid; gap: 8px; margin-bottom: 8px; }
+.w87-taso__session { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--t-line); border-radius: 12px; background: #fff; color: inherit; text-align: left; }
+.w87-taso__session:hover { border-color: var(--t-accent); }
+.w87-taso__session strong { font-size: 16px; }
+.w87-taso__session span { color: #5b6080; }
+.w87-taso__session em { font-style: normal; font-weight: 600; color: var(--t-accent); font-size: 14px; }
+.w87-taso__session.is-full em { color: #8a5a00; }
+.w87-taso__with { font-weight: 600; }
+.w87-taso__sure { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.w87-taso .screen-reader-text { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); }
+@media (prefers-reduced-motion: reduce) { .w87-taso__person { transition: none; } }

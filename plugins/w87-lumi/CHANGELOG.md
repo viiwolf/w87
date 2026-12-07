@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.2 — 2026-12-03
+
+### Fixed
+- Dark appearance: the code-example headings on the Advanced tab were near-black on the dark card.
+
+## 1.1.1 — 2026-12-03
+
+### Changed
+- With W87 Core active, the settings screen follows the Light, Dark or Auto appearance chosen in W87 Core > Settings (Core's `w87-appearance-*` body class). Without Core the screen stays light, so Lumi still works on its own.
+- Switches use the shared W87 switch style from Core Settings (cyan when on).
+- Fixed colours on the settings screen are now variables, so dark mode covers tabs, chips, search results, pickers and notes.
+
 ## 1.1.0 — 2026-12-02
 
 ### Added

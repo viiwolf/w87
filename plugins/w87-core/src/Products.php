@@ -120,7 +120,7 @@ final class Products {
 			'medi'      => array_merge( self::def( 'W87 Medi', __( 'Media library, folders and usage', 'w87-core' ), 'module', array() ), array( 'core' => true ) ),
 			'noto'      => array_merge( self::def( 'W87 Noto', __( 'Logos, favicon and brand settings', 'w87-core' ), 'module', array() ), array( 'core' => true ) ),
 			'taso'      => self::def( 'W87 Taso', __( 'Booking, scheduling and reservations', 'w87-core' ), 'plugin', array( 'w87-taso/w87-taso.php' ), true ),
-			'forj'      => self::def( 'W87 Forj', __( 'Site packages and deployment', 'w87-core' ), 'module', array(), true ),
+			'forj'      => array_merge( self::def( 'W87 Forj', __( 'Site packages and deployment', 'w87-core' ), 'module', array() ), array( 'core' => true ) ),
 		);
 		$defs = apply_filters( 'w87_core_products', $defs );
 		return is_array( $defs ) ? $defs : array();

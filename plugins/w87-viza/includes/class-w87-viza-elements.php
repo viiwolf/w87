@@ -133,7 +133,7 @@ final class W87_Viza_Elements {
 			),
 			'heading'     => array(
 				'label'  => __( 'Heading', 'w87-viza' ),
-				'desc'   => __( 'Title or intro', 'w87-viza' ),
+				'desc'   => __( 'Text element', 'w87-viza' ),
 				'icon'   => 'heading',
 				'group'  => 'start',
 				'text'   => 'content',
@@ -167,7 +167,7 @@ final class W87_Viza_Elements {
 			),
 			'button'      => array(
 				'label'  => __( 'Button', 'w87-viza' ),
-				'desc'   => __( 'Clear next step', 'w87-viza' ),
+				'desc'   => __( 'Call to action', 'w87-viza' ),
 				'icon'   => 'button',
 				'group'  => 'start',
 				'fields' => array_merge(
@@ -203,7 +203,7 @@ final class W87_Viza_Elements {
 			),
 			'card'        => array(
 				'label'  => __( 'Card', 'w87-viza' ),
-				'desc'   => __( 'Group related info', 'w87-viza' ),
+				'desc'   => __( 'Reusable content', 'w87-viza' ),
 				'icon'   => 'card',
 				'group'  => 'start',
 				'text'   => 'content',

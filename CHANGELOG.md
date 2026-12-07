@@ -1,5 +1,17 @@
 # W87 repository changelog
 
+## Synced with wolf1987.com, Core 0.20.0 (6 Dec 2026)
+
+- Repository brought up to the code running on wolf1987.com (Forj package of 6 Dec 2026): W87 Core 0.19.0 (Forj screens), W87 Tema 1.0.1, and W87 Taso 0.3.0 added. Converter, Lumi, Sona, Viza and Tema Child were already identical.
+- W87 Core 0.20.0: the W87 Forj plugin's site tools (site packages, backups with undo, connected sites, site release review) merged into Core > Forj. The separate plugin is retired: deactivate it after installing Core 0.20.0. See plugins/w87-core/CHANGELOG.md.
+- Core 0.20.0 not released to any site yet.
+
+## W87 Viza 0.3.0, built to the mockup (3 Dec 2026)
+
+- W87 Viza 0.3.0: the builder screen rebuilt to Vincent's nine Viza mockups (top bar, page bar, rail, Page tools, Navigator, Settings, canvas toolbar). Roomy Studio on wide windows, Canvas First below 1280px. Follows Core's Light/Dark/Auto. Same [w87_*] storage and REST routes as 0.2.2; no data changes. See plugins/w87-viza/readme.txt.
+- Mockups: project files w87-platform/viza-mockups/vincent/.
+- No Core change.
+
 ## No more WolfShark names (2 Dec 2026)
 
 - W87 WebP&M Converter 2.0.0: folder `w87-converter`, classes `W87_Converter*`, settings `w87c_*`, image records `_w87c_*`, backups in `uploads/w87c-originals`, server rule marker "W87 Converter", admin page `w87-converter`. A one-time upgrade carries over everything saved by 1.x, turns off a 1.x copy, and keeps the 1.x ffmpeg constant and admin link working. Rollback: `wp eval 'W87_Converter_Migration::reverse();'`, then install 1.5.1.
