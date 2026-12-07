@@ -4,6 +4,9 @@ The W87 block theme: industry site kits, patterns, templates and global sections
 
 == Changelog ==
 
+= 1.0.3 =
+* Images keep their proportions: an image with width and height in its HTML no longer stretches when its width shrinks. The rule has no weight, so any page or block style that sizes an image still wins.
+
 = 1.0.2 =
 * Design system effects 2026.12.06.1, moved into the theme from the W87 Header + Styles block on wolf1987.com:
 * Buttons use the new Action gradient (magenta to blue), and outline buttons fill with it on hover and keyboard focus.

@@ -2,6 +2,13 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.22.0
+
+### Added
+- **Search and sharing tags** (`src/Seo.php`): the page `<title>`, meta description, Open Graph tags (title, description, URL, type, image with size and type) and the Twitter card, printed early in `wp_head`.
+  - Sources, in order: the page's own fields (`_w87_seo_title`, `_w87_seo_description`, `_w87_seo_image`); the SEO fields an earlier Avada install left in the page's `_fusion` data (`seo_title`, `meta_description`, `meta_og_image`), so sites moving off Avada keep them; the excerpt and featured image; then the site-wide `w87_core_seo_description` and `w87_core_seo_image` options (the description default applies to the front page only, so pages don't all repeat one description), with the site icon as the last image.
+  - Stays off when Yoast SEO, Rank Math, All in One SEO, SEOPress or The SEO Framework is active (filter: `w87_core_seo_other_plugin`).
+
 ## 0.21.0
 
 ### Added

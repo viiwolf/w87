@@ -226,3 +226,6 @@ body:not(.tema-plain-badges) .tema-badge { display: inline-block; padding: 4px 1
 	.tema-card::before, .tema-panel::before { animation: none !important; transition: none; }
 	.tema-card, .tema-card:hover, .wp-block-button__link, .wp-block-button__link:hover { transition: none; transform: none; }
 }
+
+/* Images keep their proportions (1.0.3). Zero specificity, so any page or block rule that sizes an image wins. */
+:where(.wp-site-blocks) img { max-width: 100%; height: auto; }
