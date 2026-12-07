@@ -195,16 +195,17 @@ Tested in a local WordPress 6.8 install (Twenty Twenty-Five, SQLite) with Chrome
 
 ```
 w87-lumi.php                         bootstrap
-includes/class-w87-lumi-settings.php schema, defaults, sanitising (tab-scoped saves)
+kit/                                 W87 Kit, Lumi's own copy: settings store, admin building blocks, design system (generated, do not edit)
+includes/class-w87-lumi-settings.php Lumi's settings schema and API (saving and cleaning via W87 Kit)
 includes/class-w87-lumi-rules.php    page rules
 includes/class-w87-lumi-frontend.php asset loading + viewer config
 includes/class-w87-lumi-shortcode.php [w87_lumi]
 includes/class-w87-lumi-migration.php the earlier lightbox plugin import + coexistence
 includes/adapters/                   adapter interface, Avada, WooCommerce
-includes/admin/class-w87-lumi-admin.php settings screen, page search, notices
+includes/admin/class-w87-lumi-admin.php settings screen: menus, tab content, notices, preview
 assets/js/lumi.js / .min.js          viewer
 assets/css/lumi.css / .min.css       viewer + grid styles
-assets/admin/                        admin styles + script
+assets/admin/                        Lumi-only admin styles (swatches, preview buttons) + preview script
 assets/img/w87-logo-*.webp           official W87 logo (from the supplied file)
 uninstall.php                        removes settings unless "Keep settings" is on
 ```

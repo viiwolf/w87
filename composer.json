@@ -1,6 +1,6 @@
 {
   "name": "wolf1987/w87",
-  "description": "W87 platform source: W87 Core, W87 Lumi, W87 WebP&M Converter.",
+  "description": "W87 platform source: W87 Core, W87 Kit, W87 Lumi, W87 WebP&M Converter, W87 Sona, W87 Viza and the W87 Tema themes.",
   "license": "GPL-2.0-or-later",
   "type": "project",
   "require-dev": {

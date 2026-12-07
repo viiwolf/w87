@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.3 — 2026-12-06
+
+### Changed
+- Built on W87 Kit 0.1.0, bundled in `kit/` as Lumi's own copy (`W87\Lumi\Kit`). The settings store (tab-scoped saving, reset, type cleaning), the screen building blocks (header, tabs, cards, switches, page pickers, form footer), the page search, and the admin stylesheet and script now come from Kit. Lumi keeps its schema, menus, tab content, migration notice and live preview.
+- `W87_Lumi_Settings` keeps its public methods; it now delegates to the Kit store (`W87_Lumi_Settings::store()`).
+- Admin markup uses the shared `w87-` design-system classes. Lumi-only pieces keep `lumi-` classes: theme swatches, the Studio pill colour, preview buttons.
+
+### Unchanged
+- What you see: all 30 settings-screen screenshots (5 tabs × Lumi alone, with W87 Core light, with W87 Core dark × 1440 and 782 px) are pixel-identical to 1.1.2.
+- Behaviour: settings saving, reset, page rules, migration from the earlier lightbox plugin, activation, deactivation and uninstall match 1.1.2. Front-end viewer, phone and WooCommerce checks pass as before.
+- Works on its own. W87 Core stays optional.
+
 ## 1.1.2 — 2026-12-03
 
 ### Fixed

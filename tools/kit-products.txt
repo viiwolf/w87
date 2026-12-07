@@ -1,0 +1,3 @@
+# Products that carry a copy of W87 Kit (packages/w87-kit), one per line:
+# plugin-folder  namespace-segment  text-domain
+w87-lumi  Lumi  w87-lumi
