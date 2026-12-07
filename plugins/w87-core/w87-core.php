@@ -3,7 +3,7 @@
  * Plugin Name:       W87 Core
  * Plugin URI:        https://wolf1987.com
  * Description:       The Wolf 1987 Command Center and shared services for W87 products: site profile, integrations, design tokens, background jobs and product detection. Works with any theme.
- * Version:           0.18.6
+ * Version:           0.20.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Wolf 1987
@@ -22,7 +22,7 @@ if ( defined( 'W87_CORE_VERSION' ) ) {
 	return;
 }
 
-define( 'W87_CORE_VERSION', '0.18.6' );
+define( 'W87_CORE_VERSION', '0.20.0' );
 define( 'W87_CORE_FILE', __FILE__ );
 define( 'W87_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'W87_CORE_URL', plugin_dir_url( __FILE__ ) );
@@ -50,6 +50,16 @@ register_deactivation_hook(
 );
 
 add_action( 'plugins_loaded', array( '\W87\Core\Plugin', 'boot' ), 5 );
+
+// Forj site tools (merged from the W87 Forj plugin). Loaded after every
+// plugin file, so a still-active W87 Forj plugin is detected, not redeclared.
+add_action(
+	'plugins_loaded',
+	static function () {
+		require_once W87_CORE_DIR . 'modules/forj-site/load.php';
+	},
+	6
+);
 
 /**
  * Access the running W87 Core instance.

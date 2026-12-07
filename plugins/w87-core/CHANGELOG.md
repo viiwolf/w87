@@ -2,6 +2,32 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.20.0
+
+### Added
+- **Forj site tools, merged from the W87 Forj plugin 0.1.0.** W87 Core > Forj gains four tabs next to Overview, Build package, Release review and History:
+  - **Site release:** the step-by-step review for moving a whole site: package, destination, five preflight checks, the content changes, then approve.
+  - **Site packages:** whole-site snapshots (database, themes, plugins, media) made in small steps so big sites do not time out, with a checked manifest.
+  - **Backups:** restore a package here. The old database is kept until you choose "Keep it and clean up", so a restore can be undone.
+  - **Connected sites:** connect a destination with its signed Forj key, and test the link.
+- Overview: "A connected site", "Site migration", and the Site cloner, Migration and Backups tools now open these screens. Before, they said "Coming later".
+
+### Changed
+- If the separate W87 Forj plugin is still active, Core leaves the site tools to it and shows a notice asking for it to be deactivated. Packages, backups, keys and connected sites carry over, because the stored data and the `w87-forj/v1` link are the same.
+- The site tools use their own form action, `w87_forj_site`. Before, both Forj screens answered `w87_forj`, so a form on one could also run the other's handler.
+- Site packages and restores leave out W87 Core itself, as they already left out the Forj plugin, so a restore never replaces the code that is running it. Install the same W87 Core on the destination first.
+
+## 0.19.0
+
+### Added
+- **W87 Forj**, built to Vincent's two Forj mockups (3 Dec 2026): W87 Core > Forj with Overview (the Forj Command Center), Build package, Release review and History.
+  - A Forj package (`.forj`) carries configuration and images only, never code: the site profile, the active Noto brand with its logo files, Tema settings with this site's header and footer, chosen pages, and the images they use. Requirements (W87 Core, W87 Tema, plugins whose blocks the pages use) are listed, never bundled.
+  - Every file has a SHA-256 in the manifest. Reading a package never extracts to disk; names, sizes, checksums and image types are checked, and anything else (code, SVG, unlisted files, path tricks) is refused.
+  - Release review shows source and destination, preflight checks and every change before anything happens. Deploy saves a restore point first, adds pages as drafts, Tema settings as a Tema draft, touches the header and footer only while Tema is not live, adds the brand to Noto (active only when ticked), and puts images in a Medi folder "Forj: <package>". The same package cannot be deployed twice while it is in place.
+  - History lists every deploy with Undo: pages go to the trash, the profile, brands, Tema draft, header and footer go back. Images stay in Media.
+  - Overview: project queue from Core projects with real task progress, package builder, destinations, Forj tools, recent activity and real counts. Sending to a connected site, site cloner, migration and backups say "Coming later".
+- Forj is now part of Core in Settings > Products and the dashboard (no longer "Planned").
+
 ## 0.18.6
 
 ### Fixed
