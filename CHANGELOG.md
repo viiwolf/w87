@@ -1,5 +1,11 @@
 # W87 repository changelog
 
+## W87 Taso: old 0.1 files taken out of the 0.3.0 folder (7 Dec 2026)
+
+- PR #11 (Taso 0.1 foundation) added `src/`, `uninstall.php`, `README.md`, tests and test configs to `plugins/w87-taso`, next to the Taso 0.3.0 running on wolf1987.com and core.wolf1987.com. 0.3.0 never loads them, but its next zip would have shipped them, and that `uninstall.php` drops the `w87_taso_bookings` table, where 0.3.0 keeps real bookings, when the plugin is deleted.
+- Removed them; `plugins/w87-taso` is again identical to the live 0.3.0. The 0.1 code stays in history and on the `claude/project-thread-xdzbzn` branch.
+- No Taso version change; nothing to install.
+
 ## Synced with wolf1987.com, Core 0.20.0 (6 Dec 2026)
 
 - Repository brought up to the code running on wolf1987.com (Forj package of 6 Dec 2026): W87 Core 0.19.0 (Forj screens), W87 Tema 1.0.1, and W87 Taso 0.3.0 added. Converter, Lumi, Sona, Viza and Tema Child were already identical.
