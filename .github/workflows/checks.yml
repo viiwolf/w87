@@ -18,7 +18,8 @@ jobs:
       - run: composer cs
       - run: composer cs-kit
       - run: composer test
-      - run: composer test-kit
+      - run: composer cs-taso
+      - run: composer test-taso
       - run: composer build
       - uses: actions/upload-artifact@v4
         if: matrix.php == '8.3'

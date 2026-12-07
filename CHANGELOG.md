@@ -1,21 +1,10 @@
 # W87 repository changelog
 
-## W87 Kit 0.1.0 and Lumi 1.1.3 (6 Dec 2026)
+## Synced with wolf1987.com, Core 0.20.0 (6 Dec 2026)
 
-- New `packages/w87-kit`: the shared code from the approved architecture, named W87 Kit so it is never confused with W87 Core.
-  - Settings store, admin screen building blocks, page search, and the W87 Admin Design System stylesheet and script.
-  - Extracted from Lumi 1.1.2.
-- Each product carries its own copy:
-  - `tools/kit.sh` writes it, renaming the namespace to `W87\<Product>\Kit` and setting the text domain to the product's.
-  - No product depends on another plugin, and two products can carry different Kit versions on one site.
-  - `tools/kit-products.txt` lists the products; today that is Lumi.
-- W87 Lumi 1.1.3: built on its Kit copy.
-  - All 30 settings-screen screenshots are pixel-identical to 1.1.2: 5 tabs; Lumi alone, with Core light and with Core dark; 1440 and 782 px.
-  - Admin behaviour (19 checks, alone and with Core), the front-end viewer (25), phone (11) and WooCommerce (3) suites pass as on 1.1.2.
-  - Migration and lifecycle results are identical.
-- CI: `composer kit-check`, `composer cs-kit` and `composer test-kit` (10 unit tests).
-- Next: Sona moves onto Kit; then the converter.
-- No change to W87 Core, Sona, the converter, Viza or the themes. Not released to any live site.
+- Repository brought up to the code running on wolf1987.com (Forj package of 6 Dec 2026): W87 Core 0.19.0 (Forj screens), W87 Tema 1.0.1, and W87 Taso 0.3.0 added. Converter, Lumi, Sona, Viza and Tema Child were already identical.
+- W87 Core 0.20.0: the W87 Forj plugin's site tools (site packages, backups with undo, connected sites, site release review) merged into Core > Forj. The separate plugin is retired: deactivate it after installing Core 0.20.0. See plugins/w87-core/CHANGELOG.md.
+- Core 0.20.0 not released to any site yet.
 
 ## W87 Viza 0.3.0, built to the mockup (3 Dec 2026)
 
