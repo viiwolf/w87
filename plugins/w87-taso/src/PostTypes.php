@@ -14,20 +14,6 @@ defined( 'ABSPATH' ) || exit;
  */
 final class PostTypes {
 
-	const SERVICE      = 'w87_taso_service';
-	const PRACTITIONER = 'w87_taso_practitioner';
-	const EVENT        = 'w87_taso_event';
-
-	/**
-	 * Meta key for a price in the currency's minor unit.
-	 */
-	const PRICE_KEY = '_w87_taso_price_minor';
-
-	/**
-	 * Meta key for the currency a price was entered in.
-	 */
-	const CURRENCY_KEY = '_w87_taso_price_currency';
-
 	/**
 	 * Register catalog editing fields.
 	 *
@@ -35,19 +21,8 @@ final class PostTypes {
 	 */
 	public function hooks() {
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_boxes' ) );
-		add_action( 'save_post_' . self::SERVICE, array( $this, 'save_service' ), 10, 2 );
-		add_action( 'save_post_' . self::EVENT, array( $this, 'save_event' ), 10, 2 );
-		add_action( 'added_post_meta', array( $this, 'stamp_currency' ), 10, 3 );
-		add_action( 'updated_post_meta', array( $this, 'stamp_currency' ), 10, 3 );
-	}
-
-	/**
-	 * Catalogue post types.
-	 *
-	 * @return string[]
-	 */
-	public static function types() {
-		return array( self::SERVICE, self::PRACTITIONER, self::EVENT );
+		add_action( 'save_post_w87_taso_service', array( $this, 'save_service' ), 10, 2 );
+		add_action( 'save_post_w87_taso_event', array( $this, 'save_event' ), 10, 2 );
 	}
 
 	/**
@@ -56,108 +31,27 @@ final class PostTypes {
 	 * @return void
 	 */
 	public function register() {
-		$slugs = self::slugs();
 		$this->register_type(
-			self::SERVICE,
-			$slugs['service'],
-			array(
-				'name'               => __( 'Services', 'w87-taso' ),
-				'singular_name'      => __( 'Service', 'w87-taso' ),
-				'add_new_item'       => __( 'Add New Service', 'w87-taso' ),
-				'edit_item'          => __( 'Edit Service', 'w87-taso' ),
-				'new_item'           => __( 'New Service', 'w87-taso' ),
-				'view_item'          => __( 'View Service', 'w87-taso' ),
-				'search_items'       => __( 'Search Services', 'w87-taso' ),
-				'not_found'          => __( 'No services found.', 'w87-taso' ),
-				'not_found_in_trash' => __( 'No services found in Trash.', 'w87-taso' ),
-				'all_items'          => __( 'Services', 'w87-taso' ),
-				'menu_name'          => __( 'Services', 'w87-taso' ),
-			),
+			'w87_taso_service',
+			__( 'Services', 'w87-taso' ),
+			__( 'Service', 'w87-taso' ),
 			__( 'Services offered by the business, with duration and pricing.', 'w87-taso' ),
 			false
 		);
 		$this->register_type(
-			self::PRACTITIONER,
-			$slugs['practitioner'],
-			array(
-				'name'               => __( 'Practitioners', 'w87-taso' ),
-				'singular_name'      => __( 'Practitioner', 'w87-taso' ),
-				'add_new_item'       => __( 'Add New Practitioner', 'w87-taso' ),
-				'edit_item'          => __( 'Edit Practitioner', 'w87-taso' ),
-				'new_item'           => __( 'New Practitioner', 'w87-taso' ),
-				'view_item'          => __( 'View Practitioner', 'w87-taso' ),
-				'search_items'       => __( 'Search Practitioners', 'w87-taso' ),
-				'not_found'          => __( 'No practitioners found.', 'w87-taso' ),
-				'not_found_in_trash' => __( 'No practitioners found in Trash.', 'w87-taso' ),
-				'all_items'          => __( 'Practitioners', 'w87-taso' ),
-				'menu_name'          => __( 'Practitioners', 'w87-taso' ),
-			),
-			__( 'Profiles for the people who provide bookable services.', 'w87-taso' ),
+			'w87_taso_practitioner',
+			__( 'Practitioners', 'w87-taso' ),
+			__( 'Practitioner', 'w87-taso' ),
+			__( 'Public profiles for the people who provide bookable services.', 'w87-taso' ),
 			false
 		);
 		$this->register_type(
-			self::EVENT,
-			$slugs['event'],
-			array(
-				'name'               => __( 'Classes & Workshops', 'w87-taso' ),
-				'singular_name'      => __( 'Class or Workshop', 'w87-taso' ),
-				'add_new_item'       => __( 'Add New Class or Workshop', 'w87-taso' ),
-				'edit_item'          => __( 'Edit Class or Workshop', 'w87-taso' ),
-				'new_item'           => __( 'New Class or Workshop', 'w87-taso' ),
-				'view_item'          => __( 'View Class or Workshop', 'w87-taso' ),
-				'search_items'       => __( 'Search Classes & Workshops', 'w87-taso' ),
-				'not_found'          => __( 'No classes or workshops found.', 'w87-taso' ),
-				'not_found_in_trash' => __( 'No classes or workshops found in Trash.', 'w87-taso' ),
-				'all_items'          => __( 'Classes & Workshops', 'w87-taso' ),
-				'menu_name'          => __( 'Classes & Workshops', 'w87-taso' ),
-			),
+			'w87_taso_event',
+			__( 'Classes & Workshops', 'w87-taso' ),
+			__( 'Class or Workshop', 'w87-taso' ),
 			__( 'Scheduled group sessions with attendee capacity.', 'w87-taso' ),
 			true
 		);
-	}
-
-	/**
-	 * Whether catalogue pages may be seen by visitors.
-	 *
-	 * Off until the public booking flow exists. While off, the catalogue has no
-	 * front-end pages, no archive, no search results, no sitemap entries, and
-	 * REST answers only people who can edit it.
-	 *
-	 * @return bool
-	 */
-	public static function is_public() {
-		/**
-		 * Filters whether the Taso catalogue has public pages.
-		 *
-		 * @param bool $public Default false.
-		 */
-		return (bool) apply_filters( 'w87_taso_catalogue_public', false );
-	}
-
-	/**
-	 * Web addresses used once the catalogue is public.
-	 *
-	 * @return array{service:string,practitioner:string,event:string}
-	 */
-	public static function slugs() {
-		$defaults = array(
-			'service'      => 'services',
-			'practitioner' => 'practitioners',
-			'event'        => 'classes',
-		);
-		/**
-		 * Filters the address bases for public catalogue pages, for sites that
-		 * already have a page at /services/ or /classes/.
-		 *
-		 * @param array $slugs Keys service, practitioner and event.
-		 */
-		$wanted = (array) apply_filters( 'w87_taso_catalogue_slugs', $defaults );
-		$slugs  = array();
-		foreach ( $defaults as $key => $fallback ) {
-			$slug          = isset( $wanted[ $key ] ) ? sanitize_title( $wanted[ $key ] ) : '';
-			$slugs[ $key ] = '' !== $slug ? $slug : $fallback;
-		}
-		return $slugs;
 	}
 
 	/**
@@ -166,47 +60,11 @@ final class PostTypes {
 	 * @return void
 	 */
 	public function register_meta() {
-		$this->register_integer_meta( self::SERVICE, '_w87_taso_duration_minutes', 60, 5, 1440 );
-		$this->register_integer_meta( self::SERVICE, self::PRICE_KEY, 0, 0, Money::MAX_MINOR );
-		$this->register_integer_meta( self::SERVICE, '_w87_taso_buffer_minutes', 0, 0, 1440 );
-		$this->register_integer_meta( self::EVENT, '_w87_taso_capacity', 1, 1, 100000 );
-		$this->register_integer_meta( self::EVENT, self::PRICE_KEY, 0, 0, Money::MAX_MINOR );
-		foreach ( array( self::SERVICE, self::EVENT ) as $post_type ) {
-			register_post_meta(
-				$post_type,
-				self::CURRENCY_KEY,
-				array(
-					'single'            => true,
-					'type'              => 'string',
-					'default'           => '',
-					'show_in_rest'      => true,
-					'sanitize_callback' => static function ( $value ) {
-						return strtoupper( substr( preg_replace( '/[^A-Za-z]/', '', (string) $value ), 0, 3 ) );
-					},
-					// Read-only in REST: Taso sets it whenever a price is saved.
-					'auth_callback'     => '__return_false',
-				)
-			);
-		}
-	}
-
-	/**
-	 * Record the site currency whenever a price is written by any route
-	 * (editor, REST or code), so the stored amount always has a known scale.
-	 *
-	 * @param int    $meta_id  Meta row ID.
-	 * @param int    $post_id  Post ID.
-	 * @param string $meta_key Meta key.
-	 * @return void
-	 */
-	public function stamp_currency( $meta_id, $post_id, $meta_key ) {
-		if ( self::PRICE_KEY !== $meta_key || ! in_array( get_post_type( $post_id ), array( self::SERVICE, self::EVENT ), true ) ) {
-			return;
-		}
-		$currency = Money::currency();
-		if ( get_post_meta( $post_id, self::CURRENCY_KEY, true ) !== $currency ) {
-			update_post_meta( $post_id, self::CURRENCY_KEY, $currency );
-		}
+		$this->register_integer_meta( 'w87_taso_service', '_w87_taso_duration_minutes', 60, 5, 1440 );
+		$this->register_integer_meta( 'w87_taso_service', '_w87_taso_price_minor', 0, 0, 100000000 );
+		$this->register_integer_meta( 'w87_taso_service', '_w87_taso_buffer_minutes', 0, 0, 1440 );
+		$this->register_integer_meta( 'w87_taso_event', '_w87_taso_capacity', 1, 1, 100000 );
+		$this->register_integer_meta( 'w87_taso_event', '_w87_taso_price_minor', 0, 0, 100000000 );
 	}
 
 	/**
@@ -215,9 +73,9 @@ final class PostTypes {
 	 * @return void
 	 */
 	public function add_meta_boxes() {
-		add_meta_box( 'w87-taso-service-details', __( 'Service Details', 'w87-taso' ), array( $this, 'render_service_fields' ), self::SERVICE, 'normal', 'high' );
-		add_meta_box( 'w87-taso-event-details', __( 'Event Details', 'w87-taso' ), array( $this, 'render_event_fields' ), self::EVENT, 'normal', 'high' );
-		add_meta_box( 'w87-taso-practitioner-note', __( 'Availability setup', 'w87-taso' ), array( $this, 'render_practitioner_note' ), self::PRACTITIONER, 'side', 'default' );
+		add_meta_box( 'w87-taso-service-details', __( 'Service Details', 'w87-taso' ), array( $this, 'render_service_fields' ), 'w87_taso_service', 'normal', 'high' );
+		add_meta_box( 'w87-taso-event-details', __( 'Event Details', 'w87-taso' ), array( $this, 'render_event_fields' ), 'w87_taso_event', 'normal', 'high' );
+		add_meta_box( 'w87-taso-practitioner-note', __( 'Availability setup', 'w87-taso' ), array( $this, 'render_practitioner_note' ), 'w87_taso_practitioner', 'side', 'default' );
 	}
 
 	/**
@@ -230,8 +88,9 @@ final class PostTypes {
 		wp_nonce_field( 'w87_taso_save_catalog', 'w87_taso_catalog_nonce' );
 		$duration = (int) get_post_meta( $post->ID, '_w87_taso_duration_minutes', true );
 		$buffer   = (int) get_post_meta( $post->ID, '_w87_taso_buffer_minutes', true );
+		$price    = (int) get_post_meta( $post->ID, '_w87_taso_price_minor', true );
 		$duration = $duration > 0 ? $duration : 60;
-		$this->render_price_notices( $post );
+		$price    = $this->minor_to_decimal( $price );
 		?>
 		<p>
 			<label for="w87-taso-duration"><strong><?php esc_html_e( 'Appointment length (minutes)', 'w87-taso' ); ?></strong></label><br />
@@ -241,14 +100,10 @@ final class PostTypes {
 			<label for="w87-taso-buffer"><strong><?php esc_html_e( 'Buffer after appointment (minutes)', 'w87-taso' ); ?></strong></label><br />
 			<input id="w87-taso-buffer" name="w87_taso_buffer_minutes" type="number" min="0" max="1440" step="5" value="<?php echo esc_attr( $buffer ); ?>" class="small-text" />
 		</p>
-		<?php
-		$this->render_price_field(
-			$post,
-			'w87-taso-service-price',
-			/* translators: %s: currency code, such as USD. */
-			__( 'Price (%s)', 'w87-taso' )
-		);
-		?>
+		<p>
+			<label for="w87-taso-service-price"><strong><?php echo esc_html( sprintf( __( 'Price (%s)', 'w87-taso' ), $this->currency_code() ) ); ?></strong></label><br />
+			<input id="w87-taso-service-price" name="w87_taso_price" type="number" min="0" step="<?php echo esc_attr( $this->price_step() ); ?>" value="<?php echo esc_attr( $price ); ?>" class="regular-text" />
+		</p>
 		<p class="description"><?php esc_html_e( 'Availability and practitioner assignment are part of the next build stage.', 'w87-taso' ); ?></p>
 		<?php
 	}
@@ -262,6 +117,9 @@ final class PostTypes {
 	public function render_event_fields( $post ) {
 		wp_nonce_field( 'w87_taso_save_catalog', 'w87_taso_catalog_nonce' );
 		$capacity = (int) get_post_meta( $post->ID, '_w87_taso_capacity', true );
+		$price    = (int) get_post_meta( $post->ID, '_w87_taso_price_minor', true );
+		$capacity = $capacity > 0 ? $capacity : 1;
+		$price    = $this->minor_to_decimal( $price );
 		$capacity = $capacity > 0 ? $capacity : 1;
 		$this->render_price_notices( $post );
 		?>
