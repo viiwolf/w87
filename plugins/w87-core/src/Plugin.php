@@ -130,6 +130,7 @@ final class Plugin {
 			$this->services['media_gallery']  = new Admin\MediaGallery( $this );
 			$this->services['noto']           = new Admin\Noto( $this, $this->services['noto_brands'] );
 			$this->services['tema']           = new Admin\Tema( $this, $this->services['noto_brands'] );
+			$this->services['forj']           = new Admin\Forj( $this );
 			$this->services['assets']->hooks();
 			$this->services['command_center']->hooks();
 			$this->services['workspace_ui']->hooks();
@@ -138,6 +139,7 @@ final class Plugin {
 			$this->services['profile_tools']->hooks();
 			$this->services['media_gallery']->hooks();
 			$this->services['noto']->hooks();
+			$this->services['forj']->hooks();
 			$this->services['tema']->hooks();
 		}
 

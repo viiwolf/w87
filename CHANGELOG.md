@@ -1,10 +1,16 @@
 # W87 repository changelog
 
-## Taso 0.1.1, foundation fixes (3 Dec 2026)
+## Synced with wolf1987.com, Core 0.20.0 (6 Dec 2026)
 
-- W87 Taso 0.1.1 (from Vincent's 0.1.0): no client names in the admin; catalogue stays private (no public pages, archives, search, sitemaps or anonymous REST) until booking works, with /services/, /practitioners/ and /classes/ ready for later; prices stored in the currency's own minor unit with the currency code, rounded half up, and refused (never capped) when too large; catalogue editing limited to Administrators and Editors; database upgrade on update; uninstall removes its data; personal data export and erase for booking customers. UI unchanged: the W87 design waits for Taso mockups.
-- Taso passes WordPress Coding Standards (0.1.0 had 25 errors, 13 warnings) and PHP 7.4+ compatibility; 39 unit tests pass.
-- Not installed on any site.
+- Repository brought up to the code running on wolf1987.com (Forj package of 6 Dec 2026): W87 Core 0.19.0 (Forj screens), W87 Tema 1.0.1, and W87 Taso 0.3.0 added. Converter, Lumi, Sona, Viza and Tema Child were already identical.
+- W87 Core 0.20.0: the W87 Forj plugin's site tools (site packages, backups with undo, connected sites, site release review) merged into Core > Forj. The separate plugin is retired: deactivate it after installing Core 0.20.0. See plugins/w87-core/CHANGELOG.md.
+- Core 0.20.0 not released to any site yet.
+
+## W87 Viza 0.3.0, built to the mockup (3 Dec 2026)
+
+- W87 Viza 0.3.0: the builder screen rebuilt to Vincent's nine Viza mockups (top bar, page bar, rail, Page tools, Navigator, Settings, canvas toolbar). Roomy Studio on wide windows, Canvas First below 1280px. Follows Core's Light/Dark/Auto. Same [w87_*] storage and REST routes as 0.2.2; no data changes. See plugins/w87-viza/readme.txt.
+- Mockups: project files w87-platform/viza-mockups/vincent/.
+- No Core change.
 
 ## No more WolfShark names (2 Dec 2026)
 

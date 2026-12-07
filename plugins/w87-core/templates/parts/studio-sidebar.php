@@ -36,11 +36,15 @@ $w87_core_icon    = static function ( $name ) {
 // The open product shows its own pages underneath. Products that are not
 // built yet say so instead of pretending to work.
 $w87_core_core_pages = array( 'dashboard', 'sites', 'projects', 'tasks', 'reporting' );
-$w87_core_open       = in_array( $w87_core_current, $w87_core_core_pages, true ) ? 'core' : ( 0 === strpos( $w87_core_current, 'noto' ) ? 'noto' : ( 'tema' === $w87_core_current ? 'tema' : '' ) );
+$w87_core_open       = in_array( $w87_core_current, $w87_core_core_pages, true ) ? 'core' : ( 0 === strpos( $w87_core_current, 'noto' ) ? 'noto' : ( in_array( $w87_core_current, array( 'tema', 'forj' ), true ) ? $w87_core_current : '' ) );
 $w87_core_tema_tab   = isset( $w87_core['tema_tab'] ) ? $w87_core['tema_tab'] : '';
 $w87_core_tema_subs  = array();
 foreach ( \W87\Core\Admin\Tema::tabs() as $w87_core_tk => $w87_core_tv ) {
 	$w87_core_tema_subs[] = array( $w87_core_tv[1], \W87\Core\Admin\Tema::url( $w87_core_tk ), true, $w87_core_tk === $w87_core_tema_tab );
+}
+$w87_core_forj_subs = array();
+foreach ( \W87\Core\Admin\Forj::tabs() as $w87_core_fk => $w87_core_fv ) {
+	$w87_core_forj_subs[] = array( $w87_core_fv[1], \W87\Core\Admin\Forj::url( $w87_core_fk ), true, 'forj' === $w87_core_current && isset( $w87_core['tab'] ) && $w87_core_fk === $w87_core['tab'] );
 }
 $w87_core_noto_tab = isset( $w87_core['noto_tab'] ) ? $w87_core['noto_tab'] : '';
 $w87_core_noto_url = static function ( $tab ) {
@@ -74,7 +78,7 @@ $w87_core_eco = array(
 	\W87\Core\Admin\Tema::viza()
 		? array( 'globe', __( 'Viza', 'w87-core' ), \W87\Core\Admin\Tema::builder_url(), current_user_can( 'manage_options' ), 'viza', false, array() )
 		: array( 'globe', __( 'Viza', 'w87-core' ), $w87_core_planned, true, 'viza', true, array() ),
-	array( 'zap', __( 'Forj', 'w87-core' ), $w87_core_planned, true, 'forj', true, array() ),
+	array( 'zap', __( 'Forj', 'w87-core' ), \W87\Core\Admin\Forj::url(), current_user_can( 'manage_options' ), 'forj', false, $w87_core_forj_subs ),
 	array( 'calendar', __( 'Taso', 'w87-core' ), $w87_core_planned, true, 'taso', true, array() ),
 	array( 'image', __( 'Medi', 'w87-core' ), add_query_arg( 'tab', 'library', $w87_core_d['medi'] ), $w87_core_media, 'medi', false, array() ),
 	array( 'camera', __( 'Lumi', 'w87-core' ), $w87_core_d['medi'], $w87_core_media, 'lumi', false, array() ),

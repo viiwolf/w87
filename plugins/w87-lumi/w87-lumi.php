@@ -3,7 +3,7 @@
  * Plugin Name:       W87 Lumi
  * Plugin URI:        https://wolf1987.com
  * Description:       Visual media engine for WordPress: one viewer for images, video and mixed galleries, with Studio and Minimal modes, page rules and optional Avada and WooCommerce adapters.
- * Version:           1.1.0
+ * Version:           1.1.2
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Wolf 1987
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'W87_LUMI_VERSION', '1.1.0' );
+define( 'W87_LUMI_VERSION', '1.1.2' );
 define( 'W87_LUMI_FILE', __FILE__ );
 define( 'W87_LUMI_PATH', plugin_dir_path( __FILE__ ) );
 define( 'W87_LUMI_URL', plugin_dir_url( __FILE__ ) );

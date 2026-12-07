@@ -3,7 +3,7 @@ Contributors: wolf1987
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.2.2
+Stable tag: 0.3.0
 License: GPLv2 or later
 
 The W87 visual builder.
@@ -23,6 +23,17 @@ The W87 visual builder.
 * The W87 blocks from Viza 0.1 (Hero, Grid, Card, Testimonial, Pricing, Team, Call to Action, Icon, Map) keep working in the block editor.
 
 == Changelog ==
+
+= 0.3.0 =
+* Rebuilt to Vincent's Viza mockups (9 screens, 3 Dec 2026). Roomy Studio on wide windows: Page tools and Settings sit beside the canvas, shown and hidden with "Hide library" and "Show settings". Canvas First below 1280px: the panels stay tucked away and float over the canvas with a Collapse button.
+* Settings no longer open by themselves when you select something; open them with "Show settings" or the pen on the canvas toolbar.
+* Canvas toolbar from the mockup: move, settings, duplicate and more, with "Add column" under it. A selected section shows its box, its label and a Columns 2 / 3 / 4 row.
+* Library: the mockup's six Essentials, "Existing blocks still supported" (each one adds that part), then the other elements. Ready-made sections renamed, with two new ones: Quote & image, and Contact strip.
+* Navigator shows the page structure: each section with its parts on one line, the selected one marked, the theme's header and footer when the page has them. Drag sections to reorder.
+* Click the page title at the top to open Page settings.
+* Follows W87 Core's Appearance (Light, Dark or Auto). Dark is the mockup.
+* Publish stays bright; with nothing new it says so instead of doing nothing.
+* The whole app scales down in steps on smaller windows.
 
 = 0.2.2 =
 * Click any text on the page and type: it is editable straight away, with no need to select it first.
