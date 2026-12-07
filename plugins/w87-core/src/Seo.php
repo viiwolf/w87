@@ -168,7 +168,10 @@ final class Seo {
 		if ( ! $src ) {
 			return null;
 		}
-		return array( $src[0], (int) $src[1], (int) $src[2], (string) get_post_mime_type( $id ) );
+		// The type of the file actually served: a converter may have swapped a PNG upload for WebP.
+		$type = wp_check_filetype( (string) wp_parse_url( $src[0], PHP_URL_PATH ) );
+		$mime = ! empty( $type['type'] ) ? $type['type'] : (string) get_post_mime_type( $id );
+		return array( $src[0], (int) $src[1], (int) $src[2], $mime );
 	}
 
 	/**

@@ -4,7 +4,7 @@ Tags: admin, dashboard, command center
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.22.0
+Stable tag: 0.22.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,9 @@ Open `/wp-admin/index.php?w87_native=1`, tick "Use the classic WordPress Dashboa
 Users with `manage_options`. Users with `edit_posts` see the Client view. Others keep native WordPress.
 
 == Changelog ==
+
+= 0.22.1 =
+* Sharing tags: og:image:type now names the type of the file actually served. A PNG upload that a converter replaced with WebP was reported as PNG.
 
 = 0.22.0 =
 * Search and sharing tags: the page title, meta description, and the Open Graph and Twitter tags that set the text and picture shown when a page is shared. Each page can have its own (_w87_seo_title, _w87_seo_description, _w87_seo_image); otherwise Core uses the SEO fields an earlier Avada install left on the page, then the excerpt and featured image, then the site-wide defaults (w87_core_seo_description, w87_core_seo_image). Off when Yoast, Rank Math, AIOSEO, SEOPress or The SEO Framework is active.

@@ -2,6 +2,11 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.22.1
+
+### Fixed
+- `og:image:type` names the type of the file actually served, read from its URL, and falls back to the upload's type only when the URL has no known extension. On wolf1987.com the homepage image was uploaded as PNG and is served as WebP, so the tag said `image/png`.
+
 ## 0.22.0
 
 ### Added
