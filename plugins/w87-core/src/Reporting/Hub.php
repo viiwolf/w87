@@ -217,6 +217,17 @@ final class Hub {
 				'critical'    => (int) $count( isset( $data['health']['critical'] ) ? $data['health']['critical'] : 0 ),
 			);
 		}
+		if ( isset( $data['w87'] ) && is_array( $data['w87'] ) ) {
+			$out['w87'] = array();
+			foreach ( array_slice( $data['w87'], 0, 40, true ) as $item => $version ) {
+				if ( preg_match( '/^(plugin|theme):w87-[a-z0-9\-]{1,58}$/', (string) $item ) && \W87\Core\Fleet\Package::valid_version( (string) $version ) ) {
+					$out['w87'][ (string) $item ] = (string) $version;
+				}
+			}
+		}
+		if ( isset( $data['fleet'] ) && in_array( $data['fleet'], array( 'off', 'offer', 'auto' ), true ) ) {
+			$out['fleet'] = (string) $data['fleet'];
+		}
 		return '' === $out['url'] ? null : $out;
 	}
 
