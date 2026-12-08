@@ -276,6 +276,7 @@ final class SettingsPage {
 				'pending'    => get_transient( ProfileTools::PENDING . get_current_user_id() ),
 				'checkpoint' => $profile->checkpoint(),
 				'noto'       => admin_url( 'admin.php?page=' . Noto::SLUG ),
+				'cc_url'     => \W87\Core\Redirects::command_center_url(),
 			)
 		);
 	}

@@ -76,4 +76,43 @@ $w87_core_opt = $w87_core['option'];
 			</div>
 		</form>
 	</section>
+	<section class="w87-noto-card w87-set-card">
+		<?php $w87_core_cc = \W87\Core\ClientCenter::settings(); ?>
+		<header><h2><?php echo $w87_core_icon( 'home' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><?php esc_html_e( 'Client Command Center', 'w87-core' ); ?></h2></header>
+		<p><?php esc_html_e( 'What site owners and editors see when they open the Command Center. Guided is the Koller Search layout: a welcome banner with your logo, quick actions for this site\'s content, a safe editing guide for its page builder, and a live overview.', 'w87-core' ); ?></p>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="<?php echo esc_attr( \W87\Core\ClientCenter::ACTION ); ?>">
+			<?php wp_nonce_field( \W87\Core\ClientCenter::ACTION ); ?>
+			<fieldset class="w87-set-rows">
+				<legend class="screen-reader-text"><?php esc_html_e( 'Layout', 'w87-core' ); ?></legend>
+				<label><input type="radio" name="w87_cc[layout]" value="classic" <?php checked( $w87_core_cc['layout'], 'classic' ); ?>> <?php esc_html_e( 'Classic: W87 modules and widgets', 'w87-core' ); ?></label>
+				<label><input type="radio" name="w87_cc[layout]" value="guided" <?php checked( $w87_core_cc['layout'], 'guided' ); ?>> <?php esc_html_e( 'Guided: banner, quick actions, editing guide and overview', 'w87-core' ); ?></label>
+			</fieldset>
+			<?php
+			foreach ( array(
+				'eyebrow'   => array( __( 'Banner label', 'w87-core' ), false ),
+				'title'     => array( __( 'Banner title', 'w87-core' ), false ),
+				'intro'     => array( __( 'Banner text', 'w87-core' ), true ),
+				'tagline'   => array( __( 'Line under the logo (empty: the site tagline)', 'w87-core' ), false ),
+				'important' => array( __( 'Important note (empty: none)', 'w87-core' ), true ),
+				'tip_title' => array( __( 'Tip title (empty: "Before editing" your main content)', 'w87-core' ), false ),
+				'tip_text'  => array( __( 'Tip text', 'w87-core' ), true ),
+			) as $w87_core_key => $w87_core_f ) :
+				$w87_core_id = 'w87-cc-' . $w87_core_key;
+				?>
+				<p class="w87-set-field">
+					<label for="<?php echo esc_attr( $w87_core_id ); ?>"><?php echo esc_html( $w87_core_f[0] ); ?></label>
+					<?php if ( $w87_core_f[1] ) : ?>
+						<textarea id="<?php echo esc_attr( $w87_core_id ); ?>" class="w87-set-text" name="w87_cc[<?php echo esc_attr( $w87_core_key ); ?>]" rows="2"><?php echo esc_textarea( $w87_core_cc[ $w87_core_key ] ); ?></textarea>
+					<?php else : ?>
+						<input id="<?php echo esc_attr( $w87_core_id ); ?>" class="w87-set-text" type="text" name="w87_cc[<?php echo esc_attr( $w87_core_key ); ?>]" value="<?php echo esc_attr( $w87_core_cc[ $w87_core_key ] ); ?>">
+					<?php endif; ?>
+				</p>
+			<?php endforeach; ?>
+			<div class="w87-set-foot">
+				<?php $w87_core_link( add_query_arg( 'w87_view', 'client', $w87_core['cc_url'] ), __( 'Preview the client view', 'w87-core' ) ); ?>
+				<button type="submit" class="w87-noto-btn is-green"><?php esc_html_e( 'Save changes', 'w87-core' ); ?></button>
+			</div>
+		</form>
+	</section>
 </div>

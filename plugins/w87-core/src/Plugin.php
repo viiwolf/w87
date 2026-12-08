@@ -95,6 +95,7 @@ final class Plugin {
 		$this->services['workspace']    = new Workspace();
 		$this->services['public_stat']  = new PublicStatus();
 		$this->services['seo']          = new Seo();
+		$this->services['client_cc']    = new ClientCenter();
 		$this->services['report_hub']   = new Reporting\Hub();
 		$this->services['reporter']     = new Reporting\Reporter( $this->stats(), $this->services['report_hub'] );
 		$this->services['noto_brands']  = new Noto\Brands( $this->profile() );
@@ -109,6 +110,7 @@ final class Plugin {
 		$this->services['jobs']->hooks();
 		$this->services['public_stat']->hooks();
 		$this->services['seo']->hooks();
+		$this->services['client_cc']->hooks();
 		$this->services['medi_folders']->hooks();
 		$this->services['medi_lists']->hooks();
 		$this->services['medi_gals']->hooks();
@@ -223,6 +225,15 @@ final class Plugin {
 	 */
 	public function system_info() {
 		return $this->services['system_info'];
+	}
+
+	/**
+	 * Noto brands.
+	 *
+	 * @return Noto\Brands
+	 */
+	public function noto_brands() {
+		return $this->services['noto_brands'];
 	}
 
 	/**

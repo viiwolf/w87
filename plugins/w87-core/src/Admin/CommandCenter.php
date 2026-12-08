@@ -215,6 +215,11 @@ final class CommandCenter {
 			self::template( 'command-center-studio', $data );
 			return;
 		}
+		if ( \W87\Core\ClientCenter::guided() ) {
+			$data['guided'] = \W87\Core\ClientCenter::data( $this->plugin->noto_brands() );
+			self::template( 'command-center-guided', $data );
+			return;
+		}
 		self::template( 'command-center', $data );
 	}
 

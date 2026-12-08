@@ -4,7 +4,7 @@ Tags: admin, dashboard, command center
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.22.1
+Stable tag: 0.23.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,9 @@ Open `/wp-admin/index.php?w87_native=1`, tick "Use the classic WordPress Dashboa
 Users with `manage_options`. Users with `edit_posts` see the Client view. Others keep native WordPress.
 
 == Changelog ==
+
+= 0.23.0 =
+* Guided client Command Center, modelled on the Koller Search Command Center: a welcome banner with the brand logo, quick actions for this site's own content, a four-step safe editing guide for the page builder the site uses (Viza, Elementor or the block editor), a live overview (status, counts, builder, last Forj backup) and a tip box. Choose Classic or Guided, and change the wording, under Settings > General > Client Command Center.
 
 = 0.22.1 =
 * Sharing tags: og:image:type now names the type of the file actually served. A PNG upload that a converter replaced with WebP was reported as PNG.

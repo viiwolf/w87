@@ -2,6 +2,17 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.23.0
+
+### Added
+- **Guided client Command Center** (`src/ClientCenter.php`, `templates/command-center-guided.php`, `assets/css/client-center.css`), modelled on the Koller Search Command Center at kollersearch.com. A second layout for the client view, chosen under **Settings > General > Client Command Center** (Classic stays the default).
+  - Banner: label, title and text from settings; the Noto "dark" logo (then primary, mark, site icon); the tagline under it; a button for the site's main content.
+  - Quick actions: worked out from the site. Its most-used content types (custom types first, then Posts), Manage Pages, Edit Homepage in the site's builder, Media Library.
+  - Page Management Guide: four steps worded for the builder the site uses (Viza, Elementor, or the block editor), and an Important note.
+  - Website Overview: status (Online, or Hidden from search), published counts, page builder, and the last Forj backup.
+  - Tip box for the main content type, with wording from settings.
+  - Filter `w87_core_client_center` changes anything it shows.
+
 ## 0.22.1
 
 ### Fixed

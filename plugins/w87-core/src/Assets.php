@@ -36,6 +36,7 @@ final class Assets {
 		wp_register_style( 'w87-core-components', $url . 'css/components.css', array( 'w87-core-tokens' ), W87_CORE_VERSION );
 		wp_register_style( 'w87-core-command-center', $url . 'css/command-center.css', array( 'w87-core-components' ), W87_CORE_VERSION );
 		wp_register_script( 'w87-core-command-center', $url . 'js/command-center.js', array(), W87_CORE_VERSION, true );
+		wp_register_style( 'w87-core-client-center', $url . 'css/client-center.css', array( 'w87-core-tokens' ), W87_CORE_VERSION );
 	}
 
 	/**
@@ -58,6 +59,9 @@ final class Assets {
 			return;
 		}
 		wp_enqueue_style( 'w87-core-command-center' );
+		if ( ClientCenter::guided() ) {
+			wp_enqueue_style( 'w87-core-client-center' );
+		}
 		wp_enqueue_script( 'w87-core-command-center' );
 		wp_add_inline_script(
 			'w87-core-command-center',
