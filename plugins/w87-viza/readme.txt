@@ -3,7 +3,7 @@ Contributors: wolf1987
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.0
+Stable tag: 0.4.0
 License: GPLv2 or later
 
 The W87 visual builder.
@@ -23,6 +23,14 @@ The W87 visual builder.
 * The W87 blocks from Viza 0.1 (Hero, Grid, Card, Testimonial, Pricing, Team, Call to Action, Icon, Map) keep working in the block editor.
 
 == Changelog ==
+
+= 0.4.0 =
+* New elements: List (points with icons, 1 to 4 columns, or icons above), Number (a figure with label and text, or the number of posts in a category), Logo wall (client logos as tiles or a strip, optional filter buttons and search, grey until hovered), and Post list (latest posts of a category as cards, small tiles or rows, with a "Load more" button).
+* Sections with a photo can shade it evenly or fade from the left or right, in any palette colour.
+* Headings: eyebrow with lines either side, a bar on the left, or a short line above.
+* Cards: Profile (round photo on a tinted panel) and Photo header looks.
+* 20 more icons, among them handshake, target, document, database, scales, search, trend, trophy, building, bridge, palm, LinkedIn, briefcase, idea, coins, video, megaphone, gear, arrow and quote.
+* Line breaks inside settings are kept when a page is saved.
 
 = 0.3.0 =
 * Rebuilt to Vincent's Viza mockups (9 screens, 3 Dec 2026). Roomy Studio on wide windows: Page tools and Settings sit beside the canvas, shown and hidden with "Hide library" and "Show settings". Canvas First below 1280px: the panels stay tucked away and float over the canvas with a Collapse button.

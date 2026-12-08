@@ -105,6 +105,8 @@ final class W87_Viza_Elements {
 						'bg_image'      => array( 'image', __( 'Image', 'w87-viza' ), 'style', __( 'Background & media', 'w87-viza' ), '', array( 'show' => array( 'bg' => 'image' ) ) ),
 						'bg_position'   => array( 'select', __( 'Image position', 'w87-viza' ), 'style', __( 'Background & media', 'w87-viza' ), 'center', array( 'show' => array( 'bg' => 'image' ), 'options' => array( 'center' => __( 'Center', 'w87-viza' ), 'top' => __( 'Top', 'w87-viza' ), 'bottom' => __( 'Bottom', 'w87-viza' ) ) ) ),
 						'overlay'       => array( 'range', __( 'Overlay', 'w87-viza' ), 'style', __( 'Background & media', 'w87-viza' ), '0', array( 'min' => 0, 'max' => 90, 'step' => 5, 'unit' => '%', 'show' => array( 'bg' => 'image' ) ) ),
+						'overlay_style' => array( 'select', __( 'Overlay shape', 'w87-viza' ), 'style', __( 'Background & media', 'w87-viza' ), 'solid', array( 'show' => array( 'bg' => 'image' ), 'options' => array( 'solid' => __( 'Even', 'w87-viza' ), 'fade' => __( 'Fade from the left', 'w87-viza' ), 'fade-right' => __( 'Fade from the right', 'w87-viza' ) ) ) ),
+						'overlay_color' => array( 'color', __( 'Overlay colour', 'w87-viza' ), 'style', __( 'Background & media', 'w87-viza' ), 'night', array( 'show' => array( 'bg' => 'image' ) ) ),
 						'text_color'    => array( 'select', __( 'Text colour', 'w87-viza' ), 'style', __( 'Background & media', 'w87-viza' ), 'auto', array( 'options' => array( 'auto' => __( 'Automatic', 'w87-viza' ), 'dark' => __( 'Dark', 'w87-viza' ), 'light' => __( 'Light', 'w87-viza' ) ) ) ),
 						'columns'       => array( 'columns', __( 'Columns', 'w87-viza' ), 'layout', __( 'Columns', 'w87-viza' ), '' ),
 						'width'         => array( 'select', __( 'Content width', 'w87-viza' ), 'layout', __( 'Size', 'w87-viza' ), 'contained', array( 'options' => array( 'narrow' => __( 'Narrow', 'w87-viza' ), 'contained' => __( 'Contained', 'w87-viza' ), 'wide' => __( 'Wide', 'w87-viza' ), 'full' => __( 'Full width', 'w87-viza' ) ) ) ),
@@ -141,7 +143,7 @@ final class W87_Viza_Elements {
 					array(
 						'content' => array( 'textarea', __( 'Heading', 'w87-viza' ), 'content', '', __( 'Your heading', 'w87-viza' ), array( 'plain' => true ) ),
 						'tag'     => array( 'select', __( 'Level', 'w87-viza' ), 'content', '', 'h2', array( 'options' => array( 'h1' => 'H1', 'h2' => 'H2', 'h3' => 'H3', 'h4' => 'H4', 'p' => __( 'Paragraph', 'w87-viza' ) ) ) ),
-						'look'    => array( 'select', __( 'Look', 'w87-viza' ), 'style', __( 'Text', 'w87-viza' ), 'normal', array( 'options' => array( 'normal' => __( 'Normal', 'w87-viza' ), 'display' => __( 'Display (large)', 'w87-viza' ), 'eyebrow' => __( 'Eyebrow (small caps)', 'w87-viza' ) ) ) ),
+						'look'    => array( 'select', __( 'Look', 'w87-viza' ), 'style', __( 'Text', 'w87-viza' ), 'normal', array( 'options' => array( 'normal' => __( 'Normal', 'w87-viza' ), 'display' => __( 'Display (large)', 'w87-viza' ), 'eyebrow' => __( 'Eyebrow (small caps)', 'w87-viza' ), 'eyebrow-lines' => __( 'Eyebrow with lines', 'w87-viza' ), 'bar' => __( 'With a bar on the left', 'w87-viza' ), 'rule' => __( 'With a short line above', 'w87-viza' ) ) ) ),
 						'color'   => array( 'color', __( 'Colour', 'w87-viza' ), 'style', __( 'Text', 'w87-viza' ), '' ),
 						'size'    => array( 'range', __( 'Size', 'w87-viza' ), 'style', __( 'Text', 'w87-viza' ), '0', array( 'min' => 0, 'max' => 120, 'step' => 2, 'unit' => 'px', 'zero' => __( 'Theme size', 'w87-viza' ) ) ),
 						'align'   => array( 'select', __( 'Alignment', 'w87-viza' ), 'style', __( 'Text', 'w87-viza' ), '', array( 'options' => array_merge( array( '' => __( 'As the column', 'w87-viza' ) ), $align ) ) ),
@@ -215,7 +217,7 @@ final class W87_Viza_Elements {
 						'icon'    => array( 'icon', __( 'Icon', 'w87-viza' ), 'content', __( 'Icon or image', 'w87-viza' ), 'star', array( 'show' => array( 'media' => 'icon' ) ) ),
 						'image'   => array( 'image', __( 'Image', 'w87-viza' ), 'content', __( 'Icon or image', 'w87-viza' ), '', array( 'show' => array( 'media' => 'image' ) ) ),
 						'url'     => array( 'url', __( 'Link', 'w87-viza' ), 'content', '', '' ),
-						'look'    => array( 'select', __( 'Style', 'w87-viza' ), 'style', __( 'Card', 'w87-viza' ), 'outline', array( 'options' => array( 'outline' => __( 'Outline', 'w87-viza' ), 'shadow' => __( 'Shadow', 'w87-viza' ), 'tint' => __( 'Tinted', 'w87-viza' ), 'dark' => __( 'Dark', 'w87-viza' ) ) ) ),
+						'look'    => array( 'select', __( 'Style', 'w87-viza' ), 'style', __( 'Card', 'w87-viza' ), 'outline', array( 'options' => array( 'outline' => __( 'Outline', 'w87-viza' ), 'shadow' => __( 'Shadow', 'w87-viza' ), 'tint' => __( 'Tinted', 'w87-viza' ), 'dark' => __( 'Dark', 'w87-viza' ), 'profile' => __( 'Profile (round photo)', 'w87-viza' ), 'feature' => __( 'Photo header', 'w87-viza' ) ) ) ),
 						'accent'  => array( 'color', __( 'Title colour', 'w87-viza' ), 'style', __( 'Card', 'w87-viza' ), 'primary' ),
 						'align'   => array( 'select', __( 'Alignment', 'w87-viza' ), 'style', __( 'Card', 'w87-viza' ), 'left', array( 'options' => $align ) ),
 					),
@@ -330,6 +332,79 @@ final class W87_Viza_Elements {
 						'zoom'    => array( 'range', __( 'Zoom', 'w87-viza' ), 'content', '', '14', array( 'min' => 3, 'max' => 20, 'step' => 1 ) ),
 						'height'  => array( 'range', __( 'Height', 'w87-viza' ), 'layout', __( 'Size', 'w87-viza' ), '400', array( 'min' => 200, 'max' => 800, 'step' => 20, 'unit' => 'px' ) ),
 						'radius'  => array( 'range', __( 'Rounded corners', 'w87-viza' ), 'style', __( 'Map', 'w87-viza' ), '14', array( 'min' => 0, 'max' => 40, 'step' => 2, 'unit' => 'px' ) ),
+					),
+					$common
+				),
+			),
+			'list'        => array(
+				'label'  => __( 'List', 'w87-viza' ),
+				'desc'   => __( 'Points with icons', 'w87-viza' ),
+				'icon'   => 'check',
+				'group'  => 'more',
+				'fields' => array_merge(
+					array(
+						'items'   => array( 'textarea', __( 'Items, one per line', 'w87-viza' ), 'content', '', __( "First point\nSecond point\nThird point", 'w87-viza' ), array( 'plain' => true, 'help' => __( 'Start a line with icon-name: to give it its own icon, for example search: Research.', 'w87-viza' ) ) ),
+						'icon'    => array( 'icon', __( 'Icon', 'w87-viza' ), 'content', '', 'check' ),
+						'columns' => array( 'select', __( 'Columns', 'w87-viza' ), 'layout', __( 'Size', 'w87-viza' ), '1', array( 'options' => array( '1' => '1', '2' => '2', '3' => '3', '4' => '4' ) ) ),
+						'look'    => array( 'select', __( 'Style', 'w87-viza' ), 'style', __( 'List', 'w87-viza' ), 'plain', array( 'options' => array( 'plain' => __( 'Plain', 'w87-viza' ), 'bold' => __( 'Bold labels', 'w87-viza' ), 'stacked' => __( 'Icon above (centred)', 'w87-viza' ) ) ) ),
+						'color'   => array( 'color', __( 'Icon colour', 'w87-viza' ), 'style', __( 'List', 'w87-viza' ), 'primary' ),
+						'size'    => array( 'range', __( 'Text size', 'w87-viza' ), 'style', __( 'List', 'w87-viza' ), '0', array( 'min' => 0, 'max' => 24, 'step' => 1, 'unit' => 'px', 'zero' => __( 'Theme size', 'w87-viza' ) ) ),
+					),
+					$common
+				),
+			),
+			'stat'        => array(
+				'label'  => __( 'Number', 'w87-viza' ),
+				'desc'   => __( 'A figure with a label', 'w87-viza' ),
+				'icon'   => 'chart',
+				'group'  => 'more',
+				'fields' => array_merge(
+					array(
+						'number' => array( 'text', __( 'Number', 'w87-viza' ), 'content', '', '100+', array( 'inline' => true ) ),
+						'count'  => array( 'select', __( 'Or count posts in', 'w87-viza' ), 'content', '', '', array( 'options' => self::category_options( __( 'Use the number above', 'w87-viza' ) ) ) ),
+						'label'  => array( 'text', __( 'Label', 'w87-viza' ), 'content', '', __( 'Clients served', 'w87-viza' ), array( 'inline' => true ) ),
+						'text'   => array( 'textarea', __( 'Text', 'w87-viza' ), 'content', '', '', array( 'plain' => true ) ),
+						'icon'   => array( 'icon', __( 'Icon', 'w87-viza' ), 'content', '', 'users' ),
+						'look'   => array( 'select', __( 'Layout', 'w87-viza' ), 'style', __( 'Number', 'w87-viza' ), 'side', array( 'options' => array( 'side' => __( 'Icon beside', 'w87-viza' ), 'above' => __( 'Icon above', 'w87-viza' ), 'none' => __( 'No icon', 'w87-viza' ) ) ) ),
+						'color'  => array( 'color', __( 'Icon colour', 'w87-viza' ), 'style', __( 'Number', 'w87-viza' ), 'primary' ),
+					),
+					$common
+				),
+			),
+			'logos'       => array(
+				'label'  => __( 'Logo wall', 'w87-viza' ),
+				'desc'   => __( 'Client logos, with filters', 'w87-viza' ),
+				'icon'   => 'layers',
+				'group'  => 'more',
+				'fields' => array_merge(
+					array(
+						'items'   => array( 'textarea', __( 'Logos, one per line', 'w87-viza' ), 'content', '', '', array( 'plain' => true, 'help' => __( 'Name | groups | image address. Groups are words separated by spaces, for example: Acme | consumer enterprise | https://…/acme.png', 'w87-viza' ) ) ),
+						'filters' => array( 'text', __( 'Filter buttons', 'w87-viza' ), 'content', __( 'Filters', 'w87-viza' ), '', array( 'help' => __( 'Groups to offer as buttons after "All", separated by commas. Leave empty for no buttons.', 'w87-viza' ) ) ),
+						'search'  => array( 'toggle', __( 'Search box', 'w87-viza' ), 'content', __( 'Filters', 'w87-viza' ), '' ),
+						'url'     => array( 'url', __( 'Every logo links to', 'w87-viza' ), 'content', '', '' ),
+						'columns' => array( 'range', __( 'Logos per row', 'w87-viza' ), 'layout', __( 'Size', 'w87-viza' ), '6', array( 'min' => 2, 'max' => 8, 'step' => 1 ) ),
+						'height'  => array( 'range', __( 'Logo height', 'w87-viza' ), 'layout', __( 'Size', 'w87-viza' ), '44', array( 'min' => 24, 'max' => 96, 'step' => 4, 'unit' => 'px' ) ),
+						'look'    => array( 'select', __( 'Style', 'w87-viza' ), 'style', __( 'Logos', 'w87-viza' ), 'tiles', array( 'options' => array( 'tiles' => __( 'Tiles', 'w87-viza' ), 'strip' => __( 'Strip (no tiles)', 'w87-viza' ) ) ) ),
+						'gray'    => array( 'toggle', __( 'Grey until hovered', 'w87-viza' ), 'style', __( 'Logos', 'w87-viza' ), '' ),
+					),
+					$common
+				),
+			),
+			'posts'       => array(
+				'label'  => __( 'Post list', 'w87-viza' ),
+				'desc'   => __( 'Latest posts, with Load more', 'w87-viza' ),
+				'icon'   => 'document',
+				'group'  => 'more',
+				'fields' => array_merge(
+					array(
+						'category' => array( 'select', __( 'Posts from', 'w87-viza' ), 'content', '', '', array( 'options' => self::category_options( __( 'All posts', 'w87-viza' ) ) ) ),
+						'show'     => array( 'range', __( 'Show at first', 'w87-viza' ), 'content', '', '6', array( 'min' => 1, 'max' => 24, 'step' => 1 ) ),
+						'more'     => array( 'text', __( '"Load more" button', 'w87-viza' ), 'content', '', __( 'Load more', 'w87-viza' ), array( 'help' => __( 'Leave empty to show no button.', 'w87-viza' ) ) ),
+						'eyebrow'  => array( 'text', __( 'Small label on each post', 'w87-viza' ), 'content', '', '' ),
+						'link'     => array( 'text', __( 'Link text', 'w87-viza' ), 'content', '', __( 'Read more', 'w87-viza' ) ),
+						'exclude'  => array( 'toggle', __( 'Leave out the post being viewed', 'w87-viza' ), 'content', '', '1' ),
+						'look'     => array( 'select', __( 'Layout', 'w87-viza' ), 'layout', __( 'Size', 'w87-viza' ), 'cards', array( 'options' => array( 'cards' => __( 'Cards with picture', 'w87-viza' ), 'tiles' => __( 'Small tiles in a row', 'w87-viza' ), 'rows' => __( 'Compact rows', 'w87-viza' ) ) ) ),
+						'columns'  => array( 'range', __( 'Per row', 'w87-viza' ), 'layout', __( 'Size', 'w87-viza' ), '2', array( 'min' => 1, 'max' => 4, 'step' => 1 ) ),
 					),
 					$common
 				),
@@ -711,7 +786,9 @@ final class W87_Viza_Elements {
 				$style['background-position'] = 'center ' . $a['bg_position'];
 			}
 			if ( (int) $a['overlay'] > 0 ) {
-				$overlay = '<span class="w87v-overlay" style="opacity:' . esc_attr( (string) ( (int) $a['overlay'] / 100 ) ) . '" aria-hidden="true"></span>';
+				$color   = self::color_css( '' !== $a['overlay_color'] ? $a['overlay_color'] : 'night' );
+				$shape   = 'solid' === $a['overlay_style'] ? 'background:' . $color : 'background:linear-gradient(' . ( 'fade' === $a['overlay_style'] ? '90deg' : '270deg' ) . ',' . $color . ' 38%,transparent 82%)';
+				$overlay = '<span class="w87v-overlay" style="' . esc_attr( $shape . ';opacity:' . ( (int) $a['overlay'] / 100 ) ) . '" aria-hidden="true"></span>';
 			}
 		}
 		$tone = 'auto' === $a['text_color'] ? ( self::is_dark( $a ) ? 'light' : 'dark' ) : $a['text_color'];
@@ -860,7 +937,7 @@ final class W87_Viza_Elements {
 		} elseif ( 'image' === $a['media'] ) {
 			list( , $url ) = self::image( $a['image'] );
 			if ( '' !== $url ) {
-				$media = '<figure class="w87v-card__img"><img src="' . esc_url( $url ) . '" alt="" loading="lazy"></figure>';
+				$media = '<figure class="w87v-card__img"><img src="' . esc_url( $url ) . '" alt="' . esc_attr( 'profile' === $a['look'] ? $a['title'] : '' ) . '" loading="lazy"></figure>';
 			}
 		}
 		$title = '' !== $a['title'] || $edit ? '<h3 class="w87v-card__title" style="color:' . esc_attr( self::color_css( $a['accent'] ) ) . '"' . self::ed( $edit, 'title' ) . '>' . esc_html( $a['title'] ) . '</h3>' : '';
@@ -1045,6 +1122,213 @@ final class W87_Viza_Elements {
 		$html = base64_decode( (string) $a['html'], true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- Stored markup, not obfuscation.
 		$html = false === $html ? '' : do_shortcode( do_blocks( $html ) );
 		return '<div' . self::wrap( 'wp', $a, '', array(), $mark ) . '>' . $html . '</div>';
+	}
+
+	/**
+	 * Post categories as select options, for the Post list and Number elements.
+	 *
+	 * @param string $none Label for "no category".
+	 * @return array<string,string>
+	 */
+	private static function category_options( $none ) {
+		$out = array( '' => $none );
+		if ( function_exists( 'get_categories' ) && did_action( 'init' ) ) {
+			foreach ( get_categories( array( 'hide_empty' => false ) ) as $cat ) {
+				$out[ $cat->slug ] = $cat->name;
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Lines of a List element: array( icon, text ). Pure.
+	 *
+	 * @param string $items Text, one item per line; "icon: text" picks an icon.
+	 * @param string $icon  Default icon.
+	 * @return array<int,array{0:string,1:string}>
+	 */
+	public static function list_items( $items, $icon ) {
+		$out = array();
+		foreach ( preg_split( '/\r\n|\r|\n/', (string) $items ) as $line ) {
+			$line = trim( $line );
+			if ( '' === $line ) {
+				continue;
+			}
+			$use = $icon;
+			if ( preg_match( '/^([a-z][a-z0-9-]{1,20}):\s*(.+)$/', $line, $m ) && isset( W87_Viza_Icons::PATHS[ $m[1] ] ) ) {
+				$use  = $m[1];
+				$line = $m[2];
+			}
+			$out[] = array( $use, $line );
+		}
+		return $out;
+	}
+
+	/**
+	 * Lines of a Logo wall: name, groups, image. Pure.
+	 *
+	 * @param string $items "Name | groups | image" per line.
+	 * @return array<int,array{name:string,groups:string[],image:string}>
+	 */
+	public static function logo_items( $items ) {
+		$out = array();
+		foreach ( preg_split( '/\r\n|\r|\n/', (string) $items ) as $line ) {
+			$parts = array_map( 'trim', explode( '|', $line ) );
+			if ( count( $parts ) < 2 || '' === $parts[0] ) {
+				continue;
+			}
+			$image = end( $parts );
+			$group = 3 <= count( $parts ) ? $parts[1] : '';
+			if ( ! preg_match( '#^(https?:)?//|^/#', $image ) ) {
+				continue;
+			}
+			$out[] = array(
+				'name'   => $parts[0],
+				'groups' => array_values( array_filter( array_map( 'sanitize_key', preg_split( '/[\s,]+/', strtolower( $group ) ) ) ) ),
+				'image'  => $image,
+			);
+		}
+		return $out;
+	}
+
+	/**
+	 * List.
+	 *
+	 * @param array  $a       Atts.
+	 * @param string $content Unused.
+	 * @param string $inner   Unused.
+	 * @param string $mark    Markers.
+	 * @param bool   $edit    Editor.
+	 * @return string
+	 */
+	private static function r_list( $a, $content, $inner, $mark, $edit ) {
+		$li = '';
+		foreach ( self::list_items( $a['items'], $a['icon'] ) as $item ) {
+			$li .= '<li><span class="w87v-list__icon" style="color:' . esc_attr( self::color_css( $a['color'] ) ) . '">' . W87_Viza_Icons::svg( $item[0], 'stacked' === $a['look'] ? 30 : 18 ) . '</span><span class="w87v-list__text">' . self::text( $item[1] ) . '</span></li>';
+		}
+		$style = array(
+			'--w87v-cols' => (string) max( 1, (int) $a['columns'] ),
+			'font-size'   => (int) $a['size'] > 0 ? (int) $a['size'] . 'px' : '',
+		);
+		return '<div' . self::wrap( 'list', $a, 'is-' . $a['look'], $style, $mark ) . '><ul class="w87v-list__items">' . $li . '</ul></div>';
+	}
+
+	/**
+	 * Number (stat).
+	 *
+	 * @param array  $a       Atts.
+	 * @param string $content Unused.
+	 * @param string $inner   Unused.
+	 * @param string $mark    Markers.
+	 * @param bool   $edit    Editor.
+	 * @return string
+	 */
+	private static function r_stat( $a, $content, $inner, $mark, $edit ) {
+		$number = $a['number'];
+		if ( '' !== $a['count'] ) {
+			$cat    = get_category_by_slug( $a['count'] );
+			$number = $cat ? number_format_i18n( (int) $cat->count ) : '0';
+		}
+		$icon = 'none' === $a['look'] ? '' : '<span class="w87v-stat__icon" style="color:' . esc_attr( self::color_css( $a['color'] ) ) . '">' . W87_Viza_Icons::svg( $a['icon'], 'above' === $a['look'] ? 36 : 30 ) . '</span>';
+		$body = '<span class="w87v-stat__body"><span class="w87v-stat__number"' . ( '' === $a['count'] ? self::ed( $edit, 'number' ) : '' ) . '>' . esc_html( $number ) . '</span>'
+			. ( '' !== $a['label'] || $edit ? '<span class="w87v-stat__label"' . self::ed( $edit, 'label' ) . '>' . esc_html( $a['label'] ) . '</span>' : '' )
+			. ( '' !== $a['text'] ? '<span class="w87v-stat__text">' . self::text( nl2br( esc_html( $a['text'] ) ) ) . '</span>' : '' ) . '</span>';
+		return '<div' . self::wrap( 'stat', $a, 'is-' . $a['look'], array(), $mark ) . '>' . $icon . $body . '</div>';
+	}
+
+	/**
+	 * Logo wall, with optional filter buttons and search (front script in viza.js).
+	 *
+	 * @param array  $a       Atts.
+	 * @param string $content Unused.
+	 * @param string $inner   Unused.
+	 * @param string $mark    Markers.
+	 * @param bool   $edit    Editor.
+	 * @return string
+	 */
+	private static function r_logos( $a, $content, $inner, $mark, $edit ) {
+		$items = self::logo_items( $a['items'] );
+		if ( ! $items ) {
+			return '<div' . self::wrap( 'logos', $a, 'is-empty', array(), $mark ) . '>' . ( $edit ? '<p class="w87v-empty">' . esc_html__( 'Add logos in the settings: one per line, Name | groups | image address.', 'w87-viza' ) . '</p>' : '' ) . '</div>';
+		}
+		$bar     = '';
+		$filters = array_values( array_filter( array_map( 'trim', explode( ',', (string) $a['filters'] ) ) ) );
+		if ( $filters || '1' === $a['search'] ) {
+			$bar = '<div class="w87v-logos__bar">';
+			if ( $filters ) {
+				$bar .= '<div class="w87v-logos__filters" role="group" aria-label="' . esc_attr__( 'Filter', 'w87-viza' ) . '"><button type="button" class="is-active" data-w87v-filter="" aria-pressed="true">' . esc_html__( 'All', 'w87-viza' ) . '</button>';
+				foreach ( $filters as $f ) {
+					$bar .= '<button type="button" data-w87v-filter="' . esc_attr( sanitize_key( $f ) ) . '" aria-pressed="false">' . esc_html( $f ) . '</button>';
+				}
+				$bar .= '</div>';
+			}
+			if ( '1' === $a['search'] ) {
+				$bar .= '<label class="w87v-logos__search"><span class="screen-reader-text">' . esc_html__( 'Search', 'w87-viza' ) . '</span>' . W87_Viza_Icons::svg( 'search', 16 ) . '<input type="search" placeholder="' . esc_attr__( 'Search…', 'w87-viza' ) . '" autocomplete="off"></label>';
+			}
+			$bar .= '</div>';
+		}
+		$li = '';
+		foreach ( $items as $item ) {
+			$img = '<img src="' . esc_url( $item['image'] ) . '" alt="' . esc_attr( $item['name'] ) . '" loading="lazy" decoding="async">';
+			if ( '' !== $a['url'] && ! $edit ) {
+				$img = '<a href="' . esc_url( $a['url'] ) . '">' . $img . '</a>';
+			}
+			$li .= '<li data-w87v-groups="' . esc_attr( implode( ' ', $item['groups'] ) ) . '" data-w87v-name="' . esc_attr( strtolower( $item['name'] ) ) . '" title="' . esc_attr( $item['name'] ) . '">' . $img . '</li>';
+		}
+		$style = array(
+			'--w87v-cols' => (string) max( 2, (int) $a['columns'] ),
+			'--w87v-logo' => max( 24, (int) $a['height'] ) . 'px',
+		);
+		$more  = 'is-' . $a['look'] . ( '1' === $a['gray'] ? ' is-gray' : '' );
+		return '<div' . self::wrap( 'logos', $a, $more, $style, $mark ) . ' data-w87v-logos>' . $bar . '<ul class="w87v-logos__grid">' . $li . '</ul><p class="w87v-logos__none" hidden>' . esc_html__( 'Nothing matches.', 'w87-viza' ) . '</p></div>';
+	}
+
+	/**
+	 * Post list with "Load more" (front script in viza.js). Posts beyond the
+	 * first ones are in the page, hidden, up to 200.
+	 *
+	 * @param array  $a       Atts.
+	 * @param string $content Unused.
+	 * @param string $inner   Unused.
+	 * @param string $mark    Markers.
+	 * @param bool   $edit    Editor.
+	 * @return string
+	 */
+	private static function r_posts( $a, $content, $inner, $mark, $edit ) {
+		$show  = max( 1, (int) $a['show'] );
+		$query = array(
+			'post_type'           => 'post',
+			'post_status'         => 'publish',
+			'posts_per_page'      => '' === $a['more'] ? $show : 200,
+			'ignore_sticky_posts' => true,
+			'no_found_rows'       => true,
+		);
+		if ( '' !== $a['category'] ) {
+			$query['category_name'] = $a['category'];
+		}
+		$current = (int) get_queried_object_id();
+		if ( '1' === $a['exclude'] && $current && is_singular( 'post' ) ) {
+			$query['post__not_in'] = array( $current );
+		}
+		$posts = get_posts( $query );
+		if ( ! $posts ) {
+			return '<div' . self::wrap( 'posts', $a, 'is-empty', array(), $mark ) . '>' . ( $edit ? '<p class="w87v-empty">' . esc_html__( 'No posts yet.', 'w87-viza' ) . '</p>' : '' ) . '</div>';
+		}
+		$li = '';
+		foreach ( $posts as $n => $post ) {
+			$url   = $edit ? '#' : get_permalink( $post );
+			$title = get_the_title( $post );
+			$thumb = get_the_post_thumbnail_url( $post, 'medium_large' );
+			$pic   = '<span class="w87v-posts__pic">' . ( $thumb ? '<img src="' . esc_url( $thumb ) . '" alt="" loading="lazy" decoding="async">' : '' ) . '</span>';
+			$li   .= '<li' . ( $n >= $show ? ' hidden' : '' ) . '><a class="w87v-posts__media" href="' . esc_url( $url ) . '" tabindex="-1" aria-hidden="true">' . $pic . '</a><div class="w87v-posts__body">'
+				. ( '' !== $a['eyebrow'] ? '<p class="w87v-posts__eyebrow">' . esc_html( $a['eyebrow'] ) . '</p>' : '' )
+				. '<h3 class="w87v-posts__title"><a href="' . esc_url( $url ) . '">' . esc_html( $title ) . '</a></h3>'
+				. ( '' !== $a['link'] ? '<a class="w87v-posts__more" href="' . esc_url( $url ) . '">' . esc_html( $a['link'] ) . '<span class="screen-reader-text">: ' . esc_html( $title ) . '</span> <span aria-hidden="true">→</span></a>' : '' )
+				. '</div></li>';
+		}
+		$button = '' !== $a['more'] && count( $posts ) > $show ? '<div class="w87v-posts__foot"><button type="button" class="w87v-btn is-primary" data-w87v-more="' . esc_attr( (string) $show ) . '">' . esc_html( $a['more'] ) . ' <span aria-hidden="true">↓</span></button></div>' : '';
+		$style  = array( '--w87v-cols' => (string) max( 1, (int) $a['columns'] ) );
+		return '<div' . self::wrap( 'posts', $a, 'is-' . $a['look'], $style, $mark ) . ' data-w87v-posts><ul class="w87v-posts__list">' . $li . '</ul>' . $button . '</div>';
 	}
 
 	/**

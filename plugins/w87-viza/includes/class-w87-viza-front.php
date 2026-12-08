@@ -186,6 +186,7 @@ final class W87_Viza_Front {
 		$id = (int) get_queried_object_id();
 		if ( self::$frame || ( is_singular() && self::is_viza( $id ) ) ) {
 			wp_enqueue_style( 'w87-viza', W87_VIZA_URL . 'assets/viza.css', array(), W87_VIZA_VERSION );
+			wp_enqueue_script( 'w87-viza-front', W87_VIZA_URL . 'assets/viza.js', array(), W87_VIZA_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		}
 		if ( self::$frame ) {
 			wp_enqueue_style( 'w87-viza-frame', W87_VIZA_URL . 'assets/frame.css', array( 'w87-viza' ), W87_VIZA_VERSION );
