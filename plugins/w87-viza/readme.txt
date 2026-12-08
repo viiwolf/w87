@@ -31,6 +31,8 @@ The W87 visual builder.
 * Cards: Profile (round photo on a tinted panel) and Photo header looks.
 * 20 more icons, among them handshake, target, document, database, scales, search, trend, trophy, building, bridge, palm, LinkedIn, briefcase, idea, coins, video, megaphone, gear, arrow and quote.
 * Line breaks inside settings are kept when a page is saved.
+* A page whose content starts with a Viza section (saved by an import, the REST API or a Tema kit) becomes a Viza page by itself.
+* Viza pages run edge to edge: the theme's side padding no longer boxes the sections in.
 
 = 0.3.0 =
 * Rebuilt to Vincent's Viza mockups (9 screens, 3 Dec 2026). Roomy Studio on wide windows: Page tools and Settings sit beside the canvas, shown and hidden with "Hide library" and "Show settings". Canvas First below 1280px: the panels stay tucked away and float over the canvas with a Collapse button.

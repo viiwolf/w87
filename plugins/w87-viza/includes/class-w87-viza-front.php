@@ -47,6 +47,24 @@ final class W87_Viza_Front {
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_filter( 'the_title', array( __CLASS__, 'draft_title' ), 10, 2 );
 		add_filter( 'body_class', array( __CLASS__, 'body_class' ) );
+		add_action( 'save_post_page', array( __CLASS__, 'adopt' ), 10, 2 );
+	}
+
+	/**
+	 * A page saved in the Viza format by another tool (REST, import, a kit)
+	 * becomes a Viza page, so Viza draws and edits it.
+	 *
+	 * @param int     $id   Post ID.
+	 * @param WP_Post $post Post.
+	 * @return void
+	 */
+	public static function adopt( $id, $post ) {
+		if ( wp_is_post_revision( $id ) || self::is_viza( $id ) ) {
+			return;
+		}
+		if ( 0 === strpos( ltrim( (string) $post->post_content ), '[' . W87_Viza_Format::PREFIX . 'section' ) ) {
+			update_post_meta( $id, self::META, '1' );
+		}
 	}
 
 	/**
