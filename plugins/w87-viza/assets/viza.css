@@ -284,12 +284,20 @@ body:not(.tema-plain-cards) .w87v-card:has(.w87v-card__link):hover { transform: 
 .w87v-card.is-profile .w87v-card__title { padding: 22px 24px 0; color: var(--w87v-deep) !important; font-size: 19px; }
 .w87v-card.is-profile .w87v-card__text { padding: 2px 24px 22px; font-size: 14px; }
 .w87v-card.is-profile .w87v-card__text a { color: var(--w87v-primary); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-decoration: none; text-transform: uppercase; }
-.w87v-card.is-feature { padding: 0; overflow: hidden; gap: 0; background: #fff; box-shadow: 0 8px 24px -6px rgba(10, 37, 64, 0.25); }
-.w87v-card.is-feature .w87v-card__img { position: relative; margin: 0; border-radius: 0; }
-.w87v-card.is-feature .w87v-card__img img { aspect-ratio: 16 / 6; }
-.w87v-card.is-feature .w87v-card__title,
-.w87v-card.is-feature .w87v-card__text { padding-inline: 32px; }
-.w87v-card.is-feature .w87v-card__title { padding-top: 22px; font-size: 24px; }
-.w87v-card.is-feature .w87v-card__text { padding-bottom: 26px; }
+.w87v-card.is-feature { padding: 0; overflow: hidden; gap: 0; border-radius: 10px; background: #fff; box-shadow: 0 8px 24px -6px rgba(10, 37, 64, 0.25); }
+.w87v-card__top { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; min-height: 190px; padding: 26px 36px 22px; background-color: var(--w87v-deep); background-position: center right; background-size: cover; color: #fff; isolation: isolate; }
+.w87v-card__top::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--w87v-deep) 45%, color-mix(in srgb, var(--w87v-deep) 35%, transparent) 100%); opacity: 0.96; }
+.w87v-card.is-feature .w87v-card__icon { color: var(--w87v-primary); }
+.w87v-card.is-feature .w87v-card__title { color: #fff !important; font-size: 26px; font-weight: 700; }
+.w87v-card__lead { max-width: 380px; color: #fff; font-size: 14px; line-height: 1.55; }
+.w87v-card__lead p { margin: 0; color: #fff !important; }
+.w87v-card.is-feature .w87v-card__text { padding: 22px 36px 24px; }
+.w87v-card.is-feature .w87v-card__text ul { display: grid; grid-template-columns: repeat(var(--w87v-list-cols, 1), minmax(0, 1fr)); gap: 10px 24px; margin: 0; padding: 0; list-style: none; }
+.w87v-card.is-feature .w87v-card__text li { position: relative; padding-left: 27px; font-size: 14px; font-weight: 600; color: var(--w87v-deep); }
+.w87v-card.is-feature .w87v-card__text li::before { content: ""; position: absolute; left: 0; top: 0.35em; width: 15px; height: 9px; border-left: 2.5px solid var(--w87v-primary); border-bottom: 2.5px solid var(--w87v-primary); transform: rotate(-45deg); transform-origin: 40% 60%; }
+.w87v-card.is-feature.cols-2 .w87v-card__text ul { --w87v-list-cols: 2; }
 
 .w87v-empty { margin: 0; padding: 18px; border: 1px dashed rgba(9, 19, 47, 0.25); border-radius: 8px; text-align: center; opacity: 0.75; }
+
+/* Viza pages run edge to edge: the theme's side padding would box the sections in. */
+body.w87v-page .wp-block-post-content.has-global-padding:has(> .w87v) { padding-inline: 0 !important; }

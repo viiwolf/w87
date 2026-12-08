@@ -4,7 +4,7 @@ Tags: admin, dashboard, command center
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.25.0
+Stable tag: 0.26.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,10 @@ Open `/wp-admin/index.php?w87_native=1`, tick "Use the classic WordPress Dashboa
 Users with `manage_options`. Users with `edit_posts` see the Client view. Others keep native WordPress.
 
 == Changelog ==
+
+= 0.26.0 =
+* Site kits can bring a stylesheet (kit.css), loaded on the whole site once the kit is applied.
+* Kit pages written in W87 Viza open in Viza straight away.
 
 = 0.25.0 =
 * Site Updates (hub): upload W87 plugin and theme zips once, choose connected sites (or all), and update them. "Update now" asks each site to check straight away.

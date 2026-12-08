@@ -1,0 +1,78 @@
+{
+	"name": "Recruiting",
+	"industry": "Recruiting",
+	"tagline": "Executive search and recruiting firms",
+	"description": "A complete website for an executive search or recruiting firm, modelled on a live search firm's site: photo heroes, practice areas, a client logo wall with filters, a placements list with Load more, team profiles and a contact page. Every page is built in W87 Viza, so it can be edited in the builder.",
+	"cover": "",
+	"features": [
+		"8 ready pages: Home, Expertise, Values, Clients, Placements, Team, a sample profile and Contact",
+		"Built in W87 Viza: edit every page in the builder",
+		"Client logo wall with Consumer / Enterprise filters and search",
+		"Placements list from a post category, with Load more",
+		"Uses your Noto colours (deep = navy, primary = accent) and logo",
+		"Header and footer from the kit"
+	],
+	"colors": {
+		"primary": "#1a9cb8",
+		"secondary": "#147f97",
+		"accent": "#1a9cb8",
+		"deep": "#0a2540",
+		"light": "#f4f7fa",
+		"highlight": "#ddf1f4"
+	},
+	"requires": [
+		"w87-viza"
+	],
+	"pages": [
+		{
+			"title": "Home",
+			"slug": "home",
+			"file": "home.html",
+			"template": "page-canvas",
+			"front": true
+		},
+		{
+			"title": "Our Expertise",
+			"slug": "our-expertise",
+			"file": "our-expertise.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Our Values",
+			"slug": "our-values",
+			"file": "our-values.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Our Clients",
+			"slug": "our-clients",
+			"file": "our-clients.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Placements",
+			"slug": "placements",
+			"file": "placements.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Team",
+			"slug": "team",
+			"file": "team.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Team Profile",
+			"slug": "team-profile",
+			"file": "team-profile.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Contact",
+			"slug": "contact",
+			"file": "contact.html",
+			"template": "page-canvas"
+		}
+	],
+	"images": []
+}

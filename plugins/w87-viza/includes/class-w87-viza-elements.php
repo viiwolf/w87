@@ -345,7 +345,7 @@ final class W87_Viza_Elements {
 					array(
 						'items'   => array( 'textarea', __( 'Items, one per line', 'w87-viza' ), 'content', '', __( "First point\nSecond point\nThird point", 'w87-viza' ), array( 'plain' => true, 'help' => __( 'Start a line with icon-name: to give it its own icon, for example search: Research.', 'w87-viza' ) ) ),
 						'icon'    => array( 'icon', __( 'Icon', 'w87-viza' ), 'content', '', 'check' ),
-						'columns' => array( 'select', __( 'Columns', 'w87-viza' ), 'layout', __( 'Size', 'w87-viza' ), '1', array( 'options' => array( '1' => '1', '2' => '2', '3' => '3', '4' => '4' ) ) ),
+						'columns' => array( 'select', __( 'Columns', 'w87-viza' ), 'layout', __( 'Size', 'w87-viza' ), '1', array( 'options' => array( '1' => '1', '2' => '2', '3' => '3', '4' => '4', '5' => '5', '6' => '6' ) ) ),
 						'look'    => array( 'select', __( 'Style', 'w87-viza' ), 'style', __( 'List', 'w87-viza' ), 'plain', array( 'options' => array( 'plain' => __( 'Plain', 'w87-viza' ), 'bold' => __( 'Bold labels', 'w87-viza' ), 'stacked' => __( 'Icon above (centred)', 'w87-viza' ) ) ) ),
 						'color'   => array( 'color', __( 'Icon colour', 'w87-viza' ), 'style', __( 'List', 'w87-viza' ), 'primary' ),
 						'size'    => array( 'range', __( 'Text size', 'w87-viza' ), 'style', __( 'List', 'w87-viza' ), '0', array( 'min' => 0, 'max' => 24, 'step' => 1, 'unit' => 'px', 'zero' => __( 'Theme size', 'w87-viza' ) ) ),
@@ -941,6 +941,20 @@ final class W87_Viza_Elements {
 			}
 		}
 		$title = '' !== $a['title'] || $edit ? '<h3 class="w87v-card__title" style="color:' . esc_attr( self::color_css( $a['accent'] ) ) . '"' . self::ed( $edit, 'title' ) . '>' . esc_html( $a['title'] ) . '</h3>' : '';
+		if ( 'feature' === $a['look'] && 'image' === $a['media'] ) {
+			// Photo header: icon, title and the first paragraph sit on the photo; the rest below.
+			list( , $url ) = self::image( $a['image'] );
+			$html          = false === stripos( $content, '<p' ) ? wpautop( $content ) : $content;
+			$lead          = '';
+			if ( preg_match( '#^\s*(<p[^>]*>.*?</p>)(.*)$#is', $html, $m ) ) {
+				$lead = $m[1];
+				$html = $m[2];
+			}
+			$icon = '' !== $a['icon'] && 'star' !== $a['icon'] ? '<span class="w87v-card__icon">' . W87_Viza_Icons::svg( $a['icon'], 40 ) . '</span>' : '';
+			$top  = '<div class="w87v-card__top" style="' . ( '' !== $url ? esc_attr( 'background-image:url(' . esc_url( $url ) . ')' ) : '' ) . '">' . $icon . $title . '<div class="w87v-card__lead">' . wp_kses_post( $lead ) . '</div></div>';
+			$link = '' !== $a['url'] && ! $edit ? '<a class="w87v-card__link" href="' . esc_url( $a['url'] ) . '"><span class="screen-reader-text">' . esc_html( $a['title'] ) . '</span></a>' : '';
+			return '<div' . self::wrap( 'card', $a, 'is-feature', array(), $mark ) . '>' . $top . '<div class="w87v-card__text"' . self::ed( $edit, 'content' ) . ( $edit ? ' data-vz-rich="1"' : '' ) . '>' . wp_kses_post( $html ) . '</div>' . $link . '</div>';
+		}
 		$body  = '<div class="w87v-card__text"' . self::ed( $edit, 'content' ) . ( $edit ? ' data-vz-rich="1"' : '' ) . '>' . wp_kses_post( false === stripos( $content, '<p' ) ? wpautop( $content ) : $content ) . '</div>';
 		$more  = '';
 		if ( '' !== $a['url'] && ! $edit ) {

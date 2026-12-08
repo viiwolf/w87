@@ -2,6 +2,12 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.26.0
+
+### Added
+- **Kit stylesheets.** A kit folder may hold `kit.css`; `Kits::styles()` enqueues it site-wide (after Tema, versioned by file time) for every applied kit.
+- **Viza kit pages.** When a kit page's content is W87 Viza shortcodes, applying the kit marks the page with `_w87_viza`, so Viza draws and edits it.
+
 ## 0.25.0
 
 ### Added

@@ -22,7 +22,47 @@ defined( 'ABSPATH' ) || exit;
 class Kits {
 
 	const OPTION = 'w87_tema_kits';
+
 	const META   = '_w87_tema_kit';
+
+	/**
+	 * W87 Viza's page marker.
+	 */
+	const VIZA_META = '_w87_viza';
+
+	/**
+	 * Register hooks.
+	 *
+	 * @return void
+	 */
+	public static function hooks() {
+		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'styles' ), 20 );
+	}
+
+	/**
+	 * Whether kit page content is in the W87 Viza format. Pure.
+	 *
+	 * @param string $content Content.
+	 * @return bool
+	 */
+	public static function is_viza( $content ) {
+		return false !== strpos( (string) $content, '[w87_section' );
+	}
+
+	/**
+	 * Stylesheets of the kits on this site (kits/<slug>/kit.css), site-wide,
+	 * after Tema's own styles. A kit without one adds nothing.
+	 *
+	 * @return void
+	 */
+	public static function styles() {
+		$kits = Library::kits();
+		foreach ( array_keys( self::applied() ) as $slug ) {
+			if ( isset( $kits[ $slug ] ) && is_readable( $kits[ $slug ]['dir'] . 'kit.css' ) ) {
+				wp_enqueue_style( 'w87-kit-' . $slug, Library::url( 'kits/' . $slug . '/kit.css' ), array(), (string) filemtime( $kits[ $slug ]['dir'] . 'kit.css' ) );
+			}
+		}
+	}
 
 	/**
 	 * Applied kits: slug => {pages: [page slug => post ID], point, published, front}.
@@ -117,12 +157,17 @@ class Kits {
 			return isset( $images[ $file ] ) ? $images[ $file ] : Library::url( 'kits/' . $kit['slug'] . '/images/' . $file );
 		};
 		foreach ( $kit['pages'] as $page ) {
+			$content = Library::kit_page_content( $kit, $page, $link, $image );
 			wp_update_post(
 				array(
 					'ID'           => $ids[ $page['slug'] ],
-					'post_content' => wp_slash( Library::kit_page_content( $kit, $page, $link, $image ) ),
+					'post_content' => wp_slash( $content ),
 				)
 			);
+			if ( self::is_viza( $content ) ) {
+				// Viza draws and edits pages that carry its marker.
+				update_post_meta( $ids[ $page['slug'] ], self::VIZA_META, '1' );
+			}
 		}
 		$point = Recovery::record(
 			'kit',
