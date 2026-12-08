@@ -197,6 +197,8 @@ final class Reporter {
 			),
 			'plugins' => array_slice( $plugins, 0, 50 ),
 			'health'  => $this->stats->site_health(),
+			'w87'     => \W87\Core\Fleet\Client::installed(),
+			'fleet'   => \W87\Core\Fleet\Client::mode(),
 		);
 	}
 

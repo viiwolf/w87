@@ -24,7 +24,8 @@ final class Migrations {
 	 */
 	public static function steps() {
 		return array(
-			'0.3.0-profile' => array( __CLASS__, 'create_profile' ),
+			'0.3.0-profile'          => array( __CLASS__, 'create_profile' ),
+			'0.24.0-client-template' => array( ClientCenter::class, 'migrate_legacy' ),
 		);
 	}
 

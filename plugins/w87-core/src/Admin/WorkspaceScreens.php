@@ -33,10 +33,16 @@ final class WorkspaceScreens {
 	const REPORTING = 'w87-core-reporting';
 
 	/**
+	 * Fleet updates screen slug (hub side).
+	 */
+	const UPDATES = 'w87-core-fleet';
+
+	/**
 	 * Actions posted to admin-post.php.
 	 */
 	const ACTION_SITE   = 'w87_core_site_reporting';
 	const ACTION_REPORT = 'w87_core_reporting';
+	const ACTION_FLEET  = 'w87_core_fleet';
 
 	/**
 	 * Plugin.
@@ -63,6 +69,7 @@ final class WorkspaceScreens {
 		add_action( 'admin_menu', array( $this, 'menu' ), 10 );
 		add_action( 'admin_post_' . self::ACTION_SITE, array( $this, 'handle_site' ) );
 		add_action( 'admin_post_' . self::ACTION_REPORT, array( $this, 'handle_reporting' ) );
+		add_action( 'admin_post_' . self::ACTION_FLEET, array( $this, 'handle_fleet' ) );
 	}
 
 	/**
@@ -81,6 +88,7 @@ final class WorkspaceScreens {
 			add_submenu_page( Redirects::PAGE_SLUG, $page[0], $page[0], self::CAP, Workspace::SCREENS[ $type ], array( $this, $page[1] ), $position++ );
 		}
 		add_submenu_page( Redirects::PAGE_SLUG, __( 'Reporting', 'w87-core' ), __( 'Reporting', 'w87-core' ), self::CAP, self::REPORTING, array( $this, 'render_reporting' ) );
+		add_submenu_page( Redirects::PAGE_SLUG, __( 'Site Updates', 'w87-core' ), __( 'Site Updates', 'w87-core' ), self::CAP, self::UPDATES, array( $this, 'render_updates' ) );
 	}
 
 	/**
@@ -90,7 +98,7 @@ final class WorkspaceScreens {
 	 * @return bool
 	 */
 	public static function is_screen( $id ) {
-		foreach ( array_merge( array_values( Workspace::SCREENS ), array( self::REPORTING ) ) as $slug ) {
+		foreach ( array_merge( array_values( Workspace::SCREENS ), array( self::REPORTING, self::UPDATES ) ) as $slug ) {
 			$end = '_page_' . $slug;
 			if ( substr( (string) $id, -strlen( $end ) ) === $end ) {
 				return true;
@@ -264,6 +272,14 @@ final class WorkspaceScreens {
 		check_admin_referer( self::ACTION_REPORT );
 		$reporter = $this->plugin->reporter();
 		$what     = isset( $_POST['do'] ) ? sanitize_key( wp_unslash( $_POST['do'] ) ) : 'save';
+		if ( 'fleet' === $what ) {
+			$this->plugin->fleet_site()->set_mode( isset( $_POST['fleet_mode'] ) ? sanitize_key( wp_unslash( $_POST['fleet_mode'] ) ) : 'off' );
+			self::back( self::REPORTING, 'fleet-saved' );
+		}
+		if ( 'fleet-check' === $what ) {
+			$checked = $this->plugin->fleet_site()->refresh();
+			self::back( self::REPORTING, is_wp_error( $checked ) ? 'fleet-failed' : 'fleet-checked' );
+		}
 		if ( 'disconnect' === $what ) {
 			$reporter->disconnect();
 			self::back( self::REPORTING, 'disconnected' );
@@ -295,10 +311,79 @@ final class WorkspaceScreens {
 		$data             = $this->data( 'reporting', __( 'Reporting', 'w87-core' ), __( 'Send this site\'s updates and health to your W87 hub.', 'w87-core' ), array() );
 		$reporter         = $this->plugin->reporter();
 		$data['settings'] = $reporter->settings();
+		$data['fleet']    = \W87\Core\Fleet\Client::state();
+		$data['offers']   = array_merge( \W87\Core\Fleet\Client::current( 'plugin' ), \W87\Core\Fleet\Client::current( 'theme' ) );
 		$data['next']     = (int) wp_next_scheduled( \W87\Core\Reporting\Reporter::EVENT );
 		$data['notice']   = self::arg( 'w87_msg' );
 		$data['error']    = (string) get_transient( 'w87_core_report_err_' . get_current_user_id() );
 		delete_transient( 'w87_core_report_err_' . get_current_user_id() );
 		CommandCenter::template( 'workspace-reporting', $data );
+	}
+
+	/**
+	 * Upload, choose sites, update now, or remove on the Site Updates screen (hub side).
+	 *
+	 * @return void
+	 */
+	public function handle_fleet() {
+		if ( ! current_user_can( self::CAP ) || ! current_user_can( 'update_plugins' ) ) {
+			wp_die( esc_html__( 'You do not have permission to do that.', 'w87-core' ), 403 );
+		}
+		check_admin_referer( self::ACTION_FLEET );
+		$fleet = $this->plugin->fleet_hub();
+		$what  = isset( $_POST['do'] ) ? sanitize_key( wp_unslash( $_POST['do'] ) ) : '';
+		$key   = isset( $_POST['release'] ) ? sanitize_text_field( wp_unslash( $_POST['release'] ) ) : '';
+		$notes = array();
+		if ( 'upload' === $what ) {
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- File array, checked by is_uploaded_file() and the zip reader.
+			$files = isset( $_FILES['packages'] ) && is_array( $_FILES['packages']['tmp_name'] ) ? $_FILES['packages'] : array( 'tmp_name' => array(), 'name' => array() );
+			foreach ( $files['tmp_name'] as $n => $tmp ) {
+				$name = sanitize_file_name( (string) $files['name'][ $n ] );
+				if ( '' === $tmp || ! is_uploaded_file( $tmp ) ) {
+					continue;
+				}
+				$added   = $fleet->add( $tmp, get_current_user_id() );
+				$notes[] = is_wp_error( $added )
+					? array( 'bad', $name . ': ' . $added->get_error_message() )
+					/* translators: 1: product name, 2: version. */
+					: array( 'good', sprintf( __( '%1$s %2$s is ready. Choose its sites below.', 'w87-core' ), $added['name'], $added['version'] ) );
+			}
+			if ( ! $notes ) {
+				$notes[] = array( 'bad', __( 'Choose one or more zip files first.', 'w87-core' ) );
+			}
+		} elseif ( 'remove' === $what ) {
+			$fleet->remove( $key );
+			$notes[] = array( 'good', __( 'Release removed. Sites are no longer offered it.', 'w87-core' ) );
+		} elseif ( in_array( $what, array( 'target', 'now' ), true ) ) {
+			$sites = isset( $_POST['sites'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['sites'] ) ) : array();
+			$fleet->target( $key, $sites );
+			$all     = \W87\Core\Fleet\Releases::all();
+			$notes[] = array( 'good', isset( $all[ $key ] ) ? sprintf( /* translators: %d: number of sites. */ _n( 'Offered to %d site.', 'Offered to %d sites.', count( $all[ $key ]['sites'] ), 'w87-core' ), count( $all[ $key ]['sites'] ) ) : __( 'That release is gone.', 'w87-core' ) );
+			if ( 'now' === $what && isset( $all[ $key ] ) ) {
+				foreach ( $all[ $key ]['sites'] as $site ) {
+					$sent    = $fleet->nudge( $site );
+					$notes[] = is_wp_error( $sent )
+						? array( 'bad', get_the_title( $site ) . ': ' . $sent->get_error_message() )
+						: array( 'good', get_the_title( $site ) . ': ' . __( 'asked to check now.', 'w87-core' ) );
+				}
+			}
+		}
+		set_transient( 'w87_core_fleet_notes_' . get_current_user_id(), $notes, 5 * MINUTE_IN_SECONDS );
+		self::back( self::UPDATES, 'done' );
+	}
+
+	/**
+	 * Site Updates screen (hub side).
+	 *
+	 * @return void
+	 */
+	public function render_updates() {
+		$data             = $this->data( 'updates', __( 'Site Updates', 'w87-core' ), __( 'Send new W87 plugin and theme versions to the sites you choose.', 'w87-core' ), array() );
+		$fleet            = $this->plugin->fleet_hub();
+		$data['releases'] = \W87\Core\Fleet\Releases::all();
+		$data['sites']    = $fleet->sites();
+		$data['notes']    = (array) get_transient( 'w87_core_fleet_notes_' . get_current_user_id() );
+		delete_transient( 'w87_core_fleet_notes_' . get_current_user_id() );
+		CommandCenter::template( 'workspace-updates', $data );
 	}
 }

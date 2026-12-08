@@ -35,7 +35,7 @@ $w87_core_icon    = static function ( $name ) {
 // Sidebar: the W87 Ecosystem list from Vincent's Noto mockup (3 Dec 2026).
 // The open product shows its own pages underneath. Products that are not
 // built yet say so instead of pretending to work.
-$w87_core_core_pages = array( 'dashboard', 'sites', 'projects', 'tasks', 'reporting' );
+$w87_core_core_pages = array( 'dashboard', 'sites', 'projects', 'tasks', 'reporting', 'updates' );
 $w87_core_open       = in_array( $w87_core_current, $w87_core_core_pages, true ) ? 'core' : ( 0 === strpos( $w87_core_current, 'noto' ) ? 'noto' : ( in_array( $w87_core_current, array( 'tema', 'forj' ), true ) ? $w87_core_current : '' ) );
 $w87_core_tema_tab   = isset( $w87_core['tema_tab'] ) ? $w87_core['tema_tab'] : '';
 $w87_core_tema_subs  = array();
@@ -70,6 +70,7 @@ $w87_core_eco = array(
 			array( __( 'Clients', 'w87-core' ), admin_url( 'users.php' ), current_user_can( 'list_users' ), false ),
 			array( __( 'Site Health', 'w87-core' ), admin_url( 'site-health.php' ), current_user_can( 'view_site_health_checks' ), false ),
 			array( __( 'Reporting', 'w87-core' ), admin_url( 'admin.php?page=' . WorkspaceScreens::REPORTING ), current_user_can( 'manage_options' ), 'reporting' === $w87_core_current ),
+			array( __( 'Site Updates', 'w87-core' ), admin_url( 'admin.php?page=' . WorkspaceScreens::UPDATES ), current_user_can( 'manage_options' ), 'updates' === $w87_core_current ),
 			array( __( 'Tools', 'w87-core' ), admin_url( 'tools.php' ), current_user_can( 'manage_options' ), false ),
 			array( __( 'Settings', 'w87-core' ), admin_url( 'admin.php?page=' . SettingsPage::SLUG ), current_user_can( 'manage_options' ), false ),
 		),

@@ -163,7 +163,7 @@ final class Tokens {
 	 */
 	public function inline() {
 		// The admin shell reads the same custom properties on body.w87cc.
-		$css = self::css( $this->tokens(), '.w87-core-app,body.w87cc' );
+		$css = self::css( $this->tokens(), '.w87-core-app,body.w87cc,.w87-gc' );
 		if ( '' !== $css && wp_style_is( 'w87-core-tokens', 'registered' ) ) {
 			wp_add_inline_style( 'w87-core-tokens', $css );
 		}

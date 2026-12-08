@@ -2,6 +2,33 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.25.0
+
+### Added
+- **Site Updates (hub side).** W87 › Site Updates on the hub takes W87 plugin and theme zips (folders named `w87-…`, up to 50 MB), reads their name, type and version, and keeps them in `uploads/w87-fleet/` under random names. Each release is offered only to the connected sites chosen for it ("All sites" selects every connected site). A new upload of the same item replaces the old one and keeps its sites. Needs `manage_options` and `update_plugins`.
+- **Updates from the hub (site side).** The Reporting screen gets three modes: Off (default), Show in Updates (hub releases appear in Dashboard › Updates) and Install automatically. Offers come from `GET /w87/v1/fleet/offers` with the site's existing report key; zips from `GET /w87/v1/fleet/package/{type}/{slug}`, which answers 404 to any site the release is not offered to. Only W87 items already installed and older than the release are offered; downloads are checked against the release's SHA-256 before WordPress unpacks them, and installs use WordPress's own upgraders.
+- **Update now.** The hub signs `POST /w87/v1/fleet/check` with an HMAC of the time and site host, keyed by the stored hash of the site's key (never sent). Sites refuse a wrong or older-than-5-minutes signature and more than one check a minute; the request carries no package, it only makes the site ask its own hub.
+- Reports include `w87` (installed W87 plugin and theme versions) and `fleet` (the site's mode), so the hub shows Up to date, Waiting, Not installed, Updates off on site, or Needs Core 0.25.0 for each site.
+
+### Tests
+- `tests/unit/FleetTest.php` (8 tests).
+
+## 0.24.0
+
+### Changed
+- **Client Command Center templates are registered and versioned.** `ClientCenter::templates()` lists Classic 1.0.0 and Guided 1.0.0; other plugins add templates with `w87_core_client_templates` (id, label, version, description, file). Built-in templates cannot be replaced. The screen carries `data-w87-template="guided@1.0.0"`.
+- **Settings live in the site profile** under `client.template` and `client.guided` (text, actions, hidden widgets), cleaned by the profile schema. Saving the Settings card goes through a profile import, so the previous profile becomes the Settings > Backup restore point. Migration `0.24.0-client-template` moves 0.23.0's `w87_core_client_center` option into the profile and leaves the option in place.
+- **Per-client quick actions** (`client.guided.actions`, up to 6): `content-list`, `content-add` (a post type), `pages`, `home`, `media`, and `link` (a wp-admin path only, with the capability it needs). With none configured, they come from the site's own content.
+- **Capabilities**: each quick action, the hero button, "Open all pages", and overview links are shown only to people who can open them; actions for missing content types or a missing homepage are left out, and the client preview says how many. The screen itself still needs `w87_view_command_center`; settings still need `manage_options` and a nonce.
+- **Branding** comes from Noto: the design tokens are now also printed on `.w87-gc`, so the guided screen uses the profile's navy and cyan, or the W87 defaults.
+- **Navigation**: the guided screen keeps the WordPress admin menu (body class `w87-gc-screen` instead of `w87-cc-frame`) and links to the native WordPress Dashboard; the Studio view is unchanged.
+
+### Fixed
+- `Schema::flatten()` lists records inside lists (such as quick actions) one path per field, so profile change previews no longer show "Array" or raise a PHP warning.
+
+### Tests
+- `tests/unit/ClientCenterTest.php` (11 tests). Synthetic fixtures in `tests/fixtures/client-center/`: a fictional "Northwind Talent" profile and a development-only plugin with a sample content type. No client data.
+
 ## 0.23.0
 
 ### Added

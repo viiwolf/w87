@@ -88,11 +88,26 @@ final class CommandCenter {
 		if ( $screen && self::is_w87_screen( (string) $screen->id ) ) {
 			$classes .= ' w87-core-screen';
 		}
+		// The guided client template keeps the WordPress menu, as on the reference site.
+		if ( $screen && 'toplevel_page_' . Redirects::PAGE_SLUG === $screen->id && $this->guided_view() ) {
+			return $classes . ' w87-gc-screen';
+		}
 		// Screens drawn in the Command Center frame, with its own sidebar.
 		if ( $screen && ( 'toplevel_page_' . Redirects::PAGE_SLUG === $screen->id || WorkspaceScreens::is_screen( $screen->id ) ) ) {
 			$classes .= ' w87-cc-frame';
 		}
 		return $classes;
+	}
+
+	/**
+	 * Whether this request shows the guided client template.
+	 *
+	 * @return bool
+	 */
+	private function guided_view() {
+		$experience = $this->plugin->permissions()->experience_for( wp_get_current_user() );
+		list( $view ) = self::resolve_view( $experience );
+		return Permissions::CLIENT === $view && \W87\Core\ClientCenter::guided( $this->plugin->profile() );
 	}
 
 	/**
@@ -215,12 +230,17 @@ final class CommandCenter {
 			self::template( 'command-center-studio', $data );
 			return;
 		}
-		if ( \W87\Core\ClientCenter::guided() ) {
-			$data['guided'] = \W87\Core\ClientCenter::data( $this->plugin->noto_brands() );
-			self::template( 'command-center-guided', $data );
+		$template         = \W87\Core\ClientCenter::active( $this->plugin->profile() );
+		$data['template'] = $template;
+		if ( \W87\Core\ClientCenter::GUIDED === $template['id'] ) {
+			$data['guided'] = \W87\Core\ClientCenter::data( $this->plugin->profile(), $this->plugin->noto_brands() );
+		}
+		if ( \W87\Core\ClientCenter::CLASSIC !== $template['id'] && \W87\Core\ClientCenter::GUIDED !== $template['id'] ) {
+			$w87_core = $data;
+			include $template['file'];
 			return;
 		}
-		self::template( 'command-center', $data );
+		self::template( $template['file'], $data );
 	}
 
 	/**

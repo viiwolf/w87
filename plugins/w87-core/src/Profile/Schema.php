@@ -49,6 +49,8 @@ final class Schema {
 				'nav_hidden' => array(),
 				'labels'     => array(),
 				'welcome'    => '',
+				'template'   => '',
+				'guided'     => \W87\Core\ClientCenter::blank(),
 			),
 			'branding'     => array(
 				'colors'     => array_fill_keys( self::COLORS, '' ),
@@ -115,6 +117,12 @@ final class Schema {
 			}
 			if ( isset( $client['welcome'] ) ) {
 				$out['client']['welcome'] = self::text( $client['welcome'], 280 );
+			}
+			if ( isset( $client['template'] ) ) {
+				$out['client']['template'] = self::key( $client['template'] );
+			}
+			if ( isset( $client['guided'] ) ) {
+				$out['client']['guided'] = \W87\Core\ClientCenter::sanitize( $client['guided'], $warnings );
 			}
 		}
 
@@ -211,6 +219,11 @@ final class Schema {
 			$path = '' === $prefix ? (string) $key : $prefix . '.' . $key;
 			if ( is_array( $value ) && ! empty( $value ) && array_keys( $value ) !== range( 0, count( $value ) - 1 ) ) {
 				$out = array_merge( $out, self::flatten( $value, $path ) );
+			} elseif ( is_array( $value ) && array_filter( $value, 'is_array' ) ) {
+				// A list of records, such as quick actions: one path per item.
+				foreach ( $value as $i => $item ) {
+					$out = array_merge( $out, is_array( $item ) ? self::flatten( $item, $path . '.' . $i ) : array( $path . '.' . $i => (string) $item ) );
+				}
 			} elseif ( is_array( $value ) ) {
 				$out[ $path ] = implode( ', ', array_map( 'strval', $value ) );
 			} elseif ( is_bool( $value ) ) {

@@ -3,19 +3,19 @@
  * Command Center. Scoped to .w87-gc.
  */
 .w87-gc {
-	--gc-navy: #0e2c45;
-	--gc-ink: #0f2a3d;
-	--gc-text: #4a5b6a;
-	--gc-teal: #0f9fb7;
-	--gc-teal-soft: #e6f5f8;
-	--gc-line: #e3e9ef;
-	--gc-bg: #f6f8fb;
+	/* Noto brand colours (printed by Tokens on .w87-gc), with the W87 defaults. */
+	--gc-navy: var(--w87-navy, #09132f);
+	--gc-ink: var(--w87-navy, #09132f);
+	--gc-text: #4a5468;
+	--gc-teal: var(--w87-cyan, #008fe0);
+	--gc-teal-soft: color-mix(in srgb, var(--gc-teal) 11%, #fff);
+	--gc-line: #e3e8ef;
 	--gc-radius: 18px;
 	box-sizing: border-box;
 	max-width: 1680px;
 	margin: 20px 20px 40px 0;
 	color: var(--gc-ink);
-	font-family: Jost, "Helvetica Neue", Arial, sans-serif;
+	font-family: var(--w87-font, "Jost", system-ui, sans-serif);
 	font-size: 16px;
 	line-height: 1.55;
 }
@@ -39,7 +39,7 @@
 	overflow: hidden;
 	padding: 52px 48px 44px;
 	border-radius: 24px;
-	background: radial-gradient(120% 140% at 100% 0%, #1d4f68 0%, transparent 55%), linear-gradient(120deg, #0b2740 0%, #123852 100%);
+	background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--gc-teal) 32%, var(--gc-navy)) 0%, transparent 55%), linear-gradient(120deg, var(--gc-navy) 0%, color-mix(in srgb, var(--gc-navy) 82%, #fff) 100%);
 	color: #fff;
 }
 .w87-gc__hero::after {
@@ -54,7 +54,7 @@
 	box-shadow: 0 0 0 110px rgba(255, 255, 255, 0.025);
 	pointer-events: none;
 }
-.w87-gc__eyebrow { color: #36c5dc; font-size: 15px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.w87-gc__eyebrow { color: color-mix(in srgb, var(--gc-teal) 70%, #fff); font-size: 15px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
 .w87-gc .w87-gc__hero h1 { margin: 14px 0 16px; color: #fff; font-size: clamp(30px, 3.4vw, 48px); font-weight: 500; line-height: 1.12; letter-spacing: -0.01em; }
 .w87-gc__intro { max-width: 1000px; color: rgba(255, 255, 255, 0.92); font-size: 18px; }
 .w87-gc__hero-btn { display: inline-flex; gap: 12px; align-items: center; margin-top: 28px; padding: 14px 22px; border-radius: 8px; background: #fff; color: var(--gc-navy); font-size: 17px; font-weight: 800; }
@@ -72,9 +72,9 @@
 .w87-gc__head p { margin-top: 6px; color: var(--gc-text); font-size: 17px; }
 .w87-gc__all { display: inline-flex; gap: 8px; align-items: center; color: var(--gc-teal); font-size: 17px; font-weight: 800; }
 .w87-gc__all:hover { color: var(--gc-navy); }
-.w87-gc__cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
+.w87-gc__cards { display: grid; grid-template-columns: repeat(var(--gc-cards, 6), minmax(0, 1fr)); gap: 18px; }
 .w87-gc__card { position: relative; display: flex; flex-direction: column; gap: 10px; min-height: 250px; padding: 24px 22px; border: 1px solid var(--gc-line); border-radius: var(--gc-radius); background: #fff; color: var(--gc-ink); transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
-.w87-gc__card:hover { border-color: #bfe4ea; color: var(--gc-ink); box-shadow: 0 18px 40px -26px rgba(14, 44, 69, 0.45); transform: translateY(-2px); }
+.w87-gc__card:hover { border-color: color-mix(in srgb, var(--gc-teal) 35%, #fff); color: var(--gc-ink); box-shadow: 0 18px 40px -26px rgba(14, 44, 69, 0.45); transform: translateY(-2px); }
 .w87-gc__card-icon { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 14px; border-radius: 10px; background: var(--gc-teal-soft); color: var(--gc-teal); }
 .w87-gc__card-icon svg { width: 26px; height: 26px; }
 .w87-gc__card-go { position: absolute; top: 20px; right: 22px; color: var(--gc-text); }
@@ -108,16 +108,19 @@
 .w87-gc__badge.is-warn { background: #fff1dc; color: #8a5a12; }
 .w87-gc__badge.is-count { min-width: 44px; text-align: center; color: var(--gc-navy); font-weight: 700; }
 a.w87-gc__badge:hover { filter: brightness(0.96); }
-.w87-gc__tip { margin: 22px 28px 28px; padding: 26px; border-radius: 14px; background: #eef8fa; }
+.w87-gc__tip { margin: 22px 28px 28px; padding: 26px; border-radius: 14px; background: color-mix(in srgb, var(--gc-teal) 7%, #fff); }
 .w87-gc__tip h3 { font-size: 19px; font-weight: 600; }
 .w87-gc__tip p { margin: 10px 0 20px; color: var(--gc-text); font-size: 17px; }
 .w87-gc__tip a { display: inline-block; padding: 13px 18px; border-radius: 6px; background: var(--gc-teal); color: #fff; font-size: 15px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
 .w87-gc__tip a:hover { background: var(--gc-navy); color: #fff; }
 
+.w87-gc__grid.is-single { grid-template-columns: minmax(0, 1fr); }
 .w87-gc__foot { margin-top: 40px; color: var(--gc-text); font-size: 14px; text-align: center; }
+.w87-gc__foot span { margin: 0 6px; }
+.w87-gc__foot a { color: var(--gc-teal); }
 
 @media (max-width: 1500px) {
-	.w87-gc__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.w87-gc__cards { grid-template-columns: repeat(min(3, var(--gc-cards, 6)), minmax(0, 1fr)); }
 	.w87-gc__card { min-height: 0; }
 }
 @media (max-width: 1100px) {
