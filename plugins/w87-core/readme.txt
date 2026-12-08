@@ -4,7 +4,7 @@ Tags: admin, dashboard, command center
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.24.0
+Stable tag: 0.25.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,11 @@ Open `/wp-admin/index.php?w87_native=1`, tick "Use the classic WordPress Dashboa
 Users with `manage_options`. Users with `edit_posts` see the Client view. Others keep native WordPress.
 
 == Changelog ==
+
+= 0.25.0 =
+* Site Updates (hub): upload W87 plugin and theme zips once, choose connected sites (or all), and update them. "Update now" asks each site to check straight away.
+* Updates from the hub (each site's Reporting screen): Off (default), Show in Updates, or Install automatically. Only W87 items already on the site are updated, and each zip is checked against the hub's SHA-256 first.
+* Reports now include the installed W87 plugin and theme versions, so the hub shows which sites are up to date.
 
 = 0.24.0 =
 * Client Command Center templates, each with its own version: Classic 1.0.0 (unchanged default) and Guided 1.0.0 (modelled on the Koller Search Command Center). The choice and all per-client settings now live in the site profile, so they export, import, preview and restore with it; 0.23.0's setting moves over by itself.

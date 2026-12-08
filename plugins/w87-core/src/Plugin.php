@@ -98,6 +98,8 @@ final class Plugin {
 		$this->services['client_cc']    = new ClientCenter();
 		$this->services['report_hub']   = new Reporting\Hub();
 		$this->services['reporter']     = new Reporting\Reporter( $this->stats(), $this->services['report_hub'] );
+		$this->services['fleet_hub']    = new Fleet\Releases( $this->services['report_hub'] );
+		$this->services['fleet_site']   = new Fleet\Client( $this->services['reporter'], $this->services['fleet_hub'], $this->services['report_hub'] );
 		$this->services['noto_brands']  = new Noto\Brands( $this->profile() );
 		$this->services['tema_preview'] = new Tema\Preview();
 
@@ -118,6 +120,8 @@ final class Plugin {
 		$this->services['workspace']->hooks();
 		$this->services['report_hub']->hooks();
 		$this->services['reporter']->hooks();
+		$this->services['fleet_hub']->hooks();
+		$this->services['fleet_site']->hooks();
 		$this->services['tema_preview']->hooks();
 		Tema\Recovery::hooks();
 		add_action( 'init', array( $this, 'boot_integrations' ), 5 );
@@ -207,6 +211,24 @@ final class Plugin {
 	 */
 	public function reporter() {
 		return $this->services['reporter'];
+	}
+
+	/**
+	 * Fleet releases (hub side).
+	 *
+	 * @return Fleet\Releases
+	 */
+	public function fleet_hub() {
+		return $this->services['fleet_hub'];
+	}
+
+	/**
+	 * Fleet updates (site side).
+	 *
+	 * @return Fleet\Client
+	 */
+	public function fleet_site() {
+		return $this->services['fleet_site'];
 	}
 
 	/**

@@ -3054,3 +3054,13 @@ body.w87-cc-frame #wpbody-content > .w87-cc,
 .w87-cc-shell:not(:has(> .w87-cc-side)) {
 	grid-template-columns: minmax(0, 1fr);
 }
+
+/* Site Updates (fleet) */
+.w87-fl-upload, .w87-fl-release, .w87-fl-site { margin-top: 18px; }
+.w87-fl-table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 13px; }
+.w87-fl-table th, .w87-fl-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid rgba(9, 19, 47, .08); vertical-align: middle; }
+.w87-fl-table th { font-weight: 600; font-size: 12px; opacity: .75; }
+.w87-fl-table small { opacity: .65; margin-left: 4px; }
+.w87-fl-modes { border: 0; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.w87-fl-modes label { display: block; line-height: 1.5; }
+@media (max-width: 782px) { .w87-fl-table th:nth-child(4), .w87-fl-table td:nth-child(4) { display: none; } }
