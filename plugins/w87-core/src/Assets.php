@@ -59,7 +59,7 @@ final class Assets {
 			return;
 		}
 		wp_enqueue_style( 'w87-core-command-center' );
-		if ( ClientCenter::guided() ) {
+		if ( ClientCenter::guided( Plugin::instance()->profile() ) ) {
 			wp_enqueue_style( 'w87-core-client-center' );
 		}
 		wp_enqueue_script( 'w87-core-command-center' );

@@ -4,7 +4,7 @@ Tags: admin, dashboard, command center
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.23.0
+Stable tag: 0.24.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,11 @@ Open `/wp-admin/index.php?w87_native=1`, tick "Use the classic WordPress Dashboa
 Users with `manage_options`. Users with `edit_posts` see the Client view. Others keep native WordPress.
 
 == Changelog ==
+
+= 0.24.0 =
+* Client Command Center templates, each with its own version: Classic 1.0.0 (unchanged default) and Guided 1.0.0 (modelled on the Koller Search Command Center). The choice and all per-client settings now live in the site profile, so they export, import, preview and restore with it; 0.23.0's setting moves over by itself.
+* Guided keeps the WordPress menu, hides any quick action a person cannot use or whose content type is missing, uses Noto colours and logo with the W87 defaults, and links to the native WordPress Dashboard.
+* Profile change previews list each quick action instead of "Array".
 
 = 0.23.0 =
 * Guided client Command Center, modelled on the Koller Search Command Center: a welcome banner with the brand logo, quick actions for this site's own content, a four-step safe editing guide for the page builder the site uses (Viza, Elementor or the block editor), a live overview (status, counts, builder, last Forj backup) and a tip box. Choose Classic or Guided, and change the wording, under Settings > General > Client Command Center.
