@@ -3,7 +3,7 @@ Contributors: wolf1987
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.3
+Stable tag: 0.5.0
 License: GPLv2 or later
 
 The W87 visual builder.
@@ -13,7 +13,7 @@ The W87 visual builder.
 * A full-window builder: open it from W87 Core > Tema > Builder, "Edit in Viza" on Pages or on a Site Kit page.
 * Build live on the page: click any element to select it, type straight into headings and text, and change the rest in the Inspector (Content, Style, Advanced).
 * Avada-style layout: Section > Columns > elements. Columns 1 to 4 with one click, up to six per section, each with its own width.
-* Elements: Heading, Text, Button, Image, Card, Icon, Video, Quote, Testimonial, Spacer, Divider, Form (your form plugin's shortcode) and Map.
+* Elements: Heading, Text, Button, Image, Card, Icon, Video, Quote, Testimonial, Spacer, Divider, Form (a built-in contact form, or your form plugin's shortcode) and Map.
 * Ready-made sections: Hero, Features, Text and image, Testimonials, Call to action, Contact.
 * Navigator: the page's structure, drag to reorder.
 * Desktop, tablet and mobile views. Library and Inspector can be hidden; with the library hidden the Inspector floats over the page.
@@ -23,6 +23,12 @@ The W87 visual builder.
 * The W87 blocks from Viza 0.1 (Hero, Grid, Card, Testimonial, Pricing, Team, Call to Action, Icon, Map) keep working in the block editor.
 
 == Changelog ==
+
+= 0.5.0 =
+* Form element: a built-in contact form (name, email, optional phone and company, message). Messages are emailed to the address set on the element, or the site's admin email, with Reply-To set to the visitor. Every message is also kept under Messages in the dashboard, so nothing is lost if the host can't send email.
+* Spam protection without a plugin or a puzzle: a hidden field, a signed time stamp (too fast or older than a week is refused) and at most 5 messages per visitor in 10 minutes. The address messages go to never appears in the page. Works on cached pages.
+* A form plugin's shortcode can still be pasted in, and then shows in place of the built-in form.
+* New Post page element ([w87_post]) for a theme's single-post template: hero with title, date, the post, related posts. Posts in a chosen category get the announcement layout: a client panel (logo, or the client name), Client, Role and Status, and related announcements. Client and role come from the w87_client field or the title ("Acme Hires Chief Executive Officer").
 
 = 0.4.3 =
 * Posts element: the logo panel link is no longer underlined, so a client name shows cleanly.

@@ -257,7 +257,7 @@ class Library {
 				$kit['dir']          = trailingslashit( dirname( $file ) );
 				$kit['parts']        = array_values(
 					array_filter(
-						array( 'header', 'footer' ),
+						Sections::KIT_AREAS,
 						static function ( $area ) use ( $kit ) {
 							return is_readable( $kit['dir'] . $area . '.html' );
 						}

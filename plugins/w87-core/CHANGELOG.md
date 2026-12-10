@@ -2,6 +2,12 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.28.0
+
+### Added
+- **Kit post part.** `Sections::KIT_AREAS` adds `post` to header and footer; a kit folder's `post.html` is set as the `post` template part (area uncategorized) when the kit is published. `Sections::title()` names parts.
+- **New parts for published kits.** `Kits::new_parts()` runs on `init` only when the Tema or Core version changed (`w87_tema_kit_parts_seen`). For each published kit it sets parts the kit gained since it was published (tracked in the kit's `parts` record; older records count as header and footer), skipping any part the site already has. Each is a restore point.
+
 ## 0.27.0
 
 ### Added

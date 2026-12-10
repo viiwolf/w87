@@ -105,7 +105,8 @@
 	},
 	"templateParts": [
 		{ "name": "header", "title": "Header", "area": "header" },
-		{ "name": "footer", "title": "Footer", "area": "footer" }
+		{ "name": "footer", "title": "Footer", "area": "footer" },
+		{ "name": "post", "title": "Post", "area": "uncategorized" }
 	],
 	"customTemplates": [
 		{ "name": "page-canvas", "title": "Tema canvas (no page title)", "postTypes": [ "page" ] },

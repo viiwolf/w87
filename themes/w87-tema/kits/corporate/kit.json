@@ -2,7 +2,7 @@
 	"name": "Corporate",
 	"industry": "Corporate & professional services",
 	"tagline": "Executive search, recruiting and professional firms",
-	"description": "A complete corporate website modelled exactly on KollerSearch.com: photo heroes that fade from navy, practice areas, a client logo wall with filters and search, a placements list with Load more, team profiles and a contact page. Every page is built in W87 Viza. Installing it also sets up the client Command Center (the Guided template from Koller Search) with its quick actions.",
+	"description": "A complete corporate website modelled exactly on KollerSearch.com: photo heroes that fade from navy, practice areas, a client logo wall with filters and search, a placements list with Load more, placement pages, team profiles and a contact page with a working form. Every page is built in W87 Viza. Installing it also sets up the client Command Center (the Guided template from Koller Search) with its quick actions.",
 	"cover": "",
 	"features": [
 		"8 pages laid out like KollerSearch.com: Home, Expertise, Values, Clients, Placements, Team, a sample profile, Contact",
@@ -10,6 +10,8 @@
 		"Client logo wall with filter buttons and search; placements list with Load more",
 		"Guided client Command Center set up with Team, Placements and Clients quick actions",
 		"Its own navy header and footer with the kit menu",
+		"A working contact form: messages are emailed to you and kept under Messages",
+		"Placement pages with a client panel, details and related placements; other posts show as articles",
 		"Uses your Noto colours (deep = navy, primary = accent) and logo"
 	],
 	"colors": {

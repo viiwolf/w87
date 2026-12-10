@@ -319,7 +319,18 @@ final class W87_Viza_Elements {
 				'group'  => 'more',
 				'fields' => array_merge(
 					array(
-						'shortcode' => array( 'text', __( 'Form shortcode', 'w87-viza' ), 'content', '', '', array( 'help' => __( 'From your form plugin, for example [wpforms id="12"] or [contact-form-7 id="34"].', 'w87-viza' ) ) ),
+						'to'            => array( 'text', __( 'Send messages to', 'w87-viza' ), 'content', __( 'Built-in form', 'w87-viza' ), '', array( 'help' => __( 'An email address. Leave empty to use the site\'s admin email. Every message is also kept under Messages in the dashboard.', 'w87-viza' ) ) ),
+						'subject'       => array( 'text', __( 'Email subject', 'w87-viza' ), 'content', __( 'Built-in form', 'w87-viza' ), __( 'New message from your website', 'w87-viza' ) ),
+						'button'        => array( 'text', __( 'Button label', 'w87-viza' ), 'content', __( 'Built-in form', 'w87-viza' ), __( 'Send message', 'w87-viza' ) ),
+						'success'       => array( 'textarea', __( 'Thank-you message', 'w87-viza' ), 'content', __( 'Built-in form', 'w87-viza' ), __( 'Thank you. Your message has been sent and we will be in touch soon.', 'w87-viza' ) ),
+						'phone'         => array( 'toggle', __( 'Ask for a phone number', 'w87-viza' ), 'content', __( 'Fields', 'w87-viza' ), '1' ),
+						'company'       => array( 'toggle', __( 'Ask for a company', 'w87-viza' ), 'content', __( 'Fields', 'w87-viza' ), '' ),
+						'label_name'    => array( 'text', __( 'Name label', 'w87-viza' ), 'content', __( 'Fields', 'w87-viza' ), __( 'Name', 'w87-viza' ) ),
+						'label_email'   => array( 'text', __( 'Email label', 'w87-viza' ), 'content', __( 'Fields', 'w87-viza' ), __( 'Email', 'w87-viza' ) ),
+						'label_phone'   => array( 'text', __( 'Phone label', 'w87-viza' ), 'content', __( 'Fields', 'w87-viza' ), __( 'Phone', 'w87-viza' ), array( 'show' => array( 'phone' => '1' ) ) ),
+						'label_company' => array( 'text', __( 'Company label', 'w87-viza' ), 'content', __( 'Fields', 'w87-viza' ), __( 'Company', 'w87-viza' ), array( 'show' => array( 'company' => '1' ) ) ),
+						'label_message' => array( 'text', __( 'Message label', 'w87-viza' ), 'content', __( 'Fields', 'w87-viza' ), __( 'Message', 'w87-viza' ) ),
+						'shortcode'     => array( 'text', __( 'Use a form plugin instead', 'w87-viza' ), 'content', __( 'Form plugin', 'w87-viza' ), '', array( 'help' => __( 'Optional. Paste a form plugin\'s shortcode, for example [contact-form-7 id="34"], to show that form in place of the built-in one.', 'w87-viza' ) ) ),
 					),
 					$common
 				),
@@ -408,6 +419,25 @@ final class W87_Viza_Elements {
 						'exclude'  => array( 'toggle', __( 'Leave out the post being viewed', 'w87-viza' ), 'content', '', '1' ),
 						'look'     => array( 'select', __( 'Layout', 'w87-viza' ), 'layout', __( 'Size', 'w87-viza' ), 'cards', array( 'options' => array( 'cards' => __( 'Cards with picture', 'w87-viza' ), 'tiles' => __( 'Small tiles in a row', 'w87-viza' ), 'rows' => __( 'Compact rows', 'w87-viza' ) ) ) ),
 						'columns'  => array( 'range', __( 'Per row', 'w87-viza' ), 'layout', __( 'Size', 'w87-viza' ), '2', array( 'min' => 1, 'max' => 4, 'step' => 1 ) ),
+					),
+					$common
+				),
+			),
+			'post'        => array(
+				'label'  => __( 'Post page', 'w87-viza' ),
+				'desc'   => __( 'The post being viewed', 'w87-viza' ),
+				'icon'   => 'document',
+				'group'  => 'hidden',
+				'fields' => array_merge(
+					array(
+						'category'  => array( 'select', __( 'Announcement category', 'w87-viza' ), 'content', '', '', array( 'options' => self::category_options( __( 'None', 'w87-viza' ) ), 'help' => __( 'Posts in this category get the announcement layout: client panel, details and related announcements. Other posts show as articles.', 'w87-viza' ) ) ),
+						'eyebrow'   => array( 'text', __( 'Label above the title', 'w87-viza' ), 'content', '', '', array( 'help' => __( 'On announcements. Other posts, and announcements when this is empty, show their category.', 'w87-viza' ) ) ),
+						'split'     => array( 'text', __( 'Word between client and role in titles', 'w87-viza' ), 'content', '', '', array( 'help' => __( 'For example "Hires" in "Acme Hires Chief Executive Officer".', 'w87-viza' ) ) ),
+						'fallback'  => array( 'textarea', __( 'Text when an announcement has none', 'w87-viza' ), 'content', '', '', array( 'help' => __( 'Use {site}, {client} and {role}.', 'w87-viza' ) ) ),
+						'status'    => array( 'text', __( 'Status line', 'w87-viza' ), 'content', '', __( 'Completed', 'w87-viza' ) ),
+						'related'   => array( 'range', __( 'Related posts', 'w87-viza' ), 'content', '', '3', array( 'min' => 0, 'max' => 8, 'step' => 1 ) ),
+						'more'      => array( 'text', __( 'Link text', 'w87-viza' ), 'content', '', __( 'View details', 'w87-viza' ) ),
+						'panel_img' => array( 'image', __( 'Panel photo', 'w87-viza' ), 'style', '', '' ),
 					),
 					$common
 				),
@@ -1090,7 +1120,7 @@ final class W87_Viza_Elements {
 	}
 
 	/**
-	 * Form: the form plugin's shortcode.
+	 * Form: the built-in contact form, or a form plugin's shortcode.
 	 *
 	 * @param array  $a       Atts.
 	 * @param string $content Unused.
@@ -1102,7 +1132,7 @@ final class W87_Viza_Elements {
 	private static function r_form( $a, $content, $inner, $mark, $edit ) {
 		$code = trim( $a['shortcode'] );
 		if ( '' === $code || 0 === strpos( $code, '[w87_' ) ) {
-			return $edit ? '<div' . self::wrap( 'form', $a, 'is-empty', array(), $mark ) . '><div class="w87vz-empty">' . esc_html__( 'Paste your form plugin\'s shortcode in the settings', 'w87-viza' ) . '</div></div>' : '';
+			return W87_Viza_Form::render( $a, self::wrap( 'form', $a, 'is-builtin', array(), $mark ), $edit );
 		}
 		return '<div' . self::wrap( 'form', $a, '', array(), $mark ) . '>' . do_shortcode( $code ) . '</div>';
 	}
@@ -1347,6 +1377,143 @@ final class W87_Viza_Elements {
 		$button = '' !== $a['more'] && count( $posts ) > $show ? '<div class="w87v-posts__foot"><button type="button" class="w87v-btn is-primary" data-w87v-more="' . esc_attr( (string) $show ) . '">' . esc_html( $a['more'] ) . ' <span aria-hidden="true">↓</span></button></div>' : '';
 		$style  = array( '--w87v-cols' => (string) max( 1, (int) $a['columns'] ) );
 		return '<div' . self::wrap( 'posts', $a, 'is-' . $a['look'], $style, $mark ) . ' data-w87v-posts><ul class="w87v-posts__list">' . $li . '</ul>' . $button . '</div>';
+	}
+
+	/**
+	 * Client and role of an announcement: the "Client" custom field, else
+	 * the part of the title before the split word; the role after it. Pure.
+	 *
+	 * @param string $title  Title.
+	 * @param string $split  Split word, or "".
+	 * @param string $client Client from the post, or "".
+	 * @return array{0:string,1:string}
+	 */
+	public static function title_parts( $title, $split, $client ) {
+		$title  = trim( wp_strip_all_tags( html_entity_decode( (string) $title, ENT_QUOTES, 'UTF-8' ) ) );
+		$client = trim( (string) $client );
+		$role   = '';
+		$split  = trim( (string) $split );
+		if ( '' !== $split && preg_match( '/^(.*?)\s+' . preg_quote( $split, '/' ) . '\s+(.+)$/iu', $title, $m ) ) {
+			$client = '' !== $client ? $client : trim( $m[1] );
+			$role   = trim( $m[2] );
+		}
+		return array( $client, $role );
+	}
+
+	/**
+	 * Post page: the post being viewed, for a theme's single template.
+	 *
+	 * @param array  $a       Atts.
+	 * @param string $content Unused.
+	 * @param string $inner   Unused.
+	 * @param string $mark    Markers.
+	 * @param bool   $edit    Editor.
+	 * @return string
+	 */
+	private static function r_post( $a, $content, $inner, $mark, $edit ) {
+		$post = get_post();
+		if ( ! $post || 'post' !== $post->post_type ) {
+			return $edit ? '<div' . self::wrap( 'post', $a, 'is-empty', array(), $mark ) . '><p class="w87v-empty">' . esc_html__( 'Shows the post being viewed.', 'w87-viza' ) . '</p></div>' : '';
+		}
+		wp_enqueue_style( 'w87-viza', W87_VIZA_URL . 'assets/viza.css', array(), W87_VIZA_VERSION );
+
+		$id     = (int) $post->ID;
+		$cats   = get_the_category( $id );
+		$news   = '' !== $a['category'] && has_category( $a['category'], $post );
+		$title  = get_the_title( $post );
+		$label  = $news && '' !== $a['eyebrow'] ? $a['eyebrow'] : ( $cats ? $cats[0]->name : '' );
+		$date   = '<time datetime="' . esc_attr( get_the_date( 'c', $post ) ) . '">' . esc_html( get_the_date( '', $post ) ) . '</time>';
+		$cal    = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+		$body   = apply_filters( 'the_content', $post->post_content ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter.
+		$client = trim( (string) get_post_meta( $id, W87_Viza_Front::CLIENT_META, true ) );
+
+		list( $client, $role ) = self::title_parts( $title, $a['split'], $client );
+
+		$html  = '<section class="w87v-pp__hero"><div class="w87v-pp__wrap">';
+		$html .= '' !== $label ? '<p class="w87v-pp__eyebrow">' . esc_html( $label ) . '</p>' : '';
+		$html .= '<h1 class="w87v-pp__title">' . esc_html( wp_strip_all_tags( $title ) ) . '</h1></div></section>';
+		$html .= '<div class="w87v-pp__wrap w87v-pp__meta">' . $cal . ( '' !== $label ? '<span>' . esc_html( $label ) . '</span><span class="w87v-pp__sep" aria-hidden="true"></span>' : '' ) . $date . '</div>';
+
+		if ( '' === trim( wp_strip_all_tags( $body ) ) && $news && '' !== $a['fallback'] ) {
+			$body = '<p>' . wp_kses(
+				strtr(
+					$a['fallback'],
+					array(
+						'{site}'   => esc_html( wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ),
+						'{client}' => esc_html( '' !== $client ? $client : __( 'our client', 'w87-viza' ) ),
+						'{role}'   => esc_html( '' !== $role ? $role : __( 'leadership role', 'w87-viza' ) ),
+					)
+				),
+				array(
+					'strong' => array(),
+					'em'     => array(),
+					'b'      => array(),
+					'br'     => array(),
+				)
+			) . '</p>';
+		}
+
+		$side = '';
+		if ( $news ) {
+			$logo  = get_the_post_thumbnail( $post, 'medium_large', array( 'alt' => '' !== $client ? $client : '' ) );
+			$photo = '' !== $a['panel_img'] ? self::image( $a['panel_img'] )[1] : '';
+			$panel = '<div class="w87v-pp__logo"' . ( '' !== $photo ? ' style="--w87v-pp-bg:url(' . esc_url( $photo ) . ')"' : '' ) . '>'
+				. ( $logo ? $logo : '<span class="w87v-pp__logo-name">' . esc_html( '' !== $client ? $client : wp_strip_all_tags( $title ) ) . '</span>' ) . '</div>';
+			$rows  = array();
+			if ( '' !== $client ) {
+				$rows[] = array( 'building', __( 'Client:', 'w87-viza' ), $client );
+			}
+			if ( '' !== $role ) {
+				$rows[] = array( 'users', __( 'Role:', 'w87-viza' ), $role );
+			}
+			if ( '' !== $a['status'] ) {
+				$rows[] = array( 'check', __( 'Status:', 'w87-viza' ), $a['status'] );
+			}
+			$list = '';
+			foreach ( $rows as $row ) {
+				$list .= '<li>' . W87_Viza_Icons::svg( $row[0] ) . '<span><strong>' . esc_html( $row[1] ) . '</strong> ' . esc_html( $row[2] ) . '</span></li>';
+			}
+			$side = '<aside class="w87v-pp__side">' . $panel . ( '' !== $list ? '<ul class="w87v-pp__facts">' . $list . '</ul>' : '' ) . '</aside>';
+		} elseif ( has_post_thumbnail( $post ) ) {
+			$body = '<figure class="w87v-pp__image">' . get_the_post_thumbnail( $post, 'large' ) . '</figure>' . $body;
+		}
+
+		$html .= '<div class="w87v-pp__wrap w87v-pp__grid' . ( '' !== $side ? ' has-side' : '' ) . '"><div class="w87v-pp__body">' . $body . '</div>' . $side . '</div>';
+
+		$count = (int) $a['related'];
+		if ( $count > 0 ) {
+			$query = array(
+				'post_type'           => 'post',
+				'post_status'         => 'publish',
+				'posts_per_page'      => $count,
+				'post__not_in'        => array( $id ),
+				'ignore_sticky_posts' => true,
+				'no_found_rows'       => true,
+			);
+			if ( $news ) {
+				$query['category_name'] = $a['category'];
+			} elseif ( $cats ) {
+				$query['cat'] = (int) $cats[0]->term_id;
+			}
+			$li = '';
+			foreach ( get_posts( $query ) as $rel ) {
+				$url   = get_permalink( $rel );
+				$rt    = wp_strip_all_tags( get_the_title( $rel ) );
+				$thumb = get_the_post_thumbnail_url( $rel, 'medium' );
+				$name  = $thumb ? '' : trim( (string) get_post_meta( $rel->ID, W87_Viza_Front::CLIENT_META, true ) );
+				if ( ! $thumb && '' === $name && $news ) {
+					$name = self::title_parts( $rt, $a['split'], '' )[0];
+				}
+				$li .= '<li><a class="w87v-pp__tile" href="' . esc_url( $url ) . '" tabindex="-1" aria-hidden="true">'
+					. ( $thumb ? '<img src="' . esc_url( $thumb ) . '" alt="" loading="lazy" decoding="async">' : '<span>' . esc_html( $name ) . '</span>' )
+					. '</a><div><a class="w87v-pp__rel-title" href="' . esc_url( $url ) . '">' . esc_html( $rt ) . '</a>'
+					. ( '' !== $a['more'] ? '<a class="w87v-pp__rel-more" href="' . esc_url( $url ) . '">' . esc_html( $a['more'] ) . '<span class="screen-reader-text">: ' . esc_html( $rt ) . '</span> <span aria-hidden="true">→</span></a>' : '' )
+					. '</div></li>';
+			}
+			$html .= '' !== $li ? '<div class="w87v-pp__wrap w87v-pp__related"><ul>' . $li . '</ul></div>' : '';
+		}
+
+		return '<div class="w87v"><div' . self::wrap( 'post', $a, $news ? 'is-announcement' : 'is-article', array(), $mark ) . '>' . $html . '</div></div>';
 	}
 
 	/**
