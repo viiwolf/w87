@@ -1,5 +1,9 @@
 # W87 repository changelog
 
+## CI: W87 Kit commands restored (10 Dec 2026)
+
+- composer.json gets back `kit`, `kit-check`, `cs-kit` and `test-kit`, which the README, the Kit README and the checks workflow already use. CI had stopped at `composer kit-check` on every push since.
+
 ## Koller kit only for Koller: Core 0.29.0, Tema 1.0.7 (10 Dec 2026)
 
 - Tema kits can list the sites they are for; the Corporate kit (KollerSearch.com) is limited to kollersearch.com and staging.wolf1987.com.
