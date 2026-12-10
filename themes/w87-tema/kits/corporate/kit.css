@@ -48,7 +48,7 @@ body :is(h1, h2, h3, h4, .w87v-h) { text-transform: none; letter-spacing: -0.01e
 .k-cta-right > .w87v-el:not(.w87v-button) { flex: 0 0 100%; }
 
 /* Header: navy bar, white menu, accent underline that grows on hover. */
-.tema-header { position: relative; background: var(--k-navy); border-bottom: 0; color: #fff; backdrop-filter: none; }
+.tema-header.k-header { position: relative; background: var(--k-navy); border-bottom: 0; color: #fff; backdrop-filter: none; }
 .admin-bar .tema-header { top: 0; }
 .tema-header .wp-block-site-logo img { border-radius: 0; box-shadow: none; }
 .tema-header .tema-wordmark,
@@ -120,3 +120,8 @@ body:is(.home, .k-light-header) .tema-header .current-menu-item > .wp-block-navi
 .k-cta .w87v-h.is-bar { padding-left: 16px; color: #fff; }
 .k-cta-right { padding-left: 32px; border-left: 1px solid rgba(255, 255, 255, 0.18); }
 @media (max-width: 782px) { .k-cta-right { padding-left: 0; border-left: 0; } .k-purpose-text { padding: 72px 20px; } .k-stats .k-stat-col + .k-stat-col { border-left: 0; padding-left: 0; } }
+
+/* Placement cards: client logos turn white on the navy panel. */
+.w87v-posts .w87v-posts__media { background: linear-gradient(120deg, var(--k-navy) 35%, color-mix(in srgb, var(--k-navy) 60%, transparent)), var(--k-navy); }
+.w87v-posts__pic img { filter: grayscale(1) invert(1) brightness(1.9) contrast(1.5); mix-blend-mode: screen; }
+.tema-header .wp-block-site-logo img, .tema-footer .wp-block-site-logo img { border-radius: 0 !important; box-shadow: none !important; }
