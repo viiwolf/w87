@@ -3,7 +3,7 @@ Contributors: wolf1987
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.2
+Stable tag: 0.4.3
 License: GPLv2 or later
 
 The W87 visual builder.
@@ -24,9 +24,12 @@ The W87 visual builder.
 
 == Changelog ==
 
+= 0.4.3 =
+* Posts element: the logo panel link is no longer underlined, so a client name shows cleanly.
+
 = 0.4.2 =
 * Columns get the Advanced fields (anchor, CSS class, hide on phones), so kit classes on columns are kept.
-* Posts element: a post without a featured image shows its client name (the w87_client field) in the logo panel (no link underline).
+* Posts element: a post without a featured image shows its client name (the w87_client field) in the logo panel.
 * Primary button shadow follows the brand colour instead of a fixed magenta.
 
 = 0.4.1 =

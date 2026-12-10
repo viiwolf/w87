@@ -3,7 +3,7 @@
  * Plugin Name:       W87 Viza
  * Plugin URI:        https://core.wolf1987.com/platform/
  * Description:       The W87 visual builder. Build pages live on the page with sections, columns and W87 elements; layouts are stored as [w87_*] shortcodes in the page content. Drafts save as you work and only Publish changes the live page. The W87 blocks from Viza 0.1 keep working in the block editor.
- * Version:           0.4.2
+ * Version:           0.4.3
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            Wolf 1987
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'W87_VIZA_VERSION', '0.4.2' );
+define( 'W87_VIZA_VERSION', '0.4.3' );
 define( 'W87_VIZA_FILE', __FILE__ );
 define( 'W87_VIZA_URL', plugin_dir_url( __FILE__ ) );
 define( 'W87_VIZA_DIR', plugin_dir_path( __FILE__ ) );
