@@ -1,5 +1,9 @@
 # W87 repository changelog
 
+## W87 Viza 0.5.1 (10 Dec 2026)
+
+- Post list: pick posts by ID, split titles into client and role, optional arrow; post page accepts several split words. Made while matching the Koller Search replica to kollersearch.com.
+
 ## Corporate kit finished: Viza 0.5.0, Tema 1.0.6, Core 0.28.0 (9 Dec 2026)
 
 - W87 Viza 0.5.0: built-in contact form in the Form element (email to the owner, copies under Messages, spam protection without a plugin), and the Post page element for single posts.

@@ -3,7 +3,7 @@ Contributors: wolf1987
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.5.0
+Stable tag: 0.5.1
 License: GPLv2 or later
 
 The W87 visual builder.
@@ -23,6 +23,12 @@ The W87 visual builder.
 * The W87 blocks from Viza 0.1 (Hero, Grid, Card, Testimonial, Pricing, Team, Call to Action, Icon, Map) keep working in the block editor.
 
 == Changelog ==
+
+= 0.5.1 =
+* Post list: "Show these posts" picks posts by ID, in the order given, in place of the latest posts.
+* Post list: "Split titles at" (for example Hires|Appoints) shows the part before the word in bold and the rest on its own line, as client and role.
+* Post list: an optional arrow after each post.
+* Post page: several split words, separated by |.
 
 = 0.5.0 =
 * Form element: a built-in contact form (name, email, optional phone and company, message). Messages are emailed to the address set on the element, or the site's admin email, with Reply-To set to the visitor. Every message is also kept under Messages in the dashboard, so nothing is lost if the host can't send email.

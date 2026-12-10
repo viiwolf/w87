@@ -417,6 +417,9 @@ final class W87_Viza_Elements {
 						'eyebrow'  => array( 'text', __( 'Small label on each post', 'w87-viza' ), 'content', '', '' ),
 						'link'     => array( 'text', __( 'Link text', 'w87-viza' ), 'content', '', __( 'Read more', 'w87-viza' ) ),
 						'exclude'  => array( 'toggle', __( 'Leave out the post being viewed', 'w87-viza' ), 'content', '', '1' ),
+						'ids'      => array( 'text', __( 'Show these posts', 'w87-viza' ), 'content', '', '', array( 'help' => __( 'Optional. Post IDs, separated by commas, shown in this order in place of the latest posts.', 'w87-viza' ) ) ),
+						'split'    => array( 'text', __( 'Split titles at', 'w87-viza' ), 'content', '', '', array( 'help' => __( 'Optional. A word such as "Hires" (several: Hires|Appoints): the part before it shows in bold, the rest on its own line.', 'w87-viza' ) ) ),
+						'arrow'    => array( 'toggle', __( 'Arrow after each post', 'w87-viza' ), 'style', '', '' ),
 						'look'     => array( 'select', __( 'Layout', 'w87-viza' ), 'layout', __( 'Size', 'w87-viza' ), 'cards', array( 'options' => array( 'cards' => __( 'Cards with picture', 'w87-viza' ), 'tiles' => __( 'Small tiles in a row', 'w87-viza' ), 'rows' => __( 'Compact rows', 'w87-viza' ) ) ) ),
 						'columns'  => array( 'range', __( 'Per row', 'w87-viza' ), 'layout', __( 'Size', 'w87-viza' ), '2', array( 'min' => 1, 'max' => 4, 'step' => 1 ) ),
 					),
@@ -432,7 +435,7 @@ final class W87_Viza_Elements {
 					array(
 						'category'  => array( 'select', __( 'Announcement category', 'w87-viza' ), 'content', '', '', array( 'options' => self::category_options( __( 'None', 'w87-viza' ) ), 'help' => __( 'Posts in this category get the announcement layout: client panel, details and related announcements. Other posts show as articles.', 'w87-viza' ) ) ),
 						'eyebrow'   => array( 'text', __( 'Label above the title', 'w87-viza' ), 'content', '', '', array( 'help' => __( 'On announcements. Other posts, and announcements when this is empty, show their category.', 'w87-viza' ) ) ),
-						'split'     => array( 'text', __( 'Word between client and role in titles', 'w87-viza' ), 'content', '', '', array( 'help' => __( 'For example "Hires" in "Acme Hires Chief Executive Officer".', 'w87-viza' ) ) ),
+						'split'     => array( 'text', __( 'Word between client and role in titles', 'w87-viza' ), 'content', '', '', array( 'help' => __( 'For example "Hires" in "Acme Hires Chief Executive Officer". Separate several with |, for example Hires|Appoints.', 'w87-viza' ) ) ),
 						'fallback'  => array( 'textarea', __( 'Text when an announcement has none', 'w87-viza' ), 'content', '', '', array( 'help' => __( 'Use {site}, {client} and {role}.', 'w87-viza' ) ) ),
 						'status'    => array( 'text', __( 'Status line', 'w87-viza' ), 'content', '', __( 'Completed', 'w87-viza' ) ),
 						'related'   => array( 'range', __( 'Related posts', 'w87-viza' ), 'content', '', '3', array( 'min' => 0, 'max' => 8, 'step' => 1 ) ),
@@ -1350,7 +1353,12 @@ final class W87_Viza_Elements {
 			'ignore_sticky_posts' => true,
 			'no_found_rows'       => true,
 		);
-		if ( '' !== $a['category'] ) {
+		$ids = array_values( array_filter( array_map( 'absint', explode( ',', (string) $a['ids'] ) ) ) );
+		if ( $ids ) {
+			$query['post__in']       = $ids;
+			$query['orderby']        = 'post__in';
+			$query['posts_per_page'] = count( $ids );
+		} elseif ( '' !== $a['category'] ) {
 			$query['category_name'] = $a['category'];
 		}
 		$current = (int) get_queried_object_id();
@@ -1370,9 +1378,11 @@ final class W87_Viza_Elements {
 			$pic   = '<span class="w87v-posts__pic">' . ( $thumb ? '<img src="' . esc_url( $thumb ) . '" alt="" loading="lazy" decoding="async">' : ( '' !== $name ? '<span class="w87v-posts__name">' . esc_html( $name ) . '</span>' : '' ) ) . '</span>';
 			$li   .= '<li' . ( $n >= $show ? ' hidden' : '' ) . '><a class="w87v-posts__media" href="' . esc_url( $url ) . '" tabindex="-1" aria-hidden="true">' . $pic . '</a><div class="w87v-posts__body">'
 				. ( '' !== $a['eyebrow'] ? '<p class="w87v-posts__eyebrow">' . esc_html( $a['eyebrow'] ) . '</p>' : '' )
-				. '<h3 class="w87v-posts__title"><a href="' . esc_url( $url ) . '">' . esc_html( $title ) . '</a></h3>'
+				. '<h3 class="w87v-posts__title"><a href="' . esc_url( $url ) . '">' . self::split_title( $title, $a['split'] ) . '</a></h3>'
 				. ( '' !== $a['link'] ? '<a class="w87v-posts__more" href="' . esc_url( $url ) . '">' . esc_html( $a['link'] ) . '<span class="screen-reader-text">: ' . esc_html( $title ) . '</span> <span aria-hidden="true">→</span></a>' : '' )
-				. '</div></li>';
+				. '</div>'
+				. ( '1' === $a['arrow'] ? '<a class="w87v-posts__arrow" href="' . esc_url( $url ) . '" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>' : '' )
+				. '</li>';
 		}
 		$button = '' !== $a['more'] && count( $posts ) > $show ? '<div class="w87v-posts__foot"><button type="button" class="w87v-btn is-primary" data-w87v-more="' . esc_attr( (string) $show ) . '">' . esc_html( $a['more'] ) . ' <span aria-hidden="true">↓</span></button></div>' : '';
 		$style  = array( '--w87v-cols' => (string) max( 1, (int) $a['columns'] ) );
@@ -1393,11 +1403,47 @@ final class W87_Viza_Elements {
 		$client = trim( (string) $client );
 		$role   = '';
 		$split  = trim( (string) $split );
-		if ( '' !== $split && preg_match( '/^(.*?)\s+' . preg_quote( $split, '/' ) . '\s+(.+)$/iu', $title, $m ) ) {
+		if ( '' !== $split && preg_match( '/^(.*?)\s+(?:' . self::split_words( $split ) . ')\s+(.+)$/iu', $title, $m ) ) {
 			$client = '' !== $client ? $client : trim( $m[1] );
 			$role   = trim( $m[2] );
 		}
 		return array( $client, $role );
+	}
+
+	/**
+	 * Split words ("Hires|Appoints") as a regex alternation. Pure.
+	 *
+	 * @param string $split Words separated by |.
+	 * @return string
+	 */
+	private static function split_words( $split ) {
+		$words = array_filter( array_map( 'trim', explode( '|', (string) $split ) ), 'strlen' );
+		return implode(
+			'|',
+			array_map(
+				static function ( $w ) {
+					return preg_quote( $w, '/' );
+				},
+				$words
+			)
+		);
+	}
+
+	/**
+	 * A post title, split at a word into a bold first part and the rest
+	 * ("Acme" / "Hires Chief Executive Officer"). Escaped HTML.
+	 *
+	 * @param string $title Title.
+	 * @param string $split Split word, or "".
+	 * @return string
+	 */
+	private static function split_title( $title, $split ) {
+		$plain = trim( wp_strip_all_tags( html_entity_decode( (string) $title, ENT_QUOTES, 'UTF-8' ) ) );
+		$split = trim( (string) $split );
+		if ( '' !== $split && preg_match( '/^(.*?)\\s+((?:' . self::split_words( $split ) . ')\\s+.+)$/iu', $plain, $m ) ) {
+			return '<span class="w87v-posts__client">' . esc_html( $m[1] ) . '</span> <span class="w87v-posts__role">' . esc_html( $m[2] ) . '</span>';
+		}
+		return esc_html( $plain );
 	}
 
 	/**
