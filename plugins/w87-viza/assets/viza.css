@@ -253,7 +253,7 @@ body:not(.tema-plain-cards) .w87v-card:has(.w87v-card__link):hover { transform: 
 .w87v-posts__list { display: grid; grid-template-columns: repeat(var(--w87v-cols, 2), minmax(0, 1fr)); gap: 20px 24px; margin: 0; padding: 0; list-style: none; }
 .w87v-posts__list li { display: flex; min-width: 0; margin: 0; overflow: hidden; border-radius: var(--w87v-radius); background: #fff; box-shadow: 0 10px 26px -14px rgba(9, 19, 47, 0.35); }
 .w87v-posts__list li[hidden] { display: none; }
-.w87v-posts__media { display: flex; flex: 0 0 34%; align-items: center; justify-content: center; padding: 22px; background: var(--w87v-deep); }
+.w87v-posts__media { display: flex; flex: 0 0 34%; text-decoration: none; align-items: center; justify-content: center; padding: 22px; background: var(--w87v-deep); }
 .w87v-posts__pic { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
 .w87v-posts__pic img { display: block; max-width: 100%; max-height: 64px; object-fit: contain; }
 .w87v-posts__name { color: #fff; font-size: 19px; font-weight: 700; line-height: 1.2; text-align: center; letter-spacing: -0.2px; }

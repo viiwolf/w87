@@ -26,7 +26,7 @@ The W87 visual builder.
 
 = 0.4.2 =
 * Columns get the Advanced fields (anchor, CSS class, hide on phones), so kit classes on columns are kept.
-* Posts element: a post without a featured image shows its client name (the w87_client field) in the logo panel.
+* Posts element: a post without a featured image shows its client name (the w87_client field) in the logo panel (no link underline).
 * Primary button shadow follows the brand colour instead of a fixed magenta.
 
 = 0.4.1 =
