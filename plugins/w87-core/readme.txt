@@ -4,7 +4,7 @@ Tags: admin, dashboard, command center
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.28.1
+Stable tag: 0.29.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,9 @@ Open `/wp-admin/index.php?w87_native=1`, tick "Use the classic WordPress Dashboa
 Users with `manage_options`. Users with `edit_posts` see the Client view. Others keep native WordPress.
 
 == Changelog ==
+
+= 0.29.0 =
+* Tema kits can be limited to named sites. A kit whose kit.json lists "sites" appears (and can be applied or published) only on those addresses; www. and http(s):// are ignored. The Corporate kit, modelled on KollerSearch.com, is now only for kollersearch.com and staging.wolf1987.com.
 
 = 0.28.1 =
 * Site Updates: a site could keep seeing an older release after a new zip was uploaded, because a cache in front of the hub answered with the earlier offer. The hub now marks offers as never-cache, each package link carries its version, and sites ask with a fresh address every time.

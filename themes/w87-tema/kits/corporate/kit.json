@@ -2,6 +2,10 @@
 	"name": "Corporate",
 	"industry": "Corporate & professional services",
 	"tagline": "Executive search, recruiting and professional firms",
+	"sites": [
+		"kollersearch.com",
+		"staging.wolf1987.com"
+	],
 	"description": "A complete corporate website modelled exactly on KollerSearch.com: photo heroes that fade from navy, practice areas, a client logo wall with filters and search, a placements list with Load more, placement pages, team profiles and a contact page with a working form. Every page is built in W87 Viza. Installing it also sets up the client Command Center (the Guided template from Koller Search) with its quick actions.",
 	"cover": "",
 	"features": [

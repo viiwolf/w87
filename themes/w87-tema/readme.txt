@@ -4,6 +4,9 @@ The W87 block theme: industry site kits, patterns, templates and global sections
 
 == Changelog ==
 
+= 1.0.7 =
+* The Corporate kit is Koller Search's: it now shows only on kollersearch.com and staging.wolf1987.com. Other sites don't see it under Tema → Site kits. Needs W87 Core 0.29.0 (older Core still lists it everywhere).
+
 = 1.0.6 =
 * Corporate kit: the same navy header on every page (the home and contact pages no longer switch to a white header).
 * Corporate kit finished: the Contact page's form works (built into W87 Viza 0.5.0, no form plugin), and placement pages follow KollerSearch.com: a navy hero, the date, the announcement or a one-line summary, a client panel with logo or name, Client, Role and Status, and three related placements. Other posts show as articles. Needs W87 Viza 0.5.0 and W87 Core 0.28.0.

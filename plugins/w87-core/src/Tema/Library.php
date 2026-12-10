@@ -240,12 +240,14 @@ class Library {
 	}
 
 	/**
-	 * Site kits from kits/<slug>/kit.json.
+	 * Site kits from kits/<slug>/kit.json that this site may use. A kit
+	 * whose manifest lists "sites" exists only on those addresses.
 	 *
 	 * @return array<string,array> Keyed by kit slug.
 	 */
 	public static function kits() {
-		$dir = self::dir();
+		$host = \W87\Core\Reporting\Hub::host( home_url() );
+		$dir  = self::dir();
 		$out = array();
 		if ( '' === $dir ) {
 			return $out;
@@ -253,7 +255,7 @@ class Library {
 		foreach ( (array) glob( $dir . 'kits/*/kit.json' ) as $file ) {
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local theme file.
 			$kit = self::clean_kit( json_decode( (string) file_get_contents( $file ), true ), basename( dirname( $file ) ) );
-			if ( $kit ) {
+			if ( $kit && self::kit_allowed( $kit, $host ) ) {
 				$kit['dir']          = trailingslashit( dirname( $file ) );
 				$kit['parts']        = array_values(
 					array_filter(
@@ -267,6 +269,37 @@ class Library {
 			}
 		}
 		return $out;
+	}
+
+	/**
+	 * Whether a kit may be used on a site. Kits without a "sites" list are
+	 * for every site. Pure.
+	 *
+	 * @param array  $kit  Cleaned kit.
+	 * @param string $host Site host, lower case, without "www.".
+	 * @return bool
+	 */
+	public static function kit_allowed( array $kit, $host ) {
+		return empty( $kit['sites'] ) || in_array( strtolower( preg_replace( '/^www\./i', '', (string) $host ) ), $kit['sites'], true );
+	}
+
+	/**
+	 * Hosts from a kit's "sites" list: lower case, without "www.". Pure.
+	 *
+	 * @param mixed $raw Manifest value.
+	 * @return string[]
+	 */
+	public static function clean_sites( $raw ) {
+		$out = array();
+		foreach ( is_array( $raw ) ? array_slice( $raw, 0, 20 ) : array() as $site ) {
+			$site = strtolower( trim( (string) ( is_scalar( $site ) ? $site : '' ) ) );
+			$site = preg_replace( '#^https?://#', '', $site );
+			$site = preg_replace( '/^www\./', '', (string) strtok( $site, '/' ) );
+			if ( preg_match( '/^[a-z0-9.-]+\.[a-z]{2,}$/', $site ) ) {
+				$out[] = $site;
+			}
+		}
+		return array_values( array_unique( $out ) );
 	}
 
 	/**
@@ -343,6 +376,7 @@ class Library {
 			'colors'      => $colors,
 			'menu'        => self::clean_menu( isset( $raw['menu'] ) ? $raw['menu'] : array(), $pages ),
 			'backend'     => self::clean_backend( isset( $raw['backend'] ) ? $raw['backend'] : array() ),
+			'sites'       => self::clean_sites( isset( $raw['sites'] ) ? $raw['sites'] : array() ),
 		);
 	}
 

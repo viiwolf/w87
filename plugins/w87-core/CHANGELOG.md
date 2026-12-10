@@ -2,6 +2,11 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.29.0
+
+### Added
+- **Kits for named sites.** `Library::clean_sites()` reads a kit's `sites` list (hosts; scheme, `www.` and paths dropped; up to 20). `Library::kit_allowed()` lets a kit with a list show only on those hosts. `Library::kits()` skips kits this site may not use, so the Tema screen, preview, apply, publish, kit styles and new parts all follow it.
+
 ## 0.28.1
 
 ### Fixed

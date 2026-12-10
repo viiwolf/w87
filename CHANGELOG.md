@@ -1,5 +1,10 @@
 # W87 repository changelog
 
+## Koller kit only for Koller: Core 0.29.0, Tema 1.0.7 (10 Dec 2026)
+
+- Tema kits can list the sites they are for; the Corporate kit (KollerSearch.com) is limited to kollersearch.com and staging.wolf1987.com.
+- Core 0.28.1 (folded in): Site Updates offers are never cached, package links carry their version, and sites check with a fresh address.
+
 ## W87 Viza 0.5.2 (10 Dec 2026)
 
 - Contact form gets a human check (a small sum, on by default) and the KollerSearch.com field order: Name | Company, Email | Phone.
