@@ -1,5 +1,9 @@
 # W87 repository changelog
 
+## W87 Viza 0.5.2 (10 Dec 2026)
+
+- Contact form gets a human check (a small sum, on by default) and the KollerSearch.com field order: Name | Company, Email | Phone.
+
 ## W87 Viza 0.5.1 (10 Dec 2026)
 
 - Post list: pick posts by ID, split titles into client and role, optional arrow; post page accepts several split words. Made while matching the Koller Search replica to kollersearch.com.

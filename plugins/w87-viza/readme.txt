@@ -3,7 +3,7 @@ Contributors: wolf1987
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.5.1
+Stable tag: 0.5.2
 License: GPLv2 or later
 
 The W87 visual builder.
@@ -23,6 +23,10 @@ The W87 visual builder.
 * The W87 blocks from Viza 0.1 (Hero, Grid, Card, Testimonial, Pricing, Team, Call to Action, Icon, Map) keep working in the block editor.
 
 == Changelog ==
+
+= 0.5.2 =
+* Contact form: a human check ("Human check: 5 + 7 = ?"), on by default and switchable in the Form element. The numbers come from the form's signed time stamp, so the answer is checked without storing anything and cached pages keep working. A wrong answer brings the visitor back with a clear note.
+* Contact form fields read across in pairs like KollerSearch.com: Name | Company, then Email | Phone.
 
 = 0.5.1 =
 * Post list: "Show these posts" picks posts by ID, in the order given, in place of the latest posts.

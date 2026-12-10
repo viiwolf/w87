@@ -5,8 +5,8 @@
  *
  * Each message is also kept as a private "Message" in the admin, so nothing
  * is lost when the host cannot send email. Spam is held back by a hidden
- * field, a signed time stamp (too fast or too old is refused) and a limit
- * per visitor. The recipient never appears in the page: the handler reads
+ * field, a signed time stamp (too fast or too old is refused), an optional
+ * human check (a small sum) and a limit per visitor. The recipient never appears in the page: the handler reads
  * it from the saved page layout.
  *
  * @package W87Viza
@@ -108,6 +108,7 @@ final class W87_Viza_Form {
 				'invalid' => __( 'Please fill in your name, a valid email address and your message.', 'w87-viza' ),
 				'slow'    => __( 'Please try again in a few minutes.', 'w87-viza' ),
 				'expired' => __( 'This page was open for a long time. Please send your message again.', 'w87-viza' ),
+				'check'   => __( 'The answer to the human check was not right. Please try again.', 'w87-viza' ),
 				'error'   => __( 'Sorry, your message could not be sent. Please try again or email us directly.', 'w87-viza' ),
 			);
 			$text = isset( $msgs[ $status ] ) ? $msgs[ $status ] : $msgs['error'];
@@ -135,21 +136,41 @@ final class W87_Viza_Form {
 		$html .= '<input type="hidden" name="w87vz_n" value="' . esc_attr( $n ) . '">';
 		$html .= '<input type="hidden" name="w87vz_token" value="' . esc_attr( $token ) . '">';
 		$html .= '<div class="w87v-form__grid">';
+		// Rows read across: Name | Company, then Email | Phone.
 		$html .= $field( 'name', $a['label_name'], 'text', 'name', true );
+		if ( '1' === $a['company'] ) {
+			$html .= $field( 'company', $a['label_company'], 'text', 'organization', false );
+		}
 		$html .= $field( 'email', $a['label_email'], 'email', 'email', true );
 		if ( '1' === $a['phone'] ) {
 			$html .= $field( 'phone', $a['label_phone'], 'tel', 'tel', false );
 		}
-		if ( '1' === $a['company'] ) {
-			$html .= $field( 'company', $a['label_company'], 'text', 'organization', false );
-		}
 		$html .= '</div>';
 		$html .= $field( 'message', $a['label_message'], 'textarea', 'off', true );
+		if ( '1' === $a['check'] ) {
+			list( $x, $y ) = self::sum( $ts );
+			$id            = $uid . '-check';
+			/* translators: 1: label, 2: first number, 3: second number. */
+			$ask   = sprintf( __( '%1$s: %2$d + %3$d = ?', 'w87-viza' ), $a['label_check'], $x, $y );
+			$html .= '<p class="w87v-form__field is-check"><label for="' . esc_attr( $id ) . '">' . esc_html( $ask ) . ' ' . $req . '</label><input type="text" id="' . esc_attr( $id ) . '" name="w87vz_check" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" required aria-required="true"></p>';
+		}
 		// Hidden from people; bots fill it in.
 		$html .= '<p class="w87v-form__hp" aria-hidden="true"><label for="' . esc_attr( $uid ) . '-website">Website</label><input type="text" id="' . esc_attr( $uid ) . '-website" name="w87vz_website" tabindex="-1" autocomplete="off"></p>';
 		$html .= '<p class="w87v-form__actions"><button type="submit" class="w87v-btn is-primary w87v-form__send"' . ( $edit ? ' disabled' : '' ) . '>' . esc_html( $a['button'] ) . '</button></p>';
 		$html .= '</form></div>';
 		return $html;
+	}
+
+	/**
+	 * The two numbers of the human check, fixed by the signed time stamp, so
+	 * the answer needs no storage and works on cached pages.
+	 *
+	 * @param int $ts Time stamp.
+	 * @return int[]
+	 */
+	public static function sum( $ts ) {
+		$h = hexdec( substr( wp_hash( 'w87vz-check|' . (int) $ts, 'nonce' ), 0, 4 ) );
+		return array( 2 + ( $h % 8 ), 3 + ( intdiv( $h, 8 ) % 7 ) );
 	}
 
 	/**
@@ -255,6 +276,14 @@ final class W87_Viza_Form {
 		}
 		if ( $now - $ts < self::MIN_TIME ) {
 			$go( 'sent' ); // Too fast for a person.
+		}
+
+		if ( '1' === $a['check'] ) {
+			list( $x, $y ) = self::sum( $ts );
+			$answer        = isset( $_POST['w87vz_check'] ) ? (int) preg_replace( '/[^0-9]/', '', (string) wp_unslash( $_POST['w87vz_check'] ) ) : -1;
+			if ( $answer !== $x + $y ) {
+				$go( 'check' );
+			}
 		}
 
 		$who  = 'w87vz_rate_' . substr( wp_hash( self::ip() ), 0, 16 );

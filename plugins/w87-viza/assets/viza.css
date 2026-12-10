@@ -316,6 +316,7 @@ body.w87v-page .wp-block-post-content.has-global-padding:has(> .w87v) { padding-
 .w87v-form__field { display: grid; gap: 7px; margin: 0; }
 .w87v-form__field label { font-size: 15px; font-weight: 600; color: inherit; }
 .w87v-form__req { color: var(--w87v-primary); }
+.w87v-form__field.is-check input { max-width: 120px; }
 .w87v-form__field input,
 .w87v-form__field textarea {
 	width: 100%;

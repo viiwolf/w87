@@ -330,6 +330,8 @@ final class W87_Viza_Elements {
 						'label_phone'   => array( 'text', __( 'Phone label', 'w87-viza' ), 'content', __( 'Fields', 'w87-viza' ), __( 'Phone', 'w87-viza' ), array( 'show' => array( 'phone' => '1' ) ) ),
 						'label_company' => array( 'text', __( 'Company label', 'w87-viza' ), 'content', __( 'Fields', 'w87-viza' ), __( 'Company', 'w87-viza' ), array( 'show' => array( 'company' => '1' ) ) ),
 						'label_message' => array( 'text', __( 'Message label', 'w87-viza' ), 'content', __( 'Fields', 'w87-viza' ), __( 'Message', 'w87-viza' ) ),
+						'check'         => array( 'toggle', __( 'Human check (a small sum)', 'w87-viza' ), 'content', __( 'Fields', 'w87-viza' ), '1' ),
+						'label_check'   => array( 'text', __( 'Human check label', 'w87-viza' ), 'content', __( 'Fields', 'w87-viza' ), __( 'Human check', 'w87-viza' ), array( 'show' => array( 'check' => '1' ) ) ),
 						'shortcode'     => array( 'text', __( 'Use a form plugin instead', 'w87-viza' ), 'content', __( 'Form plugin', 'w87-viza' ), '', array( 'help' => __( 'Optional. Paste a form plugin\'s shortcode, for example [contact-form-7 id="34"], to show that form in place of the built-in one.', 'w87-viza' ) ) ),
 					),
 					$common
