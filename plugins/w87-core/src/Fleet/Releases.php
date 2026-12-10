@@ -290,7 +290,8 @@ final class Releases {
 					'version' => $release['version'],
 					'sha256'  => $release['sha256'],
 					'size'    => (int) $release['size'],
-					'package' => rest_url( 'w87/v1/fleet/package/' . $release['type'] . '/' . $release['slug'] ),
+					// The version in the link means a cache in front of the hub can never hand out an older zip.
+					'package' => add_query_arg( 'v', substr( (string) $release['sha256'], 0, 12 ), rest_url( 'w87/v1/fleet/package/' . $release['type'] . '/' . $release['slug'] ) ),
 				);
 			}
 		}
@@ -320,12 +321,18 @@ final class Releases {
 		if ( ! $site ) {
 			return new \WP_Error( 'w87_report_key', __( 'This key is not connected.', 'w87-core' ), array( 'status' => 401 ) );
 		}
-		return rest_ensure_response(
+		$response = rest_ensure_response(
 			array(
 				'fleet'  => 1,
 				'offers' => self::offers_for( $site ),
 			)
 		);
+		// Offers change whenever a release or its sites change: never cache them.
+		foreach ( wp_get_nocache_headers() as $name => $value ) {
+			$response->header( $name, $value );
+		}
+		$response->header( 'Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0, private' );
+		return $response;
 	}
 
 	/**

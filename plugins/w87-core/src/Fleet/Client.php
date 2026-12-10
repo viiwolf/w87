@@ -232,12 +232,17 @@ final class Client {
 			$site = $this->hub->site_for_key( $settings['key'] );
 			return $this->finish( $state, $site ? Releases::offers_for( $site ) : array(), $site ? '' : __( 'This key is not connected.', 'w87-core' ) );
 		}
+		// A fresh address each time, so a page cache on the hub's host cannot answer with old offers.
 		$response = wp_remote_get(
-			$settings['hub'] . '/wp-json/w87/v1/fleet/offers',
+			add_query_arg( 'w87t', time(), $settings['hub'] . '/wp-json/w87/v1/fleet/offers' ),
 			array(
 				'timeout'     => 15,
 				'redirection' => 0,
-				'headers'     => array( 'Authorization' => 'Bearer ' . $settings['key'] ),
+				'headers'     => array(
+					'Authorization' => 'Bearer ' . $settings['key'],
+					'Cache-Control' => 'no-cache',
+					'Pragma'        => 'no-cache',
+				),
 			)
 		);
 		$code = is_wp_error( $response ) ? 0 : (int) wp_remote_retrieve_response_code( $response );

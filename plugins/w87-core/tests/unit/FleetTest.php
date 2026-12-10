@@ -77,6 +77,13 @@ class FleetTest extends W87_Core_TestCase {
 		$this->assertSame( 'w87-core', $out[0]['slug'] );
 	}
 
+	public function test_clean_offers_keeps_versioned_package_links() {
+		$offer = array( 'type' => 'plugin', 'slug' => 'w87-viza', 'version' => '0.5.2', 'sha256' => str_repeat( 'b', 64 ), 'package' => 'https://hub.test/wp-json/w87/v1/fleet/package/plugin/w87-viza?v=bbbbbbbbbbbb' );
+		$out   = Client::clean_offers( array( $offer ), 'https://hub.test' );
+		$this->assertCount( 1, $out );
+		$this->assertStringContainsString( 'v=bbbbbbbbbbbb', $out[0]['package'] );
+	}
+
 	public function test_report_carries_w87_versions_and_mode() {
 		$r = Hub::clean(
 			array(

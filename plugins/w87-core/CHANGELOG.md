@@ -2,6 +2,11 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.28.1
+
+### Fixed
+- **Stale update offers.** `Releases::rest_offers()` sends no-cache headers (`Cache-Control: no-store …`). `Releases::offers_for()` adds `?v=` (first 12 of the SHA-256) to each package link. `Client::refresh()` adds `w87t=<time>` and `Cache-Control: no-cache` to its request. Seen on core.wolf1987.com: staging kept receiving Viza 0.5.1 after 0.5.2 was uploaded.
+
 ## 0.28.0
 
 ### Added
