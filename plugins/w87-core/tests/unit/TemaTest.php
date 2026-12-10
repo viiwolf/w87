@@ -92,6 +92,14 @@ class TemaTest extends W87_Core_TestCase {
 		$this->assertStringNotContainsString( '{{', $out );
 	}
 
+	public function test_every_kit_folder_has_a_manifest() {
+		$kits = glob( dirname( __DIR__, 4 ) . '/themes/w87-tema/kits/*', GLOB_ONLYDIR );
+		$this->assertNotEmpty( $kits );
+		foreach ( $kits as $dir ) {
+			$this->assertFileExists( $dir . '/kit.json', basename( $dir ) . ' has no kit.json.' );
+		}
+	}
+
 	public function test_kit_sites_limit_where_a_kit_shows() {
 		\Brain\Monkey\Functions\when( 'sanitize_title' )->alias(
 			static function ( $s ) {

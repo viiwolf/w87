@@ -4,6 +4,9 @@ The W87 block theme: industry site kits, patterns, templates and global sections
 
 == Changelog ==
 
+= 1.0.8 =
+* The Wellness kit is whole again: its kit.json, header, footer and images had been dropped by mistake in 1.0.5, leaving only its pages, so it didn't show under Tema → Site kits.
+
 = 1.0.7 =
 * The Corporate kit is Koller Search's: it now shows only on kollersearch.com and staging.wolf1987.com. Other sites don't see it under Tema → Site kits. Needs W87 Core 0.29.0 (older Core still lists it everywhere).
 
