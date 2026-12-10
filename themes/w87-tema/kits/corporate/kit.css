@@ -63,10 +63,6 @@ body :is(h1, h2, h3, h4, .w87v-h) { text-transform: none; letter-spacing: -0.01e
 .tema-header-cta { display: none; }
 @media (prefers-reduced-motion: reduce) { .tema-header .wp-block-navigation-item__content::after { transition: none; } }
 
-/* Light header on the home and contact pages. */
-body:is(.home, .k-light-header) .tema-header { background: #fff; box-shadow: 0 1px 0 rgba(10, 37, 64, 0.08); }
-body:is(.home, .k-light-header) .tema-header .wp-block-navigation { color: var(--k-navy); }
-body:is(.home, .k-light-header) .tema-header .current-menu-item > .wp-block-navigation-item__content { padding: 6px 12px; border-bottom: 3px solid var(--k-accent); border-radius: 2px; background: color-mix(in srgb, var(--k-accent) 16%, #fff); color: var(--k-navy); }
 
 /* Footer: navy, one row. */
 .tema-footer { background: var(--k-navy) !important; color: #fff; }

@@ -5,6 +5,7 @@ The W87 block theme: industry site kits, patterns, templates and global sections
 == Changelog ==
 
 = 1.0.6 =
+* Corporate kit: the same navy header on every page (the home and contact pages no longer switch to a white header).
 * Corporate kit finished: the Contact page's form works (built into W87 Viza 0.5.0, no form plugin), and placement pages follow KollerSearch.com: a navy hero, the date, the announcement or a one-line summary, a client panel with logo or name, Client, Role and Status, and three related placements. Other posts show as articles. Needs W87 Viza 0.5.0 and W87 Core 0.28.0.
 * The single post template's body is now the "Post" template part, so a kit (or the Site Editor) can give posts their own layout. Unchanged for sites that don't.
 * Favicon: when no Site Icon is set in WordPress, the browser icon is the Noto favicon (or the Noto mark), the same way the logo already falls back to Noto.
