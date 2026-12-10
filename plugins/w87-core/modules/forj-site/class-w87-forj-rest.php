@@ -33,13 +33,13 @@ final class W87_Forj_Rest {
 			return current_user_can( 'manage_options' );
 		};
 		$map   = array(
-			'/job'          => array( 'GET', 'job' ),
-			'/job/package'  => array( 'POST', 'package' ),
-			'/job/restore'  => array( 'POST', 'restore' ),
-			'/job/step'     => array( 'POST', 'step' ),
-			'/job/clear'    => array( 'POST', 'clear' ),
-			'/checks'       => array( 'POST', 'checks' ),
-			'/site/test'    => array( 'POST', 'test' ),
+			'/job'         => array( 'GET', 'job' ),
+			'/job/package' => array( 'POST', 'package' ),
+			'/job/restore' => array( 'POST', 'restore' ),
+			'/job/step'    => array( 'POST', 'step' ),
+			'/job/clear'   => array( 'POST', 'clear' ),
+			'/checks'      => array( 'POST', 'checks' ),
+			'/site/test'   => array( 'POST', 'test' ),
 		);
 		foreach ( $map as $route => $m ) {
 			register_rest_route(

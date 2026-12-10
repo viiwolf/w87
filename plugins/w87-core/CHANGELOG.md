@@ -2,6 +2,11 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.29.1
+
+### Fixed
+- Coding standards pass again (CI had not reached them since the Forj merge). No visible change. The upload check confirms `$_FILES['packages']['tmp_name']` exists before reading it, and Client Command Center text uses `wp_strip_all_tags()`.
+
 ## 0.29.0
 
 ### Added

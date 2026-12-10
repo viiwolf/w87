@@ -255,12 +255,22 @@ final class W87_Forj_Store {
 		$new = array_merge( $old, array_intersect_key( $in, array_flip( array( 'name', 'package', 'site', 'checks', 'checked', 'reviewed', 'approved_by', 'approved_at', 'diff' ) ) ) );
 		// A new package or destination needs fresh checks and approval.
 		if ( ( isset( $in['package'] ) && ( ! isset( $old['package'] ) || $old['package'] !== $in['package'] ) ) || ( isset( $in['site'] ) && ( ! isset( $old['site'] ) || $old['site'] !== $in['site'] ) ) ) {
-			$new = array_merge( $new, array( 'checks' => array(), 'checked' => '', 'reviewed' => 0, 'approved_by' => 0, 'approved_at' => '', 'diff' => array() ) );
+			$new = array_merge(
+				$new,
+				array(
+					'checks'      => array(),
+					'checked'     => '',
+					'reviewed'    => 0,
+					'approved_by' => 0,
+					'approved_at' => '',
+					'diff'        => array(),
+				)
+			);
 		}
-		$new['name']   = sanitize_text_field( isset( $new['name'] ) && '' !== $new['name'] ? $new['name'] : __( 'Release', 'w87-core' ) );
-		$new['id']     = $id;
+		$new['name']    = sanitize_text_field( isset( $new['name'] ) && '' !== $new['name'] ? $new['name'] : __( 'Release', 'w87-core' ) );
+		$new['id']      = $id;
 		$new['updated'] = gmdate( 'Y-m-d H:i:s' );
-		$all[ $id ]    = $new;
+		$all[ $id ]     = $new;
 		update_option( self::PLANS, $all, false );
 		return $id;
 	}
@@ -307,8 +317,8 @@ final class W87_Forj_Store {
 	 * @return string ID.
 	 */
 	public static function save_site( array $site ) {
-		$all = self::sites();
-		$id  = ! empty( $site['id'] ) ? $site['id'] : 's' . substr( md5( $site['url'] ), 0, 10 );
+		$all        = self::sites();
+		$id         = ! empty( $site['id'] ) ? $site['id'] : 's' . substr( md5( $site['url'] ), 0, 10 );
 		$all[ $id ] = array_merge( isset( $all[ $id ] ) ? $all[ $id ] : array(), $site, array( 'id' => $id ) );
 		update_option( self::SITES, $all, false );
 		return $id;
@@ -350,7 +360,21 @@ final class W87_Forj_Store {
 	 * @return string
 	 */
 	public static function connection_key( $url, $key ) {
-		return 'forj1.' . rtrim( strtr( base64_encode( wp_json_encode( array( 'u' => $url, 'k' => $key ) ) ), '+/', '-_' ), '=' ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions
+		return 'forj1.' . rtrim(
+			strtr(
+				base64_encode( // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- URL-safe connection key, not code.
+					wp_json_encode(
+						array(
+							'u' => $url,
+							'k' => $key,
+						)
+					)
+				),
+				'+/',
+				'-_'
+			),
+			'='
+		); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions
 	}
 
 	/**

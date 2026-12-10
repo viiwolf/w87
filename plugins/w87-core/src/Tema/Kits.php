@@ -23,7 +23,7 @@ class Kits {
 
 	const OPTION = 'w87_tema_kits';
 
-	const META   = '_w87_tema_kit';
+	const META = '_w87_tema_kit';
 
 	/**
 	 * W87 Viza's page marker.
@@ -376,8 +376,8 @@ class Kits {
 		if ( empty( $backend['command_center'] ) || ! class_exists( '\W87\Core\ClientCenter' ) ) {
 			return;
 		}
-		$plugin  = \W87\Core\Plugin::instance();
-		$profile = $plugin->profile()->get();
+		$plugin                        = \W87\Core\Plugin::instance();
+		$profile                       = $plugin->profile()->get();
 		$profile['client']['template'] = \W87\Core\ClientCenter::GUIDED;
 		$profile['client']['guided']   = \W87\Core\ClientCenter::sanitize( self::cc_paths( $backend['command_center'], $ids ) );
 		$plugin->profile()->import( (string) wp_json_encode( \W87\Core\Profile\Profile::envelope( $profile, W87_CORE_VERSION, time() ) ) );

@@ -1,8 +1,11 @@
 # W87 repository changelog
 
-## CI: W87 Kit commands restored (10 Dec 2026)
+## CI green again; W87 Core 0.29.1 (10 Dec 2026)
 
 - composer.json gets back `kit`, `kit-check`, `cs-kit` and `test-kit`, which the README, the Kit README and the checks workflow already use. CI had stopped at `composer kit-check` on every push since.
+- The checks workflow also runs `test-kit`, and no longer runs `cs-taso`/`test-taso`: their config and tests left with Taso 0.1 in 136f5bc, and Taso 0.3.0 has none.
+- W87 Core 0.29.1: the 52 coding-standard errors and 8 warnings that piled up behind the stopped CI are fixed (Forj module prefixes added to the ruleset). No visible change.
+- Core unit tests stub the WordPress functions newer code calls (`WP_Error`, `wp_parse_url`, `wp_list_pluck`, `disabled`); all 195 pass.
 
 ## Koller kit only for Koller: Core 0.29.0, Tema 1.0.7 (10 Dec 2026)
 

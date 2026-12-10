@@ -48,6 +48,7 @@ class SettingsScreenTest extends W87_Core_TestCase {
 				'group'      => 'w87_core_settings_group',
 				'look'       => 'dark',
 				'shell'      => true,
+				'cc_url'     => 'https://example.test/wp-admin/admin.php?page=w87-command-center',
 				'products'   => array(
 					array( 'slug' => 'lumi', 'name' => 'W87 Lumi', 'icon' => 'spark', 'link' => 'https://example.test/lumi', 'button' => 'Settings', 'switch' => true, 'status' => '' ),
 					array( 'slug' => 'sona', 'name' => 'W87 Sona', 'icon' => 'wave', 'link' => '', 'button' => 'Settings', 'switch' => null, 'status' => 'Not installed' ),

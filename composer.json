@@ -27,8 +27,6 @@
     "cs-kit": "phpcs --standard=packages/w87-kit/phpcs.xml.dist packages/w87-kit",
     "test-kit": "W87_KIT_VENDOR=vendor phpunit -c packages/w87-kit/phpunit.xml.dist",
     "build": "tools/build.sh",
-    "compat": "phpcs --standard=PHPCompatibilityWP --runtime-set testVersion 7.4- --extensions=php plugins",
-    "test-taso": "W87_TASO_VENDOR=vendor phpunit -c plugins/w87-taso/phpunit.xml.dist",
-    "cs-taso": "phpcs --standard=plugins/w87-taso/phpcs.xml.dist plugins/w87-taso"
+    "compat": "phpcs --standard=PHPCompatibilityWP --runtime-set testVersion 7.4- --extensions=php plugins"
   }
 }

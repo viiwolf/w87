@@ -93,6 +93,11 @@ class TemaTest extends W87_Core_TestCase {
 	}
 
 	public function test_kit_sites_limit_where_a_kit_shows() {
+		\Brain\Monkey\Functions\when( 'sanitize_title' )->alias(
+			static function ( $s ) {
+				return strtolower( preg_replace( '/[^a-z0-9]+/i', '-', $s ) );
+			}
+		);
 		$this->assertSame( array( 'kollersearch.com', 'staging.wolf1987.com' ), Library::clean_sites( array( 'https://www.KollerSearch.com/', 'staging.wolf1987.com', 'not a host', 42 ) ) );
 		$kit = Library::clean_kit( array( 'name' => 'K', 'sites' => array( 'kollersearch.com', 'staging.wolf1987.com' ) ), 'k' );
 		$this->assertTrue( Library::kit_allowed( $kit, 'kollersearch.com' ) );

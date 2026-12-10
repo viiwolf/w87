@@ -20,14 +20,14 @@ $w87_core_set  = $w87_core['settings'];
 $w87_core_now  = time();
 $w87_core_conn = $w87_core_set['enabled'] && '' !== $w87_core_set['key'];
 $w87_core_msgs = array(
-	'saved'        => array( __( 'Saved. Reporting is off.', 'w87-core' ), 'good' ),
-	'sent'         => array( __( 'Report sent and accepted.', 'w87-core' ), 'good' ),
-	'send-failed'  => array( __( 'The report was not accepted. See Status below.', 'w87-core' ), 'bad' ),
-	'disconnected' => array( __( 'Disconnected. This site no longer reports.', 'w87-core' ), 'good' ),
-	'error'        => array( $w87_core['error'], 'bad' ),
-	'fleet-saved'  => array( __( 'Saved. Updates from the hub are updated.', 'w87-core' ), 'good' ),
+	'saved'         => array( __( 'Saved. Reporting is off.', 'w87-core' ), 'good' ),
+	'sent'          => array( __( 'Report sent and accepted.', 'w87-core' ), 'good' ),
+	'send-failed'   => array( __( 'The report was not accepted. See Status below.', 'w87-core' ), 'bad' ),
+	'disconnected'  => array( __( 'Disconnected. This site no longer reports.', 'w87-core' ), 'good' ),
+	'error'         => array( $w87_core['error'], 'bad' ),
+	'fleet-saved'   => array( __( 'Saved. Updates from the hub are updated.', 'w87-core' ), 'good' ),
 	'fleet-checked' => array( __( 'Checked the hub for updates.', 'w87-core' ), 'good' ),
-	'fleet-failed' => array( __( 'The hub could not be checked. See Updates from the hub.', 'w87-core' ), 'bad' ),
+	'fleet-failed'  => array( __( 'The hub could not be checked. See Updates from the hub.', 'w87-core' ), 'bad' ),
 );
 $w87_core_msg  = isset( $w87_core_msgs[ $w87_core['notice'] ] ) && '' !== $w87_core_msgs[ $w87_core['notice'] ][0] ? $w87_core_msgs[ $w87_core['notice'] ] : null;
 

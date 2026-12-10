@@ -248,7 +248,7 @@ class Library {
 	public static function kits() {
 		$host = \W87\Core\Reporting\Hub::host( home_url() );
 		$dir  = self::dir();
-		$out = array();
+		$out  = array();
 		if ( '' === $dir ) {
 			return $out;
 		}
@@ -490,6 +490,7 @@ class Library {
 	 * @param array         $kit  Kit from kits().
 	 * @param string        $area header or footer.
 	 * @param callable|null $link slug => URL.
+	 * @param int           $menu Menu ID for the kit's navigation, or 0.
 	 * @return string
 	 */
 	public static function kit_part( array $kit, $area, $link = null, $menu = 0 ) {

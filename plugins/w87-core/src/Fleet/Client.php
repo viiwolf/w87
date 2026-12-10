@@ -245,8 +245,8 @@ final class Client {
 				),
 			)
 		);
-		$code = is_wp_error( $response ) ? 0 : (int) wp_remote_retrieve_response_code( $response );
-		$body = is_wp_error( $response ) ? null : json_decode( (string) wp_remote_retrieve_body( $response ), true );
+		$code     = is_wp_error( $response ) ? 0 : (int) wp_remote_retrieve_response_code( $response );
+		$body     = is_wp_error( $response ) ? null : json_decode( (string) wp_remote_retrieve_body( $response ), true );
 		if ( 200 !== $code || ! is_array( $body ) || empty( $body['fleet'] ) ) {
 			/* translators: %d: HTTP status code. */
 			$error = 0 === $code ? __( 'The hub could not be reached.', 'w87-core' ) : sprintf( __( 'The hub did not offer updates (error %d). It may need W87 Core 0.25.0.', 'w87-core' ), $code );
@@ -317,13 +317,17 @@ final class Client {
 		if ( ! $offers ) {
 			return $value;
 		}
-		$value = is_object( $value ) ? $value : (object) array( 'response' => array(), 'no_update' => array(), 'checked' => array() );
+		$value = is_object( $value ) ? $value : (object) array(
+			'response'  => array(),
+			'no_update' => array(),
+			'checked'   => array(),
+		);
 		foreach ( $offers as $slug => $offer ) {
 			$file = self::plugin_file( $slug );
 			if ( '' === $file ) {
 				continue;
 			}
-			$value->response         = isset( $value->response ) ? (array) $value->response : array();
+			$value->response          = isset( $value->response ) ? (array) $value->response : array();
 			$value->response[ $file ] = (object) array(
 				'id'          => 'w87/' . $slug,
 				'slug'        => $slug,
@@ -351,7 +355,11 @@ final class Client {
 		if ( ! $offers ) {
 			return $value;
 		}
-		$value = is_object( $value ) ? $value : (object) array( 'response' => array(), 'no_update' => array(), 'checked' => array() );
+		$value = is_object( $value ) ? $value : (object) array(
+			'response'  => array(),
+			'no_update' => array(),
+			'checked'   => array(),
+		);
 		foreach ( $offers as $slug => $offer ) {
 			$value->response          = isset( $value->response ) ? (array) $value->response : array();
 			$value->response[ $slug ] = array(
@@ -416,7 +424,7 @@ final class Client {
 					'headers'     => array( 'Authorization' => 'Bearer ' . $settings['key'] ),
 				)
 			);
-			$ok = ! is_wp_error( $response ) && 200 === (int) wp_remote_retrieve_response_code( $response );
+			$ok       = ! is_wp_error( $response ) && 200 === (int) wp_remote_retrieve_response_code( $response );
 		}
 		if ( ! $ok || ! hash_equals( $offer['sha256'], (string) hash_file( 'sha256', $tmp ) ) ) {
 			wp_delete_file( $tmp );
