@@ -3,7 +3,7 @@ Contributors: wolf1987
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.0
+Stable tag: 0.4.1
 License: GPLv2 or later
 
 The W87 visual builder.
@@ -23,6 +23,9 @@ The W87 visual builder.
 * The W87 blocks from Viza 0.1 (Hero, Grid, Card, Testimonial, Pricing, Team, Call to Action, Icon, Map) keep working in the block editor.
 
 == Changelog ==
+
+= 0.4.1 =
+* Logo wall: screen readers announce when a search or filter matches nothing.
 
 = 0.4.0 =
 * New elements: List (points with icons, 1 to 4 columns, or icons above), Number (a figure with label and text, or the number of posts in a category), Logo wall (client logos as tiles or a strip, optional filter buttons and search, grey until hovered), and Post list (latest posts of a category as cards, small tiles or rows, with a "Load more" button).

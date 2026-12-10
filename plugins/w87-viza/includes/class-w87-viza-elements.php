@@ -1294,7 +1294,7 @@ final class W87_Viza_Elements {
 			'--w87v-logo' => max( 24, (int) $a['height'] ) . 'px',
 		);
 		$more  = 'is-' . $a['look'] . ( '1' === $a['gray'] ? ' is-gray' : '' );
-		return '<div' . self::wrap( 'logos', $a, $more, $style, $mark ) . ' data-w87v-logos>' . $bar . '<ul class="w87v-logos__grid">' . $li . '</ul><p class="w87v-logos__none" hidden>' . esc_html__( 'Nothing matches.', 'w87-viza' ) . '</p></div>';
+		return '<div' . self::wrap( 'logos', $a, $more, $style, $mark ) . ' data-w87v-logos>' . $bar . '<ul class="w87v-logos__grid">' . $li . '</ul><p class="w87v-logos__none" role="status" aria-live="polite" hidden>' . esc_html__( 'Nothing matches.', 'w87-viza' ) . '</p></div>';
 	}
 
 	/**
