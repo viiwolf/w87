@@ -20,7 +20,7 @@
 body { overflow-x: hidden; }
 .tema-num, .tema-price b { font-family: var(--wp--preset--font-family--alata); font-weight: 400; }
 .wp-block-button__link { transition: transform 0.2s, box-shadow 0.2s; }
-.wp-block-button__link:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -12px rgba(201, 0, 120, 0.8); }
+.wp-block-button__link:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -12px color-mix(in srgb, var(--wp--preset--color--primary) 80%, transparent); }
 .wp-block-button.is-style-outline > .wp-block-button__link { background: transparent; border: 2px solid currentColor; box-shadow: none; padding: 13px 24px; }
 :where(.wp-site-blocks) a:focus-visible, .wp-block-button__link:focus-visible { outline: 3px solid var(--tema-secondary); outline-offset: 3px; }
 

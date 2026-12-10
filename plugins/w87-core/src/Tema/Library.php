@@ -341,6 +341,56 @@ class Library {
 			'pages'       => $pages,
 			'images'      => $images,
 			'colors'      => $colors,
+			'menu'        => self::clean_menu( isset( $raw['menu'] ) ? $raw['menu'] : array(), $pages ),
+			'backend'     => self::clean_backend( isset( $raw['backend'] ) ? $raw['backend'] : array() ),
+		);
+	}
+
+	/**
+	 * Kit menu: up to 8 kit pages, in order, with optional labels. Pure.
+	 *
+	 * @param mixed $raw   Manifest menu: [{page, label}].
+	 * @param array $pages Cleaned kit pages.
+	 * @return array<int,array{page:string,label:string}>
+	 */
+	public static function clean_menu( $raw, array $pages ) {
+		$slugs = wp_list_pluck( $pages, 'slug' );
+		$out   = array();
+		foreach ( is_array( $raw ) ? array_slice( $raw, 0, 8 ) : array() as $item ) {
+			$page = is_array( $item ) && isset( $item['page'] ) ? sanitize_title( (string) $item['page'] ) : '';
+			if ( in_array( $page, $slugs, true ) ) {
+				$out[] = array(
+					'page'  => $page,
+					'label' => isset( $item['label'] ) && is_scalar( $item['label'] ) ? mb_substr( trim( wp_strip_all_tags( (string) $item['label'] ) ), 0, 40 ) : '',
+				);
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Kit backend: post categories to create and the client Command Center to
+	 * set up. The Command Center part is cleaned again by the profile schema
+	 * when the kit is published. Pure.
+	 *
+	 * @param mixed $raw Manifest backend.
+	 * @return array{categories:array,command_center:array}
+	 */
+	public static function clean_backend( $raw ) {
+		$raw  = is_array( $raw ) ? $raw : array();
+		$cats = array();
+		foreach ( isset( $raw['categories'] ) && is_array( $raw['categories'] ) ? array_slice( $raw['categories'], 0, 5 ) : array() as $cat ) {
+			if ( is_array( $cat ) && ! empty( $cat['name'] ) ) {
+				$cats[] = array(
+					'name' => mb_substr( trim( wp_strip_all_tags( (string) $cat['name'] ) ), 0, 60 ),
+					'slug' => sanitize_title( isset( $cat['slug'] ) ? (string) $cat['slug'] : (string) $cat['name'] ),
+				);
+			}
+		}
+		$cc = isset( $raw['command_center'] ) && is_array( $raw['command_center'] ) ? $raw['command_center'] : array();
+		return array(
+			'categories'     => $cats,
+			'command_center' => $cc,
 		);
 	}
 
@@ -408,12 +458,14 @@ class Library {
 	 * @param callable|null $link slug => URL.
 	 * @return string
 	 */
-	public static function kit_part( array $kit, $area, $link = null ) {
+	public static function kit_part( array $kit, $area, $link = null, $menu = 0 ) {
 		if ( empty( $kit['parts'] ) || ! in_array( $area, $kit['parts'], true ) ) {
 			return '';
 		}
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local theme file.
 		$html = str_replace( '{{site}}', esc_html( get_bloginfo( 'name' ) ), (string) file_get_contents( $kit['dir'] . $area . '.html' ) );
+		// {{menu}} is the kit menu's navigation ID; without one the navigation block lists the pages itself.
+		$html = $menu ? str_replace( '{{menu}}', (string) (int) $menu, $html ) : str_replace( '"ref":{{menu}},', '', $html );
 		$link = is_callable( $link ) ? $link : static function ( $slug ) {
 			return home_url( '/' . $slug . '/' );
 		};

@@ -124,13 +124,16 @@ final class W87_Viza_Elements {
 				'desc'   => __( 'Part of a section', 'w87-viza' ),
 				'icon'   => 'columns',
 				'group'  => 'hidden',
-				'fields' => array(
-					'width'      => array( 'select', __( 'Width', 'w87-viza' ), 'layout', __( 'Size', 'w87-viza' ), '1/1', array( 'options' => array_combine( array_keys( self::WIDTHS ), array_keys( self::WIDTHS ) ) ) ),
-					'valign'     => array( 'select', __( 'Vertical alignment', 'w87-viza' ), 'layout', __( 'Size', 'w87-viza' ), 'start', array( 'options' => array( 'start' => __( 'Top', 'w87-viza' ), 'center' => __( 'Middle', 'w87-viza' ), 'end' => __( 'Bottom', 'w87-viza' ) ) ) ),
-					'text_align' => array( 'select', __( 'Text alignment', 'w87-viza' ), 'layout', __( 'Size', 'w87-viza' ), 'left', array( 'options' => $align ) ),
-					'padding'    => array( 'range', __( 'Inner space', 'w87-viza' ), 'layout', __( 'Spacing', 'w87-viza' ), '0', array( 'min' => 0, 'max' => 80, 'step' => 4, 'unit' => 'px' ) ),
-					'bg_color'   => array( 'color', __( 'Background', 'w87-viza' ), 'style', __( 'Background & media', 'w87-viza' ), '' ),
-					'radius'     => array( 'range', __( 'Rounded corners', 'w87-viza' ), 'style', __( 'Background & media', 'w87-viza' ), '0', array( 'min' => 0, 'max' => 40, 'step' => 2, 'unit' => 'px' ) ),
+				'fields' => array_merge(
+					array(
+						'width'      => array( 'select', __( 'Width', 'w87-viza' ), 'layout', __( 'Size', 'w87-viza' ), '1/1', array( 'options' => array_combine( array_keys( self::WIDTHS ), array_keys( self::WIDTHS ) ) ) ),
+						'valign'     => array( 'select', __( 'Vertical alignment', 'w87-viza' ), 'layout', __( 'Size', 'w87-viza' ), 'start', array( 'options' => array( 'start' => __( 'Top', 'w87-viza' ), 'center' => __( 'Middle', 'w87-viza' ), 'end' => __( 'Bottom', 'w87-viza' ) ) ) ),
+						'text_align' => array( 'select', __( 'Text alignment', 'w87-viza' ), 'layout', __( 'Size', 'w87-viza' ), 'left', array( 'options' => $align ) ),
+						'padding'    => array( 'range', __( 'Inner space', 'w87-viza' ), 'layout', __( 'Spacing', 'w87-viza' ), '0', array( 'min' => 0, 'max' => 80, 'step' => 4, 'unit' => 'px' ) ),
+						'bg_color'   => array( 'color', __( 'Background', 'w87-viza' ), 'style', __( 'Background & media', 'w87-viza' ), '' ),
+						'radius'     => array( 'range', __( 'Rounded corners', 'w87-viza' ), 'style', __( 'Background & media', 'w87-viza' ), '0', array( 'min' => 0, 'max' => 40, 'step' => 2, 'unit' => 'px' ) ),
+					),
+					self::advanced()
 				),
 			),
 			'heading'     => array(
@@ -1333,7 +1336,8 @@ final class W87_Viza_Elements {
 			$url   = $edit ? '#' : get_permalink( $post );
 			$title = get_the_title( $post );
 			$thumb = get_the_post_thumbnail_url( $post, 'medium_large' );
-			$pic   = '<span class="w87v-posts__pic">' . ( $thumb ? '<img src="' . esc_url( $thumb ) . '" alt="" loading="lazy" decoding="async">' : '' ) . '</span>';
+			$name  = $thumb ? '' : trim( (string) get_post_meta( $post->ID, W87_Viza_Front::CLIENT_META, true ) );
+			$pic   = '<span class="w87v-posts__pic">' . ( $thumb ? '<img src="' . esc_url( $thumb ) . '" alt="" loading="lazy" decoding="async">' : ( '' !== $name ? '<span class="w87v-posts__name">' . esc_html( $name ) . '</span>' : '' ) ) . '</span>';
 			$li   .= '<li' . ( $n >= $show ? ' hidden' : '' ) . '><a class="w87v-posts__media" href="' . esc_url( $url ) . '" tabindex="-1" aria-hidden="true">' . $pic . '</a><div class="w87v-posts__body">'
 				. ( '' !== $a['eyebrow'] ? '<p class="w87v-posts__eyebrow">' . esc_html( $a['eyebrow'] ) . '</p>' : '' )
 				. '<h3 class="w87v-posts__title"><a href="' . esc_url( $url ) . '">' . esc_html( $title ) . '</a></h3>'

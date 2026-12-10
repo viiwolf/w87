@@ -2,6 +2,12 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.27.0
+
+### Added
+- **Kit menus.** `menu` in kit.json (up to 8 kit pages, optional labels) becomes a navigation when the kit is published; `{{menu}}` in the kit's header.html and footer.html is its ID (left out when a kit has no menu).
+- **Kit backend.** `backend.categories` creates missing post categories; `backend.command_center` (text, actions, hidden) switches the client Command Center to Guided through a profile import, so the earlier profile stays restorable. `{{edit:page}}` in a quick action path becomes that kit page's edit screen.
+
 ## 0.26.0
 
 ### Added

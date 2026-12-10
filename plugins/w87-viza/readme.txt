@@ -3,7 +3,7 @@ Contributors: wolf1987
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.1
+Stable tag: 0.4.2
 License: GPLv2 or later
 
 The W87 visual builder.
@@ -23,6 +23,11 @@ The W87 visual builder.
 * The W87 blocks from Viza 0.1 (Hero, Grid, Card, Testimonial, Pricing, Team, Call to Action, Icon, Map) keep working in the block editor.
 
 == Changelog ==
+
+= 0.4.2 =
+* Columns get the Advanced fields (anchor, CSS class, hide on phones), so kit classes on columns are kept.
+* Posts element: a post without a featured image shows its client name (the w87_client field) in the logo panel.
+* Primary button shadow follows the brand colour instead of a fixed magenta.
 
 = 0.4.1 =
 * Logo wall: screen readers announce when a search or filter matches nothing.

@@ -4,8 +4,12 @@ The W87 block theme: industry site kits, patterns, templates and global sections
 
 == Changelog ==
 
+= 1.0.5 =
+* The Recruiting kit is now called Corporate and follows KollerSearch.com exactly. Installing it also creates its menu, a Placements category and the Guided client Command Center with Team, Placements and Clients quick actions. Needs W87 Core 0.27.0.
+* Button shadows follow the Noto primary colour instead of a fixed magenta, so another brand never shows a pink glow.
+
 = 1.0.4 =
-* New site kit: Recruiting. Eight pages for an executive search or recruiting firm (Home, Expertise, Values, Clients, Placements, Team, a sample profile, Contact), built in W87 Viza so every page opens in the builder. Navy and accent colours from Noto, its own header, footer and stylesheet. Needs W87 Viza 0.4.0 and W87 Core 0.26.0.
+* New site kit: Recruiting (now Corporate). Eight pages for an executive search or recruiting firm (Home, Expertise, Values, Clients, Placements, Team, a sample profile, Contact), built in W87 Viza so every page opens in the builder. Navy and accent colours from Noto, its own header, footer and stylesheet. Needs W87 Viza 0.4.0 and W87 Core 0.26.0.
 
 = 1.0.3 =
 * Images keep their proportions: an image with width and height in its HTML no longer stretches when its width shrinks. The rule has no weight, so any page or block style that sizes an image still wins.

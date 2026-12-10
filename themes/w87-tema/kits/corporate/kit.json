@@ -1,0 +1,161 @@
+{
+	"name": "Corporate",
+	"industry": "Corporate & professional services",
+	"tagline": "Executive search, recruiting and professional firms",
+	"description": "A complete corporate website modelled exactly on KollerSearch.com: photo heroes that fade from navy, practice areas, a client logo wall with filters and search, a placements list with Load more, team profiles and a contact page. Every page is built in W87 Viza. Installing it also sets up the client Command Center (the Guided template from Koller Search) with its quick actions.",
+	"cover": "",
+	"features": [
+		"8 pages laid out like KollerSearch.com: Home, Expertise, Values, Clients, Placements, Team, a sample profile, Contact",
+		"Built in W87 Viza: edit every page in the builder",
+		"Client logo wall with filter buttons and search; placements list with Load more",
+		"Guided client Command Center set up with Team, Placements and Clients quick actions",
+		"Its own navy header and footer with the kit menu",
+		"Uses your Noto colours (deep = navy, primary = accent) and logo"
+	],
+	"colors": {
+		"primary": "#1a9cb8",
+		"secondary": "#147f97",
+		"accent": "#1a9cb8",
+		"deep": "#0a2540",
+		"light": "#f4f7fa",
+		"highlight": "#ddf1f4"
+	},
+	"requires": [
+		"w87-viza"
+	],
+	"pages": [
+		{
+			"title": "Home",
+			"slug": "home",
+			"file": "home.html",
+			"template": "page-canvas",
+			"front": true
+		},
+		{
+			"title": "Our Expertise",
+			"slug": "our-expertise",
+			"file": "our-expertise.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Our Values",
+			"slug": "our-values",
+			"file": "our-values.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Our Clients",
+			"slug": "our-clients",
+			"file": "our-clients.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Placements",
+			"slug": "placements",
+			"file": "placements.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Team",
+			"slug": "team",
+			"file": "team.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Team Profile",
+			"slug": "team-profile",
+			"file": "team-profile.html",
+			"template": "page-canvas"
+		},
+		{
+			"title": "Contact",
+			"slug": "contact",
+			"file": "contact.html",
+			"template": "page-canvas"
+		}
+	],
+	"images": [],
+	"menu": [
+		{
+			"page": "our-expertise",
+			"label": "Our Expertise"
+		},
+		{
+			"page": "our-values",
+			"label": "Our Values"
+		},
+		{
+			"page": "our-clients",
+			"label": "Our Clients"
+		},
+		{
+			"page": "placements",
+			"label": "Placements"
+		},
+		{
+			"page": "team",
+			"label": "Team"
+		},
+		{
+			"page": "contact",
+			"label": "Contact"
+		}
+	],
+	"backend": {
+		"categories": [
+			{
+				"name": "Placements",
+				"slug": "placements"
+			}
+		],
+		"command_center": {
+			"text": {
+				"eyebrow": "Administrative Dashboard",
+				"title": "Welcome to your Command Center",
+				"intro": "Manage routine website updates from one place. Use the quick actions, then follow the safe editing guide before publishing.",
+				"tip_title": "Tip",
+				"tip_text": "Add a new placement as a post in the Placements category. It appears on the home page and the Placements page by itself."
+			},
+			"actions": [
+				{
+					"type": "link",
+					"label": "Manage Team",
+					"text": "Update team profiles and photos.",
+					"path": "{{edit:team}}",
+					"cap": "edit_pages",
+					"icon": "users"
+				},
+				{
+					"type": "link",
+					"label": "Manage Placements",
+					"text": "Find and edit announced placements.",
+					"path": "edit.php?category_name=placements",
+					"cap": "edit_posts",
+					"icon": "list"
+				},
+				{
+					"type": "link",
+					"label": "Add a Placement",
+					"text": "Announce a newly completed search.",
+					"path": "post-new.php",
+					"cap": "edit_posts",
+					"icon": "plus"
+				},
+				{
+					"type": "link",
+					"label": "Manage Clients",
+					"text": "Add or remove client logos.",
+					"path": "{{edit:our-clients}}",
+					"cap": "edit_pages",
+					"icon": "tag"
+				},
+				{
+					"type": "home"
+				},
+				{
+					"type": "media"
+				}
+			]
+		}
+	}
+}
