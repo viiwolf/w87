@@ -2,6 +2,11 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.30.1
+
+### Fixed
+- Site Updates: a theme sent together with plugins (for example Tema with Core) was skipped but logged as installed. Themes now install first, and the log says "installed" only when the new version is really there.
+
 ## 0.30.0
 
 ### Added
