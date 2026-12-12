@@ -188,6 +188,24 @@ final class W87_Viza_Elements {
 					$common
 				),
 			),
+			'menu'        => array(
+				'label'  => __( 'Menu', 'w87-viza' ),
+				'desc'   => __( 'Site header with logo and menu', 'w87-viza' ),
+				'icon'   => 'menu',
+				'group'  => 'more',
+				'fields' => array_merge(
+					array(
+						'menu'    => array( 'select', __( 'Menu', 'w87-viza' ), 'content', '', '', array( 'options' => self::menu_options() ) ),
+						'logo'    => array( 'toggle', __( 'Show the logo', 'w87-viza' ), 'content', '', '1', array( 'help' => __( 'The site logo, or the site name when there is none.', 'w87-viza' ) ) ),
+						'button'  => array( 'text', __( 'Button', 'w87-viza' ), 'content', '', '', array( 'help' => __( 'Optional. A button at the end of the menu, for example "Contact us".', 'w87-viza' ) ) ),
+						'url'     => array( 'url', __( 'Button link', 'w87-viza' ), 'content', '', '' ),
+						'sticky'  => array( 'toggle', __( 'Stays on top while scrolling', 'w87-viza' ), 'style', __( 'Behaviour', 'w87-viza' ), '1', array( 'help' => __( 'Keeps the whole section with this menu at the top of the screen.', 'w87-viza' ) ) ),
+						'phone'   => array( 'select', __( 'Menu on phones', 'w87-viza' ), 'style', __( 'Behaviour', 'w87-viza' ), 'fullscreen', array( 'options' => array( 'fullscreen' => __( 'Full screen', 'w87-viza' ), 'dropdown' => __( 'Simple list', 'w87-viza' ) ) ) ),
+						'tone'    => array( 'select', __( 'Colours', 'w87-viza' ), 'style', __( 'Behaviour', 'w87-viza' ), 'light', array( 'options' => array( 'light' => __( 'Dark text on light', 'w87-viza' ), 'dark' => __( 'White text on dark', 'w87-viza' ) ) ) ),
+					),
+					$common
+				),
+			),
 			'image'       => array(
 				'label'  => __( 'Image', 'w87-viza' ),
 				'desc'   => __( 'Photo or artwork', 'w87-viza' ),
@@ -1190,6 +1208,114 @@ final class W87_Viza_Elements {
 			}
 		}
 		return $out;
+	}
+
+	/**
+	 * Menu choices for the Menu element.
+	 *
+	 * @return array<string,string>
+	 */
+	private static function menu_options() {
+		$out = array( '' => __( 'Main menu (the header\'s)', 'w87-viza' ) );
+		if ( function_exists( 'wp_get_nav_menus' ) && did_action( 'init' ) ) {
+			foreach ( wp_get_nav_menus() as $menu ) {
+				$out[ (string) $menu->term_id ] = $menu->name;
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Top-level links of a menu: array( label, url ). An empty id picks the
+	 * menu in the theme's first location, then the first menu.
+	 *
+	 * @param string $id Menu term id or ''.
+	 * @return array<int,array{0:string,1:string}>
+	 */
+	private static function menu_links( $id ) {
+		if ( ! function_exists( 'wp_get_nav_menu_items' ) ) {
+			return array();
+		}
+		$menu = absint( $id );
+		if ( ! $menu ) {
+			$locations = (array) get_nav_menu_locations();
+			$menu      = (int) reset( $locations );
+		}
+		if ( ! $menu ) {
+			$menus = wp_get_nav_menus();
+			$menu  = $menus ? (int) $menus[0]->term_id : 0;
+		}
+		$items = $menu ? wp_get_nav_menu_items( $menu ) : array();
+		$out   = array();
+		foreach ( (array) $items as $item ) {
+			if ( empty( $item->menu_item_parent ) ) {
+				$out[] = array( (string) $item->title, (string) $item->url );
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Is this link the page being viewed? Pure apart from the request path.
+	 *
+	 * @param string $url  Link.
+	 * @param string $path Current path.
+	 * @return bool
+	 */
+	public static function menu_current( $url, $path ) {
+		$link = (string) wp_parse_url( $url, PHP_URL_PATH );
+		$link = '/' . trim( $link, '/' );
+		$path = '/' . trim( (string) $path, '/' );
+		return '/' === $link ? '/' === $path : ( $path === $link || 0 === strpos( $path . '/', $link . '/' ) );
+	}
+
+	/**
+	 * Menu: logo, links and a button; a burger on phones opens the links full
+	 * screen or as a simple list. Can keep its section on top while scrolling.
+	 *
+	 * @param array  $a       Atts.
+	 * @param string $content Unused.
+	 * @param string $inner   Unused.
+	 * @param string $mark    Markers.
+	 * @param bool   $edit    Editor.
+	 * @return string
+	 */
+	private static function r_menu( $a, $content, $inner, $mark, $edit ) {
+		static $n = 0;
+		++$n;
+		$id    = 'w87v-menu-' . $n;
+		$path  = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH ) : '/';
+		$links = self::menu_links( $a['menu'] );
+		$li    = '';
+		foreach ( $links as $link ) {
+			$on  = ! $edit && self::menu_current( $link[1], $path );
+			$li .= '<li' . ( $on ? ' class="is-current"' : '' ) . '><a href="' . esc_url( $edit ? '#' : $link[1] ) . '"' . ( $on ? ' aria-current="page"' : '' ) . '>' . esc_html( $link[0] ) . '</a></li>';
+		}
+		if ( '' === $li && $edit ) {
+			$li = '<li><span class="w87v-empty">' . esc_html__( 'Add a menu under Appearance → Menus.', 'w87-viza' ) . '</span></li>';
+		}
+		$brand = '';
+		if ( '1' === $a['logo'] ) {
+			$logo  = (int) get_theme_mod( 'custom_logo' );
+			$img   = $logo ? wp_get_attachment_image( $logo, 'medium', false, array( 'class' => 'w87v-menu__logo', 'alt' => get_bloginfo( 'name' ) ) ) : '';
+			$brand = '<a class="w87v-menu__brand" href="' . esc_url( $edit ? '#' : home_url( '/' ) ) . '" rel="home">' . ( '' !== $img ? $img : '<span>' . esc_html( get_bloginfo( 'name' ) ) . '</span>' ) . '</a>';
+		}
+		$button = '' !== $a['button'] ? '<a class="w87v-btn is-primary is-sm w87v-menu__cta" href="' . esc_url( $edit || '' === $a['url'] ? '#' : $a['url'] ) . '">' . esc_html( $a['button'] ) . '</a>' : '';
+		$more   = implode(
+			' ',
+			array_filter(
+				array(
+					'1' === $a['sticky'] ? 'is-sticky' : '',
+					'dropdown' === $a['phone'] ? 'is-dropdown' : 'is-fullscreen',
+					'dark' === $a['tone'] ? 'is-dark' : 'is-light',
+				)
+			)
+		);
+		return '<div' . self::wrap( 'menu', $a, $more, array(), $mark ) . ' data-w87v-menu>'
+			. $brand
+			. '<button type="button" class="w87v-menu__toggle" aria-expanded="false" aria-controls="' . esc_attr( $id ) . '"><span></span><span></span><span></span><span class="screen-reader-text">' . esc_html__( 'Menu', 'w87-viza' ) . '</span></button>'
+			. '<nav class="w87v-menu__nav" id="' . esc_attr( $id ) . '" aria-label="' . esc_attr__( 'Main', 'w87-viza' ) . '"><ul>' . $li . '</ul>' . $button . '</nav>'
+			. '</div>';
 	}
 
 	/**

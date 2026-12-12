@@ -1,4 +1,4 @@
-/* W87 Viza front: Logo wall filters and search, Post list "Load more". */
+/* W87 Viza front: Logo wall filters and search, Post list "Load more", Menu burger. */
 ( function () {
 	'use strict';
 	function logos( box ) {
@@ -53,7 +53,39 @@
 			}
 		} );
 	}
+	function menu( box ) {
+		var btn = box.querySelector( '.w87v-menu__toggle' );
+		var nav = box.querySelector( '.w87v-menu__nav' );
+		if ( ! btn || ! nav ) {
+			return;
+		}
+		function set( open ) {
+			box.classList.toggle( 'is-open', open );
+			btn.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+			document.documentElement.classList.toggle( 'w87v-menu-open', open && box.classList.contains( 'is-fullscreen' ) );
+		}
+		btn.addEventListener( 'click', function () {
+			set( ! box.classList.contains( 'is-open' ) );
+		} );
+		nav.addEventListener( 'click', function ( e ) {
+			if ( e.target.closest( 'a' ) ) {
+				set( false );
+			}
+		} );
+		document.addEventListener( 'keydown', function ( e ) {
+			if ( 'Escape' === e.key && box.classList.contains( 'is-open' ) ) {
+				set( false );
+				btn.focus();
+			}
+		} );
+		window.addEventListener( 'resize', function () {
+			if ( window.innerWidth > 900 && box.classList.contains( 'is-open' ) ) {
+				set( false );
+			}
+		} );
+	}
 	function init() {
+		[].forEach.call( document.querySelectorAll( '[data-w87v-menu]' ), menu );
 		[].forEach.call( document.querySelectorAll( '[data-w87v-logos]' ), logos );
 		[].forEach.call( document.querySelectorAll( '[data-w87v-posts]' ), posts );
 	}

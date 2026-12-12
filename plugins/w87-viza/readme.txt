@@ -3,7 +3,7 @@ Contributors: wolf1987
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.5.2
+Stable tag: 0.6.0
 License: GPLv2 or later
 
 The W87 visual builder.
@@ -23,6 +23,9 @@ The W87 visual builder.
 * The W87 blocks from Viza 0.1 (Hero, Grid, Card, Testimonial, Pricing, Team, Call to Action, Icon, Map) keep working in the block editor.
 
 == Changelog ==
+
+= 0.6.0 =
+* New Menu element: the site logo, a menu and an optional button, for headers built in Viza. Switches for "Stays on top while scrolling" (keeps its section at the top of the screen) and "Menu on phones": full screen in the brand colours, or a simple list. Light or dark colours.
 
 = 0.5.2 =
 * Contact form: a human check ("Human check: 5 + 7 = ?"), on by default and switchable in the Form element. The numbers come from the form's signed time stamp, so the answer is checked without storing anything and cached pages keep working. A wrong answer brings the visitor back with a clear note.
