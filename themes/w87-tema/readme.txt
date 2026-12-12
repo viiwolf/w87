@@ -4,6 +4,9 @@ The W87 block theme: industry site kits, patterns, templates and global sections
 
 == Changelog ==
 
+= 1.0.9 =
+* Phone menu: the header's menu opens full screen in the site's colours (the deep colour with a glow of the Noto primary and secondary), with large links that slide in and a round close button. Works in every kit; a kit or site can restyle it.
+
 = 1.0.8 =
 * The Wellness kit is whole again: its kit.json, header, footer and images had been dropped by mistake in 1.0.5, leaving only its pages, so it didn't show under Tema → Site kits.
 
