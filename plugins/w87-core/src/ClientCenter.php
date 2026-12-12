@@ -202,7 +202,10 @@ final class ClientCenter {
 			$out['path'] = $path;
 			$out['cap']  = preg_match( '/^[a-z0-9_]{1,60}$/', $cap ) ? $cap : 'edit_posts';
 		}
-		foreach ( array( 'label' => 40, 'text' => 120 ) as $key => $max ) {
+		foreach ( array(
+			'label' => 40,
+			'text'  => 120,
+		) as $key => $max ) {
 			if ( isset( $raw[ $key ] ) && is_scalar( $raw[ $key ] ) && '' !== trim( (string) $raw[ $key ] ) ) {
 				$out[ $key ] = self::line( $raw[ $key ], $max );
 			}
@@ -221,7 +224,7 @@ final class ClientCenter {
 	 * @return string
 	 */
 	private static function line( $value, $max ) {
-		$value = trim( (string) preg_replace( '/\s+/u', ' ', strip_tags( (string) $value ) ) );
+		$value = trim( (string) preg_replace( '/\s+/u', ' ', wp_strip_all_tags( (string) $value ) ) );
 		return function_exists( 'mb_substr' ) ? mb_substr( $value, 0, $max ) : substr( $value, 0, $max );
 	}
 
@@ -336,12 +339,21 @@ final class ClientCenter {
 	 */
 	public static function builder() {
 		if ( defined( 'W87_VIZA_VERSION' ) ) {
-			return array( 'key' => 'viza', 'label' => 'Viza' );
+			return array(
+				'key'   => 'viza',
+				'label' => 'Viza',
+			);
 		}
 		if ( defined( 'ELEMENTOR_VERSION' ) ) {
-			return array( 'key' => 'elementor', 'label' => 'Elementor' );
+			return array(
+				'key'   => 'elementor',
+				'label' => 'Elementor',
+			);
 		}
-		return array( 'key' => 'blocks', 'label' => __( 'Block editor', 'w87-core' ) );
+		return array(
+			'key'   => 'blocks',
+			'label' => __( 'Block editor', 'w87-core' ),
+		);
 	}
 
 	/**
@@ -431,11 +443,21 @@ final class ClientCenter {
 	public static function default_actions( array $types ) {
 		$out = array();
 		if ( isset( $types[0] ) ) {
-			$out[] = array( 'type' => 'content-list', 'post_type' => $types[0]['type'] );
-			$out[] = array( 'type' => 'content-add', 'post_type' => $types[0]['type'] );
+			$out[] = array(
+				'type'      => 'content-list',
+				'post_type' => $types[0]['type'],
+			);
+			$out[] = array(
+				'type'      => 'content-add',
+				'post_type' => $types[0]['type'],
+			);
 		}
 		if ( isset( $types[1] ) ) {
-			$out[] = array( 'type' => 'content-add', 'post_type' => $types[1]['type'], 'icon' => 'check' );
+			$out[] = array(
+				'type'      => 'content-add',
+				'post_type' => $types[1]['type'],
+				'icon'      => 'check',
+			);
 		}
 		$out[] = array( 'type' => 'pages' );
 		$out[] = array( 'type' => 'home' );
@@ -454,7 +476,10 @@ final class ClientCenter {
 	 */
 	public static function resolve_actions( array $actions, array $builder ) {
 		$cards   = array();
-		$skipped = array( 'missing' => 0, 'denied' => 0 );
+		$skipped = array(
+			'missing' => 0,
+			'denied'  => 0,
+		);
 		foreach ( $actions as $action ) {
 			$card   = null;
 			$denied = false;
@@ -503,7 +528,11 @@ final class ClientCenter {
 				++$skipped['denied'];
 			}
 			if ( $card ) {
-				foreach ( array( 0 => 'icon', 1 => 'label', 2 => 'text' ) as $slot => $key ) {
+				foreach ( array(
+					0 => 'icon',
+					1 => 'label',
+					2 => 'text',
+				) as $slot => $key ) {
 					if ( isset( $action[ $key ] ) ) {
 						$card[ $slot ] = $action[ $key ];
 					}
@@ -548,17 +577,29 @@ final class ClientCenter {
 	 */
 	public static function backup() {
 		if ( ! class_exists( 'W87_Forj_Store' ) ) {
-			return array( 'label' => __( 'Not set up', 'w87-core' ), 'tone' => 'warn', 'url' => '' );
+			return array(
+				'label' => __( 'Not set up', 'w87-core' ),
+				'tone'  => 'warn',
+				'url'   => '',
+			);
 		}
 		$url     = current_user_can( 'manage_options' ) ? admin_url( 'admin.php?page=w87-core-forj-site-backups' ) : '';
 		$backups = \W87_Forj_Store::packages( 'backup' );
 		if ( empty( $backups ) ) {
-			return array( 'label' => __( 'None yet', 'w87-core' ), 'tone' => 'warn', 'url' => $url );
+			return array(
+				'label' => __( 'None yet', 'w87-core' ),
+				'tone'  => 'warn',
+				'url'   => $url,
+			);
 		}
 		$time = strtotime( $backups[0]['created'] . ' UTC' );
 		/* translators: %s: how long ago, such as "2 days". */
 		$label = $time ? sprintf( __( '%s ago', 'w87-core' ), human_time_diff( $time ) ) : __( 'Saved', 'w87-core' );
-		return array( 'label' => $label, 'tone' => $time && time() - $time > 14 * DAY_IN_SECONDS ? 'warn' : 'good', 'url' => $url );
+		return array(
+			'label' => $label,
+			'tone'  => $time && time() - $time > 14 * DAY_IN_SECONDS ? 'warn' : 'good',
+			'url'   => $url,
+		);
 	}
 
 	/**
@@ -585,7 +626,7 @@ final class ClientCenter {
 
 		list( $cards, $skipped ) = self::resolve_actions( $actions, $builder );
 
-		$where  = $main
+		$where = $main
 			/* translators: 1: main content type, 2: page builder. */
 			? sprintf( __( '%1$s are managed under %1$s. Designed pages open in %2$s.', 'w87-core' ), $main['name'], $builder['label'] )
 			/* translators: %s: page builder. */

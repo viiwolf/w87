@@ -105,7 +105,7 @@ final class CommandCenter {
 	 * @return bool
 	 */
 	private function guided_view() {
-		$experience = $this->plugin->permissions()->experience_for( wp_get_current_user() );
+		$experience   = $this->plugin->permissions()->experience_for( wp_get_current_user() );
 		list( $view ) = self::resolve_view( $experience );
 		return Permissions::CLIENT === $view && \W87\Core\ClientCenter::guided( $this->plugin->profile() );
 	}

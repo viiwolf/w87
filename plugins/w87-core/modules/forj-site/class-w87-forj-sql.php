@@ -122,7 +122,7 @@ final class W87_Forj_Sql {
 	 * @return bool
 	 */
 	public static function keep_path( $rel, $storage ) {
-		$rel = ltrim( str_replace( '\\', '/', $rel ), '/' );
+		$rel  = ltrim( str_replace( '\\', '/', $rel ), '/' );
 		$skip = array(
 			'plugins/w87-forj/',
 			'plugins/w87-core/',
