@@ -382,8 +382,7 @@ body.w87v-page .wp-block-post-content.has-global-padding:has(> .w87v) { padding-
 	.w87v-pp__logo img { max-height: 80px; }
 }
 
-/* Menu (0.6.0): logo, links and a button. Phones get a burger that opens the links full screen in the brand colours or as a
-   simple list. "Stays on top" keeps the whole section with the menu at the top of the screen. */
+/* Menu (0.6.0): logo, links and a button. Phones get a burger that opens the links full screen in the brand colours (no drop-down). "Stays on top" keeps the whole section with the menu at the top of the screen. */
 .w87v-section:has(.w87v-menu.is-sticky) { position: sticky; top: 0; z-index: 90; }
 .admin-bar .w87v-section:has(.w87v-menu.is-sticky) { top: 32px; }
 .w87v-menu { display: flex; align-items: center; gap: 24px; width: 100%; color: var(--w87v-deep); }
@@ -408,11 +407,6 @@ body.w87v-page .wp-block-post-content.has-global-padding:has(> .w87v) { padding-
 	.w87v-menu__brand { position: relative; z-index: 2; }
 	.w87v-menu__nav { display: none; }
 	.w87v-menu.is-open .w87v-menu__nav { display: flex; }
-	/* Simple list */
-	.w87v-menu.is-dropdown { position: relative; }
-	.w87v-menu.is-dropdown .w87v-menu__nav { position: absolute; top: calc(100% + 12px); right: 0; left: 0; z-index: 3; flex-direction: column; align-items: stretch; gap: 12px; padding: 12px 20px 20px; border-radius: var(--w87v-radius); background: #fff; color: var(--w87v-deep); box-shadow: 0 20px 30px -20px rgba(9, 19, 47, 0.4); }
-	.w87v-menu.is-dropdown .w87v-menu__nav ul { flex-direction: column; align-items: stretch; gap: 0; }
-	.w87v-menu.is-dropdown .w87v-menu__nav li a { padding: 12px 0; border-bottom: 1px solid rgba(9, 19, 47, 0.1); }
 	/* Full screen */
 	.w87v-menu.is-fullscreen .w87v-menu__nav { display: flex; position: fixed; inset: 0; z-index: 1; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; height: 100vh; height: 100dvh; margin: 0; padding: 104px clamp(24px, 7vw, 56px) calc(32px + env(safe-area-inset-bottom)); overflow-y: auto; background: radial-gradient(110% 60% at 100% 0%, color-mix(in srgb, var(--w87v-primary) 40%, transparent) 0%, transparent 62%), radial-gradient(90% 55% at 0% 100%, color-mix(in srgb, var(--wp--preset--color--secondary, #008fe0) 30%, transparent) 0%, transparent 62%), var(--w87v-deep); color: #fff; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: opacity 0.3s, transform 0.3s, visibility 0s 0.3s; }
 	.w87v-menu.is-fullscreen.is-open .w87v-menu__nav { opacity: 1; visibility: visible; transform: none; transition: opacity 0.3s, transform 0.3s; }

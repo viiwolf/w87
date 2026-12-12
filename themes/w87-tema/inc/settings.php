@@ -1,6 +1,6 @@
 <?php
 /**
- * Tema settings bridge: layout, spacing, radius, header, phone menu, component styles and brand
+ * Tema settings bridge: layout, spacing, radius, header, component styles and brand
  * switches from W87 Core (Tema > Theme Settings), as CSS variables and body
  * classes. Without Core the theme uses its defaults.
  *
@@ -38,7 +38,6 @@ final class W87_Tema_Settings {
 			'spacing'    => 96,
 			'radius'     => 14,
 			'header'     => 'sticky',
-			'menu'       => 'fullscreen',
 			'components' => array(
 				'buttons' => true,
 				'cards'   => true,
@@ -99,9 +98,6 @@ final class W87_Tema_Settings {
 		}
 		if ( 'static' === $s['header'] ) {
 			$out[] = 'tema-header-static';
-		}
-		if ( 'dropdown' === $s['menu'] ) {
-			$out[] = 'tema-menu-dropdown';
 		}
 		if ( empty( $s['brand']['fonts'] ) ) {
 			$out[] = 'tema-system-fonts';

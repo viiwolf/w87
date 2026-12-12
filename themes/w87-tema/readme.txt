@@ -4,6 +4,9 @@ The W87 block theme: industry site kits, patterns, templates and global sections
 
 == Changelog ==
 
+= 1.0.11 =
+* The phone menu is always full screen; the drop-down option is removed.
+
 = 1.0.10 =
 * Header options: under Tema → Theme Settings → Header (W87 Core 0.30.0), the header can stay on top while visitors scroll (the default) or scroll away, and the phone menu can open full screen (the default) or as a simple list.
 

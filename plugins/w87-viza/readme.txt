@@ -3,7 +3,7 @@ Contributors: wolf1987
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.6.0
+Stable tag: 0.6.1
 License: GPLv2 or later
 
 The W87 visual builder.
@@ -23,6 +23,9 @@ The W87 visual builder.
 * The W87 blocks from Viza 0.1 (Hero, Grid, Card, Testimonial, Pricing, Team, Call to Action, Icon, Map) keep working in the block editor.
 
 == Changelog ==
+
+= 0.6.1 =
+* Menu element: the phone menu is always full screen; the "Menu on phones" drop-down option is removed.
 
 = 0.6.0 =
 * New Menu element: the site logo, a menu and an optional button, for headers built in Viza. Switches for "Stays on top while scrolling" (keeps its section at the top of the screen) and "Menu on phones": full screen in the brand colours, or a simple list. Light or dark colours.

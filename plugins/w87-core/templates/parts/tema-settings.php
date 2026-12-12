@@ -128,13 +128,6 @@ else :
 									'static' => __( 'Scrolls away', 'w87-core' ),
 								),
 							),
-							'menu'   => array(
-								__( 'Phone menu', 'w87-core' ),
-								array(
-									'fullscreen' => __( 'Full screen', 'w87-core' ),
-									'dropdown'   => __( 'Simple list', 'w87-core' ),
-								),
-							),
 						) as $w87_core_k => $w87_core_set
 					) :
 						?>

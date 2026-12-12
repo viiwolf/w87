@@ -200,7 +200,6 @@ final class W87_Viza_Elements {
 						'button'  => array( 'text', __( 'Button', 'w87-viza' ), 'content', '', '', array( 'help' => __( 'Optional. A button at the end of the menu, for example "Contact us".', 'w87-viza' ) ) ),
 						'url'     => array( 'url', __( 'Button link', 'w87-viza' ), 'content', '', '' ),
 						'sticky'  => array( 'toggle', __( 'Stays on top while scrolling', 'w87-viza' ), 'style', __( 'Behaviour', 'w87-viza' ), '1', array( 'help' => __( 'Keeps the whole section with this menu at the top of the screen.', 'w87-viza' ) ) ),
-						'phone'   => array( 'select', __( 'Menu on phones', 'w87-viza' ), 'style', __( 'Behaviour', 'w87-viza' ), 'fullscreen', array( 'options' => array( 'fullscreen' => __( 'Full screen', 'w87-viza' ), 'dropdown' => __( 'Simple list', 'w87-viza' ) ) ) ),
 						'tone'    => array( 'select', __( 'Colours', 'w87-viza' ), 'style', __( 'Behaviour', 'w87-viza' ), 'light', array( 'options' => array( 'light' => __( 'Dark text on light', 'w87-viza' ), 'dark' => __( 'White text on dark', 'w87-viza' ) ) ) ),
 					),
 					$common
@@ -1271,7 +1270,7 @@ final class W87_Viza_Elements {
 
 	/**
 	 * Menu: logo, links and a button; a burger on phones opens the links full
-	 * screen or as a simple list. Can keep its section on top while scrolling.
+	 * screen. Can keep its section on top while scrolling.
 	 *
 	 * @param array  $a       Atts.
 	 * @param string $content Unused.
@@ -1306,7 +1305,7 @@ final class W87_Viza_Elements {
 			array_filter(
 				array(
 					'1' === $a['sticky'] ? 'is-sticky' : '',
-					'dropdown' === $a['phone'] ? 'is-dropdown' : 'is-fullscreen',
+					'is-fullscreen',
 					'dark' === $a['tone'] ? 'is-dark' : 'is-light',
 				)
 			)

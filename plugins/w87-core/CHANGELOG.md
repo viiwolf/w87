@@ -2,6 +2,11 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.30.2
+
+### Changed
+- Tema → Theme Settings → Header: the phone menu is always full screen; the "Simple list" (drop-down) choice is removed. A saved choice is ignored.
+
 ## 0.30.1
 
 ### Fixed

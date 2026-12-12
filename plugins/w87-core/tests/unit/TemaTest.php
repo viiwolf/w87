@@ -30,11 +30,11 @@ class TemaTest extends W87_Core_TestCase {
 		$this->assertSame( $d['radius'], $c['radius'] );
 		$this->assertArrayNotHasKey( 'extra', $c );
 		$this->assertSame( 'wide', Settings::clean( array( 'layout' => '<script>' ) )['layout'] );
-		$this->assertSame( array( 'sticky', 'fullscreen' ), array( $d['header'], $d['menu'] ) );
-		$h = Settings::clean( array( 'header' => 'static', 'menu' => 'dropdown' ) );
-		$this->assertSame( array( 'static', 'dropdown' ), array( $h['header'], $h['menu'] ) );
-		$h = Settings::clean( array( 'header' => 'floating', 'menu' => '<b>' ) );
-		$this->assertSame( array( 'sticky', 'fullscreen' ), array( $h['header'], $h['menu'] ) );
+		$this->assertSame( 'sticky', $d['header'] );
+		$this->assertArrayNotHasKey( 'menu', $d );
+		$this->assertSame( 'static', Settings::clean( array( 'header' => 'static' ) )['header'] );
+		$this->assertSame( 'sticky', Settings::clean( array( 'header' => 'floating', 'menu' => 'dropdown' ) )['header'] );
+		$this->assertArrayNotHasKey( 'menu', Settings::clean( array( 'menu' => 'dropdown' ) ) );
 	}
 
 	public function test_a_submitted_group_switches_off_what_is_missing() {
