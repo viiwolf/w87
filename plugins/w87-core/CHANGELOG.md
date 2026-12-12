@@ -2,6 +2,11 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.30.0
+
+### Added
+- Tema → Theme Settings has a Header card: choose whether the header stays on top while visitors scroll or scrolls away, and whether the phone menu opens full screen in the brand colours or as a simple list. Defaults: stays on top, full screen. Needs W87 Tema 1.0.10.
+
 ## 0.29.1
 
 ### Fixed

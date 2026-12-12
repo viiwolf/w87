@@ -4,6 +4,9 @@ The W87 block theme: industry site kits, patterns, templates and global sections
 
 == Changelog ==
 
+= 1.0.10 =
+* Header options: under Tema → Theme Settings → Header (W87 Core 0.30.0), the header can stay on top while visitors scroll (the default) or scroll away, and the phone menu can open full screen (the default) or as a simple list.
+
 = 1.0.9 =
 * Phone menu: the header's menu opens full screen in the site's colours (the deep colour with a glow of the Noto primary and secondary), with large links that slide in and a round close button. Works in every kit; a kit or site can restyle it.
 

@@ -117,6 +117,38 @@ else :
 				</section>
 
 				<section class="w87-noto-card">
+					<header><h2><?php echo $w87_core_icon( 'monitor' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><?php esc_html_e( 'Header', 'w87-core' ); ?></h2></header>
+					<?php
+					foreach (
+						array(
+							'header' => array(
+								__( 'While scrolling', 'w87-core' ),
+								array(
+									'sticky' => __( 'Stays on top', 'w87-core' ),
+									'static' => __( 'Scrolls away', 'w87-core' ),
+								),
+							),
+							'menu'   => array(
+								__( 'Phone menu', 'w87-core' ),
+								array(
+									'fullscreen' => __( 'Full screen', 'w87-core' ),
+									'dropdown'   => __( 'Simple list', 'w87-core' ),
+								),
+							),
+						) as $w87_core_k => $w87_core_set
+					) :
+						?>
+						<span class="w87-tema-field"><span><?php echo esc_html( $w87_core_set[0] ); ?></span></span>
+						<fieldset class="w87-tema-seg">
+							<legend class="screen-reader-text"><?php echo esc_html( $w87_core_set[0] ); ?></legend>
+							<?php foreach ( $w87_core_set[1] as $w87_core_v => $w87_core_l ) : ?>
+								<label><input type="radio" name="tema[<?php echo esc_attr( $w87_core_k ); ?>]" value="<?php echo esc_attr( $w87_core_v ); ?>" <?php checked( $w87_core_s[ $w87_core_k ], $w87_core_v ); ?>><span><?php echo esc_html( $w87_core_l ); ?></span></label>
+							<?php endforeach; ?>
+						</fieldset>
+					<?php endforeach; ?>
+				</section>
+
+				<section class="w87-noto-card">
 					<header><h2><?php echo $w87_core_icon( 'grid' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG. ?><?php esc_html_e( 'Components', 'w87-core' ); ?></h2></header>
 					<?php foreach ( $w87_core_comp as $w87_core_k => $w87_core_l ) : ?>
 						<label class="w87-tema-toggle"><span><b><?php echo esc_html( $w87_core_l[0] ); ?></b><small><?php echo esc_html( $w87_core_l[1] ); ?></small></span><input type="checkbox" name="tema[components][<?php echo esc_attr( $w87_core_k ); ?>]" value="1" <?php checked( $w87_core_s['components'][ $w87_core_k ] ); ?>><i aria-hidden="true"></i></label>

@@ -46,6 +46,26 @@ class Settings {
 	}
 
 	/**
+	 * Header behaviours: 'sticky' stays at the top while visitors scroll,
+	 * 'static' scrolls away with the page. Pure.
+	 *
+	 * @return string[]
+	 */
+	public static function headers() {
+		return array( 'sticky', 'static' );
+	}
+
+	/**
+	 * Phone menu styles: 'fullscreen' opens the menu over the whole screen
+	 * in the brand colours, 'dropdown' is WordPress's plain menu. Pure.
+	 *
+	 * @return string[]
+	 */
+	public static function menus() {
+		return array( 'fullscreen', 'dropdown' );
+	}
+
+	/**
 	 * Defaults, matching wolf1987.com's design. Pure.
 	 *
 	 * @return array
@@ -56,6 +76,8 @@ class Settings {
 			'container'  => 1600,
 			'spacing'    => 96,
 			'radius'     => 14,
+			'header'     => 'sticky',
+			'menu'       => 'fullscreen',
 			'components' => array(
 				'buttons' => true,
 				'cards'   => true,
@@ -83,6 +105,12 @@ class Settings {
 		$out     = $d;
 		if ( isset( $raw['layout'] ) && in_array( $raw['layout'], self::layouts(), true ) ) {
 			$out['layout'] = $raw['layout'];
+		}
+		if ( isset( $raw['header'] ) && in_array( $raw['header'], self::headers(), true ) ) {
+			$out['header'] = $raw['header'];
+		}
+		if ( isset( $raw['menu'] ) && in_array( $raw['menu'], self::menus(), true ) ) {
+			$out['menu'] = $raw['menu'];
 		}
 		foreach ( $choices as $key => $list ) {
 			if ( isset( $raw[ $key ] ) && is_numeric( $raw[ $key ] ) && in_array( (int) $raw[ $key ], $list, true ) ) {
