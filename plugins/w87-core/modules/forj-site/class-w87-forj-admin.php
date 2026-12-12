@@ -119,20 +119,20 @@ final class W87_Forj_Admin {
 	 */
 	public static function icon( $n ) {
 		$p = array(
-			'swap'    => 'M7 4 3 8l4 4 M3 8h14 M17 20l4-4-4-4 M21 16H7',
-			'box'     => 'M12 3 3 7.5v9L12 21l9-4.5v-9z M3 7.5 12 12l9-4.5 M12 12v9',
-			'server'  => 'M4 4h16v6H4z M4 14h16v6H4z M8 7h.01 M8 17h.01',
-			'globe'   => 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18',
-			'shield'  => 'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z M9 12l2 2 4-4',
-			'list'    => 'M9 6h11 M9 12h11 M9 18h11 M4 6l1 1 2-2 M4 12l1 1 2-2 M4 18h.01',
-			'down'    => 'M12 4v11 M7 10l5 5 5-5 M4 20h16',
-			'save'    => 'M5 4h11l3 3v13H5z M8 4v5h7V4 M8 20v-6h8v6',
-			'eye'     => 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
-			'check'   => 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M8 12l3 3 5-6',
-			'warn'    => 'M12 3 2 20h20z M12 10v4 M12 17h.01',
-			'x'       => 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M9 9l6 6 M15 9l-6 6',
-			'arrow'   => 'M5 12h14 M13 6l6 6-6 6',
-			'link'    => 'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1 M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1',
+			'swap'   => 'M7 4 3 8l4 4 M3 8h14 M17 20l4-4-4-4 M21 16H7',
+			'box'    => 'M12 3 3 7.5v9L12 21l9-4.5v-9z M3 7.5 12 12l9-4.5 M12 12v9',
+			'server' => 'M4 4h16v6H4z M4 14h16v6H4z M8 7h.01 M8 17h.01',
+			'globe'  => 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18',
+			'shield' => 'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z M9 12l2 2 4-4',
+			'list'   => 'M9 6h11 M9 12h11 M9 18h11 M4 6l1 1 2-2 M4 12l1 1 2-2 M4 18h.01',
+			'down'   => 'M12 4v11 M7 10l5 5 5-5 M4 20h16',
+			'save'   => 'M5 4h11l3 3v13H5z M8 4v5h7V4 M8 20v-6h8v6',
+			'eye'    => 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+			'check'  => 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M8 12l3 3 5-6',
+			'warn'   => 'M12 3 2 20h20z M12 10v4 M12 17h.01',
+			'x'      => 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M9 9l6 6 M15 9l-6 6',
+			'arrow'  => 'M5 12h14 M13 6l6 6-6 6',
+			'link'   => 'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1 M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1',
 		);
 		$d = isset( $p[ $n ] ) ? $p[ $n ] : $p['box'];
 		$o = '<svg class="f-i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
@@ -145,11 +145,11 @@ final class W87_Forj_Admin {
 	/**
 	 * Hidden form fields.
 	 *
-	 * @param string $do Action.
+	 * @param string $task Action.
 	 * @return string
 	 */
-	private static function form( $do ) {
-		return wp_nonce_field( self::ACTION, '_wpnonce', true, false ) . '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '"><input type="hidden" name="do" value="' . esc_attr( $do ) . '">';
+	private static function form( $task ) {
+		return wp_nonce_field( self::ACTION, '_wpnonce', true, false ) . '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '"><input type="hidden" name="do" value="' . esc_attr( $task ) . '">';
 	}
 
 	/**
@@ -180,7 +180,12 @@ final class W87_Forj_Admin {
 		$err = isset( $_GET['forj_err'] );
 		echo '<div class="wrap w87f"><header class="f-top"><span class="f-logo">W87</span><strong class="f-brand">FORJ</strong><span class="f-crumb">/ ' . esc_html( $crumb ) . '</span><nav class="f-nav">';
 		echo '<a href="' . esc_url( admin_url( 'admin.php?page=w87-core-forj' ) ) . '">' . esc_html__( 'Forj overview', 'w87-core' ) . '</a>';
-		foreach ( array( '' => __( 'Site release', 'w87-core' ), 'packages' => __( 'Site packages', 'w87-core' ), 'backups' => __( 'Backups', 'w87-core' ), 'sites' => __( 'Connected sites', 'w87-core' ) ) as $k => $l ) {
+		foreach ( array(
+			''         => __( 'Site release', 'w87-core' ),
+			'packages' => __( 'Site packages', 'w87-core' ),
+			'backups'  => __( 'Backups', 'w87-core' ),
+			'sites'    => __( 'Connected sites', 'w87-core' ),
+		) as $k => $l ) {
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$on = ( isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '' ) === self::SLUG . ( '' !== $k ? '-' . $k : '' );
 			echo '<a class="' . ( $on ? 'is-on' : '' ) . '" href="' . esc_url( self::url( $k ) ) . '">' . esc_html( $l ) . '</a>';
@@ -242,8 +247,8 @@ final class W87_Forj_Admin {
 		if ( ! empty( $_GET['new'] ) ) {
 			$plan = null;
 		}
-		$m    = $plan && ! empty( $plan['package'] ) ? W87_Forj_Store::manifest( $plan['package'] ) : null;
-		$site = $plan && ! empty( $plan['site'] ) ? W87_Forj_Store::site( $plan['site'] ) : null;
+		$m     = $plan && ! empty( $plan['package'] ) ? W87_Forj_Store::manifest( $plan['package'] ) : null;
+		$site  = $plan && ! empty( $plan['site'] ) ? W87_Forj_Store::site( $plan['site'] ) : null;
 		$right = $plan ? '<button type="submit" form="f-plan" class="f-btn is-quiet">' . self::icon( 'save' ) . esc_html__( 'Save plan', 'w87-core' ) . '</button><a class="f-btn is-quiet" href="' . esc_url( home_url( '/' ) ) . '" target="_blank" rel="noopener">' . self::icon( 'eye' ) . esc_html__( 'Preview', 'w87-core' ) . '</a>' : '';
 		self::open( __( 'Release review', 'w87-core' ), $right );
 
@@ -272,7 +277,7 @@ final class W87_Forj_Admin {
 			array( __( 'Preflight', 'w87-core' ), __( 'Check compatibility', 'w87-core' ), $all ),
 			array( __( 'Approval', 'w87-core' ), __( 'Prepare handoff', 'w87-core' ), ! empty( $plan['approved_at'] ) ),
 		);
-		$cur = 3;
+		$cur      = 3;
 		foreach ( $steps as $i => $s ) {
 			if ( ! $s[2] ) {
 				$cur = $i;
@@ -295,7 +300,16 @@ final class W87_Forj_Admin {
 		echo '<div class="f-grid">';
 		// Source and destination.
 		$info = $site && ! empty( $site['info'] ) ? $site['info'] : null;
-		echo '<section class="f-card"><header><h2>' . self::icon( 'swap' ) . esc_html__( 'Source and destination', 'w87-core' ) . '</h2><a class="f-btn is-quiet" href="' . esc_url( self::url( '', array( 'plan' => $plan['id'], 'change' => 1 ) ) ) . '">' . self::icon( 'link' ) . esc_html__( 'Change', 'w87-core' ) . '</a></header><div class="f-pair">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG.
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon() builds fixed SVG markup with esc_attr().
+		echo '<section class="f-card"><header><h2>' . self::icon( 'swap' ) . esc_html__( 'Source and destination', 'w87-core' ) . '</h2><a class="f-btn is-quiet" href="' . esc_url(
+			self::url(
+				'',
+				array(
+					'plan'   => $plan['id'],
+					'change' => 1,
+				)
+			)
+		) . '">' . self::icon( 'link' ) . esc_html__( 'Change', 'w87-core' ) . '</a></header><div class="f-pair">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG.
 		echo '<div class="f-env"><span class="f-env__i">' . self::icon( 'server' ) . '</span><small>' . esc_html__( 'Source · This site', 'w87-core' ) . '</small><strong>' . esc_html( $m ? $m['name'] : get_bloginfo( 'name' ) ) . '</strong><span>' . esc_html( $m ? sprintf( /* translators: 1: label, 2: when. */ __( 'Package · %1$s · %2$s', 'w87-core' ), $m['label'], self::when( $m['created'], 'M j, g:i a' ) ) : __( 'No package chosen', 'w87-core' ) ) . '</span><a href="' . esc_url( home_url( '/' ) ) . '" target="_blank" rel="noopener">' . esc_html( wp_parse_url( home_url(), PHP_URL_HOST ) ) . '</a></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG.
 		echo '<span class="f-pair__arrow">' . self::icon( 'arrow' ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG.
 		echo '<div class="f-env"><span class="f-env__i">' . self::icon( 'globe' ) . '</span><small>' . esc_html__( 'Destination', 'w87-core' ) . '</small><strong>' . esc_html( $site ? ( ! empty( $site['name'] ) ? $site['name'] : $site['url'] ) : __( 'None chosen', 'w87-core' ) ) . '</strong><span>' . esc_html( $info ? sprintf( /* translators: 1: WP, 2: theme, 3: version. */ __( 'WordPress %1$s · %2$s %3$s', 'w87-core' ), $info['wp'], $info['theme']['name'], $info['theme']['version'] ) : __( 'Run checks to read it', 'w87-core' ) ) . '</span>' . ( $site ? '<a href="' . esc_url( $site['url'] ) . '" target="_blank" rel="noopener">' . esc_html( wp_parse_url( $site['url'], PHP_URL_HOST ) ) . '</a>' : '' ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG.
@@ -338,7 +352,15 @@ final class W87_Forj_Admin {
 			$st = $c ? ( 'review' === $c['status'] && $reviewed ? 'passed' : $c['status'] ) : 'pending';
 			echo '<li class="is-' . esc_attr( $st ) . '">' . self::icon( 'passed' === $st ? 'check' : ( 'failed' === $st ? 'x' : ( 'review' === $st ? 'warn' : 'check' ) ) ) . '<span><strong>' . esc_html( $n[0] ) . '</strong><small>' . esc_html( $c ? $c['detail'] . ( 'review' === $c['status'] && $reviewed ? ' · ' . __( 'reviewed', 'w87-core' ) : '' ) : $n[1] ) . '</small></span>' . ( $c ? self::status( $st ) : '<span class="f-st">' . esc_html__( 'Not run', 'w87-core' ) . '</span>' ) . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG.
 		}
-		echo '</ul><div class="f-actions">' . ( ! empty( $plan['diff'] ) ? '<a class="f-btn is-quiet" href="' . esc_url( self::url( '', array( 'plan' => $plan['id'], 'inspect' => $inspect ? 0 : 1 ) ) ) . '#f-diff">' . esc_html( $inspect ? __( 'Hide changes', 'w87-core' ) : __( 'Inspect changes', 'w87-core' ) ) . '</a>' : '' ) . '<button type="button" class="f-btn is-pink" data-forj-checks="' . esc_attr( $plan['id'] ) . '">' . esc_html( $checks ? __( 'Run checks again', 'w87-core' ) : __( 'Run checks', 'w87-core' ) ) . '</button></div>';
+		echo '</ul><div class="f-actions">' . ( ! empty( $plan['diff'] ) ? '<a class="f-btn is-quiet" href="' . esc_url(
+			self::url(
+				'',
+				array(
+					'plan'    => $plan['id'],
+					'inspect' => $inspect ? 0 : 1,
+				)
+			)
+		) . '#f-diff">' . esc_html( $inspect ? __( 'Hide changes', 'w87-core' ) : __( 'Inspect changes', 'w87-core' ) ) . '</a>' : '' ) . '<button type="button" class="f-btn is-pink" data-forj-checks="' . esc_attr( $plan['id'] ) . '">' . esc_html( $checks ? __( 'Run checks again', 'w87-core' ) : __( 'Run checks', 'w87-core' ) ) . '</button></div>';
 		if ( isset( $checks['content'] ) && 'review' === $checks['content']['status'] && ! $reviewed ) {
 			echo '<p class="f-hint">' . esc_html__( 'Review content differences before continuing.', 'w87-core' ) . '</p>';
 		}
@@ -352,7 +374,15 @@ final class W87_Forj_Admin {
 		echo '</div>';
 
 		// Approval bar.
-		echo '<section class="f-bar"><div><strong>' . esc_html__( 'Nothing goes live without approval.', 'w87-core' ) . '</strong><small>' . esc_html__( 'Forj creates a backup and prepares a review summary before a production move.', 'w87-core' ) . '</small></div><a class="f-btn is-pink" href="' . esc_url( self::url( '', array( 'plan' => $plan['id'], 'summary' => 1 ) ) ) . '">' . esc_html__( 'Prepare approval summary', 'w87-core' ) . ' ' . self::icon( 'arrow' ) . '</a></section></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG.
+		echo '<section class="f-bar"><div><strong>' . esc_html__( 'Nothing goes live without approval.', 'w87-core' ) . '</strong><small>' . esc_html__( 'Forj creates a backup and prepares a review summary before a production move.', 'w87-core' ) . '</small></div><a class="f-btn is-pink" href="' . esc_url(
+			self::url(
+				'',
+				array(
+					'plan'    => $plan['id'],
+					'summary' => 1,
+				)
+			)
+		) . '">' . esc_html__( 'Prepare approval summary', 'w87-core' ) . ' ' . self::icon( 'arrow' ) . '</a></section></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG.
 	}
 
 	/**
@@ -447,14 +477,14 @@ final class W87_Forj_Admin {
 		$info = $site && ! empty( $site['info'] ) ? $site['info'] : null;
 		echo '<section class="f-card f-summary"><dl>';
 		$rows = array(
-			__( 'Project', 'w87-core' )     => $plan['name'],
-			__( 'Package', 'w87-core' )     => $m ? $m['label'] . ' · ' . self::when( $m['created'] ) . ' · ' . W87_Forj_Store::bytes( W87_Forj_Store::size( $m ) ) : '—',
-			__( 'From', 'w87-core' )        => $m ? $m['site'] . ' · WordPress ' . $m['wp'] . ' · ' . $m['theme']['name'] . ' ' . $m['theme']['version'] : '—',
-			__( 'To', 'w87-core' )          => $site ? $site['url'] . ( $info ? ' · WordPress ' . $info['wp'] . ' · ' . $info['theme']['name'] . ' ' . $info['theme']['version'] : '' ) : '—',
-			__( 'Includes', 'w87-core' )    => $m ? implode( ', ', array_keys( array_filter( $m['include'] ) ) ) . ' · ' . sprintf( /* translators: 1: tables, 2: files. */ __( '%1$d tables, %2$d files', 'w87-core' ), count( $m['tables'] ), $m['files'] ) : '—',
-			__( 'Checks', 'w87-core' )      => $checks ? sprintf( /* translators: %d: ready. */ __( '%d of 5 ready', 'w87-core' ), W87_Forj_Checks::ready( $checks, ! empty( $plan['reviewed'] ) ) ) . ' · ' . self::when( $plan['checked'] ) : __( 'Not run', 'w87-core' ),
+			__( 'Project', 'w87-core' )       => $plan['name'],
+			__( 'Package', 'w87-core' )       => $m ? $m['label'] . ' · ' . self::when( $m['created'] ) . ' · ' . W87_Forj_Store::bytes( W87_Forj_Store::size( $m ) ) : '—',
+			__( 'From', 'w87-core' )          => $m ? $m['site'] . ' · WordPress ' . $m['wp'] . ' · ' . $m['theme']['name'] . ' ' . $m['theme']['version'] : '—',
+			__( 'To', 'w87-core' )            => $site ? $site['url'] . ( $info ? ' · WordPress ' . $info['wp'] . ' · ' . $info['theme']['name'] . ' ' . $info['theme']['version'] : '' ) : '—',
+			__( 'Includes', 'w87-core' )      => $m ? implode( ', ', array_keys( array_filter( $m['include'] ) ) ) . ' · ' . sprintf( /* translators: 1: tables, 2: files. */ __( '%1$d tables, %2$d files', 'w87-core' ), count( $m['tables'] ), $m['files'] ) : '—',
+			__( 'Checks', 'w87-core' )        => $checks ? sprintf( /* translators: %d: ready. */ __( '%d of 5 ready', 'w87-core' ), W87_Forj_Checks::ready( $checks, ! empty( $plan['reviewed'] ) ) ) . ' · ' . self::when( $plan['checked'] ) : __( 'Not run', 'w87-core' ),
 			__( 'Would replace', 'w87-core' ) => ! empty( $plan['diff'] ) ? sprintf( /* translators: %d: items. */ __( '%d destination items', 'w87-core' ), $plan['diff']['lost'] ) . ( ! empty( $plan['reviewed'] ) ? ' · ' . __( 'reviewed', 'w87-core' ) : '' ) : '—',
-			__( 'Safety', 'w87-core' )      => __( 'A restore point of the destination is made first; rollback stays available.', 'w87-core' ),
+			__( 'Safety', 'w87-core' )        => __( 'A restore point of the destination is made first; rollback stays available.', 'w87-core' ),
 		);
 		foreach ( $rows as $k => $v ) {
 			echo '<dt>' . esc_html( $k ) . '</dt><dd>' . esc_html( $v ) . '</dd>';
@@ -495,7 +525,12 @@ final class W87_Forj_Admin {
 		echo '<div class="f-head"><div><h1>' . esc_html__( 'Packages', 'w87-core' ) . '</h1><p>' . esc_html__( 'A package is a snapshot of this site to release somewhere else: its database, theme, plugins and media.', 'w87-core' ) . '</p></div></div>';
 		echo '<section class="f-card"><header><h2>' . self::icon( 'box' ) . esc_html__( 'Make a package', 'w87-core' ) . '</h2></header><form class="f-form f-inline" data-forj-package="package">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG.
 		echo '<label><span>' . esc_html__( 'Name', 'w87-core' ) . '</span><input name="label" placeholder="' . esc_attr( get_bloginfo( 'name' ) . ' ' . wp_date( 'M j' ) ) . '"></label><fieldset><legend>' . esc_html__( 'Include', 'w87-core' ) . '</legend>';
-		foreach ( array( 'db' => __( 'Database (pages, settings, content)', 'w87-core' ), 'themes' => __( 'Themes', 'w87-core' ), 'plugins' => __( 'Plugins', 'w87-core' ), 'uploads' => __( 'Media library', 'w87-core' ) ) as $k => $l ) {
+		foreach ( array(
+			'db'      => __( 'Database (pages, settings, content)', 'w87-core' ),
+			'themes'  => __( 'Themes', 'w87-core' ),
+			'plugins' => __( 'Plugins', 'w87-core' ),
+			'uploads' => __( 'Media library', 'w87-core' ),
+		) as $k => $l ) {
 			echo '<label class="f-check"><input type="checkbox" name="include[' . esc_attr( $k ) . ']" value="1" checked> ' . esc_html( $l ) . '</label>';
 		}
 		echo '</fieldset><button class="f-btn is-pink">' . esc_html__( 'Make package', 'w87-core' ) . '</button></form></section>';
@@ -541,14 +576,32 @@ final class W87_Forj_Admin {
 		}
 		$back = 'backup' === $m['kind'] ? self::url( 'backups' ) : self::url( 'packages' );
 		echo '<div class="f-head"><div><h1>' . esc_html( $m['label'] ) . '</h1><p>' . esc_html( ( 'backup' === $m['kind'] ? __( 'Backup', 'w87-core' ) : __( 'Package', 'w87-core' ) ) . ' · ' . self::when( $m['created'] ) . ' · ' . W87_Forj_Store::bytes( W87_Forj_Store::size( $m ) ) ) . '</p></div><a class="f-btn is-quiet" href="' . esc_url( $back ) . '">← ' . esc_html__( 'Back', 'w87-core' ) . '</a></div>';
-		$int = 'ready' === $m['status'] ? W87_Forj_Checks::integrity( $m ) : array( 'status' => $m['status'], 'detail' => isset( $m['error'] ) ? $m['error'] : '' );
+		$int = 'ready' === $m['status'] ? W87_Forj_Checks::integrity( $m ) : array(
+			'status' => $m['status'],
+			'detail' => isset( $m['error'] ) ? $m['error'] : '',
+		);
 		echo '<div class="f-grid"><section class="f-card"><header><h2>' . self::icon( 'box' ) . esc_html__( 'Contents', 'w87-core' ) . '</h2>' . self::status( $int['status'] ) . '</header><dl class="f-dlist">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside.
 		$rows = array(
 			__( 'From', 'w87-core' )      => $m['site'],
 			__( 'WordPress', 'w87-core' ) => $m['wp'] . ' · PHP ' . $m['php'],
 			__( 'Theme', 'w87-core' )     => $m['theme']['name'] . ' ' . $m['theme']['version'],
 			__( 'Database', 'w87-core' )  => $m['include']['db'] ? sprintf( /* translators: 1: tables, 2: rows. */ __( '%1$d tables · %2$s rows', 'w87-core' ), count( $m['tables'] ), number_format_i18n( array_sum( wp_list_pluck( $m['tables'], 'rows' ) ) ) ) : __( 'Not included', 'w87-core' ),
-			__( 'Files', 'w87-core' )     => sprintf( /* translators: 1: count, 2: parts. */ __( '%1$s files · %2$s', 'w87-core' ), number_format_i18n( $m['files'] ), implode( ', ', array_keys( array_filter( array( 'themes' => $m['include']['themes'], 'plugins' => $m['include']['plugins'], 'media' => $m['include']['uploads'] ) ) ) ) ),
+			__( 'Files', 'w87-core' )     => sprintf(
+				/* translators: 1: count, 2: parts. */                __( '%1$s files · %2$s', 'w87-core' ),
+				number_format_i18n( $m['files'] ),
+				implode(
+					', ',
+					array_keys(
+						array_filter(
+							array(
+								'themes'  => $m['include']['themes'],
+								'plugins' => $m['include']['plugins'],
+								'media'   => $m['include']['uploads'],
+							)
+						)
+					)
+				)
+			),
 			__( 'Integrity', 'w87-core' ) => $int['detail'],
 		);
 		foreach ( $rows as $k => $v ) {

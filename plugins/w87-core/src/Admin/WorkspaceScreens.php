@@ -336,7 +336,10 @@ final class WorkspaceScreens {
 		$notes = array();
 		if ( 'upload' === $what ) {
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- File array, checked by is_uploaded_file() and the zip reader.
-			$files = isset( $_FILES['packages'] ) && is_array( $_FILES['packages']['tmp_name'] ) ? $_FILES['packages'] : array( 'tmp_name' => array(), 'name' => array() );
+			$files = isset( $_FILES['packages']['tmp_name'] ) && is_array( $_FILES['packages']['tmp_name'] ) ? $_FILES['packages'] : array(
+				'tmp_name' => array(),
+				'name'     => array(),
+			);
 			foreach ( $files['tmp_name'] as $n => $tmp ) {
 				$name = sanitize_file_name( (string) $files['name'][ $n ] );
 				if ( '' === $tmp || ! is_uploaded_file( $tmp ) ) {

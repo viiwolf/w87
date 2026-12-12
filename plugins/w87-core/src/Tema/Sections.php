@@ -20,6 +20,37 @@ class Sections {
 	const AREAS = array( 'header', 'footer' );
 
 	/**
+	 * Template parts a site kit may set: the header, the footer and the
+	 * body of a single post ("post", used by Tema's single template).
+	 */
+	const KIT_AREAS = array( 'header', 'footer', 'post' );
+
+	/**
+	 * Title of a template part.
+	 *
+	 * @param string $area Area.
+	 * @return string
+	 */
+	public static function title( $area ) {
+		$titles = array(
+			'header' => __( 'Header', 'w87-core' ),
+			'footer' => __( 'Footer', 'w87-core' ),
+			'post'   => __( 'Post', 'w87-core' ),
+		);
+		return isset( $titles[ $area ] ) ? $titles[ $area ] : ucfirst( (string) $area );
+	}
+
+	/**
+	 * Taxonomy area of a template part.
+	 *
+	 * @param string $area Area.
+	 * @return string
+	 */
+	private static function tax_area( $area ) {
+		return in_array( $area, self::AREAS, true ) ? $area : 'uncategorized';
+	}
+
+	/**
 	 * Header or footer presets: Tema patterns made for that template part. Pure.
 	 *
 	 * @param array  $patterns From Library::patterns().
@@ -153,7 +184,7 @@ class Sections {
 	 * @return true|\WP_Error
 	 */
 	public static function set_part( $area, $content, $preset, $label ) {
-		if ( ! in_array( $area, self::AREAS, true ) || '' === trim( (string) $content ) ) {
+		if ( ! in_array( $area, self::KIT_AREAS, true ) || '' === trim( (string) $content ) ) {
 			return new \WP_Error( 'w87_tema_part', __( 'Only the header and footer can be assigned here.', 'w87-core' ) );
 		}
 		$post = self::custom_part( $area );
@@ -182,11 +213,11 @@ class Sections {
 					'post_type'    => 'wp_template_part',
 					'post_status'  => 'publish',
 					'post_name'    => $area,
-					'post_title'   => 'header' === $area ? __( 'Header', 'w87-core' ) : __( 'Footer', 'w87-core' ),
+					'post_title'   => self::title( $area ),
 					'post_content' => wp_slash( $content ),
 					'tax_input'    => array(
 						'wp_theme'              => array( Library::site_theme() ),
-						'wp_template_part_area' => array( $area ),
+						'wp_template_part_area' => array( self::tax_area( $area ) ),
 					),
 				),
 				true
@@ -194,7 +225,7 @@ class Sections {
 			if ( ! is_wp_error( $id ) ) {
 				// tax_input needs a user who can assign terms; set them directly too.
 				wp_set_object_terms( $id, Library::site_theme(), 'wp_theme' );
-				wp_set_object_terms( $id, $area, 'wp_template_part_area' );
+				wp_set_object_terms( $id, self::tax_area( $area ), 'wp_template_part_area' );
 			}
 		}
 		if ( is_wp_error( $id ) ) {
@@ -227,7 +258,7 @@ class Sections {
 					'post_type'    => 'wp_template_part',
 					'post_status'  => 'publish',
 					'post_name'    => $area,
-					'post_title'   => 'header' === $area ? __( 'Header', 'w87-core' ) : __( 'Footer', 'w87-core' ),
+					'post_title'   => self::title( $area ),
 					'post_content' => wp_slash( (string) $u['content'] ),
 				),
 				true
@@ -236,7 +267,7 @@ class Sections {
 				return $id;
 			}
 			wp_set_object_terms( $id, Library::site_theme(), 'wp_theme' );
-			wp_set_object_terms( $id, $area, 'wp_template_part_area' );
+			wp_set_object_terms( $id, self::tax_area( $area ), 'wp_template_part_area' );
 			update_post_meta( $id, '_w87_tema_preset', (string) $u['preset'] );
 			return true;
 		}

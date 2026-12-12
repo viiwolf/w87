@@ -4,6 +4,29 @@ The W87 block theme: industry site kits, patterns, templates and global sections
 
 == Changelog ==
 
+= 1.0.9 =
+* Phone menu: the header's menu opens full screen in the site's colours (the deep colour with a glow of the Noto primary and secondary), with large links that slide in and a round close button. Works in every kit; a kit or site can restyle it.
+
+= 1.0.8 =
+* The Wellness kit is whole again: its kit.json, header, footer and images had been dropped by mistake in 1.0.5, leaving only its pages, so it didn't show under Tema → Site kits.
+
+= 1.0.7 =
+* The Corporate kit is Koller Search's: it now shows only on kollersearch.com and staging.wolf1987.com. Other sites don't see it under Tema → Site kits. Needs W87 Core 0.29.0 (older Core still lists it everywhere).
+
+= 1.0.6 =
+* Corporate kit: the same navy header on every page (the home and contact pages no longer switch to a white header).
+* Corporate kit finished: the Contact page's form works (built into W87 Viza 0.5.0, no form plugin), and placement pages follow KollerSearch.com: a navy hero, the date, the announcement or a one-line summary, a client panel with logo or name, Client, Role and Status, and three related placements. Other posts show as articles. Needs W87 Viza 0.5.0 and W87 Core 0.28.0.
+* The single post template's body is now the "Post" template part, so a kit (or the Site Editor) can give posts their own layout. Unchanged for sites that don't.
+* Favicon: when no Site Icon is set in WordPress, the browser icon is the Noto favicon (or the Noto mark), the same way the logo already falls back to Noto.
+
+= 1.0.5 =
+* The Recruiting kit is now called Corporate and follows KollerSearch.com exactly. Installing it also creates its menu, a Placements category and the Guided client Command Center with Team, Placements and Clients quick actions. Needs W87 Core 0.27.0.
+* Button shadows follow the Noto primary colour instead of a fixed magenta, so another brand never shows a pink glow.
+* Corporate kit: the phone menu opens full screen in the brand's navy and accent colours, with the logo in white and large menu links.
+
+= 1.0.4 =
+* New site kit: Recruiting (now Corporate). Eight pages for an executive search or recruiting firm (Home, Expertise, Values, Clients, Placements, Team, a sample profile, Contact), built in W87 Viza so every page opens in the builder. Navy and accent colours from Noto, its own header, footer and stylesheet. Needs W87 Viza 0.4.0 and W87 Core 0.26.0.
+
 = 1.0.3 =
 * Images keep their proportions: an image with width and height in its HTML no longer stretches when its width shrinks. The rule has no weight, so any page or block style that sizes an image still wins.
 

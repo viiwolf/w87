@@ -88,43 +88,43 @@ final class W87_Forj_Job {
 		$plugins = array();
 		foreach ( get_plugins() as $file => $p ) {
 			$plugins[] = array(
-				'file'     => $file,
-				'name'     => $p['Name'],
-				'version'  => $p['Version'],
-				'php'      => isset( $p['RequiresPHP'] ) ? $p['RequiresPHP'] : '',
-				'wp'       => isset( $p['RequiresWP'] ) ? $p['RequiresWP'] : '',
-				'active'   => is_plugin_active( $file ),
+				'file'    => $file,
+				'name'    => $p['Name'],
+				'version' => $p['Version'],
+				'php'     => isset( $p['RequiresPHP'] ) ? $p['RequiresPHP'] : '',
+				'wp'      => isset( $p['RequiresWP'] ) ? $p['RequiresWP'] : '',
+				'active'  => is_plugin_active( $file ),
 			);
 		}
 		$label = sanitize_text_field( isset( $in['label'] ) ? $in['label'] : '' );
 		W87_Forj_Store::write_manifest(
 			array(
-				'id'       => $id,
-				'kind'     => $kind,
-				'label'    => '' !== $label ? $label : ( 'backup' === $kind ? __( 'Backup', 'w87-core' ) : get_bloginfo( 'name' ) . ' ' . wp_date( 'M j' ) ),
-				'reason'   => sanitize_text_field( isset( $in['reason'] ) ? $in['reason'] : '' ),
-				'status'   => 'building',
-				'created'  => gmdate( 'Y-m-d H:i:s' ),
-				'by'       => get_current_user_id(),
-				'site'     => home_url(),
-				'siteurl'  => site_url(),
-				'name'     => get_bloginfo( 'name' ),
-				'wp'       => get_bloginfo( 'version' ),
-				'db'       => (int) get_option( 'db_version' ),
-				'php'      => PHP_VERSION,
-				'prefix'   => $wpdb->prefix,
-				'forj'     => W87_CORE_VERSION,
-				'theme'    => array(
+				'id'      => $id,
+				'kind'    => $kind,
+				'label'   => '' !== $label ? $label : ( 'backup' === $kind ? __( 'Backup', 'w87-core' ) : get_bloginfo( 'name' ) . ' ' . wp_date( 'M j' ) ),
+				'reason'  => sanitize_text_field( isset( $in['reason'] ) ? $in['reason'] : '' ),
+				'status'  => 'building',
+				'created' => gmdate( 'Y-m-d H:i:s' ),
+				'by'      => get_current_user_id(),
+				'site'    => home_url(),
+				'siteurl' => site_url(),
+				'name'    => get_bloginfo( 'name' ),
+				'wp'      => get_bloginfo( 'version' ),
+				'db'      => (int) get_option( 'db_version' ),
+				'php'     => PHP_VERSION,
+				'prefix'  => $wpdb->prefix,
+				'forj'    => W87_CORE_VERSION,
+				'theme'   => array(
 					'name'       => $theme->get( 'Name' ),
 					'version'    => $theme->get( 'Version' ),
 					'stylesheet' => $theme->get_stylesheet(),
 					'template'   => $theme->get_template(),
 				),
-				'plugins'  => $plugins,
-				'include'  => $inc,
-				'tables'   => array(),
-				'files'    => 0,
-				'hash'     => array(),
+				'plugins' => $plugins,
+				'include' => $inc,
+				'tables'  => array(),
+				'files'   => 0,
+				'hash'    => array(),
 			)
 		);
 		$job = array(
@@ -267,7 +267,8 @@ final class W87_Forj_Job {
 			if ( ! $fh ) {
 				throw new RuntimeException( __( 'Could not write the database file.', 'w87-core' ) );
 			}
-			while ( microtime( true ) < $until && $j['ti'] < count( $j['tables'] ) ) {
+			$tables = count( $j['tables'] );
+			while ( microtime( true ) < $until && $j['ti'] < $tables ) {
 				$t = $j['tables'][ $j['ti'] ];
 				if ( 0 === $j['offset'] ) {
 					$c = $wpdb->get_row( 'SHOW CREATE TABLE ' . W87_Forj_Sql::name( $t ), ARRAY_N ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery
@@ -306,11 +307,15 @@ final class W87_Forj_Job {
 		}
 		$m = W87_Forj_Store::manifest( $j['id'] );
 		if ( 'list' === $j['state'] ) {
-			$list = array();
-			$base = trailingslashit( str_replace( '\\', '/', WP_CONTENT_DIR ) );
-			$up   = wp_upload_dir( null, false );
+			$list  = array();
+			$base  = trailingslashit( str_replace( '\\', '/', WP_CONTENT_DIR ) );
+			$up    = wp_upload_dir( null, false );
 			$roots = array();
-			foreach ( array( 'themes' => get_theme_root(), 'plugins' => WP_PLUGIN_DIR, 'uploads' => $up['basedir'] ) as $k => $root ) {
+			foreach ( array(
+				'themes'  => get_theme_root(),
+				'plugins' => WP_PLUGIN_DIR,
+				'uploads' => $up['basedir'],
+			) as $k => $root ) {
 				if ( ! empty( $m['include'][ $k ] ) ) {
 					$roots[] = $root;
 				}
@@ -336,11 +341,11 @@ final class W87_Forj_Job {
 				}
 			}
 			file_put_contents( $dir . '/files.json', wp_json_encode( $list ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
-			$j['files']   = count( $list );
-			$j['fi']      = 0;
-			$j['done']    = 0;
-			$j['total']   = count( $list );
-			$j['state']   = $list ? 'zip' : 'finish';
+			$j['files'] = count( $list );
+			$j['fi']    = 0;
+			$j['done']  = 0;
+			$j['total'] = count( $list );
+			$j['state'] = $list ? 'zip' : 'finish';
 			/* translators: %d: files. */
 			$j['message'] = sprintf( __( 'Found %d files', 'w87-core' ), count( $list ) );
 			return $j;
@@ -353,7 +358,8 @@ final class W87_Forj_Job {
 			}
 			$bytes = 0;
 			$n     = 0;
-			while ( $j['fi'] < count( $list ) && $n < 600 && $bytes < 96 * MB_IN_BYTES && microtime( true ) < $until - 2.5 ) {
+			$total = count( $list );
+			while ( $j['fi'] < $total && $n < 600 && $bytes < 96 * MB_IN_BYTES && microtime( true ) < $until - 2.5 ) {
 				$rel  = $list[ $j['fi'] ];
 				$path = WP_CONTENT_DIR . '/' . $rel;
 				if ( is_readable( $path ) ) {
@@ -433,8 +439,8 @@ final class W87_Forj_Job {
 			}
 			$store = W87_Forj_Store::dir_name();
 			$batch = array();
-			$n     = $zip->numFiles;
-			while ( $j['fi'] < $n && count( $batch ) < 400 ) {
+			$n     = $zip->numFiles; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- ZipArchive property.
+			while ( $j['fi'] < $n && count( $batch ) < 400 ) { // phpcs:ignore Squiz.PHP.DisallowSizeFunctionsInLoops.Found -- $batch grows inside the loop.
 				$name = $zip->getNameIndex( $j['fi'] );
 				if ( W87_Forj_Sql::safe_entry( $name, $store ) ) {
 					$batch[] = $name;
@@ -446,8 +452,8 @@ final class W87_Forj_Job {
 				throw new RuntimeException( __( 'Could not write files into wp-content. Check folder permissions.', 'w87-core' ) );
 			}
 			$zip->close();
-			$j['done']    = $j['fi'];
-			$j['total']   = $n;
+			$j['done']  = $j['fi'];
+			$j['total'] = $n;
 			/* translators: 1: done, 2: total. */
 			$j['message'] = sprintf( __( 'Files: %1$d of %2$d', 'w87-core' ), $j['fi'], $n );
 			if ( $j['fi'] >= $n ) {
@@ -496,8 +502,8 @@ final class W87_Forj_Job {
 			}
 			$eof = feof( $fh ) || $j['offset'] >= $size;
 			fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions
-			$j['done']    = (int) $j['offset'];
-			$j['total']   = $size;
+			$j['done']  = (int) $j['offset'];
+			$j['total'] = $size;
 			/* translators: %d: percent. */
 			$j['message'] = sprintf( __( 'Database: %d%%', 'w87-core' ), $size ? round( $j['offset'] / $size * 100 ) : 100 );
 			if ( $eof ) {
@@ -586,7 +592,16 @@ final class W87_Forj_Job {
 			$exists = $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->users} WHERE ID = %d", $user ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			if ( $tokens && $exists ) {
 				$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->usermeta} WHERE user_id = %d AND meta_key = 'session_tokens'", $user ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-				$wpdb->insert( $wpdb->usermeta, array( 'user_id' => $user, 'meta_key' => 'session_tokens', 'meta_value' => $tokens ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.SlowDBQuery
+				// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.SlowDBQuery -- Restores the signed-in session after the table swap.
+				$wpdb->insert(
+					$wpdb->usermeta,
+					array(
+						'user_id'    => $user,
+						'meta_key'   => 'session_tokens',
+						'meta_value' => $tokens,
+					)
+				);
+				// phpcs:enable WordPress.DB.DirectDatabaseQuery, WordPress.DB.SlowDBQuery
 			}
 		}
 	}

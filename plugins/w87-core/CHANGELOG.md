@@ -2,6 +2,39 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.29.1
+
+### Fixed
+- Coding standards pass again (CI had not reached them since the Forj merge). No visible change. The upload check confirms `$_FILES['packages']['tmp_name']` exists before reading it, and Client Command Center text uses `wp_strip_all_tags()`.
+
+## 0.29.0
+
+### Added
+- **Kits for named sites.** `Library::clean_sites()` reads a kit's `sites` list (hosts; scheme, `www.` and paths dropped; up to 20). `Library::kit_allowed()` lets a kit with a list show only on those hosts. `Library::kits()` skips kits this site may not use, so the Tema screen, preview, apply, publish, kit styles and new parts all follow it.
+
+## 0.28.1
+
+### Fixed
+- **Stale update offers.** `Releases::rest_offers()` sends no-cache headers (`Cache-Control: no-store …`). `Releases::offers_for()` adds `?v=` (first 12 of the SHA-256) to each package link. `Client::refresh()` adds `w87t=<time>` and `Cache-Control: no-cache` to its request. Seen on core.wolf1987.com: staging kept receiving Viza 0.5.1 after 0.5.2 was uploaded.
+
+## 0.28.0
+
+### Added
+- **Kit post part.** `Sections::KIT_AREAS` adds `post` to header and footer; a kit folder's `post.html` is set as the `post` template part (area uncategorized) when the kit is published. `Sections::title()` names parts.
+- **New parts for published kits.** `Kits::new_parts()` runs on `init` only when the Tema or Core version changed (`w87_tema_kit_parts_seen`). For each published kit it sets parts the kit gained since it was published (tracked in the kit's `parts` record; older records count as header and footer), skipping any part the site already has. Each is a restore point.
+
+## 0.27.0
+
+### Added
+- **Kit menus.** `menu` in kit.json (up to 8 kit pages, optional labels) becomes a navigation when the kit is published; `{{menu}}` in the kit's header.html and footer.html is its ID (left out when a kit has no menu).
+- **Kit backend.** `backend.categories` creates missing post categories; `backend.command_center` (text, actions, hidden) switches the client Command Center to Guided through a profile import, so the earlier profile stays restorable. `{{edit:page}}` in a quick action path becomes that kit page's edit screen.
+
+## 0.26.0
+
+### Added
+- **Kit stylesheets.** A kit folder may hold `kit.css`; `Kits::styles()` enqueues it site-wide (after Tema, versioned by file time) for every applied kit.
+- **Viza kit pages.** When a kit page's content is W87 Viza shortcodes, applying the kit marks the page with `_w87_viza`, so Viza draws and edits it.
+
 ## 0.25.0
 
 ### Added

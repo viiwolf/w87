@@ -22,7 +22,97 @@ defined( 'ABSPATH' ) || exit;
 class Kits {
 
 	const OPTION = 'w87_tema_kits';
-	const META   = '_w87_tema_kit';
+
+	const META = '_w87_tema_kit';
+
+	/**
+	 * W87 Viza's page marker.
+	 */
+	const VIZA_META = '_w87_viza';
+
+	/**
+	 * Register hooks.
+	 *
+	 * @return void
+	 */
+	public static function hooks() {
+		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'styles' ), 20 );
+		add_action( 'init', array( __CLASS__, 'new_parts' ), 20 );
+	}
+
+	/**
+	 * Template parts a published kit gained in a later Tema release (such as
+	 * Corporate's "post" part) are added once, when Tema or Core changes.
+	 * A part this site already has, edited or not, is never replaced.
+	 *
+	 * @return void
+	 */
+	public static function new_parts() {
+		$all = self::applied();
+		if ( ! $all ) {
+			return;
+		}
+		$theme = wp_get_theme( Library::THEME );
+		$seen  = ( $theme->exists() ? (string) $theme->get( 'Version' ) : '' ) . '|' . W87_CORE_VERSION;
+		if ( get_option( 'w87_tema_kit_parts_seen' ) === $seen ) {
+			return;
+		}
+		update_option( 'w87_tema_kit_parts_seen', $seen, false );
+		$kits = Library::kits();
+		foreach ( $all as $slug => $info ) {
+			if ( ! isset( $kits[ $slug ] ) || 'published' !== self::state( $slug )['state'] ) {
+				continue;
+			}
+			$done = isset( $info['parts'] ) ? (array) $info['parts'] : array( 'header', 'footer' );
+			$ids  = self::state( $slug )['pages'];
+			$link = static function ( $page ) use ( $ids ) {
+				return isset( $ids[ $page ] ) ? (string) get_permalink( $ids[ $page ] ) : home_url( '/' );
+			};
+			foreach ( $kits[ $slug ]['parts'] as $area ) {
+				if ( in_array( $area, $done, true ) ) {
+					continue;
+				}
+				$done[] = $area;
+				if ( Sections::custom_part( $area ) ) {
+					continue;
+				}
+				Sections::set_part(
+					$area,
+					Library::kit_part( $kits[ $slug ], $area, $link, 0 ),
+					'kit:' . $slug,
+					/* translators: 1: template part name, 2: kit name. */
+					sprintf( __( '%1$s set to the %2$s kit', 'w87-core' ), Sections::title( $area ), $kits[ $slug ]['name'] )
+				);
+			}
+			$all[ $slug ]['parts'] = $done;
+		}
+		update_option( self::OPTION, $all, false );
+	}
+
+	/**
+	 * Whether kit page content is in the W87 Viza format. Pure.
+	 *
+	 * @param string $content Content.
+	 * @return bool
+	 */
+	public static function is_viza( $content ) {
+		return false !== strpos( (string) $content, '[w87_section' );
+	}
+
+	/**
+	 * Stylesheets of the kits on this site (kits/<slug>/kit.css), site-wide,
+	 * after Tema's own styles. A kit without one adds nothing.
+	 *
+	 * @return void
+	 */
+	public static function styles() {
+		$kits = Library::kits();
+		foreach ( array_keys( self::applied() ) as $slug ) {
+			if ( isset( $kits[ $slug ] ) && is_readable( $kits[ $slug ]['dir'] . 'kit.css' ) ) {
+				wp_enqueue_style( 'w87-kit-' . $slug, Library::url( 'kits/' . $slug . '/kit.css' ), array(), (string) filemtime( $kits[ $slug ]['dir'] . 'kit.css' ) );
+			}
+		}
+	}
 
 	/**
 	 * Applied kits: slug => {pages: [page slug => post ID], point, published, front}.
@@ -117,12 +207,17 @@ class Kits {
 			return isset( $images[ $file ] ) ? $images[ $file ] : Library::url( 'kits/' . $kit['slug'] . '/images/' . $file );
 		};
 		foreach ( $kit['pages'] as $page ) {
+			$content = Library::kit_page_content( $kit, $page, $link, $image );
 			wp_update_post(
 				array(
 					'ID'           => $ids[ $page['slug'] ],
-					'post_content' => wp_slash( Library::kit_page_content( $kit, $page, $link, $image ) ),
+					'post_content' => wp_slash( $content ),
 				)
 			);
+			if ( self::is_viza( $content ) ) {
+				// Viza draws and edits pages that carry its marker.
+				update_post_meta( $ids[ $page['slug'] ], self::VIZA_META, '1' );
+			}
 		}
 		$point = Recovery::record(
 			'kit',
@@ -193,17 +288,22 @@ class Kits {
 			$link = static function ( $page ) use ( $ids ) {
 				return isset( $ids[ $page ] ) ? (string) get_permalink( $ids[ $page ] ) : home_url( '/' );
 			};
+			$menu = self::menu( $kits[ $slug ], $ids );
+			self::backend( $kits[ $slug ], $ids );
 			foreach ( $kits[ $slug ]['parts'] as $area ) {
 				Sections::set_part(
 					$area,
-					Library::kit_part( $kits[ $slug ], $area, $link ),
+					Library::kit_part( $kits[ $slug ], $area, $link, $menu ),
 					'kit:' . $slug,
 					/* translators: 1: Header or Footer, 2: kit name. */
-					sprintf( __( '%1$s set to the %2$s kit', 'w87-core' ), 'header' === $area ? __( 'Header', 'w87-core' ) : __( 'Footer', 'w87-core' ), $kits[ $slug ]['name'] )
+					sprintf( __( '%1$s set to the %2$s kit', 'w87-core' ), Sections::title( $area ), $kits[ $slug ]['name'] )
 				);
 			}
 		}
 		$all = self::applied();
+		if ( isset( $kits[ $slug ], $all[ $slug ] ) ) {
+			$all[ $slug ]['parts'] = $kits[ $slug ]['parts'];
+		}
 		if ( $front && $home ) {
 			update_option( 'show_on_front', 'page' );
 			update_option( 'page_on_front', $home );
@@ -211,6 +311,101 @@ class Kits {
 		}
 		update_option( self::OPTION, $all, false );
 		return true;
+	}
+
+	/**
+	 * Create the kit's menu as a navigation, linking its pages. Returns its ID, or 0.
+	 *
+	 * @param array $kit Kit.
+	 * @param array $ids Kit page slug => post ID.
+	 * @return int
+	 */
+	private static function menu( array $kit, array $ids ) {
+		if ( empty( $kit['menu'] ) ) {
+			return 0;
+		}
+		$blocks = '';
+		foreach ( $kit['menu'] as $item ) {
+			if ( empty( $ids[ $item['page'] ] ) ) {
+				continue;
+			}
+			$id      = (int) $ids[ $item['page'] ];
+			$label   = '' !== $item['label'] ? $item['label'] : get_the_title( $id );
+			$blocks .= '<!-- wp:navigation-link ' . wp_json_encode(
+				array(
+					'label' => $label,
+					'type'  => 'page',
+					'id'    => $id,
+					'url'   => (string) get_permalink( $id ),
+					'kind'  => 'post-type',
+				)
+			) . ' /-->';
+		}
+		if ( '' === $blocks ) {
+			return 0;
+		}
+		$nav = wp_insert_post(
+			array(
+				'post_type'    => 'wp_navigation',
+				'post_status'  => 'publish',
+				/* translators: %s: kit name. */
+				'post_title'   => sprintf( __( '%s menu', 'w87-core' ), $kit['name'] ),
+				'post_content' => wp_slash( $blocks ),
+			),
+			true
+		);
+		return is_wp_error( $nav ) ? 0 : (int) $nav;
+	}
+
+	/**
+	 * The kit's backend: post categories its pages list, and the client
+	 * Command Center (template, texts, quick actions). The Command Center goes
+	 * through a profile import, so Settings > Backup can restore the previous one.
+	 *
+	 * @param array $kit Kit.
+	 * @param array $ids Kit page slug => post ID.
+	 * @return void
+	 */
+	private static function backend( array $kit, array $ids ) {
+		$backend = isset( $kit['backend'] ) ? $kit['backend'] : array();
+		foreach ( isset( $backend['categories'] ) ? $backend['categories'] : array() as $cat ) {
+			if ( ! term_exists( $cat['slug'], 'category' ) ) {
+				wp_insert_term( $cat['name'], 'category', array( 'slug' => $cat['slug'] ) );
+			}
+		}
+		if ( empty( $backend['command_center'] ) || ! class_exists( '\W87\Core\ClientCenter' ) ) {
+			return;
+		}
+		$plugin                        = \W87\Core\Plugin::instance();
+		$profile                       = $plugin->profile()->get();
+		$profile['client']['template'] = \W87\Core\ClientCenter::GUIDED;
+		$profile['client']['guided']   = \W87\Core\ClientCenter::sanitize( self::cc_paths( $backend['command_center'], $ids ) );
+		$plugin->profile()->import( (string) wp_json_encode( \W87\Core\Profile\Profile::envelope( $profile, W87_CORE_VERSION, time() ) ) );
+	}
+
+	/**
+	 * Fill {{edit:page}} in Command Center link paths with the kit page's
+	 * edit address (post.php?post=ID&action=edit). Pure.
+	 *
+	 * @param array $cc  Command Center settings from the manifest.
+	 * @param array $ids Kit page slug => post ID.
+	 * @return array
+	 */
+	public static function cc_paths( array $cc, array $ids ) {
+		if ( isset( $cc['actions'] ) && is_array( $cc['actions'] ) ) {
+			foreach ( $cc['actions'] as $n => $action ) {
+				if ( is_array( $action ) && isset( $action['path'] ) && is_string( $action['path'] ) ) {
+					$cc['actions'][ $n ]['path'] = preg_replace_callback(
+						'/\{\{edit:([a-z0-9-]+)\}\}/',
+						static function ( $m ) use ( $ids ) {
+							return isset( $ids[ $m[1] ] ) ? 'post.php?post=' . (int) $ids[ $m[1] ] . '&action=edit' : 'edit.php?post_type=page';
+						},
+						$action['path']
+					);
+				}
+			}
+		}
+		return $cc;
 	}
 
 	/**

@@ -21,7 +21,7 @@ final class W87_Forj_Checks {
 	 */
 	public static function fingerprints() {
 		global $wpdb;
-		$out = array(
+		$out  = array(
 			'at'       => gmdate( 'Y-m-d H:i:s' ),
 			'posts'    => array(),
 			'comments' => array(),
@@ -61,7 +61,7 @@ final class W87_Forj_Checks {
 			'added'    => 0,
 			'updated'  => 0,
 		);
-		$pp = isset( $pkg['posts'] ) ? (array) $pkg['posts'] : array();
+		$pp  = isset( $pkg['posts'] ) ? (array) $pkg['posts'] : array();
 		foreach ( isset( $dest['posts'] ) ? (array) $dest['posts'] : array() as $id => $d ) {
 			if ( ! isset( $pp[ $id ] ) ) {
 				$out['only'][] = array( (int) $id, $d[0], $d[2], $d[3] );
@@ -120,7 +120,7 @@ final class W87_Forj_Checks {
 			if ( true !== $zip->open( $dir . '/files.zip' ) ) {
 				return self::r( 'failed', __( 'The files archive does not open.', 'w87-core' ) );
 			}
-			$n = $zip->numFiles;
+			$n = $zip->numFiles; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- ZipArchive property.
 			$zip->close();
 			if ( (int) $n !== (int) $m['files'] ) {
 				/* translators: 1: in archive, 2: expected. */
@@ -214,18 +214,18 @@ final class W87_Forj_Checks {
 		if ( ! $plan ) {
 			return new WP_Error( 'w87_forj_plan', __( 'That release plan was not found.', 'w87-core' ) );
 		}
-		$m    = ! empty( $plan['package'] ) ? W87_Forj_Store::manifest( $plan['package'] ) : null;
-		$site = ! empty( $plan['site'] ) ? W87_Forj_Store::site( $plan['site'] ) : null;
-		$c    = array();
+		$m              = ! empty( $plan['package'] ) ? W87_Forj_Store::manifest( $plan['package'] ) : null;
+		$site           = ! empty( $plan['site'] ) ? W87_Forj_Store::site( $plan['site'] ) : null;
+		$c              = array();
 		$c['integrity'] = $m ? self::integrity( $m ) : self::r( 'failed', __( 'Choose a package.', 'w87-core' ) );
-		$info = $site ? W87_Forj_Remote::call( $site, '/remote/info' ) : new WP_Error( 'w87_forj_site', __( 'Choose a destination.', 'w87-core' ) );
-		$diff = array();
+		$info           = $site ? W87_Forj_Remote::call( $site, '/remote/info' ) : new WP_Error( 'w87_forj_site', __( 'Choose a destination.', 'w87-core' ) );
+		$diff           = array();
 		if ( is_wp_error( $info ) ) {
-			$skip            = self::r( 'failed', $info->get_error_message() );
-			$c['compat']     = $skip;
-			$c['space']      = $skip;
-			$c['backup']     = $skip;
-			$c['content']    = $skip;
+			$skip         = self::r( 'failed', $info->get_error_message() );
+			$c['compat']  = $skip;
+			$c['space']   = $skip;
+			$c['backup']  = $skip;
+			$c['content'] = $skip;
 		} else {
 			$c['compat'] = $m ? self::compat( $m, $info ) : self::r( 'failed', __( 'Choose a package.', 'w87-core' ) );
 			$c['space']  = self::space( $m ? W87_Forj_Store::size( $m ) : 0, isset( $info['free'] ) ? $info['free'] : false );

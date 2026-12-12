@@ -11,6 +11,10 @@
 		<exclude name="WordPress.Files.FileName"/>
 	</rule>
 	<rule ref="PHPCompatibilityWP"/>
+	<!-- Forj jobs throw translated messages that are stored and escaped where they are shown, never echoed from the exception. -->
+	<rule ref="WordPress.Security.EscapeOutput.ExceptionNotEscaped">
+		<exclude-pattern>modules/forj-site/*</exclude-pattern>
+	</rule>
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array"><element value="w87-core"/></property>
@@ -18,7 +22,7 @@
 	</rule>
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
-			<property name="prefixes" type="array"><element value="w87_core"/><element value="W87_CORE"/><element value="W87\Core"/><element value="w87cc"/><element value="W87CC"/></property>
+			<property name="prefixes" type="array"><element value="w87_core"/><element value="W87_CORE"/><element value="W87\Core"/><element value="w87cc"/><element value="W87CC"/><element value="w87_forj"/><element value="W87_Forj"/><element value="W87_FORJ"/></property>
 		</properties>
 	</rule>
 </ruleset>

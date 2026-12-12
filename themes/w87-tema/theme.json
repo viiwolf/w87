@@ -99,13 +99,14 @@
 				"border": { "radius": "8px" },
 				"spacing": { "padding": { "top": "15px", "bottom": "15px", "left": "26px", "right": "26px" } },
 				"typography": { "fontSize": "15px", "fontWeight": "600", "textTransform": "uppercase", "letterSpacing": "0.04em" },
-				"shadow": "0 10px 24px -10px rgba(201, 0, 120, 0.7)"
+				"shadow": "0 10px 24px -10px color-mix(in srgb, var(--wp--preset--color--primary) 70%, transparent)"
 			}
 		}
 	},
 	"templateParts": [
 		{ "name": "header", "title": "Header", "area": "header" },
-		{ "name": "footer", "title": "Footer", "area": "footer" }
+		{ "name": "footer", "title": "Footer", "area": "footer" },
+		{ "name": "post", "title": "Post", "area": "uncategorized" }
 	],
 	"customTemplates": [
 		{ "name": "page-canvas", "title": "Tema canvas (no page title)", "postTypes": [ "page" ] },

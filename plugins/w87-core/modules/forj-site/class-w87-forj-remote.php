@@ -130,12 +130,12 @@ final class W87_Forj_Remote {
 				'active'  => is_plugin_active( $file ),
 			);
 		}
-		$dir    = W87_Forj_Store::dir();
-		$free   = function_exists( 'disk_free_space' ) ? @disk_free_space( $dir ) : false; // phpcs:ignore WordPress.PHP.NoSilencedErrors
-		$last   = W87_Forj_Store::packages( 'backup' );
-		$last   = $last ? $last[0] : null;
-		$theme  = wp_get_theme();
-		$s      = W87_Forj_Store::settings();
+		$dir   = W87_Forj_Store::dir();
+		$free  = function_exists( 'disk_free_space' ) ? @disk_free_space( $dir ) : false; // phpcs:ignore WordPress.PHP.NoSilencedErrors
+		$last  = W87_Forj_Store::packages( 'backup' );
+		$last  = $last ? $last[0] : null;
+		$theme = wp_get_theme();
+		$s     = W87_Forj_Store::settings();
 		return array(
 			'name'      => get_bloginfo( 'name' ),
 			'url'       => home_url(),

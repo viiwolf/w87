@@ -20,6 +20,7 @@ final class W87_Viza_Front {
 	const DRAFT       = '_w87_viza_draft';
 	const DRAFT_TITLE = '_w87_viza_draft_title';
 	const DRAFT_TIME  = '_w87_viza_draft_time';
+	const CLIENT_META = 'w87_client';
 
 	/**
 	 * Drawn bodies waiting to be swapped back in.
@@ -47,6 +48,48 @@ final class W87_Viza_Front {
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_filter( 'the_title', array( __CLASS__, 'draft_title' ), 10, 2 );
 		add_filter( 'body_class', array( __CLASS__, 'body_class' ) );
+		add_action( 'save_post_page', array( __CLASS__, 'adopt' ), 10, 2 );
+		add_action( 'init', array( __CLASS__, 'register_meta' ) );
+	}
+
+	/**
+	 * Client name on a post: the Posts element shows it in place of a
+	 * missing featured image (a placement without a logo). Editable in the
+	 * post's Custom Fields panel and over REST.
+	 *
+	 * @return void
+	 */
+	public static function register_meta() {
+		register_post_meta(
+			'post',
+			self::CLIENT_META,
+			array(
+				'type'              => 'string',
+				'single'            => true,
+				'show_in_rest'      => true,
+				'sanitize_callback' => 'sanitize_text_field',
+				'auth_callback'     => static function () {
+					return current_user_can( 'edit_posts' );
+				},
+			)
+		);
+	}
+
+	/**
+	 * A page saved in the Viza format by another tool (REST, import, a kit)
+	 * becomes a Viza page, so Viza draws and edits it.
+	 *
+	 * @param int     $id   Post ID.
+	 * @param WP_Post $post Post.
+	 * @return void
+	 */
+	public static function adopt( $id, $post ) {
+		if ( wp_is_post_revision( $id ) || self::is_viza( $id ) ) {
+			return;
+		}
+		if ( 0 === strpos( ltrim( (string) $post->post_content ), '[' . W87_Viza_Format::PREFIX . 'section' ) ) {
+			update_post_meta( $id, self::META, '1' );
+		}
 	}
 
 	/**
@@ -186,6 +229,7 @@ final class W87_Viza_Front {
 		$id = (int) get_queried_object_id();
 		if ( self::$frame || ( is_singular() && self::is_viza( $id ) ) ) {
 			wp_enqueue_style( 'w87-viza', W87_VIZA_URL . 'assets/viza.css', array(), W87_VIZA_VERSION );
+			wp_enqueue_script( 'w87-viza-front', W87_VIZA_URL . 'assets/viza.js', array(), W87_VIZA_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		}
 		if ( self::$frame ) {
 			wp_enqueue_style( 'w87-viza-frame', W87_VIZA_URL . 'assets/frame.css', array( 'w87-viza' ), W87_VIZA_VERSION );

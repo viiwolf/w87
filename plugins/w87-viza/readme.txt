@@ -3,7 +3,7 @@ Contributors: wolf1987
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.0
+Stable tag: 0.5.2
 License: GPLv2 or later
 
 The W87 visual builder.
@@ -13,7 +13,7 @@ The W87 visual builder.
 * A full-window builder: open it from W87 Core > Tema > Builder, "Edit in Viza" on Pages or on a Site Kit page.
 * Build live on the page: click any element to select it, type straight into headings and text, and change the rest in the Inspector (Content, Style, Advanced).
 * Avada-style layout: Section > Columns > elements. Columns 1 to 4 with one click, up to six per section, each with its own width.
-* Elements: Heading, Text, Button, Image, Card, Icon, Video, Quote, Testimonial, Spacer, Divider, Form (your form plugin's shortcode) and Map.
+* Elements: Heading, Text, Button, Image, Card, Icon, Video, Quote, Testimonial, Spacer, Divider, Form (a built-in contact form, or your form plugin's shortcode) and Map.
 * Ready-made sections: Hero, Features, Text and image, Testimonials, Call to action, Contact.
 * Navigator: the page's structure, drag to reorder.
 * Desktop, tablet and mobile views. Library and Inspector can be hidden; with the library hidden the Inspector floats over the page.
@@ -23,6 +23,43 @@ The W87 visual builder.
 * The W87 blocks from Viza 0.1 (Hero, Grid, Card, Testimonial, Pricing, Team, Call to Action, Icon, Map) keep working in the block editor.
 
 == Changelog ==
+
+= 0.5.2 =
+* Contact form: a human check ("Human check: 5 + 7 = ?"), on by default and switchable in the Form element. The numbers come from the form's signed time stamp, so the answer is checked without storing anything and cached pages keep working. A wrong answer brings the visitor back with a clear note.
+* Contact form fields read across in pairs like KollerSearch.com: Name | Company, then Email | Phone.
+
+= 0.5.1 =
+* Post list: "Show these posts" picks posts by ID, in the order given, in place of the latest posts.
+* Post list: "Split titles at" (for example Hires|Appoints) shows the part before the word in bold and the rest on its own line, as client and role.
+* Post list: an optional arrow after each post.
+* Post page: several split words, separated by |.
+
+= 0.5.0 =
+* Form element: a built-in contact form (name, email, optional phone and company, message). Messages are emailed to the address set on the element, or the site's admin email, with Reply-To set to the visitor. Every message is also kept under Messages in the dashboard, so nothing is lost if the host can't send email.
+* Spam protection without a plugin or a puzzle: a hidden field, a signed time stamp (too fast or older than a week is refused) and at most 5 messages per visitor in 10 minutes. The address messages go to never appears in the page. Works on cached pages.
+* A form plugin's shortcode can still be pasted in, and then shows in place of the built-in form.
+* New Post page element ([w87_post]) for a theme's single-post template: hero with title, date, the post, related posts. Posts in a chosen category get the announcement layout: a client panel (logo, or the client name), Client, Role and Status, and related announcements. Client and role come from the w87_client field or the title ("Acme Hires Chief Executive Officer").
+
+= 0.4.3 =
+* Posts element: the logo panel link is no longer underlined, so a client name shows cleanly.
+
+= 0.4.2 =
+* Columns get the Advanced fields (anchor, CSS class, hide on phones), so kit classes on columns are kept.
+* Posts element: a post without a featured image shows its client name (the w87_client field) in the logo panel.
+* Primary button shadow follows the brand colour instead of a fixed magenta.
+
+= 0.4.1 =
+* Logo wall: screen readers announce when a search or filter matches nothing.
+
+= 0.4.0 =
+* New elements: List (points with icons, 1 to 4 columns, or icons above), Number (a figure with label and text, or the number of posts in a category), Logo wall (client logos as tiles or a strip, optional filter buttons and search, grey until hovered), and Post list (latest posts of a category as cards, small tiles or rows, with a "Load more" button).
+* Sections with a photo can shade it evenly or fade from the left or right, in any palette colour.
+* Headings: eyebrow with lines either side, a bar on the left, or a short line above.
+* Cards: Profile (round photo on a tinted panel) and Photo header looks.
+* 20 more icons, among them handshake, target, document, database, scales, search, trend, trophy, building, bridge, palm, LinkedIn, briefcase, idea, coins, video, megaphone, gear, arrow and quote.
+* Line breaks inside settings are kept when a page is saved.
+* A page whose content starts with a Viza section (saved by an import, the REST API or a Tema kit) becomes a Viza page by itself.
+* Viza pages run edge to edge: the theme's side padding no longer boxes the sections in.
 
 = 0.3.0 =
 * Rebuilt to Vincent's Viza mockups (9 screens, 3 Dec 2026). Roomy Studio on wide windows: Page tools and Settings sit beside the canvas, shown and hidden with "Hide library" and "Show settings". Canvas First below 1280px: the panels stay tucked away and float over the canvas with a Collapse button.

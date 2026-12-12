@@ -1,5 +1,33 @@
 # W87 repository changelog
 
+## CI green again; W87 Core 0.29.1, Tema 1.0.8 (10 Dec 2026)
+
+- composer.json gets back `kit`, `kit-check`, `cs-kit` and `test-kit`, which the README, the Kit README and the checks workflow already use. CI had stopped at `composer kit-check` on every push since.
+- The checks workflow also runs `test-kit`, and no longer runs `cs-taso`/`test-taso`: their config and tests left with Taso 0.1 in 136f5bc, and Taso 0.3.0 has none.
+- W87 Core 0.29.1: the 52 coding-standard errors and 8 warnings that piled up behind the stopped CI are fixed (Forj module prefixes added to the ruleset). No visible change.
+- W87 Tema 1.0.8: the Wellness kit's kit.json, header, footer and 12 images are back (lost by mistake in a0787b9, Tema 1.0.5). A Core test now checks that every kit folder has a kit.json.
+- Core unit tests stub the WordPress functions newer code calls (`WP_Error`, `wp_parse_url`, `wp_list_pluck`, `disabled`); all 195 pass.
+
+## Koller kit only for Koller: Core 0.29.0, Tema 1.0.7 (10 Dec 2026)
+
+- Tema kits can list the sites they are for; the Corporate kit (KollerSearch.com) is limited to kollersearch.com and staging.wolf1987.com.
+- Core 0.28.1 (folded in): Site Updates offers are never cached, package links carry their version, and sites check with a fresh address.
+
+## W87 Viza 0.5.2 (10 Dec 2026)
+
+- Contact form gets a human check (a small sum, on by default) and the KollerSearch.com field order: Name | Company, Email | Phone.
+
+## W87 Viza 0.5.1 (10 Dec 2026)
+
+- Post list: pick posts by ID, split titles into client and role, optional arrow; post page accepts several split words. Made while matching the Koller Search replica to kollersearch.com.
+
+## Corporate kit finished: Viza 0.5.0, Tema 1.0.6, Core 0.28.0 (9 Dec 2026)
+
+- W87 Viza 0.5.0: built-in contact form in the Form element (email to the owner, copies under Messages, spam protection without a plugin), and the Post page element for single posts.
+- W87 Tema 1.0.6: Corporate's Contact form works and its placement pages follow KollerSearch.com; the single template's body is a "Post" part kits can set; Noto favicon fallback.
+- W87 Core 0.28.0: kits can set the Post part, and already-published kits receive it once after updating.
+- Ships through Site Updates. Not released to any site yet.
+
 ## W87 Taso: old 0.1 files taken out of the 0.3.0 folder (7 Dec 2026)
 
 - PR #11 (Taso 0.1 foundation) added `src/`, `uninstall.php`, `README.md`, tests and test configs to `plugins/w87-taso`, next to the Taso 0.3.0 running on wolf1987.com and core.wolf1987.com. 0.3.0 never loads them, but its next zip would have shipped them, and that `uninstall.php` drops the `w87_taso_bookings` table, where 0.3.0 keeps real bookings, when the plugin is deleted.

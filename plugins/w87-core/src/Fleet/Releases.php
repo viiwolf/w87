@@ -168,13 +168,13 @@ final class Releases {
 		$releases[ $key ] = array_merge(
 			$info,
 			array(
-				'key'     => $key,
-				'file'    => $file,
-				'sha256'  => hash_file( 'sha256', $dir . $file ),
-				'size'    => (int) filesize( $dir . $file ),
-				'added'   => time(),
-				'by'      => (int) $user,
-				'sites'   => $sites,
+				'key'    => $key,
+				'file'   => $file,
+				'sha256' => hash_file( 'sha256', $dir . $file ),
+				'size'   => (int) filesize( $dir . $file ),
+				'added'  => time(),
+				'by'     => (int) $user,
+				'sites'  => $sites,
 			)
 		);
 		self::store( $releases );
@@ -193,8 +193,8 @@ final class Releases {
 		if ( ! isset( $releases[ $key ] ) ) {
 			return false;
 		}
-		$connected                   = wp_list_pluck( $this->sites(), 'id' );
-		$releases[ $key ]['sites']   = array_values( array_intersect( array_map( 'absint', $sites ), $connected ) );
+		$connected                    = wp_list_pluck( $this->sites(), 'id' );
+		$releases[ $key ]['sites']    = array_values( array_intersect( array_map( 'absint', $sites ), $connected ) );
 		$releases[ $key ]['targeted'] = time();
 		self::store( $releases );
 		return true;
@@ -222,7 +222,7 @@ final class Releases {
 	 * @return void
 	 */
 	private static function delete_file( $file ) {
-		$dir = self::dir();
+		$dir  = self::dir();
 		$file = basename( (string) $file );
 		if ( ! is_wp_error( $dir ) && '' !== $file && file_exists( $dir . $file ) ) {
 			wp_delete_file( $dir . $file );
@@ -250,7 +250,7 @@ final class Releases {
 			array(
 				'post_type'        => Workspace::SITE,
 				'post_status'      => array( 'publish', 'private' ),
-				'posts_per_page'   => 500,
+				'posts_per_page'   => 500, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- IDs only; a hub has far fewer sites.
 				'fields'           => 'ids',
 				'orderby'          => 'title',
 				'order'            => 'ASC',
@@ -290,7 +290,8 @@ final class Releases {
 					'version' => $release['version'],
 					'sha256'  => $release['sha256'],
 					'size'    => (int) $release['size'],
-					'package' => rest_url( 'w87/v1/fleet/package/' . $release['type'] . '/' . $release['slug'] ),
+					// The version in the link means a cache in front of the hub can never hand out an older zip.
+					'package' => add_query_arg( 'v', substr( (string) $release['sha256'], 0, 12 ), rest_url( 'w87/v1/fleet/package/' . $release['type'] . '/' . $release['slug'] ) ),
 				);
 			}
 		}
@@ -320,12 +321,18 @@ final class Releases {
 		if ( ! $site ) {
 			return new \WP_Error( 'w87_report_key', __( 'This key is not connected.', 'w87-core' ), array( 'status' => 401 ) );
 		}
-		return rest_ensure_response(
+		$response = rest_ensure_response(
 			array(
 				'fleet'  => 1,
 				'offers' => self::offers_for( $site ),
 			)
 		);
+		// Offers change whenever a release or its sites change: never cache them.
+		foreach ( wp_get_nocache_headers() as $name => $value ) {
+			$response->header( $name, $value );
+		}
+		$response->header( 'Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0, private' );
+		return $response;
 	}
 
 	/**
@@ -370,7 +377,7 @@ final class Releases {
 		}
 		if ( Hub::host( home_url() ) === $host ) {
 			// This hub is also the site: run the check here.
-			do_action( Client::EVENT );
+			do_action( Client::EVENT ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- w87_core_fleet_check.
 			return true;
 		}
 		$time     = time();
