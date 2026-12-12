@@ -50,15 +50,24 @@ $w87_core_msgs          = array(
 	'cancel'       => __( 'Review cancelled. Nothing changed.', 'w87-core' ),
 	'deploy'       => __( 'Deployed. Pages are drafts and a restore point was kept: undo it any time below.', 'w87-core' ),
 	'undo'         => __( 'Deploy undone. Its pages are in the trash for 30 days; images stay in Media.', 'w87-core' ),
+	'send'         => __( 'Package sent. It waits for review on the other site; nothing changes there until someone deploys it.', 'w87-core' ),
+	'review_inbox' => __( 'Package checked. Review it below before you deploy.', 'w87-core' ),
+	'delete_inbox' => __( 'Package removed from the inbox.', 'w87-core' ),
 );
-$w87_core_error         = 'error' === $w87_core['notice'] ? (string) get_transient( 'w87_forj_err_' . get_current_user_id() ) : '';
-$w87_core_live          = array_filter(
+if ( 'send' === $w87_core['notice'] ) {
+	$w87_core_sent = (string) get_transient( 'w87_forj_sent_' . get_current_user_id() );
+	if ( '' !== $w87_core_sent ) {
+		$w87_core_msgs['send'] = $w87_core_sent;
+	}
+}
+$w87_core_error  = 'error' === $w87_core['notice'] ? (string) get_transient( 'w87_forj_err_' . get_current_user_id() ) : '';
+$w87_core_live   = array_filter(
 	$w87_core['history'],
 	static function ( $h ) {
 		return empty( $h['undone'] );
 	}
 );
-$w87_core_active        = array_filter(
+$w87_core_active = array_filter(
 	$w87_core['projects'],
 	static function ( $p ) {
 		return 'active' === $p['queue'];

@@ -309,18 +309,54 @@ final class Packages {
 	}
 
 	/**
-	 * Copy an uploaded package into Forj's protected folder for review.
+	 * Copy an uploaded or sent package into Forj's protected folder.
 	 *
-	 * @param string $tmp Uploaded file.
+	 * @param string $tmp    File.
+	 * @param string $prefix incoming (uploads under review) or inbox (sent here).
 	 * @return string New path, or '' on failure.
 	 */
-	public static function incoming( $tmp ) {
+	public static function incoming( $tmp, $prefix = 'incoming' ) {
 		$dir = self::ensure_dir();
 		if ( '' === $dir ) {
 			return '';
 		}
-		$path = $dir . 'incoming-' . strtolower( wp_generate_password( 16, false, false ) ) . '.' . Archive::EXT;
+		$prefix = 'inbox' === $prefix ? 'inbox' : 'incoming';
+		$path   = $dir . $prefix . '-' . strtolower( wp_generate_password( 16, false, false ) ) . '.' . Archive::EXT;
 		return copy( $tmp, $path ) ? $path : '';
+	}
+
+	/**
+	 * Record a send on a saved package. The newest 10 sends are kept.
+	 *
+	 * @param string $id   Package ID.
+	 * @param array  $send site, name, url, time, ok, note.
+	 * @return void
+	 */
+	public static function mark_sent( $id, array $send ) {
+		$list = self::all();
+		foreach ( $list as $i => $p ) {
+			if ( isset( $p['id'] ) && $p['id'] === $id ) {
+				$sent               = isset( $p['sent'] ) && is_array( $p['sent'] ) ? $p['sent'] : array();
+				$list[ $i ]['sent'] = array_slice( array_merge( array( $send ), $sent ), 0, 10 );
+			}
+		}
+		update_option( self::OPTION, $list, false );
+	}
+
+	/**
+	 * Last successful send of a package to each site, site ID => send. Pure.
+	 *
+	 * @param array $p Saved package.
+	 * @return array<string,array>
+	 */
+	public static function delivered( array $p ) {
+		$out = array();
+		foreach ( isset( $p['sent'] ) && is_array( $p['sent'] ) ? $p['sent'] : array() as $s ) {
+			if ( is_array( $s ) && ! empty( $s['ok'] ) && isset( $s['site'] ) && ! isset( $out[ $s['site'] ] ) ) {
+				$out[ (string) $s['site'] ] = $s;
+			}
+		}
+		return $out;
 	}
 
 	/**

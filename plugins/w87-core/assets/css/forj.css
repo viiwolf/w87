@@ -165,6 +165,12 @@
 .w87-forj-pick span { display: flex; flex: 1; flex-direction: column; }
 .w87-forj-pick b { color: var(--w87-cc-head); }
 .w87-forj-pick small { color: var(--w87-cc-muted); font-size: 12.5px; }
+.w87-forj-pick form { margin: 0; }
+.w87-forj-pick.is-done { opacity: .72; }
+.w87-forj-inbox { margin-bottom: 18px; }
+.w87-forj-send { display: flex; gap: 6px; align-items: center; }
+.w87-forj-send select { min-height: 32px; max-width: 180px; padding: 0 28px 0 10px; border-radius: 10px; border: 1px solid var(--w87-cc-line-cyan); background-color: var(--w87-cc-panel-2); color: var(--w87-cc-text); font: inherit; font-size: 13px; }
+.w87-forj-sent { display: block; margin-top: 2px; color: var(--w87-cc-muted); font-size: 12px; }
 
 @media (max-width: 1280px) {
 	.w87-forj-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -193,4 +199,7 @@
 	.w87-forj-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.w87-forj-builder__body { grid-template-columns: 1fr; }
 	.w87-forj-pack { display: none; }
+	.w87-forj-pick { flex-wrap: wrap; }
+	.w87-forj-pick span { flex-basis: 100%; }
+	.w87-forj-send select { max-width: 140px; }
 }
