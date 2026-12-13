@@ -12,6 +12,8 @@ namespace W87\Core\Admin;
 
 use W87\Core\Forj\Archive;
 use W87\Core\Forj\Deploy;
+use W87\Core\Forj\Inbox;
+use W87\Core\Forj\Link;
 use W87\Core\Forj\Manifest;
 use W87\Core\Forj\Packages;
 use W87\Core\Plugin;
@@ -201,20 +203,71 @@ final class Forj {
 	}
 
 	/**
-	 * Recent activity from the package library and deploy history. Pure.
+	 * What to say after a send. Pure.
+	 *
+	 * @param string $package Package name.
+	 * @param string $site    Destination name.
+	 * @param array  $answer  Destination's answer.
+	 * @return string
+	 */
+	public static function sent_message( $package, $site, array $answer ) {
+		if ( ! empty( $answer['deployed'] ) ) {
+			/* translators: 1: package, 2: site. */
+			return sprintf( __( '%2$s already has %1$s and deployed it. Nothing was sent again.', 'w87-core' ), $package, $site );
+		}
+		if ( ! empty( $answer['existing'] ) ) {
+			/* translators: 1: package, 2: site. */
+			return sprintf( __( '%1$s was already waiting for review on %2$s.', 'w87-core' ), $package, $site );
+		}
+		/* translators: 1: package, 2: site. */
+		return sprintf( __( '%1$s is waiting for review on %2$s. Nothing changes there until someone deploys it.', 'w87-core' ), $package, $site );
+	}
+
+	/**
+	 * Sites this site can send packages to (Forj > Connected sites).
+	 *
+	 * @return array<string,array>
+	 */
+	public static function link_sites() {
+		return class_exists( '\W87_Forj_Store' ) ? \W87_Forj_Store::sites() : array();
+	}
+
+	/**
+	 * Recent activity from the package library, sends, the inbox and deploy
+	 * history. Pure.
 	 *
 	 * @param array $packages Saved packages.
 	 * @param array $history  Deploys.
 	 * @param int   $max      Rows.
+	 * @param array $inbox    Packages sent here.
 	 * @return array<int,array{time:int,text:string,kind:string}>
 	 */
-	public static function activity( array $packages, array $history, $max = 6 ) {
+	public static function activity( array $packages, array $history, $max = 6, array $inbox = array() ) {
 		$rows = array();
 		foreach ( $packages as $p ) {
 			$rows[] = array(
 				'time' => (int) $p['built'],
 				/* translators: %s: package name. */
 				'text' => sprintf( __( '%s · package built', 'w87-core' ), $p['name'] ),
+				'kind' => 'good',
+			);
+			foreach ( isset( $p['sent'] ) && is_array( $p['sent'] ) ? $p['sent'] : array() as $send ) {
+				$rows[] = array(
+					'time' => (int) $send['time'],
+					'text' => ! empty( $send['ok'] )
+						/* translators: 1: package name, 2: site. */
+						? sprintf( __( '%1$s · sent to %2$s for review', 'w87-core' ), $p['name'], $send['name'] )
+						/* translators: 1: package name, 2: site. */
+						: sprintf( __( '%1$s · could not be sent to %2$s', 'w87-core' ), $p['name'], $send['name'] ),
+					'kind' => ! empty( $send['ok'] ) ? 'good' : 'warn',
+				);
+			}
+		}
+		foreach ( $inbox as $in ) {
+			$rows[] = array(
+				'time' => (int) $in['received'],
+				/* translators: 1: package name, 2: sending site. */
+				'text' => sprintf( __( '%1$s · received from %2$s', 'w87-core' ), $in['name'], (string) wp_parse_url( '' !== $in['from'] ? $in['from'] : $in['source'], PHP_URL_HOST ) ),
 				'kind' => 'good',
 			);
 		}
@@ -265,6 +318,7 @@ final class Forj {
 		return array(
 			'file'    => $p['file'],
 			'label'   => (string) $p['label'],
+			'inbox'   => isset( $p['inbox'] ) ? (string) $p['inbox'] : '',
 			'read'    => $read,
 			'preview' => ( new Deploy( $this->plugin->profile() ) )->preview( $read ),
 		);
@@ -286,6 +340,7 @@ final class Forj {
 		$user     = wp_get_current_user();
 		$packages = Packages::all();
 		$history  = Deploy::history();
+		$inbox    = Inbox::all();
 		$sites    = post_type_exists( Workspace::SITE ) ? (int) array_sum( (array) wp_count_posts( Workspace::SITE ) ) : 0;
 		CommandCenter::template(
 			'forj',
@@ -299,7 +354,9 @@ final class Forj {
 				'packages' => $packages,
 				'history'  => $history,
 				'projects' => self::projects(),
-				'activity' => self::activity( $packages, $history ),
+				'activity' => self::activity( $packages, $history, 6, $inbox ),
+				'inbox'    => $inbox,
+				'links'    => self::link_sites(),
 				'sites'    => $sites,
 				'sources'  => 'build' === $tab || 'overview' === $tab ? ( new Packages( $this->plugin->profile() ) )->sources() : null,
 				'pending'  => 'deploy' === $tab ? $this->pending() : null,
@@ -352,6 +409,34 @@ final class Forj {
 			case 'delete':
 				Packages::delete( $id );
 				break;
+			case 'send':
+				$back  = 'build';
+				$p     = Packages::get( $id );
+				$links = self::link_sites();
+				$site  = isset( $_POST['site'] ) ? sanitize_text_field( wp_unslash( $_POST['site'] ) ) : '';
+				if ( ! $p || ! isset( $links[ $site ] ) ) {
+					$res = new \WP_Error( 'w87_forj_send', __( 'Choose a package and a connected site.', 'w87-core' ) );
+					break;
+				}
+				$res = Link::send( $links[ $site ], $p );
+				if ( ! is_wp_error( $res ) ) {
+					set_transient( 'w87_forj_sent_' . get_current_user_id(), self::sent_message( (string) $p['name'], ! empty( $links[ $site ]['name'] ) ? (string) $links[ $site ]['name'] : (string) $links[ $site ]['url'], $res ), 60 );
+				}
+				break;
+			case 'review_inbox':
+				$in   = Inbox::get( $id );
+				$path = $in ? Inbox::path( $in ) : '';
+				$back = 'deploy';
+				if ( '' === $path ) {
+					$res = new \WP_Error( 'w87_forj_file', __( 'That package file is no longer on this site.', 'w87-core' ) );
+					break;
+				}
+				$res = $this->hold( $path, (string) $in['name'], false, (string) $in['id'] );
+				break;
+			case 'delete_inbox':
+				Inbox::delete( $id );
+				$back = 'deploy';
+				break;
 			case 'review_saved':
 				// Review one of this site's own packages for deploying here.
 				$p    = Packages::get( $id );
@@ -385,6 +470,9 @@ final class Forj {
 				}
 				$res = ( new Deploy( $this->plugin->profile() ) )->apply( $pending['read'], array( 'activate_brand' => ! empty( $_POST['activate_brand'] ) ) );
 				if ( ! is_wp_error( $res ) ) {
+					if ( '' !== $pending['inbox'] ) {
+						Inbox::mark_deployed( $pending['inbox'] );
+					}
 					$this->drop();
 					$back = 'history';
 				}
@@ -414,9 +502,10 @@ final class Forj {
 	 * @param string $path   File.
 	 * @param string $label  Name to show.
 	 * @param bool   $upload Whether it is an upload to copy.
+	 * @param string $inbox  Inbox ID when the package was sent here.
 	 * @return true|\WP_Error
 	 */
-	private function hold( $path, $label, $upload ) {
+	private function hold( $path, $label, $upload, $inbox = '' ) {
 		$this->drop();
 		$read = Archive::read( $path );
 		if ( ! $read['ok'] ) {
@@ -435,6 +524,7 @@ final class Forj {
 				'file'   => $path,
 				'label'  => $label,
 				'upload' => $upload,
+				'inbox'  => $inbox,
 			),
 			HOUR_IN_SECONDS
 		);

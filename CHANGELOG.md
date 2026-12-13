@@ -1,5 +1,9 @@
 # W87 repository changelog
 
+## W87 Core 0.30.3: Forj sends packages to connected sites (13 Dec 2026)
+
+- Forj > Build package: Send a saved setup package to a site from Forj > Connected sites. It lands in that site's Release review under "Sent to this site" and changes nothing until someone there reviews and deploys it as drafts. Merged from main (where it was numbered 0.26.0 in PR #16) onto 0.30.2, the version running on core.wolf1987.com. See plugins/w87-core/CHANGELOG.md.
+
 ## CI green again; W87 Core 0.29.1, Tema 1.0.8 (10 Dec 2026)
 
 - composer.json gets back `kit`, `kit-check`, `cs-kit` and `test-kit`, which the README, the Kit README and the checks workflow already use. CI had stopped at `composer kit-check` on every push since.

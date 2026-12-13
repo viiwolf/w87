@@ -237,6 +237,100 @@ final class ForjTest extends W87_Core_TestCase {
 		$this->assertSame( 'overview', \W87\Core\Admin\Forj::tab( 'nope' ) );
 		$this->assertSame( 'deploy', \W87\Core\Admin\Forj::tab( 'deploy' ) );
 	}
+
+	public function test_link_signature_covers_time_route_and_checksum() {
+		$key = str_repeat( 'k', 48 );
+		$sha = hash( 'sha256', 'package' );
+		$sig = \W87\Core\Forj\Link::sign( $key, 1000, '/remote/receive', $sha );
+		$this->assertTrue( \W87\Core\Forj\Link::valid( $key, 1000, '/remote/receive', $sha, $sig, 1100 ) );
+		$this->assertFalse( \W87\Core\Forj\Link::valid( $key, 1000, '/remote/receive', hash( 'sha256', 'other' ), $sig, 1100 ), 'swapped body' );
+		$this->assertFalse( \W87\Core\Forj\Link::valid( $key, 1000, '/remote/info', $sha, $sig, 1100 ), 'other route' );
+		$this->assertFalse( \W87\Core\Forj\Link::valid( $key, 1000, '/remote/receive', $sha, $sig, 1301 ), 'too old' );
+		$this->assertFalse( \W87\Core\Forj\Link::valid( 'other-key', 1000, '/remote/receive', $sha, $sig, 1100 ), 'wrong key' );
+		$this->assertFalse( \W87\Core\Forj\Link::valid( '', 1000, '/remote/receive', $sha, \W87\Core\Forj\Link::sign( '', 1000, '/remote/receive', $sha ), 1100 ), 'no key' );
+		// Not interchangeable with the read-only route signatures.
+		$this->assertNotSame( hash_hmac( 'sha256', "1000\n/remote/receive", $key ), $sig );
+	}
+
+	public function test_link_addresses_versions_and_messages() {
+		$this->assertTrue( \W87\Core\Forj\Link::allowed_url( 'https://client.example.com' ) );
+		$this->assertTrue( \W87\Core\Forj\Link::allowed_url( 'http://localhost:8088' ) );
+		$this->assertTrue( \W87\Core\Forj\Link::allowed_url( 'http://studio.test' ) );
+		$this->assertFalse( \W87\Core\Forj\Link::allowed_url( 'http://client.example.com' ) );
+		$this->assertFalse( \W87\Core\Forj\Link::allowed_url( 'ftp://client.example.com' ) );
+		$this->assertFalse( \W87\Core\Forj\Link::allowed_url( 'nope' ) );
+		$this->assertTrue( \W87\Core\Forj\Link::can_receive( '' ) );
+		$this->assertTrue( \W87\Core\Forj\Link::can_receive( '0.30.3' ) );
+		$this->assertTrue( \W87\Core\Forj\Link::can_receive( '1.0.0' ) );
+		$this->assertFalse( \W87\Core\Forj\Link::can_receive( '0.30.2' ) );
+		$this->assertStringContainsString( '0.30.3', \W87\Core\Forj\Link::problem( 404 ) );
+		$this->assertStringContainsString( 'larger', \W87\Core\Forj\Link::problem( 413 ) );
+		$this->assertSame( 'Closed.', \W87\Core\Forj\Link::problem( 403, 'Closed.' ) );
+		$this->assertStringContainsString( '500', \W87\Core\Forj\Link::problem( 500 ) );
+	}
+
+	public function test_inbox_entry_and_delivered_sends() {
+		$read  = array(
+			'manifest' => array(
+				'name'     => 'Studio starter',
+				'source'   => 'https://core.example.com/',
+				'built'    => '2026-12-12T10:00:00+00:00',
+				'sections' => array( 'brand', 'pages', 'media' ),
+			),
+			'files'    => array(
+				'brand.json'      => '{}',
+				'pages/home.json' => '{}',
+				'pages/about.json' => '{}',
+				'media/a.png'     => 'x',
+			),
+		);
+		$sha   = hash( 'sha256', 'pkg' );
+		$entry = \W87\Core\Forj\Inbox::entry( $read, $sha, 1234, 'https://core.example.com/', 99 );
+		$this->assertSame( 'in-' . substr( $sha, 0, 16 ), $entry['id'] );
+		$this->assertSame( 2, $entry['pages'] );
+		$this->assertSame( 1, $entry['images'] );
+		$this->assertSame( 0, $entry['deployed'] );
+		$this->assertSame( 99, $entry['received'] );
+
+		$p = array(
+			'sent' => array(
+				array( 'site' => 'b', 'name' => 'B', 'ok' => false ),
+				array( 'site' => 'a', 'name' => 'A new', 'ok' => true, 'time' => 3 ),
+				array( 'site' => 'a', 'name' => 'A old', 'ok' => true, 'time' => 1 ),
+			),
+		);
+		$to = Packages::delivered( $p );
+		$this->assertSame( array( 'a' ), array_keys( $to ) );
+		$this->assertSame( 'A new', $to['a']['name'] );
+		$this->assertSame( array(), Packages::delivered( array() ) );
+	}
+
+	public function test_sent_messages() {
+		$this->assertStringContainsString( 'waiting for review on Client', \W87\Core\Admin\Forj::sent_message( 'Kit', 'Client', array( 'received' => true ) ) );
+		$this->assertStringContainsString( 'already waiting', \W87\Core\Admin\Forj::sent_message( 'Kit', 'Client', array( 'existing' => true, 'deployed' => 0 ) ) );
+		$this->assertStringContainsString( 'deployed it', \W87\Core\Admin\Forj::sent_message( 'Kit', 'Client', array( 'existing' => true, 'deployed' => 5 ) ) );
+	}
+
+	public function test_activity_includes_sends_and_received() {
+		$rows = \W87\Core\Admin\Forj::activity(
+			array(
+				array(
+					'name'  => 'A',
+					'built' => 10,
+					'sent'  => array(
+						array( 'name' => 'Client', 'time' => 40, 'ok' => true ),
+						array( 'name' => 'Client', 'time' => 30, 'ok' => false ),
+					),
+				),
+			),
+			array(),
+			6,
+			array( array( 'name' => 'B', 'received' => 50, 'from' => 'https://hub.example.com/', 'source' => '' ) )
+		);
+		$this->assertSame( array( 50, 40, 30, 10 ), wp_list_pluck_test( $rows ) );
+		$this->assertSame( 'warn', $rows[2]['kind'] );
+		$this->assertStringContainsString( 'hub.example.com', $rows[0]['text'] );
+	}
 }
 
 function wp_list_pluck_test( array $rows ) {
