@@ -48,6 +48,28 @@ $w87_core_req_name = static function ( $key ) use ( $w87_core_names ) {
 </ol>
 
 <?php if ( ! $w87_core_pend ) : ?>
+	<?php if ( $w87_core['inbox'] ) : ?>
+		<section class="w87-noto-card w87-forj-inbox">
+			<header><h2><?php echo $w87_core_icon( 'send' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Sent to this site', 'w87-core' ); ?></h2><small class="w87-tema-note"><?php esc_html_e( 'From your connected sites. Nothing is applied until you review and deploy it.', 'w87-core' ); ?></small></header>
+			<?php foreach ( $w87_core['inbox'] as $w87_core_in ) : ?>
+				<div class="w87-forj-pick<?php echo $w87_core_in['deployed'] ? ' is-done' : ''; ?>">
+					<span><b><?php echo esc_html( $w87_core_in['name'] ); ?></b><small>
+						<?php
+						$w87_core_from = (string) wp_parse_url( '' !== $w87_core_in['from'] ? $w87_core_in['from'] : $w87_core_in['source'], PHP_URL_HOST );
+						$w87_core_bits = array( $w87_core_from, $w87_core_when( $w87_core_in['received'] ), $w87_core_size( $w87_core_in['bytes'] ) );
+						if ( $w87_core_in['deployed'] ) {
+							/* translators: %s: date. */
+							$w87_core_bits[] = sprintf( __( 'deployed %s', 'w87-core' ), $w87_core_when( $w87_core_in['deployed'] ) );
+						}
+						echo esc_html( implode( ' · ', array_filter( $w87_core_bits ) ) );
+						?>
+					</small></span>
+					<form method="post" action="<?php echo esc_url( $w87_core_post ); ?>"><?php $w87_core_form( 'review_inbox', $w87_core_in['id'], 'deploy' ); ?><button class="w87-noto-btn is-sm<?php echo $w87_core_in['deployed'] ? '' : ' is-primary'; ?>" type="submit"><?php esc_html_e( 'Review', 'w87-core' ); ?></button></form>
+					<form method="post" action="<?php echo esc_url( $w87_core_post ); ?>"><?php $w87_core_form( 'delete_inbox', $w87_core_in['id'], 'deploy' ); ?><button class="w87-noto-btn is-sm is-danger" type="submit"><?php esc_html_e( 'Remove', 'w87-core' ); ?></button></form>
+				</div>
+			<?php endforeach; ?>
+		</section>
+	<?php endif; ?>
 	<div class="w87-forj-cols is-two">
 		<section class="w87-noto-card">
 			<header><h2><?php echo $w87_core_icon( 'upload' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Upload a package', 'w87-core' ); ?></h2></header>

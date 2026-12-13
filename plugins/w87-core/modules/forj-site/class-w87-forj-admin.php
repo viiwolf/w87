@@ -644,7 +644,7 @@ final class W87_Forj_Admin {
 	public static function sites() {
 		$s = W87_Forj_Store::settings();
 		self::open( __( 'Sites', 'w87-core' ) );
-		echo '<div class="f-head"><div><h1>' . esc_html__( 'Sites', 'w87-core' ) . '</h1><p>' . esc_html__( 'Connect the sites you release to. Each one needs Forj installed and gives you a connection key.', 'w87-core' ) . '</p></div></div><div class="f-grid">';
+		echo '<div class="f-head"><div><h1>' . esc_html__( 'Sites', 'w87-core' ) . '</h1><p>' . esc_html__( 'Connect the sites you release to. Each one needs W87 Core and gives you a connection key. Setup packages you send from Forj > Build package wait in that site\'s Release review until someone there deploys them.', 'w87-core' ) . '</p></div></div><div class="f-grid">';
 		echo '<section class="f-card"><header><h2>' . self::icon( 'globe' ) . esc_html__( 'Destinations', 'w87-core' ) . '</h2></header>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG.
 		$sites = W87_Forj_Store::sites();
 		if ( ! $sites ) {

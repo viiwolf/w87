@@ -31,6 +31,9 @@ class SettingsScreenTest extends W87_Core_TestCase {
 				'checked'        => static function ( $a, $b = true ) {
 					echo (string) $a === (string) $b ? ' checked' : '';
 				},
+				'disabled'       => static function ( $a, $b = true ) {
+					echo (string) $a === (string) $b ? ' disabled' : '';
+				},
 				'get_option'     => array(),
 				'home_url'       => 'https://example.test/',
 			)
@@ -58,6 +61,7 @@ class SettingsScreenTest extends W87_Core_TestCase {
 				'checkpoint' => null,
 				'noto'       => 'https://example.test/wp-admin/admin.php?page=w87-core-noto',
 				'later'      => 'Viza, Taso',
+				'cc_url'     => 'https://example.test/wp-admin/admin.php?page=w87-core',
 			),
 			$more
 		);

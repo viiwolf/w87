@@ -134,9 +134,9 @@ $w87_core_later  = __( 'Coming later', 'w87-core' );
 			<?php echo $w87_core_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		</a>
 		<?php if ( Forj::site_tabs() ) : ?>
-			<a class="w87-forj-dest is-on" href="<?php echo esc_url( Forj::url( 'site-sites' ) ); ?>">
+			<a class="w87-forj-dest is-on" href="<?php echo esc_url( $w87_core['links'] ? Forj::url( 'build' ) : Forj::url( 'site-sites' ) ); ?>">
 				<?php echo $w87_core_icon( 'monitor' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-				<span><b><?php esc_html_e( 'A connected site', 'w87-core' ); ?></b><small><?php esc_html_e( 'Connect a destination with its Forj key', 'w87-core' ); ?></small></span>
+				<span><b><?php esc_html_e( 'A connected site', 'w87-core' ); ?></b><small><?php echo $w87_core['links'] ? esc_html__( 'Send a package; it waits there for review', 'w87-core' ) : esc_html__( 'Connect a destination with its Forj key', 'w87-core' ); ?></small></span>
 				<?php echo $w87_core_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</a>
 			<a class="w87-forj-dest is-on" href="<?php echo esc_url( Forj::url( 'site' ) ); ?>">
