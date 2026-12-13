@@ -154,7 +154,7 @@ final class W87_Viza_Format {
 	 * @return string
 	 */
 	public static function encode( $v ) {
-		return str_replace( array( '&', '"', '[', ']', '<', '>' ), array( '&amp;', '&quot;', '&#91;', '&#93;', '&lt;', '&gt;' ), (string) $v );
+		return str_replace( array( '&', '"', '[', ']', '<', '>', "\r\n", "\r", "\n" ), array( '&amp;', '&quot;', '&#91;', '&#93;', '&lt;', '&gt;', '&#10;', '&#10;', '&#10;' ), (string) $v );
 	}
 
 	/**
@@ -164,7 +164,7 @@ final class W87_Viza_Format {
 	 * @return string
 	 */
 	public static function decode( $v ) {
-		return str_replace( array( '&quot;', '&#91;', '&#93;', '&lt;', '&gt;', '&amp;' ), array( '"', '[', ']', '<', '>', '&' ), (string) $v );
+		return str_replace( array( '&quot;', '&#91;', '&#93;', '&lt;', '&gt;', '&#10;', '&amp;' ), array( '"', '[', ']', '<', '>', "\n", '&' ), (string) $v );
 	}
 
 	/**

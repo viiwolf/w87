@@ -145,11 +145,11 @@ final class W87_Forj_Admin {
 	/**
 	 * Hidden form fields.
 	 *
-	 * @param string $do Action.
+	 * @param string $task Action.
 	 * @return string
 	 */
-	private static function form( $do ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.doFound -- Kept as merged.
-		return wp_nonce_field( self::ACTION, '_wpnonce', true, false ) . '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '"><input type="hidden" name="do" value="' . esc_attr( $do ) . '">';
+	private static function form( $task ) {
+		return wp_nonce_field( self::ACTION, '_wpnonce', true, false ) . '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '"><input type="hidden" name="do" value="' . esc_attr( $task ) . '">';
 	}
 
 	/**
@@ -300,7 +300,7 @@ final class W87_Forj_Admin {
 		echo '<div class="f-grid">';
 		// Source and destination.
 		$info = $site && ! empty( $site['info'] ) ? $site['info'] : null;
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG icons; everything else is escaped.
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon() builds fixed SVG markup with esc_attr().
 		echo '<section class="f-card"><header><h2>' . self::icon( 'swap' ) . esc_html__( 'Source and destination', 'w87-core' ) . '</h2><a class="f-btn is-quiet" href="' . esc_url(
 			self::url(
 				'',

@@ -28,7 +28,7 @@ final class Link {
 	/**
 	 * First W87 Core that accepts sent packages.
 	 */
-	const MIN_CORE = '0.26.0';
+	const MIN_CORE = '0.30.3';
 
 	/**
 	 * Signatures older or newer than this are refused.

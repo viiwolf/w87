@@ -362,8 +362,7 @@ final class W87_Forj_Store {
 	public static function connection_key( $url, $key ) {
 		return 'forj1.' . rtrim(
 			strtr(
-				// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Encodes the connection key text.
-				base64_encode(
+				base64_encode( // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- URL-safe connection key, not code.
 					wp_json_encode(
 						array(
 							'u' => $url,

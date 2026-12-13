@@ -122,3 +122,16 @@ add_filter(
 		return $id ? $id : W87_Tema_Brand::logo( 'primary' );
 	}
 );
+
+// The browser icon uses the Noto favicon (else the mark) when no Site Icon
+// was set in WordPress, the same way the logo falls back above.
+$w87_tema_site_icon = static function ( $value ) {
+	if ( (int) $value ) {
+		return $value;
+	}
+	$id = W87_Tema_Brand::logo( 'favicon' );
+	$id = $id ? $id : W87_Tema_Brand::logo( 'mark' );
+	return $id && wp_attachment_is_image( $id ) ? $id : $value;
+};
+add_filter( 'option_site_icon', $w87_tema_site_icon );
+add_filter( 'default_option_site_icon', $w87_tema_site_icon );

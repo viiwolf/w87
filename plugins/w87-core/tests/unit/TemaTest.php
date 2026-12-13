@@ -30,6 +30,11 @@ class TemaTest extends W87_Core_TestCase {
 		$this->assertSame( $d['radius'], $c['radius'] );
 		$this->assertArrayNotHasKey( 'extra', $c );
 		$this->assertSame( 'wide', Settings::clean( array( 'layout' => '<script>' ) )['layout'] );
+		$this->assertSame( 'sticky', $d['header'] );
+		$this->assertArrayNotHasKey( 'menu', $d );
+		$this->assertSame( 'static', Settings::clean( array( 'header' => 'static' ) )['header'] );
+		$this->assertSame( 'sticky', Settings::clean( array( 'header' => 'floating', 'menu' => 'dropdown' ) )['header'] );
+		$this->assertArrayNotHasKey( 'menu', Settings::clean( array( 'menu' => 'dropdown' ) ) );
 	}
 
 	public function test_a_submitted_group_switches_off_what_is_missing() {
@@ -90,6 +95,31 @@ class TemaTest extends W87_Core_TestCase {
 		$this->assertStringContainsString( 'href="https://s.test/"', $out );
 		$this->assertStringNotContainsString( '"b"', $out, 'URLs are escaped.' );
 		$this->assertStringNotContainsString( '{{', $out );
+	}
+
+	public function test_every_kit_folder_has_a_manifest() {
+		$kits = glob( dirname( __DIR__, 4 ) . '/themes/w87-tema/kits/*', GLOB_ONLYDIR );
+		$this->assertNotEmpty( $kits );
+		foreach ( $kits as $dir ) {
+			$this->assertFileExists( $dir . '/kit.json', basename( $dir ) . ' has no kit.json.' );
+		}
+	}
+
+	public function test_kit_sites_limit_where_a_kit_shows() {
+		\Brain\Monkey\Functions\when( 'sanitize_title' )->alias(
+			static function ( $s ) {
+				return strtolower( preg_replace( '/[^a-z0-9]+/i', '-', $s ) );
+			}
+		);
+		$this->assertSame( array( 'kollersearch.com', 'staging.wolf1987.com' ), Library::clean_sites( array( 'https://www.KollerSearch.com/', 'staging.wolf1987.com', 'not a host', 42 ) ) );
+		$kit = Library::clean_kit( array( 'name' => 'K', 'sites' => array( 'kollersearch.com', 'staging.wolf1987.com' ) ), 'k' );
+		$this->assertTrue( Library::kit_allowed( $kit, 'kollersearch.com' ) );
+		$this->assertTrue( Library::kit_allowed( $kit, 'www.kollersearch.com' ) );
+		$this->assertTrue( Library::kit_allowed( $kit, 'staging.wolf1987.com' ) );
+		$this->assertFalse( Library::kit_allowed( $kit, 'wolf1987.com' ) );
+		$this->assertTrue( Library::kit_allowed( Library::clean_kit( array( 'name' => 'Open' ), 'open' ), 'anything.test' ) );
+		$corp = Library::clean_kit( json_decode( (string) file_get_contents( dirname( __DIR__, 4 ) . '/themes/w87-tema/kits/corporate/kit.json' ), true ), 'corporate' );
+		$this->assertSame( array( 'kollersearch.com', 'staging.wolf1987.com' ), $corp['sites'] );
 	}
 
 	public function test_kit_manifest_is_cleaned() {

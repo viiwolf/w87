@@ -2,16 +2,64 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
-## 0.26.0
+## 0.30.3
 
 ### Added
-- **Forj: send to a connected site.** Saved packages on Forj > Build package get a Send button with the sites from Forj > Connected sites (the `forj1.` connection key link). The source POSTs the `.forj` file to the destination's `POST w87-forj/v1/remote/receive`, signed with HMAC-SHA256 over `w87-forj-send|time`, the route and the body's SHA-256 (the key is never sent; signatures older than 5 minutes are refused). The destination works out the checksum itself, refuses when "Let other sites with the key connect" is off, and answers 404 on Core before 0.26.0, which the source reports as "needs W87 Core 0.26.0".
+- **Forj: send to a connected site.** Saved packages on Forj > Build package get a Send button with the sites from Forj > Connected sites (the `forj1.` connection key link). The source POSTs the `.forj` file to the destination's `POST w87-forj/v1/remote/receive`, signed with HMAC-SHA256 over `w87-forj-send|time`, the route and the body's SHA-256 (the key is never sent; signatures older than 5 minutes are refused). The destination works out the checksum itself, refuses when "Let other sites with the key connect" is off, and answers 404 on Core before 0.30.3, which the source reports as "needs W87 Core 0.30.3".
 - **Forj inbox.** The destination reads and verifies the package exactly like an upload (`Archive::read`), keeps it in `uploads/w87-forj/` as `inbox-….forj` (newest 10, option `w87_forj_inbox`, the same package twice kept once) and lists it on Release review under "Sent to this site". Review opens the usual Package > Destination > Preflight > Approval flow; deploying marks it deployed. Receiving never changes the site.
 - Sends are recorded on the package (newest 10: site, time, outcome) and shown as "Sent to …" and in Overview activity, with received packages. Only `https://` destinations are sent to, plus `http://` for localhost and `.test` sites.
 - The Overview "A connected site" tile goes to Build package once a site is connected.
 
 ### Tests
 - `tests/unit/ForjTest.php`: signing, addresses, version gate, messages, inbox entries, delivered sends.
+
+## 0.30.2
+
+### Changed
+- Tema → Theme Settings → Header: the phone menu is always full screen; the "Simple list" (drop-down) choice is removed. A saved choice is ignored.
+
+## 0.30.1
+
+### Fixed
+- Site Updates: a theme sent together with plugins (for example Tema with Core) was skipped but logged as installed. Themes now install first, and the log says "installed" only when the new version is really there.
+
+## 0.30.0
+
+### Added
+- Tema → Theme Settings has a Header card: choose whether the header stays on top while visitors scroll or scrolls away, and whether the phone menu opens full screen in the brand colours or as a simple list. Defaults: stays on top, full screen. Needs W87 Tema 1.0.10.
+
+## 0.29.1
+
+### Fixed
+- Coding standards pass again (CI had not reached them since the Forj merge). No visible change. The upload check confirms `$_FILES['packages']['tmp_name']` exists before reading it, and Client Command Center text uses `wp_strip_all_tags()`.
+
+## 0.29.0
+
+### Added
+- **Kits for named sites.** `Library::clean_sites()` reads a kit's `sites` list (hosts; scheme, `www.` and paths dropped; up to 20). `Library::kit_allowed()` lets a kit with a list show only on those hosts. `Library::kits()` skips kits this site may not use, so the Tema screen, preview, apply, publish, kit styles and new parts all follow it.
+
+## 0.28.1
+
+### Fixed
+- **Stale update offers.** `Releases::rest_offers()` sends no-cache headers (`Cache-Control: no-store …`). `Releases::offers_for()` adds `?v=` (first 12 of the SHA-256) to each package link. `Client::refresh()` adds `w87t=<time>` and `Cache-Control: no-cache` to its request. Seen on core.wolf1987.com: staging kept receiving Viza 0.5.1 after 0.5.2 was uploaded.
+
+## 0.28.0
+
+### Added
+- **Kit post part.** `Sections::KIT_AREAS` adds `post` to header and footer; a kit folder's `post.html` is set as the `post` template part (area uncategorized) when the kit is published. `Sections::title()` names parts.
+- **New parts for published kits.** `Kits::new_parts()` runs on `init` only when the Tema or Core version changed (`w87_tema_kit_parts_seen`). For each published kit it sets parts the kit gained since it was published (tracked in the kit's `parts` record; older records count as header and footer), skipping any part the site already has. Each is a restore point.
+
+## 0.27.0
+
+### Added
+- **Kit menus.** `menu` in kit.json (up to 8 kit pages, optional labels) becomes a navigation when the kit is published; `{{menu}}` in the kit's header.html and footer.html is its ID (left out when a kit has no menu).
+- **Kit backend.** `backend.categories` creates missing post categories; `backend.command_center` (text, actions, hidden) switches the client Command Center to Guided through a profile import, so the earlier profile stays restorable. `{{edit:page}}` in a quick action path becomes that kit page's edit screen.
+
+## 0.26.0
+
+### Added
+- **Kit stylesheets.** A kit folder may hold `kit.css`; `Kits::styles()` enqueues it site-wide (after Tema, versioned by file time) for every applied kit.
+- **Viza kit pages.** When a kit page's content is W87 Viza shortcodes, applying the kit marks the page with `_w87_viza`, so Viza draws and edits it.
 
 ## 0.25.0
 

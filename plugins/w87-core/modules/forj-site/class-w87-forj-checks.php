@@ -120,7 +120,7 @@ final class W87_Forj_Checks {
 			if ( true !== $zip->open( $dir . '/files.zip' ) ) {
 				return self::r( 'failed', __( 'The files archive does not open.', 'w87-core' ) );
 			}
-			$n = $zip->numFiles; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- ZipArchive.
+			$n = $zip->numFiles; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- ZipArchive property.
 			$zip->close();
 			if ( (int) $n !== (int) $m['files'] ) {
 				/* translators: 1: in archive, 2: expected. */

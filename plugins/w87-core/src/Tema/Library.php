@@ -240,24 +240,26 @@ class Library {
 	}
 
 	/**
-	 * Site kits from kits/<slug>/kit.json.
+	 * Site kits from kits/<slug>/kit.json that this site may use. A kit
+	 * whose manifest lists "sites" exists only on those addresses.
 	 *
 	 * @return array<string,array> Keyed by kit slug.
 	 */
 	public static function kits() {
-		$dir = self::dir();
-		$out = array();
+		$host = \W87\Core\Reporting\Hub::host( home_url() );
+		$dir  = self::dir();
+		$out  = array();
 		if ( '' === $dir ) {
 			return $out;
 		}
 		foreach ( (array) glob( $dir . 'kits/*/kit.json' ) as $file ) {
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local theme file.
 			$kit = self::clean_kit( json_decode( (string) file_get_contents( $file ), true ), basename( dirname( $file ) ) );
-			if ( $kit ) {
+			if ( $kit && self::kit_allowed( $kit, $host ) ) {
 				$kit['dir']          = trailingslashit( dirname( $file ) );
 				$kit['parts']        = array_values(
 					array_filter(
-						array( 'header', 'footer' ),
+						Sections::KIT_AREAS,
 						static function ( $area ) use ( $kit ) {
 							return is_readable( $kit['dir'] . $area . '.html' );
 						}
@@ -267,6 +269,37 @@ class Library {
 			}
 		}
 		return $out;
+	}
+
+	/**
+	 * Whether a kit may be used on a site. Kits without a "sites" list are
+	 * for every site. Pure.
+	 *
+	 * @param array  $kit  Cleaned kit.
+	 * @param string $host Site host, lower case, without "www.".
+	 * @return bool
+	 */
+	public static function kit_allowed( array $kit, $host ) {
+		return empty( $kit['sites'] ) || in_array( strtolower( preg_replace( '/^www\./i', '', (string) $host ) ), $kit['sites'], true );
+	}
+
+	/**
+	 * Hosts from a kit's "sites" list: lower case, without "www.". Pure.
+	 *
+	 * @param mixed $raw Manifest value.
+	 * @return string[]
+	 */
+	public static function clean_sites( $raw ) {
+		$out = array();
+		foreach ( is_array( $raw ) ? array_slice( $raw, 0, 20 ) : array() as $site ) {
+			$site = strtolower( trim( (string) ( is_scalar( $site ) ? $site : '' ) ) );
+			$site = preg_replace( '#^https?://#', '', $site );
+			$site = preg_replace( '/^www\./', '', (string) strtok( $site, '/' ) );
+			if ( preg_match( '/^[a-z0-9.-]+\.[a-z]{2,}$/', $site ) ) {
+				$out[] = $site;
+			}
+		}
+		return array_values( array_unique( $out ) );
 	}
 
 	/**
@@ -341,6 +374,57 @@ class Library {
 			'pages'       => $pages,
 			'images'      => $images,
 			'colors'      => $colors,
+			'menu'        => self::clean_menu( isset( $raw['menu'] ) ? $raw['menu'] : array(), $pages ),
+			'backend'     => self::clean_backend( isset( $raw['backend'] ) ? $raw['backend'] : array() ),
+			'sites'       => self::clean_sites( isset( $raw['sites'] ) ? $raw['sites'] : array() ),
+		);
+	}
+
+	/**
+	 * Kit menu: up to 8 kit pages, in order, with optional labels. Pure.
+	 *
+	 * @param mixed $raw   Manifest menu: [{page, label}].
+	 * @param array $pages Cleaned kit pages.
+	 * @return array<int,array{page:string,label:string}>
+	 */
+	public static function clean_menu( $raw, array $pages ) {
+		$slugs = wp_list_pluck( $pages, 'slug' );
+		$out   = array();
+		foreach ( is_array( $raw ) ? array_slice( $raw, 0, 8 ) : array() as $item ) {
+			$page = is_array( $item ) && isset( $item['page'] ) ? sanitize_title( (string) $item['page'] ) : '';
+			if ( in_array( $page, $slugs, true ) ) {
+				$out[] = array(
+					'page'  => $page,
+					'label' => isset( $item['label'] ) && is_scalar( $item['label'] ) ? mb_substr( trim( wp_strip_all_tags( (string) $item['label'] ) ), 0, 40 ) : '',
+				);
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Kit backend: post categories to create and the client Command Center to
+	 * set up. The Command Center part is cleaned again by the profile schema
+	 * when the kit is published. Pure.
+	 *
+	 * @param mixed $raw Manifest backend.
+	 * @return array{categories:array,command_center:array}
+	 */
+	public static function clean_backend( $raw ) {
+		$raw  = is_array( $raw ) ? $raw : array();
+		$cats = array();
+		foreach ( isset( $raw['categories'] ) && is_array( $raw['categories'] ) ? array_slice( $raw['categories'], 0, 5 ) : array() as $cat ) {
+			if ( is_array( $cat ) && ! empty( $cat['name'] ) ) {
+				$cats[] = array(
+					'name' => mb_substr( trim( wp_strip_all_tags( (string) $cat['name'] ) ), 0, 60 ),
+					'slug' => sanitize_title( isset( $cat['slug'] ) ? (string) $cat['slug'] : (string) $cat['name'] ),
+				);
+			}
+		}
+		$cc = isset( $raw['command_center'] ) && is_array( $raw['command_center'] ) ? $raw['command_center'] : array();
+		return array(
+			'categories'     => $cats,
+			'command_center' => $cc,
 		);
 	}
 
@@ -406,14 +490,17 @@ class Library {
 	 * @param array         $kit  Kit from kits().
 	 * @param string        $area header or footer.
 	 * @param callable|null $link slug => URL.
+	 * @param int           $menu Menu ID for the kit's navigation, or 0.
 	 * @return string
 	 */
-	public static function kit_part( array $kit, $area, $link = null ) {
+	public static function kit_part( array $kit, $area, $link = null, $menu = 0 ) {
 		if ( empty( $kit['parts'] ) || ! in_array( $area, $kit['parts'], true ) ) {
 			return '';
 		}
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local theme file.
 		$html = str_replace( '{{site}}', esc_html( get_bloginfo( 'name' ) ), (string) file_get_contents( $kit['dir'] . $area . '.html' ) );
+		// {{menu}} is the kit menu's navigation ID; without one the navigation block lists the pages itself.
+		$html = $menu ? str_replace( '{{menu}}', (string) (int) $menu, $html ) : str_replace( '"ref":{{menu}},', '', $html );
 		$link = is_callable( $link ) ? $link : static function ( $slug ) {
 			return home_url( '/' . $slug . '/' );
 		};

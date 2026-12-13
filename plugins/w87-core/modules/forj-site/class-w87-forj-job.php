@@ -265,9 +265,10 @@ final class W87_Forj_Job {
 		if ( 'db' === $j['state'] ) {
 			$fh = fopen( $dir . '/database.sql', 'ab' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 			if ( ! $fh ) {
-				throw new RuntimeException( esc_html__( 'Could not write the database file.', 'w87-core' ) );
+				throw new RuntimeException( __( 'Could not write the database file.', 'w87-core' ) );
 			}
-			while ( microtime( true ) < $until && $j['ti'] < count( $j['tables'] ) ) {  // phpcs:ignore Squiz.PHP.DisallowSizeFunctionsInLoops -- The list grows no longer inside the loop; kept as merged.
+			$tables = count( $j['tables'] );
+			while ( microtime( true ) < $until && $j['ti'] < $tables ) {
 				$t = $j['tables'][ $j['ti'] ];
 				if ( 0 === $j['offset'] ) {
 					$c = $wpdb->get_row( 'SHOW CREATE TABLE ' . W87_Forj_Sql::name( $t ), ARRAY_N ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery
@@ -353,11 +354,12 @@ final class W87_Forj_Job {
 			$list = json_decode( (string) file_get_contents( $dir . '/files.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 			$zip  = new ZipArchive();
 			if ( true !== $zip->open( $dir . '/files.zip', 0 === $j['fi'] ? ZipArchive::CREATE | ZipArchive::OVERWRITE : ZipArchive::CREATE ) ) {
-				throw new RuntimeException( esc_html__( 'Could not write the files archive.', 'w87-core' ) );
+				throw new RuntimeException( __( 'Could not write the files archive.', 'w87-core' ) );
 			}
 			$bytes = 0;
 			$n     = 0;
-			while ( $j['fi'] < count( $list ) && $n < 600 && $bytes < 96 * MB_IN_BYTES && microtime( true ) < $until - 2.5 ) {  // phpcs:ignore Squiz.PHP.DisallowSizeFunctionsInLoops -- As above.
+			$total = count( $list );
+			while ( $j['fi'] < $total && $n < 600 && $bytes < 96 * MB_IN_BYTES && microtime( true ) < $until - 2.5 ) {
 				$rel  = $list[ $j['fi'] ];
 				$path = WP_CONTENT_DIR . '/' . $rel;
 				if ( is_readable( $path ) ) {
@@ -371,7 +373,7 @@ final class W87_Forj_Job {
 				++$n;
 			}
 			if ( ! $zip->close() ) {
-				throw new RuntimeException( esc_html__( 'Could not finish the files archive.', 'w87-core' ) );
+				throw new RuntimeException( __( 'Could not finish the files archive.', 'w87-core' ) );
 			}
 			$j['done'] = $j['fi'];
 			/* translators: 1: done, 2: total. */
@@ -428,17 +430,17 @@ final class W87_Forj_Job {
 		$m   = W87_Forj_Store::manifest( $j['id'] );
 		$dir = W87_Forj_Store::path( $j['id'] );
 		if ( ! $m ) {
-			throw new RuntimeException( esc_html__( 'The backup is gone.', 'w87-core' ) );
+			throw new RuntimeException( __( 'The backup is gone.', 'w87-core' ) );
 		}
 		if ( 'files' === $j['state'] ) {
 			$zip = new ZipArchive();
 			if ( true !== $zip->open( $dir . '/files.zip' ) ) {
-				throw new RuntimeException( esc_html__( 'Could not open the files archive.', 'w87-core' ) );
+				throw new RuntimeException( __( 'Could not open the files archive.', 'w87-core' ) );
 			}
 			$store = W87_Forj_Store::dir_name();
 			$batch = array();
-			$n     = $zip->numFiles; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- ZipArchive.
-			while ( $j['fi'] < $n && count( $batch ) < 400 ) {  // phpcs:ignore Squiz.PHP.DisallowSizeFunctionsInLoops -- $batch grows inside the loop.
+			$n     = $zip->numFiles; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- ZipArchive property.
+			while ( $j['fi'] < $n && count( $batch ) < 400 ) { // phpcs:ignore Squiz.PHP.DisallowSizeFunctionsInLoops.Found -- $batch grows inside the loop.
 				$name = $zip->getNameIndex( $j['fi'] );
 				if ( W87_Forj_Sql::safe_entry( $name, $store ) ) {
 					$batch[] = $name;
@@ -447,7 +449,7 @@ final class W87_Forj_Job {
 			}
 			if ( $batch && ! $zip->extractTo( WP_CONTENT_DIR, $batch ) ) {
 				$zip->close();
-				throw new RuntimeException( esc_html__( 'Could not write files into wp-content. Check folder permissions.', 'w87-core' ) );
+				throw new RuntimeException( __( 'Could not write files into wp-content. Check folder permissions.', 'w87-core' ) );
 			}
 			$zip->close();
 			$j['done']  = $j['fi'];
@@ -465,7 +467,7 @@ final class W87_Forj_Job {
 		if ( 'db' === $j['state'] ) {
 			$fh = fopen( $dir . '/database.sql', 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 			if ( ! $fh ) {
-				throw new RuntimeException( esc_html__( 'Could not read the database file.', 'w87-core' ) );
+				throw new RuntimeException( __( 'Could not read the database file.', 'w87-core' ) );
 			}
 			if ( 0 === $j['offset'] ) {
 				// Clear side tables left from an earlier attempt.
@@ -494,7 +496,7 @@ final class W87_Forj_Job {
 				if ( false === $wpdb->query( $sql ) ) { // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery
 					fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 					/* translators: %s: database error. */
-					throw new RuntimeException( esc_html( sprintf( __( 'Database error while restoring: %s', 'w87-core' ), $wpdb->last_error ) ) );
+					throw new RuntimeException( sprintf( __( 'Database error while restoring: %s', 'w87-core' ), $wpdb->last_error ) );
 				}
 				++$j['lines'];
 			}
@@ -544,12 +546,12 @@ final class W87_Forj_Job {
 			$pairs[] = W87_Forj_Sql::name( self::NEW . $t ) . ' TO ' . W87_Forj_Sql::name( $t );
 		}
 		if ( ! $pairs ) {
-			throw new RuntimeException( esc_html__( 'The backup had no tables to restore.', 'w87-core' ) );
+			throw new RuntimeException( __( 'The backup had no tables to restore.', 'w87-core' ) );
 		}
 		$keep_user = (int) $j['user'];
 		if ( false === $wpdb->query( 'RENAME TABLE ' . implode( ', ', $pairs ) ) ) { // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange
 			/* translators: %s: database error. */
-			throw new RuntimeException( esc_html( sprintf( __( 'Could not swap the tables in: %s', 'w87-core' ), $wpdb->last_error ) ) );
+			throw new RuntimeException( sprintf( __( 'Could not swap the tables in: %s', 'w87-core' ), $wpdb->last_error ) );
 		}
 		self::carry_over( self::OLD, $keep_user );
 		update_option(
@@ -590,17 +592,16 @@ final class W87_Forj_Job {
 			$exists = $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->users} WHERE ID = %d", $user ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			if ( $tokens && $exists ) {
 				$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->usermeta} WHERE user_id = %d AND meta_key = 'session_tokens'", $user ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Puts the session back after the tables are swapped.
+				// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.SlowDBQuery -- Restores the signed-in session after the table swap.
 				$wpdb->insert(
 					$wpdb->usermeta,
 					array(
 						'user_id'    => $user,
-						// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- One user's row.
 						'meta_key'   => 'session_tokens',
-						// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- One user's row.
 						'meta_value' => $tokens,
 					)
-				); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.SlowDBQuery
+				);
+				// phpcs:enable WordPress.DB.DirectDatabaseQuery, WordPress.DB.SlowDBQuery
 			}
 		}
 	}

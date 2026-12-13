@@ -124,6 +124,7 @@ final class Plugin {
 		$this->services['fleet_site']->hooks();
 		$this->services['tema_preview']->hooks();
 		Tema\Recovery::hooks();
+		Tema\Kits::hooks();
 		add_action( 'init', array( $this, 'boot_integrations' ), 5 );
 
 		Shell::load();

@@ -232,12 +232,17 @@ final class Client {
 			$site = $this->hub->site_for_key( $settings['key'] );
 			return $this->finish( $state, $site ? Releases::offers_for( $site ) : array(), $site ? '' : __( 'This key is not connected.', 'w87-core' ) );
 		}
+		// A fresh address each time, so a page cache on the hub's host cannot answer with old offers.
 		$response = wp_remote_get(
-			$settings['hub'] . '/wp-json/w87/v1/fleet/offers',
+			add_query_arg( 'w87t', time(), $settings['hub'] . '/wp-json/w87/v1/fleet/offers' ),
 			array(
 				'timeout'     => 15,
 				'redirection' => 0,
-				'headers'     => array( 'Authorization' => 'Bearer ' . $settings['key'] ),
+				'headers'     => array(
+					'Authorization' => 'Bearer ' . $settings['key'],
+					'Cache-Control' => 'no-cache',
+					'Pragma'        => 'no-cache',
+				),
 			)
 		);
 		$code     = is_wp_error( $response ) ? 0 : (int) wp_remote_retrieve_response_code( $response );
@@ -529,6 +534,18 @@ final class Client {
 		require_once ABSPATH . 'wp-admin/includes/admin.php';
 		require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
 		$lines = array();
+		// Themes first: after Core itself has been replaced in this request, WordPress skipped the
+		// theme upgrade and still reported success (0.30.1). The theme list is also set explicitly.
+		if ( $themes ) {
+			set_site_transient( 'update_themes', $this->inject_themes( get_site_transient( 'update_themes' ) ) );
+			$up = new \Theme_Upgrader( new \Automatic_Upgrader_Skin() );
+			$up->bulk_upgrade( array_keys( $themes ) );
+			wp_clean_themes_cache();
+			foreach ( $themes as $slug => $offer ) {
+				$now     = (string) wp_get_theme( $slug )->get( 'Version' );
+				$lines[] = sprintf( '%s %s: %s', $offer['name'], $offer['version'], version_compare( $now, $offer['version'], '>=' ) ? 'installed' : 'failed' );
+			}
+		}
 		if ( $plugins ) {
 			$files = array_filter( array_map( array( __CLASS__, 'plugin_file' ), array_keys( $plugins ) ) );
 			$up    = new \Plugin_Upgrader( new \Automatic_Upgrader_Skin() );
@@ -536,14 +553,6 @@ final class Client {
 			foreach ( $plugins as $slug => $offer ) {
 				$file    = self::plugin_file( $slug );
 				$ok      = is_array( $done ) && ! empty( $done[ $file ] ) && ! is_wp_error( $done[ $file ] );
-				$lines[] = sprintf( '%s %s: %s', $offer['name'], $offer['version'], $ok ? 'installed' : 'failed' );
-			}
-		}
-		if ( $themes ) {
-			$up   = new \Theme_Upgrader( new \Automatic_Upgrader_Skin() );
-			$done = $up->bulk_upgrade( array_keys( $themes ) );
-			foreach ( $themes as $slug => $offer ) {
-				$ok      = is_array( $done ) && ! empty( $done[ $slug ] ) && ! is_wp_error( $done[ $slug ] );
 				$lines[] = sprintf( '%s %s: %s', $offer['name'], $offer['version'], $ok ? 'installed' : 'failed' );
 			}
 		}

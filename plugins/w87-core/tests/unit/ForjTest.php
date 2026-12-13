@@ -260,10 +260,10 @@ final class ForjTest extends W87_Core_TestCase {
 		$this->assertFalse( \W87\Core\Forj\Link::allowed_url( 'ftp://client.example.com' ) );
 		$this->assertFalse( \W87\Core\Forj\Link::allowed_url( 'nope' ) );
 		$this->assertTrue( \W87\Core\Forj\Link::can_receive( '' ) );
-		$this->assertTrue( \W87\Core\Forj\Link::can_receive( '0.26.0' ) );
+		$this->assertTrue( \W87\Core\Forj\Link::can_receive( '0.30.3' ) );
 		$this->assertTrue( \W87\Core\Forj\Link::can_receive( '1.0.0' ) );
-		$this->assertFalse( \W87\Core\Forj\Link::can_receive( '0.25.0' ) );
-		$this->assertStringContainsString( '0.26.0', \W87\Core\Forj\Link::problem( 404 ) );
+		$this->assertFalse( \W87\Core\Forj\Link::can_receive( '0.30.2' ) );
+		$this->assertStringContainsString( '0.30.3', \W87\Core\Forj\Link::problem( 404 ) );
 		$this->assertStringContainsString( 'larger', \W87\Core\Forj\Link::problem( 413 ) );
 		$this->assertSame( 'Closed.', \W87\Core\Forj\Link::problem( 403, 'Closed.' ) );
 		$this->assertStringContainsString( '500', \W87\Core\Forj\Link::problem( 500 ) );

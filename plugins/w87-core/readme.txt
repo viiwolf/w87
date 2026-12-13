@@ -4,7 +4,7 @@ Tags: admin, dashboard, command center
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.26.0
+Stable tag: 0.30.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,10 +44,38 @@ Users with `manage_options`. Users with `edit_posts` see the Client view. Others
 
 == Changelog ==
 
-= 0.26.0 =
+= 0.30.3 =
 * Forj: send a saved package straight to a connected site (Forj > Build package > Send). It waits in that site's Release review; nothing changes there until someone reviews and deploys it as drafts.
 * Forj > Release review lists packages sent to this site, with Review and Remove.
 * Sends are signed with the connection key over the package's SHA-256, so a package cannot be swapped on the way. Only HTTPS addresses (or local test sites) are sent to.
+
+= 0.30.2 =
+* Phone menus are always full screen: the "Simple list" choice is gone from Tema → Theme Settings → Header.
+
+= 0.30.1 =
+* Site Updates: themes sent together with plugins are no longer skipped; the log reports what really got installed.
+
+= 0.30.0 =
+* Tema → Theme Settings → Header: the header stays on top or scrolls away, and the phone menu opens full screen or as a simple list.
+
+= 0.29.1 =
+* Code-standards fixes only; no visible change.
+
+= 0.29.0 =
+* Tema kits can be limited to named sites. A kit whose kit.json lists "sites" appears (and can be applied or published) only on those addresses; www. and http(s):// are ignored. The Corporate kit, modelled on KollerSearch.com, is now only for kollersearch.com and staging.wolf1987.com.
+
+= 0.28.1 =
+* Site Updates: a site could keep seeing an older release after a new zip was uploaded, because a cache in front of the hub answered with the earlier offer. The hub now marks offers as never-cache, each package link carries its version, and sites ask with a fresh address every time.
+
+= 0.28.0 =
+* Site kits can bring a third template part, "post" (post.html), the body of Tema's single post template. A kit that is already published gets a new part like this once, after Tema or Core updates, unless the site already has its own; the earlier state stays a restore point.
+
+= 0.27.0 =
+* Site kits can set up the backend when published: a menu of kit pages (used by the kit's header and footer), post categories, and the client Command Center (template, texts and quick actions, restorable from Settings > Backup).
+
+= 0.26.0 =
+* Site kits can bring a stylesheet (kit.css), loaded on the whole site once the kit is applied.
+* Kit pages written in W87 Viza open in Viza straight away.
 
 = 0.25.0 =
 * Site Updates (hub): upload W87 plugin and theme zips once, choose connected sites (or all), and update them. "Update now" asks each site to check straight away.
