@@ -8,6 +8,7 @@
  */
 
 use W87\Core\Admin\Forj;
+use W87\Core\Forj\Packages;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -84,6 +85,12 @@ $w87_core_rows = array(
 
 <section class="w87-noto-card">
 	<header><h2><?php echo $w87_core_icon( 'folder' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Saved packages', 'w87-core' ); ?></h2><small class="w87-tema-note"><?php esc_html_e( 'The newest 30 are kept.', 'w87-core' ); ?></small></header>
+	<?php if ( ! $w87_core['links'] && Forj::site_tabs() ) : ?>
+		<p class="w87-tema-note">
+			<?php esc_html_e( 'To send a package straight to another site running W87 Core, connect it first.', 'w87-core' ); ?>
+			<a href="<?php echo esc_url( Forj::url( 'site-sites' ) ); ?>"><?php esc_html_e( 'Connected sites', 'w87-core' ); ?></a>
+		</p>
+	<?php endif; ?>
 	<?php if ( ! $w87_core['packages'] ) : ?>
 		<p class="w87-tema-note"><?php esc_html_e( 'No packages yet.', 'w87-core' ); ?></p>
 	<?php else : ?>
@@ -92,7 +99,19 @@ $w87_core_rows = array(
 			<tbody>
 			<?php foreach ( $w87_core['packages'] as $w87_core_p ) : ?>
 				<tr>
-					<td><b><?php echo esc_html( $w87_core_p['name'] ); ?></b></td>
+					<td><b><?php echo esc_html( $w87_core_p['name'] ); ?></b>
+						<?php
+						$w87_core_to = Packages::delivered( $w87_core_p );
+						if ( $w87_core_to ) :
+							?>
+							<small class="w87-forj-sent">
+								<?php
+								/* translators: %s: site names. */
+								echo esc_html( sprintf( __( 'Sent to %s', 'w87-core' ), implode( ', ', wp_list_pluck( $w87_core_to, 'name' ) ) ) );
+								?>
+							</small>
+						<?php endif; ?>
+					</td>
 					<td>
 						<?php
 						$w87_core_bits = array();
@@ -115,6 +134,18 @@ $w87_core_rows = array(
 					<td class="w87-forj-row-acts">
 						<form method="post" action="<?php echo esc_url( $w87_core_post ); ?>"><?php $w87_core_form( 'download', $w87_core_p['id'], 'build' ); ?><button class="w87-noto-btn is-sm" type="submit"><?php echo $w87_core_icon( 'download' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Download', 'w87-core' ); ?></button></form>
 						<form method="post" action="<?php echo esc_url( $w87_core_post ); ?>"><?php $w87_core_form( 'review_saved', $w87_core_p['id'], 'deploy' ); ?><button class="w87-noto-btn is-sm" type="submit"><?php echo $w87_core_icon( 'eye' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Review for this site', 'w87-core' ); ?></button></form>
+						<?php if ( $w87_core['links'] ) : ?>
+							<form class="w87-forj-send" method="post" action="<?php echo esc_url( $w87_core_post ); ?>">
+								<?php $w87_core_form( 'send', $w87_core_p['id'], 'build' ); ?>
+								<label class="screen-reader-text" for="w87-forj-to-<?php echo esc_attr( $w87_core_p['id'] ); ?>"><?php esc_html_e( 'Connected site', 'w87-core' ); ?></label>
+								<select id="w87-forj-to-<?php echo esc_attr( $w87_core_p['id'] ); ?>" name="site" required>
+									<?php foreach ( $w87_core['links'] as $w87_core_lid => $w87_core_l ) : ?>
+										<option value="<?php echo esc_attr( $w87_core_lid ); ?>"><?php echo esc_html( ! empty( $w87_core_l['name'] ) ? $w87_core_l['name'] : $w87_core_l['url'] ); ?></option>
+									<?php endforeach; ?>
+								</select>
+								<button class="w87-noto-btn is-sm" type="submit"><?php echo $w87_core_icon( 'send' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Send', 'w87-core' ); ?></button>
+							</form>
+						<?php endif; ?>
 						<form method="post" action="<?php echo esc_url( $w87_core_post ); ?>"><?php $w87_core_form( 'delete', $w87_core_p['id'], 'build' ); ?><button class="w87-noto-btn is-sm is-danger" type="submit"><?php esc_html_e( 'Delete', 'w87-core' ); ?></button></form>
 					</td>
 				</tr>

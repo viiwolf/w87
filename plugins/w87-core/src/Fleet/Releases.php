@@ -168,13 +168,13 @@ final class Releases {
 		$releases[ $key ] = array_merge(
 			$info,
 			array(
-				'key'     => $key,
-				'file'    => $file,
-				'sha256'  => hash_file( 'sha256', $dir . $file ),
-				'size'    => (int) filesize( $dir . $file ),
-				'added'   => time(),
-				'by'      => (int) $user,
-				'sites'   => $sites,
+				'key'    => $key,
+				'file'   => $file,
+				'sha256' => hash_file( 'sha256', $dir . $file ),
+				'size'   => (int) filesize( $dir . $file ),
+				'added'  => time(),
+				'by'     => (int) $user,
+				'sites'  => $sites,
 			)
 		);
 		self::store( $releases );
@@ -193,8 +193,8 @@ final class Releases {
 		if ( ! isset( $releases[ $key ] ) ) {
 			return false;
 		}
-		$connected                   = wp_list_pluck( $this->sites(), 'id' );
-		$releases[ $key ]['sites']   = array_values( array_intersect( array_map( 'absint', $sites ), $connected ) );
+		$connected                    = wp_list_pluck( $this->sites(), 'id' );
+		$releases[ $key ]['sites']    = array_values( array_intersect( array_map( 'absint', $sites ), $connected ) );
 		$releases[ $key ]['targeted'] = time();
 		self::store( $releases );
 		return true;
@@ -222,7 +222,7 @@ final class Releases {
 	 * @return void
 	 */
 	private static function delete_file( $file ) {
-		$dir = self::dir();
+		$dir  = self::dir();
 		$file = basename( (string) $file );
 		if ( ! is_wp_error( $dir ) && '' !== $file && file_exists( $dir . $file ) ) {
 			wp_delete_file( $dir . $file );
@@ -250,6 +250,7 @@ final class Releases {
 			array(
 				'post_type'        => Workspace::SITE,
 				'post_status'      => array( 'publish', 'private' ),
+				// phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- Connected sites list on an admin screen.
 				'posts_per_page'   => 500,
 				'fields'           => 'ids',
 				'orderby'          => 'title',
@@ -370,6 +371,7 @@ final class Releases {
 		}
 		if ( Hub::host( home_url() ) === $host ) {
 			// This hub is also the site: run the check here.
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Client::EVENT is w87_core_fleet_check.
 			do_action( Client::EVENT );
 			return true;
 		}

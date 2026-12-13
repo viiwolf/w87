@@ -1,5 +1,11 @@
 # W87 repository changelog
 
+## W87 Core 0.26.0: Forj sends packages to connected sites (12 Dec 2026)
+
+- Forj > Build package: Send a saved setup package to a site from Forj > Connected sites. It lands in that site's Release review under "Sent to this site" and changes nothing until someone there reviews and deploys it as drafts. See plugins/w87-core/CHANGELOG.md.
+- Unit tests: a minimal `WP_Error` stand-in and missing stubs, so the 4 Fleet and Settings screen tests that errored on main since 0.24.0/0.25.0 run again.
+- Not released to any site yet.
+
 ## W87 Taso: old 0.1 files taken out of the 0.3.0 folder (7 Dec 2026)
 
 - PR #11 (Taso 0.1 foundation) added `src/`, `uninstall.php`, `README.md`, tests and test configs to `plugins/w87-taso`, next to the Taso 0.3.0 running on wolf1987.com and core.wolf1987.com. 0.3.0 never loads them, but its next zip would have shipped them, and that `uninstall.php` drops the `w87_taso_bookings` table, where 0.3.0 keeps real bookings, when the plugin is deleted.

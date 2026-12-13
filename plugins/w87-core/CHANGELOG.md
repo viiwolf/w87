@@ -2,6 +2,17 @@
 
 All notable changes to W87 Core. Versions follow semantic versioning.
 
+## 0.26.0
+
+### Added
+- **Forj: send to a connected site.** Saved packages on Forj > Build package get a Send button with the sites from Forj > Connected sites (the `forj1.` connection key link). The source POSTs the `.forj` file to the destination's `POST w87-forj/v1/remote/receive`, signed with HMAC-SHA256 over `w87-forj-send|time`, the route and the body's SHA-256 (the key is never sent; signatures older than 5 minutes are refused). The destination works out the checksum itself, refuses when "Let other sites with the key connect" is off, and answers 404 on Core before 0.26.0, which the source reports as "needs W87 Core 0.26.0".
+- **Forj inbox.** The destination reads and verifies the package exactly like an upload (`Archive::read`), keeps it in `uploads/w87-forj/` as `inbox-….forj` (newest 10, option `w87_forj_inbox`, the same package twice kept once) and lists it on Release review under "Sent to this site". Review opens the usual Package > Destination > Preflight > Approval flow; deploying marks it deployed. Receiving never changes the site.
+- Sends are recorded on the package (newest 10: site, time, outcome) and shown as "Sent to …" and in Overview activity, with received packages. Only `https://` destinations are sent to, plus `http://` for localhost and `.test` sites.
+- The Overview "A connected site" tile goes to Build package once a site is connected.
+
+### Tests
+- `tests/unit/ForjTest.php`: signing, addresses, version gate, messages, inbox entries, delivered sends.
+
 ## 0.25.0
 
 ### Added
